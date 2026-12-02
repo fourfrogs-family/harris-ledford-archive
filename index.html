@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harris &amp; Ledford Family Archive</title>
+<meta name="description" content="A family wheel, migration StoryMap, timeline and calendar for the Harris, Lunsford, Ledford and Gibson families." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root { --parchment:#F9F7F2; --paper:#FFFFFF; --ink:#1E2421; --muted:#57605B; --hair:#E5DFD3;
+          --harris:#B5532A; --lunsford:#2A7F86; --ledford:#6B4E9B; --gibson:#C29A2B; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--parchment); color: var(--ink); font-family: Inter, system-ui, sans-serif; line-height: 1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header.top { padding: 56px 0 22px; text-align: center; }
+  .quick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); }
+  .quick-lab { font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .quick-gap { flex: 0 0 100%; height: 0; }
+  .qp { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--hair); background: var(--paper); font: 600 14px/1 Inter, system-ui, sans-serif; color: var(--ink); text-decoration: none; }
+  .qp i { width: 10px; height: 10px; border-radius: 999px; background: var(--c); }
+  .qp:hover, .qp:focus-visible { border-color: var(--c, var(--ink)); box-shadow: inset 0 0 0 1px var(--c, var(--ink)); outline: none; }
+  .qp.cal { border-color: var(--ink); }
+  .qp.new svg { color: #B8860B; }
+  #whats-new { max-width: 760px; margin: 64px auto 0; padding-top: 30px; border-top: 1px solid var(--hair); scroll-margin-top: 16px; }
+  #whats-new h2 { margin: 0; font: 700 28px/1.2 'Playfair Display', Georgia, serif; color: var(--ink); }
+  .wn-upd { margin: 6px 0 20px; font: 500 13px/1.4 Inter, system-ui, sans-serif; color: var(--muted); }
+  .wn-tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px; }
+  .wn-tally div { padding: 16px 14px; border: 1px solid var(--hair); border-radius: 14px; background: var(--paper); text-align: center; }
+  .wn-tally b { display: block; font: 700 30px/1 'Playfair Display', Georgia, serif; color: var(--ink); }
+  .wn-tally span { display: block; margin-top: 8px; font: 500 12.5px/1.3 Inter, system-ui, sans-serif; color: var(--muted); }
+  .wn-log h3 { margin: 22px 0 8px; font: 700 12px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .wn-log ul { margin: 0; padding-left: 20px; }
+  .wn-log li { margin: 0 0 8px; font: 400 15.5px/1.55 Inter, system-ui, sans-serif; color: var(--ink); }
+  .wn-log a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  @media (max-width: 640px) { .wn-tally { grid-template-columns: repeat(2, 1fr); } }
+  .stripe { display: flex; justify-content: center; gap: 6px; margin-bottom: 26px; }
+  .stripe span { width: 44px; height: 6px; border-radius: 3px; }
+  h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
+  .lede { font-size: 1.08rem; color: var(--muted); max-width: 40rem; margin: 0 auto; text-wrap: pretty; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; padding: 12px 0 28px; }
+  .card { background: var(--paper); border: 1px solid var(--hair); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; text-decoration: none;
+          transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(30,36,33,.10); border-color: #cfc7b8; outline: none; }
+  .card svg { width: 100%; height: 150px; margin-bottom: 18px; }
+  .eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .card h2 { font-family: "Playfair Display", Georgia, serif; font-size: 1.65rem; margin: 4px 0 8px; }
+  .card p { margin: 0 0 18px; color: var(--muted); font-size: .96rem; flex: 1; }
+  .go { font-weight: 600; font-size: .95rem; }
+  .go::after { content: " \2192"; }
+  footer { text-align: center; color: var(--muted); font-size: .84rem; padding: 34px 0 56px; border-top: 1px solid var(--hair); margin-top: 26px; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="stripe" aria-hidden="true"><span style="background:var(--harris)"></span><span style="background:var(--lunsford)"></span><span style="background:var(--ledford)"></span><span style="background:var(--gibson)"></span></div>
+    <h1>Harris &amp; Ledford Family Archive</h1>
+    <p class="lede">The Harris, Lunsford, Ledford and Gibson families: who they were, where they lived, and how four roads all led to Hamilton, Ohio. This is a living archive, and it grows as records and photographs turn up.</p>
+    <nav class="quick" aria-label="Shortcuts">
+      <a class="qp cal" href="calendar.html" title="On this day in the family"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>Calendar</a>
+      <a class="qp new" href="#whats-new" title="What has been added lately"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.200 5.400 5.800.500-4.400 3.800 1.300 5.700L12 15.400 7.100 18.400l1.300-5.700L4 8.900l5.800-.500z"/></svg>What's new</a>
+      <span class="quick-gap" aria-hidden="true"></span>
+      <span class="quick-lab">Jump to your side of the family</span>
+      <a class="qp" style="--c:var(--harris)" href="storymap.html?branch=harris&amp;line=all" title="Grandpa Bud: Harris, Stenson, Stockmann"><i></i>Harris</a>
+      <a class="qp" style="--c:var(--lunsford)" href="storymap.html?branch=lunsford&amp;line=all" title="Grandma Margaret: Lunsford, Brewer"><i></i>Lunsford</a>
+      <a class="qp" style="--c:var(--ledford)" href="storymap.html?branch=ledford&amp;line=all" title="Papa Carl: Ledford, Burns, Davidson"><i></i>Ledford</a>
+      <a class="qp" style="--c:var(--gibson)" href="storymap.html?branch=gibson&amp;line=all" title="Granny Mildred: Gibson, West"><i></i>Gibson</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="cards">
+      <a class="card" href="wheel.html">
+        <svg viewBox="0 0 300 150" aria-hidden="true">
+          <g transform="translate(150,146)">
+            <path d="M-140,0 A140,140 0 0 1 -99,-99 L-71,-71 A100,100 0 0 0 -100,0 Z" fill="#B5532A" opacity=".55"/>
+            <path d="M-99,-99 A140,140 0 0 1 0,-140 L0,-100 A100,100 0 0 0 -71,-71 Z" fill="#2A7F86" opacity=".55"/>
+            <path d="M0,-140 A140,140 0 0 1 99,-99 L71,-71 A100,100 0 0 0 0,-100 Z" fill="#6B4E9B" opacity=".55"/>
+            <path d="M99,-99 A140,140 0 0 1 140,0 L100,0 A100,100 0 0 0 71,-71 Z" fill="#C29A2B" opacity=".55"/>
+            <path d="M-96,0 A96,96 0 0 1 -68,-68 L-42,-42 A60,60 0 0 0 -60,0 Z" fill="#B5532A" opacity=".8"/>
+            <path d="M-68,-68 A96,96 0 0 1 0,-96 L0,-60 A60,60 0 0 0 -42,-42 Z" fill="#2A7F86" opacity=".8"/>
+            <path d="M0,-96 A96,96 0 0 1 68,-68 L42,-42 A60,60 0 0 0 0,-60 Z" fill="#6B4E9B" opacity=".8"/>
+            <path d="M68,-68 A96,96 0 0 1 96,0 L60,0 A60,60 0 0 0 42,-42 Z" fill="#C29A2B" opacity=".8"/>
+            <path d="M-56,0 A56,56 0 0 1 56,0 Z" fill="#EAE4D8"/>
+          </g>
+        </svg>
+        <span class="eyebrow">Who they were</span>
+        <h2>The Family Wheel</h2>
+        <p>A fan chart of the family back seven generations, with the Harris name carried two further. Click any name for dates, places, a life map and what is known about them. Switch to the full wheel, spin it, or search by name.</p>
+        <span class="go">Open the wheel</span>
+      </a>
+
+      <a class="card" href="storymap.html">
+        <svg viewBox="0 0 300 150" aria-hidden="true">
+          <rect x="0" y="6" width="300" height="138" rx="12" fill="#EEF1F1"/>
+          <path d="M18,58 q20,-26 52,-18 q22,6 40,-4 q8,22 -6,44 q-22,26 -56,18 q-26,-8 -30,-40 Z" fill="#DCE3DD"/>
+          <path d="M196,40 q26,-16 58,-6 q26,10 30,36 q-6,28 -36,34 q-34,6 -52,-16 q-12,-22 0,-48 Z" fill="#DCE3DD"/>
+          <path d="M232,62 Q150,-6 78,74" fill="none" stroke="#6B4E9B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M248,86 Q160,24 92,96" fill="none" stroke="#C29A2B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M222,84 Q150,40 60,92" fill="none" stroke="#2A7F86" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+          <path d="M212,56 Q140,10 52,66" fill="none" stroke="#B5532A" stroke-width="2.5" stroke-linecap="round"/>
+          <g stroke="#fff" stroke-width="2"><circle cx="232" cy="62" r="6" fill="#6B4E9B"/><circle cx="78" cy="74" r="6" fill="#6B4E9B"/><circle cx="248" cy="86" r="6" fill="#C29A2B"/><circle cx="92" cy="96" r="6" fill="#C29A2B"/><circle cx="222" cy="84" r="6" fill="#2A7F86"/><circle cx="60" cy="92" r="6" fill="#2A7F86"/><circle cx="212" cy="56" r="6" fill="#B5532A"/><circle cx="52" cy="66" r="6" fill="#B5532A"/></g>
+        </svg>
+        <span class="eyebrow">How they got here</span>
+        <h2>The StoryMap</h2>
+        <p>The journeys, told place by place on a map: from the Jersey shore, Nottingham, the Carolina hills and the Kentucky mountains to a Kansas homestead, the wheat country of Washington, and home to Hamilton. Includes a timeline for each branch.</p>
+        <span class="go">Open the StoryMap</span>
+      </a>
+      <a class="card" href="storymap.html?view=timeline">
+        <svg viewBox="0 0 300 150" aria-hidden="true">
+          <rect x="146" y="10" width="8" height="130" rx="4" fill="#D9D2C4"/>
+          <g>
+            <circle cx="150" cy="30" r="8" fill="#B5532A" stroke="#fff" stroke-width="2"/><rect x="22" y="18" width="104" height="24" rx="7" fill="#B5532A" opacity=".22"/>
+            <circle cx="150" cy="62" r="8" fill="#2A7F86" stroke="#fff" stroke-width="2"/><rect x="174" y="50" width="104" height="24" rx="7" fill="#2A7F86" opacity=".22"/>
+            <circle cx="150" cy="94" r="8" fill="#6B4E9B" stroke="#fff" stroke-width="2"/><rect x="22" y="82" width="104" height="24" rx="7" fill="#6B4E9B" opacity=".22"/>
+            <circle cx="150" cy="126" r="8" fill="#C29A2B" stroke="#fff" stroke-width="2"/><rect x="174" y="114" width="104" height="24" rx="7" fill="#C29A2B" opacity=".22"/>
+          </g>
+        </svg>
+        <span class="eyebrow">When it happened</span>
+        <h2>The Timeline</h2>
+        <p>Every stop and journey for a branch in date order, set beside what was happening around them: the Revolution, the canal, the Homestead Act, the 1913 flood and the road north from Kentucky.</p>
+        <span class="go">Open the timeline</span>
+      </a>
+    </div>
+
+  </main>
+
+    <section id="whats-new" aria-labelledby="wn-h">
+    <h2 id="wn-h">What's new</h2>
+    <p class="wn-upd">Last updated 2 December 2026</p>
+    <div class="wn-tally">
+      <div><b>63</b><span>ancestors on the Wheel</span></div>
+      <div><b>8</b><span>family lines on the map</span></div>
+      <div><b>10</b><span>family stories</span></div>
+      <div><b>115</b><span>dated events</span></div>
+    </div>
+    <div class="wn-log">
+      <h3>2 December 2026</h3>
+      <ul>
+        <li>The archive opens with four views: the <a href="wheel.html">Family Wheel</a>, the <a href="storymap.html">StoryMap</a>, the <a href="storymap.html?view=timeline">Timeline</a> and the <a href="calendar.html">Family Calendar</a>.</li>
+        <li>Built from John Harris's family tree. Every link between generations is marked unproven until a record has been checked; each ancestor's page says what is still open.</li>
+        <li>No photographs or records are on the site yet. They will be added as family members send them.</li>
+      </ul>
+    </div>
+  </section>
+<footer>A work in progress, built from a family tree. Links between generations are unproven until records are checked, and each ancestor's page says which questions are open. Living relatives appear by name only, with their permission.</footer>
+</div>
+</body>
+</html>
