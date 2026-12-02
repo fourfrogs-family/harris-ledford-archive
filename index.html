@@ -19,7 +19,14 @@
   header.top { padding: 56px 0 22px; text-align: center; }
   .quick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); }
   .quick-lab { font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
-  .quick-gap { flex: 0 0 100%; height: 0; }
+  .quick-gap { flex: 1 1 24px; }
+  #add-to { max-width: 760px; margin: 28px auto 0; padding: 26px 28px; border: 1px solid var(--hair); border-radius: 16px; background: var(--paper); text-align: center; }
+  #add-to h2 { margin: 0 0 6px; font: 700 24px/1.2 'Playfair Display', Georgia, serif; color: var(--ink); }
+  #add-to p { margin: 0 auto 18px; max-width: 34rem; font: 400 15.5px/1.55 Inter, system-ui, sans-serif; color: var(--muted); text-wrap: pretty; }
+  .add-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .add-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 22px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font: 600 15px/1 Inter, system-ui, sans-serif; text-decoration: none; }
+  .add-btn:hover, .add-btn:focus-visible { background: var(--ink); color: #fff; outline: none; }
+  @media (max-width: 640px) { #add-to { padding: 22px 18px; } .add-btn { flex: 1 1 100%; } }
   .qp { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--hair); background: var(--paper); font: 600 14px/1 Inter, system-ui, sans-serif; color: var(--ink); text-decoration: none; }
   .qp i { width: 10px; height: 10px; border-radius: 999px; background: var(--c); }
   .qp:hover, .qp:focus-visible { border-color: var(--c, var(--ink)); box-shadow: inset 0 0 0 1px var(--c, var(--ink)); outline: none; }
@@ -36,7 +43,8 @@
   .wn-log ul { margin: 0; padding-left: 20px; }
   .wn-log li { margin: 0 0 8px; font: 400 15.5px/1.55 Inter, system-ui, sans-serif; color: var(--ink); }
   .wn-log a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-  @media (max-width: 640px) { .wn-tally { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .quick-lab { flex: 0 0 100%; text-align: center; margin: 6px 0 0; } .quick { gap: 8px 6px; } .quick a.qp[style] { padding: 6px 10px; font-size: 12px; gap: 6px; min-height: 36px; flex: 1 0 auto; justify-content: center; }
+    .wn-tally { grid-template-columns: repeat(2, 1fr); } }
   .stripe { display: flex; justify-content: center; gap: 6px; margin-bottom: 26px; }
   .stripe span { width: 44px; height: 6px; border-radius: 3px; }
   h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
@@ -52,6 +60,16 @@
   .go { font-weight: 600; font-size: .95rem; }
   .go::after { content: " \2192"; }
   footer { text-align: center; color: var(--muted); font-size: .84rem; padding: 34px 0 56px; border-top: 1px solid var(--hair); margin-top: 26px; }
+  #otd { max-width: 760px; margin: 0 auto 26px; padding: 22px 24px 18px; border: 1px solid var(--hair); border-radius: 16px; background: var(--paper); }
+  #otd .eyebrow { font: 600 11px/1 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  #otd h2 { margin: 8px 0 12px; font: 700 28px/1.15 'Playfair Display', Georgia, serif; color: var(--ink); }
+  #otd .oe { padding: 10px 0 10px 14px; border-left: 4px solid var(--c, #545E58); margin: 0 0 10px; }
+  #otd .oe .k { font: 600 11px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  #otd .oe .who { font: 700 19px/1.3 'Playfair Display', Georgia, serif; margin-top: 3px; }
+  #otd .oe .who a { color: var(--ink); text-decoration: underline; text-decoration-color: #CFC7B6; text-underline-offset: 3px; }
+  #otd .oe .pl { font: 400 14px/1.4 Inter, system-ui, sans-serif; color: var(--muted); margin-top: 2px; }
+  #otd .none { font: 400 15px/1.5 Inter, system-ui, sans-serif; color: var(--muted); margin: 0 0 10px; }
+  #otd .more { display: inline-block; margin-top: 4px; font: 600 14px/1 Inter, system-ui, sans-serif; color: var(--ink); text-underline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
 </style>
 </head>
@@ -74,6 +92,12 @@
   </header>
 
   <main>
+    <section id="otd" aria-label="On this day in the family" hidden>
+      <div class="eyebrow">On this day in the family</div>
+      <h2 id="otd-date"></h2>
+      <div id="otd-list"></div>
+      <a class="more" href="calendar.html">Open the calendar &rarr;</a>
+    </section>
     <div class="cards">
       <a class="card" href="wheel.html">
         <svg viewBox="0 0 300 150" aria-hidden="true">
@@ -136,7 +160,7 @@
     <div class="wn-tally">
       <div><b>63</b><span>ancestors on the Wheel</span></div>
       <div><b>8</b><span>family lines on the map</span></div>
-      <div><b>10</b><span>family stories</span></div>
+      <div><b>107</b><span>photos, papers and stories</span></div>
       <div><b>115</b><span>dated events</span></div>
     </div>
     <div class="wn-log">
@@ -144,11 +168,36 @@
       <ul>
         <li>The archive opens with four views: the <a href="wheel.html">Family Wheel</a>, the <a href="storymap.html">StoryMap</a>, the <a href="storymap.html?view=timeline">Timeline</a> and the <a href="calendar.html">Family Calendar</a>.</li>
         <li>Built from John Harris's family tree. Every link between generations is marked unproven until a record has been checked; each ancestor's page says what is still open.</li>
-        <li>No photographs or records are on the site yet. They will be added as family members send them.</li>
+        <li>103 family photographs, gravestones and papers and four family stories from the family's Ancestry tree are on the <a href="wheel.html">Wheel</a> and the <a href="storymap.html?view=timeline">Timeline</a>. Each one names who first shared it.</li>
       </ul>
     </div>
   </section>
 <footer>A work in progress, built from a family tree. Links between generations are unproven until records are checked, and each ancestor's page says which questions are open. Living relatives appear by name only, with their permission.</footer>
 </div>
+<script src="calendar-data.js"></script>
+<script>
+(function () {
+  var E = window.FAMILY_EVENTS; if (!E || !E.length) return;
+  var MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var BR = { harris: '#B5532A', lunsford: '#2A7F86', ledford: '#6B4E9B', gibson: '#C29A2B' };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+  var ev = E.filter(function (e) { return e.m === m && e.d === d; }).sort(function (a, b) { return (a.y || 0) - (b.y || 0); });
+  document.getElementById('otd-date').textContent = d + ' ' + MN[m - 1];
+  var box = document.getElementById('otd-list');
+  if (ev.length) {
+    box.innerHTML = ev.map(function (e) {
+      var who = e.p.map(function (p) { return p[1] ? '<a href="wheel.html?person=' + esc(p[1]) + '">' + esc(p[0]) + '</a>' : esc(p[0]); }).join(' &amp; ');
+      var ago = e.y ? now.getFullYear() - e.y : null;
+      return '<div class="oe" style="--c:' + (BR[e.b] || '#545E58') + '"><div class="k">' + esc(e.e) + (e.y ? ' &middot; ' + e.y : '') + (ago !== null ? ' &middot; ' + ago + ' years ago' : '') + '</div><div class="who">' + who + '</div>' + (e.pl ? '<div class="pl">' + esc(e.pl) + '</div>' : '') + '</div>';
+    }).join('');
+  } else {
+    var key = function (e) { return ((e.m - m + 12) % 12) * 40 + (e.d - d) + (e.m === m && e.d < d ? 480 : 0); };
+    var n = E.slice().sort(function (a, b) { return key(a) - key(b); })[0];
+    box.innerHTML = '<p class="none">Nothing is recorded for today yet. The next date with something on it is <a href="calendar.html?d=' + n.m + '-' + n.d + '">' + n.d + ' ' + MN[n.m - 1] + '</a>.</p>';
+  }
+  document.getElementById('otd').hidden = false;
+})();
+</script>
 </body>
 </html>

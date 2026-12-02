@@ -171,7 +171,15 @@
       #dossier-panel { position: fixed !important; inset: 0 !important; height: 100dvh !important; z-index: 60 !important; background: #FBFAF7 !important; }
       #branch-pills, #legend-items { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       #branch-pills::-webkit-scrollbar, #legend-items::-webkit-scrollbar { display: none; }
-      #branch-pills > *, #legend-items > * { flex: none !important; }
+      #branch-pills > *, #legend-items > * { flex: 1 0 auto !important; justify-content: center; white-space: nowrap; }
+      .pl-long { display: none; }
+      #lightbox-modal { z-index: 90 !important; }
+      /* Phones: the way out of the viewer is a labelled Back button, top left, where Home sits on every page */
+      #lightbox-modal > div > div:first-child > div:last-child { display: contents; }
+      #lb-close { order: -1; flex: none; margin-right: 10px; padding: 7px 10px !important; border: 1px solid #DDD6C8; border-radius: 8px !important; background: #fff; }
+      #lb-close svg { display: none; }
+      #lb-close::before { content: '\2190\00a0 Back'; font: 600 13px/1 Inter, system-ui, sans-serif; }
+      #lb-counter { order: 9; flex: none; margin-left: 10px; }
       #branch-pills > button { padding: 5px 8px !important; font-size: 11px !important; gap: 4px !important; }
       #wh-country-row { flex-wrap: nowrap !important; }
       #wh-country-row #legend-items { flex: 1; min-width: 0; }
@@ -345,9 +353,9 @@
     <!-- RIGHT: ANCESTOR DOSSIER PANEL -->
     <aside id="dossier-panel" class="dossier-closed w-full sm:w-[390px] lg:w-[420px] shrink-0 bg-paper border-l border-hairline flex flex-col h-full z-20 absolute sm:static right-0 top-0 bottom-0 translate-x-full sm:translate-x-0 transition-transform duration-200">
       <!-- Mobile close bar -->
-      <div class="sm:hidden flex items-center justify-between px-4 py-2.5 border-b border-hairline bg-parchment">
+      <div class="sm:hidden flex items-center gap-3 px-4 py-2.5 border-b border-hairline bg-parchment">
+        <button id="close-dossier-mobile" title="Back to the wheel" style="font:600 13px/1 Inter,system-ui,sans-serif;padding:8px 11px;border:1px solid #DDD6C8;border-radius:8px;background:#fff;color:#1E2421;white-space:nowrap">&larr; Back to the wheel</button>
         <span class="text-xs font-semibold uppercase tracking-wider text-muted">Ancestor Dossier</span>
-        <button id="close-dossier-mobile" class="text-xs font-medium text-ink px-2 py-1 rounded border border-hairline bg-paper">Close</button>
       </div>
 
       <div class="hidden sm:flex justify-end px-3 pt-2 -mb-2">
@@ -681,7 +689,8 @@
     });
     function getImages(p) {
       if (!p || p.private) return [];
-      return (p.images || []).concat((p.src || []).map(k => SRC[k]).filter(Boolean));
+      const all = (p.images || []).concat((p.src || []).map(k => SRC[k]).filter(Boolean));
+      return all.filter(im => !im.shared).concat(all.filter(im => im.shared));
     }
 
     // Life map: group a person's dated events into numbered stops, one per place, in time order
@@ -1446,7 +1455,7 @@
         allBtn.style.cssText = byBranch ? HEAD_PILL_CSS : PILL_CSS;
         if (!byBranch) allBtn.style.fontWeight = '600';
         if (none) { pillOn(allBtn, '#1E2421'); }
-        allBtn.textContent = byBranch ? 'All branches' : 'All countries';
+        allBtn.innerHTML = 'All<span class="pl-long"> ' + (byBranch ? 'branches' : 'countries') + '</span>';
         allBtn.title = byBranch ? 'Show the whole family wheel' : 'Light up every country';
         allBtn.addEventListener('click', () => {
           if (!byBranch) state.countryNone = none;   // all on -> all off; anything else -> all on
@@ -1724,7 +1733,7 @@
       let portraitIdx = imgs.findIndex(im => im.type === 'Portrait' && !im.family);
       if (portraitIdx < 0) portraitIdx = imgs.findIndex(im => im.type === 'Portrait');
       if (imgs.length > 0) {
-        const thumbs = imgs.map((img, idx) => `
+        const thumbOf = (img, idx) => `
           <button
             onclick="openLightbox(${ahn}, ${idx})"
             class="group text-left rounded-md overflow-hidden border border-hairline bg-parchment hover:border-ink transition-all flex flex-col focus:outline-none"
@@ -1741,22 +1750,37 @@
             </div>
             <div class="p-2">
               <div class="text-[11px] font-medium text-ink line-clamp-2 leading-snug">${escapeHtml(img.title)}</div>
-              <div class="text-[10px] text-muted mt-0.5 truncate">${escapeHtml(img.type)}</div>
+              <div class="text-[10px] text-muted mt-0.5 truncate">${escapeHtml(img.shared && img.shows ? img.shows : img.type)}</div>
             </div>
           </button>
-        `).join('');
+        `;
+        const thumbs = imgs.map((img, idx) => img.shared ? '' : thumbOf(img, idx)).join('');
+        const sharedThumbs = imgs.map((img, idx) => img.shared ? thumbOf(img, idx) : '').join('');
+        const nShared = imgs.filter(im => im.shared).length;
+        const sharedHtml = nShared ? `
+          <div class="pt-4 border-t border-hairline">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-[10px] uppercase tracking-widest font-semibold text-muted">Shared by family (${nShared})</h3>
+              <span class="text-[10px] text-muted">Click to inspect</span>
+            </div>
+            <p class="text-[11px] text-muted mb-2.5">Photos and papers sent in by relatives. Names and dates are as the family remembers them.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${sharedThumbs}
+            </div>
+          </div>
+        ` : '';
 
-        imagesHtml = `
+        imagesHtml = (imgs.length > nShared ? `
           <div class="pt-4 border-t border-hairline">
             <div class="flex items-center justify-between mb-2.5">
-              <h3 class="text-[10px] uppercase tracking-widest font-semibold text-muted">Primary Sources &amp; Photos (${imgs.length})</h3>
+              <h3 class="text-[10px] uppercase tracking-widest font-semibold text-muted">Primary Sources &amp; Photos (${imgs.length - nShared})</h3>
               <span class="text-[10px] text-muted">Click to inspect</span>
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               ${thumbs}
             </div>
           </div>
-        `;
+        ` : '') + sharedHtml;
       }
 
       // Deeper Lineage (Gen 8+) section when viewing Gen 7+ ancestors
@@ -1998,7 +2022,7 @@
       document.getElementById('lb-img').src = item.url;
       document.getElementById('lb-img').alt = item.family ? 'Preview needs Google Drive sign-in. Use Open original.' : item.title;
       document.getElementById('lb-title').textContent = item.title;
-      document.getElementById('lb-type').textContent = (item.type || 'Archival Record') + ((item.kd !== undefined ? item.kd : item.year) ? ' • ' + (item.kd !== undefined ? item.kd : item.year) : '');
+      document.getElementById('lb-type').textContent = (item.type || 'Archival Record') + ((item.kd !== undefined ? item.kd : item.year) ? ' • ' + (item.kd !== undefined ? item.kd : item.year) : '') + (item.shared ? ' • Shared by family' : '');
       document.getElementById('lb-caption').textContent = item.caption || item.title;
       document.getElementById('lb-citation').textContent = item.sx !== undefined ? item.sx : (item.citation ? `Source: ${item.citation}` : '');
       document.getElementById('lb-open-raw').href = item.family ? '#' : (item.link || item.url);
@@ -2065,7 +2089,7 @@
               <div class="min-w-0">
                 <div class="text-xs font-medium text-ink truncate">${escapeHtml(p.name)}</div>
                 <div class="text-[10px] text-muted truncate">
-                  #${p.ahn} &bull; Gen ${p.gen}${p.lifespan ? ` &bull; ${escapeHtml(p.lifespan)}` : ''}${p.country && p.country !== 'Unknown' ? ` &bull; ${escapeHtml(p.country)}` : ''}
+                  ${p.lifespan ? escapeHtml(p.lifespan) : ''}${p.country && p.country !== 'Unknown' ? `${p.lifespan ? ' &bull; ' : ''}${escapeHtml(p.country)}` : ''}
                 </div>
               </div>
               <span class="w-2 h-2 rounded-full shrink-0" style="background:${bColor}"></span>
