@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Harris &amp; Ledford Family Archive: Family Wheel</title>
-  <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -193,6 +192,31 @@
     /* touch screens have no hover: the floating name card only gets in the way */
     @media (hover: none) { #chart-tooltip { display: none !important; } }
   </style>
+  <style id="no-branch-badge">
+    /* The letter tile and the branch name badge are retired (owner's decision, 2 Dec 2026): the pills already show which
+       branches are on, and every page now starts the same way: Home, the branch pills, the section switch.
+       The two elements stay in the page, hidden, because the scripts still write to them. */
+    #branch-emblem, #branch-badge { display: none !important; }
+    /* Computer windows: the pills sit just after Home, in the same spot as on the StoryMap and Timeline, and the row
+       keeps the top-right corner clear for the section switch so no pill can slide underneath it. */
+    @media (min-width: 900px) {
+      header > div:has(> #branch-pills) { justify-content: flex-start !important; column-gap: 18px; padding-right: 426px; }
+      header .site-nav-spacer { display: none !important; }
+    }
+  </style>
+<style id="site-home-css">
+/* One round button at the far right of every header: Home on every page, Discoveries on the home page.
+   Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
+   On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #DDD6C8; background:#fff; color:#1E2421; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#1E2421; outline:none; }
+.site-home svg { width:18px; height:18px; display:block; }
+@media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 0; width:auto !important; min-width:0; padding:0 !important; font-size:12.5px; } }
+@media (min-width: 900px) { nav.site-nav { right:70px !important; } .site-home { position:fixed; top:9px; right:24px; z-index:45; } }
+header div:has(> #branch-emblem) { display:none !important; }
+body > header { padding-top:9px !important; } body > header > div:first-child { min-height:38px; }
+@media (max-width: 899px) { header > div > div:has(> nav.site-nav) { order:-1; flex:0 0 100%; flex-wrap:nowrap !important; gap:8px !important; } #branch-pills { flex:0 0 100%; } }
+</style>
 <style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 100%!important;box-sizing:border-box}nav.site-nav a.site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style></head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-parchment text-ink">
 
@@ -201,7 +225,6 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <!-- Title & Privacy Badge -->
       <div class="flex items-center gap-3 min-w-0">
-        <a href="index.html" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border bg-white text-xs font-semibold text-ink hover:border-ink transition" style="border-color:#E2DDD3" title="Back to the archive home page">&larr; Home</a>
         <div id="branch-emblem" style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 18px 'Playfair Display',Georgia,serif;color:#F9F7F2;background:#1E2421;flex-shrink:0;transition:background-color .2s">A</div>
         <span id="branch-badge" style="font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#1E2421;padding:4.5px 8px;border-radius:4px;white-space:nowrap;transition:background-color .2s">All branches</span>
       </div>
@@ -218,6 +241,7 @@
           <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
           <a href="calendar.html" class="site-tab">Calendar</a>
         </nav>
+        <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
       </div>
     </div>
   </header>
@@ -291,8 +315,10 @@
           <button id="geom-360" class="seg-btn px-2.5 py-1 rounded text-[11px] text-muted hover:text-ink" data-geom="360">360° Wheel</button>
         </div>
 
-        <!-- Color Mode Toggle -->
-        <div class="whb-seg">
+        <!-- Colour by: one menu. The two original buttons stay in the page, hidden, and the menu presses them. -->
+        <label class="whb-box" style="gap:6px;cursor:pointer"><span style="font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B736E;white-space:nowrap">Colour by</span>
+          <select id="color-by" aria-label="Colour the wheel by" style="border:0;background:transparent;font:600 12px/1.6 Inter,system-ui,sans-serif;color:#1E2421;cursor:pointer;outline:none;max-width:170px"></select></label>
+        <div class="whb-seg" style="display:none">
           <button id="color-branch" class="seg-btn active px-2.5 py-1 rounded text-[11px]" data-color="branch">By Branch</button>
           <button id="color-country" class="seg-btn px-2.5 py-1 rounded text-[11px] text-muted hover:text-ink" data-color="country">By Country</button>
         </div>
@@ -513,6 +539,7 @@
       maxGen: 6,
       geometry: '210',       // '210' or '360'
       colorMode: 'branch',   // 'branch' or 'country'
+      lens: null,            // a key from WHEEL_LENSES when the wheel is coloured by something else
       activeFilter: null,    // branch key or country key
       selectedAhn: null,     // nobody is selected until the visitor clicks a person
       searchQuery: '',
@@ -649,6 +676,7 @@
       if (eg <= 2) {
         return eg === 1 ? '#EAE4D8' : '#F0ECE2';
       }
+      if (state.lens) return lensFill(p);
       if (state.colorMode === 'branch') {
         const bKey = getBranchForSlot(slot.ahn);
         const base = (BRANCHES[bKey] && BRANCHES[bKey].color) || '#6B7280';
@@ -670,6 +698,7 @@
       const p = slot.person;
       const eg = effGen(slot);
       if (eg <= 2) return '#4A514D';
+      if (state.lens) return lensText(p);
       if (eg === 3) return '#FFFFFF';
       if (eg === 4 && state.colorMode === 'branch') return '#FFFFFF';
       return '#1E2421';
@@ -1456,7 +1485,7 @@
         allBtn.style.cssText = byBranch ? HEAD_PILL_CSS : PILL_CSS;
         if (!byBranch) allBtn.style.fontWeight = '600';
         if (none) { pillOn(allBtn, '#1E2421'); }
-        allBtn.innerHTML = 'All<span class="pl-long"> ' + (byBranch ? 'branches' : 'countries') + '</span>';
+        allBtn.innerHTML = '<span>All<span class="pl-long"> ' + (byBranch ? 'branches' : 'countries') + '</span></span>';
         allBtn.title = byBranch ? 'Show the whole family wheel' : 'Light up every country';
         allBtn.addEventListener('click', () => {
           if (!byBranch) state.countryNone = none;   // all on -> all off; anything else -> all on
@@ -2028,7 +2057,7 @@
       document.getElementById('lb-caption').textContent = item.caption || item.title;
       document.getElementById('lb-citation').textContent = item.sx !== undefined ? item.sx : (item.citation ? `Source: ${item.citation}` : '');
       document.getElementById('lb-open-raw').href = item.family ? '#' : (item.link || item.url);
-      document.getElementById('lb-open-raw').style.display = item.family ? 'none' : '';
+      document.getElementById('lb-open-raw').style.display = (item.family || item.shared) ? 'none' : '';   // a shared photo's original stays private
       applyCrop(document.getElementById('lb-img'), item, true);
       document.getElementById('lb-counter').textContent = `${idx + 1} / ${imgs.length}`;
 
@@ -2296,6 +2325,217 @@
     window.closeShare = function () { document.getElementById('share-modal').style.display = 'none'; };
     document.getElementById('share-modal').addEventListener('click', (e) => { if (e.target.id === 'share-modal') closeShare(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeShare(); });
+  </script>
+
+  <!-- More ways to colour the wheel. One entry per lens: remove an entry to drop that option. -->
+  <script>
+    const LENS_BLANK = '#EFEBE2';   // nothing known, or a living person
+    const lensYear = (p) => { const m = /(\d{4})/.exec(p.birthDate || '') || /(\d{4})/.exec(p.lifespan || ''); return m ? +m[1] : null; };
+    // Which Wheel people have a family story, worked out from the stories on the StoryMap. Refreshed by this tool.
+    const STORY_PEOPLE = /*STORY-PEOPLE-START*/{}/*STORY-PEOPLE-END*/;
+    // The menu: Branch first, then three sections. Country (built into the page) leads 'origin'.
+    const LENS_GROUPS = [['origin', 'Where they came from'], ['lives', 'Their lives'], ['research', 'Our research']];
+    const lensRegion = (pl) => { if (!pl) return ''; const parts = String(pl).split(',').map((x) => x.trim()).filter(Boolean); const last = parts[parts.length - 1] || ''; return /^(Nottingham|Bristol)$/.test(last) ? 'England' : last; };
+    const WHEEL_LENSES = [
+      { key: 'crossed', hidden: true, group: 'origin', label: 'Who crossed the ocean', note: 'The ancestors who made the crossing themselves.',
+        bands: [['Crossed the ocean', '#2F5D8A'], ['Born in America, or stayed in Europe', '#E3DED2']],
+        band: (p) => p.emigrationYear ? 0 : 1 },
+      { key: 'state', group: 'origin', label: 'State born', note: 'Where each ancestor was born: the American state, or the country for those born overseas.',
+        bands: [['Kentucky', '#2A7F86'], ['Ohio', '#B5532A'], ['North Carolina', '#C29A2B'], ['New Jersey', '#6B4E9B'], ['Virginia', '#7E9A6A'], ['Another state', '#8F877B'], ['England', '#3A5F8A'], ['Germany', '#5C6458'], ['Not known', LENS_BLANK]],
+        band: (p) => { const r = lensRegion(p.birthPlace); if (!r) return 8; const i = ['Kentucky', 'Ohio', 'North Carolina', 'New Jersey', 'Virginia'].indexOf(r); if (i >= 0) return i; if (/England|Nottingham|Bristol/.test(p.birthPlace) || p.country === 'England') return 6; if (/Germany/.test(p.birthPlace) || p.country === 'Germany') return 7; return 5; } },
+      { key: 'moved', group: 'lives', label: 'Stayed or moved', note: 'Whether each ancestor died in the state or country they were born in.',
+        bands: [['Died where they were born', '#C29A2B'], ['Died somewhere else', '#2F5D8A'], ['Not known', LENS_BLANK]],
+        band: (p) => { const b = lensRegion(p.birthPlace), d = lensRegion(p.deathPlace); return !b || !d ? 2 : b === d ? 0 : 1; } },
+      { key: 'century', group: 'lives', label: 'Century born', note: 'When each ancestor was born.',
+        bands: [['1500s', '#3A2E5E'], ['1600s', '#5E4E90'], ['1700s', '#8D7DB9'], ['1800s', '#BFB4DA'], ['1900s', '#E4DFF0'], ['Not known', LENS_BLANK]],
+        band: (p) => { const y = lensYear(p); return y === null ? 5 : Math.max(0, Math.min(4, Math.floor(y / 100) - 15)); } },
+      { key: 'age', group: 'lives', label: 'Age at death', note: 'How long each ancestor lived.',
+        bands: [['Under 40', '#F3E2BE'], ['40 to 59', '#E7C47E'], ['60 to 74', '#D6A040'], ['75 to 89', '#B0742A'], ['90 or more', '#754716'], ['Not known', LENS_BLANK]],
+        band: (p) => { const a = p.ageAtDeath; return a === null || a === undefined || a === '' ? 5 : a < 40 ? 0 : a < 60 ? 1 : a < 75 ? 2 : a < 90 ? 3 : 4; } },
+      { key: 'alive', group: 'lives', label: 'Alive in a year', note: 'Slide the year, or press play, to see who was living then.', year: true,
+        bands: [['Alive that year', '#2E5E4E'], ['Not yet born', '#F6F2EA'], ['Had died', '#CFC8B8'], ['Dates not known', LENS_BLANK]],
+        band: (p) => { const [b, d] = lensSpan(p); if (b === null) return 3; const y = state.lensYear; return y < b ? 1 : (d !== null ? y > d : y > b + 100) ? 2 : 0; } },
+      { key: 'names', group: 'lives', label: 'Shared first names', note: 'First names as the records spell them.', names: true, bands: [], band: () => 0 },
+      { key: 'military', hidden: true, group: 'lives', label: 'Served in the military', note: 'Ancestors with service on record.',
+        bands: [['Served', '#8A3B3B'], ['No service on record', '#E9E4DA']],
+        band: (p) => (p.military || []).length ? 0 : 1 },
+      // Switched off here: only 41 of 209 have an occupation and most say Farmer. Remove "hidden" for a family with richer data.
+      { key: 'work', group: 'lives', hidden: true, label: 'Occupation', note: 'What each ancestor did for a living, where a record says.',
+        bands: [['Farming', '#6E8B3D'], ['Trade or craft', '#B0742A'], ['Other work', '#5E7A9A'], ['Not recorded', LENS_BLANK]],
+        band: (p) => { const o = p.occupation || ''; return !o ? 3 : /farm|bonde|husmand|cottager|gaard|indsidder|inderste/i.test(o) ? 0 : /smith|maker|carpenter|mason|tailor|weaver|miller|mechanic|machinist|cooper|joiner/i.test(o) ? 1 : 2; } },
+      { key: 'stories', hidden: true, group: 'lives', label: 'Family stories', note: 'Ancestors who appear in a family story.',
+        bands: [['In a family story', '#B8860B'], ['No story yet', '#E9E4DA']],
+        band: (p) => STORY_PEOPLE[p.pid] ? 0 : 1 },
+      { key: 'proof', group: 'research', label: 'Proof', note: 'How sure the link to today\'s family is.',
+        bands: [['Proven by records', '#3F6B57'], ['Probable', '#DDBB5C'], ['Working theory', '#D58A5A'], ['Educated guess', '#B5544A'], ['Not rated yet', LENS_BLANK]],
+        band: (p) => { const r = ({ 'Proven': 0, 'Probable': 1, 'Working Theory': 2, 'Educated Guess': 3 })[p.uncertainty]; return r === undefined ? 4 : r; } },
+      { key: 'twice', hidden: true, group: 'research', label: 'Twice in the tree', note: 'The family descends from these ancestors by two different lines, so they fill two places on the wheel.',
+        bands: [['In the tree twice', '#7A3E5C'], ['Once', '#E9E4DA']],
+        band: (p) => LENS_TWICE.has(p.pid) ? 0 : 1 },
+      { key: 'records', group: 'research', label: 'How much we have', note: 'Records and pictures on each person\'s page. Pale wedges are where to dig next.',
+        bands: [['Nothing yet', '#F4F0E7'], ['1 or 2', '#CFE1D8'], ['3 to 5', '#9DC4B2'], ['6 to 10', '#5F9A84'], ['11 or more', '#2A6652']],
+        band: (p) => { const n = (p.src || []).length + (p.images || []).length; return n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4; } },
+    ];
+    const LENS_PEOPLE = () => Object.values(ANCESTORS).filter((p) => p && !p.private);
+    const LENS_TWICE = new Set(); { const seen = new Set(); LENS_PEOPLE().forEach((p) => { if (seen.has(p.pid)) LENS_TWICE.add(p.pid); seen.add(p.pid); }); }
+    // birth and death years, from the dates or the lifespan line
+    function lensSpan(p) {
+      const y = (x) => { const m = /(\d{4})/.exec(x || ''); return m ? +m[1] : null; }, ls = String(p.lifespan || '').match(/\d{4}/g) || [];
+      const b = y(p.birthDate) ?? (ls[0] ? +ls[0] : null), d = y(p.deathDate) ?? (ls[1] ? +ls[1] : null);
+      return [b, d];
+    }
+    // Shared first names: the names used most often get a colour each
+    { const l = WHEEL_LENSES.find((x) => x.names); if (l) {
+        const first = (p) => String(p.given || '').split(' ')[0], c = {}, done = new Set();
+        LENS_PEOPLE().forEach((p) => { if (done.has(p.pid)) return; done.add(p.pid); const f = first(p); if (f) c[f] = (c[f] || 0) + 1; });
+        const top = Object.keys(c).filter((n) => c[n] >= 3).sort((a, b) => c[b] - c[a] || a.localeCompare(b)).slice(0, 8);
+        const pal = ['#3B5B8C', '#8C5A2B', '#2E5E4E', '#7A3E5C', '#B8860B', '#5E4E90', '#A6483C', '#4E8A8A'];
+        l.bands = top.map((n, i) => [n, pal[i]]).concat([['Other names', '#EDE8DD']]);
+        l.band = (p) => { const i = top.indexOf(first(p)); return i < 0 ? top.length : i; };
+        if (!top.length) l.hidden = true;
+    } }
+    WHEEL_LENSES.forEach((l) => { if (l.key === 'twice' && !LENS_TWICE.size) l.hidden = true; });
+    const lensOf = () => WHEEL_LENSES.find((l) => l.key === state.lens);
+    function lensFill(p) { const l = lensOf(); if (!l || !p || p.private) return LENS_BLANK; return l.bands[l.band(p)][1]; }
+    function lensText(p) {
+      const h = lensFill(p).replace('#', ''), r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#1E2421' : '#FFFFFF';
+    }
+    // the key: what each colour means, with how many ancestors are in it
+    function lensCounts() {
+      const l = lensOf(); if (!l) return;
+      const counts = l.bands.map(() => 0);
+      LENS_PEOPLE().forEach((p) => { counts[l.band(p)]++; });
+      document.querySelectorAll('#wh-lens-row [data-band]').forEach((el) => { const n = counts[+el.dataset.band]; el.querySelector('b').textContent = n; el.style.display = n || l.year ? 'inline-flex' : 'none'; });
+    }
+    let lensTimer = null, lensRaf = 0;
+    function lensStop() { if (lensTimer) { clearInterval(lensTimer); lensTimer = null; } const b = document.getElementById('lens-play'); if (b) b.textContent = '▶'; }
+    function lensSetYear(y) {
+      state.lensYear = y;
+      const o = document.getElementById('lens-year-out'), sl = document.getElementById('lens-year'); if (o) o.textContent = y; if (sl && +sl.value !== y) sl.value = y;
+      cancelAnimationFrame(lensRaf); lensRaf = requestAnimationFrame(() => { renderChart(); lensCounts(); });
+    }
+    function lensKey() {
+      let row = document.getElementById('wh-lens-row');
+      if (!row) { row = document.createElement('div'); row.id = 'wh-lens-row'; row.className = 'tlb-row';  document.getElementById('wh-bar').appendChild(row); }
+      lensStop();
+      const l = lensOf();
+      row.style.display = state.colorMode === 'country' && !l ? 'none' : '';   // Country has its own row of pills, the same height
+      if (!l) { row.innerHTML = '<span class="tlb-label">Branch</span><span class="lens-note">Each branch has its own colour. Tap a pill at the top to see one branch on its own.</span>'; return; }
+      let ctl = '';
+      if (l.year) {
+        const ys = []; LENS_PEOPLE().forEach((p) => { const [b, d] = lensSpan(p); if (b !== null) ys.push(b); if (d !== null) ys.push(d); });
+        const lo = Math.min(...ys), hi = Math.max(...ys);
+        if (!(state.lensYear >= lo && state.lensYear <= hi)) state.lensYear = Math.round((lo + hi) / 2 / 10) * 10;
+        ctl = `<span style="display:inline-flex;align-items:center;gap:8px;flex:1 1 260px;min-width:220px"><button type="button" id="lens-play" aria-label="Play" style="width:30px;height:30px;flex:none;border:0;border-radius:999px;background:#1E2421;color:#fff;font-size:11px;cursor:pointer">▶</button><b id="lens-year-out" style="font:700 16px 'Playfair Display',Georgia,serif;min-width:42px">${state.lensYear}</b><input id="lens-year" type="range" min="${lo}" max="${hi}" step="1" value="${state.lensYear}" aria-label="Year" style="flex:1;min-width:120px;accent-color:#1E2421;cursor:pointer"></span>`;
+      }
+      row.innerHTML = `<span class="tlb-label">${l.label}</span>` + ctl + l.bands.map((b, i) => `<span data-band="${i}" style="display:inline-flex;align-items:center;gap:6px;font:500 12px/1.3 Inter,system-ui,sans-serif;color:#1E2421;white-space:nowrap"><span style="width:14px;height:14px;border-radius:4px;background:${b[1]};border:1px solid rgba(30,36,33,.18)"></span>${b[0]} <b style="font-weight:500;color:#6B736E"></b></span>`).join('')
+        + `<span class="lens-note">${l.note}</span>`;
+      lensCounts();
+      if (l.year) {
+        const sl = document.getElementById('lens-year');
+        sl.addEventListener('input', () => { lensStop(); lensSetYear(+sl.value); });
+        document.getElementById('lens-play').addEventListener('click', () => {
+          if (lensTimer) { lensStop(); return; }
+          document.getElementById('lens-play').textContent = '❚❚';
+          let y = state.lensYear >= +sl.max ? +sl.min : state.lensYear;
+          lensTimer = setInterval(() => { y += 5; if (y >= +sl.max) { y = +sl.max; lensSetYear(y); lensStop(); return; } lensSetYear(y); }, 220);
+        });
+      }
+    }
+    function lensOptions() {
+      const out = [{ v: 'branch', label: 'Branch', group: '', sw: Object.values(BRANCHES).map((b) => b.color) }];
+      LENS_GROUPS.forEach(([g, name]) => {
+        if (g === 'origin') out.push({ v: 'country', label: 'Country', group: name, sw: Object.values(COUNTRIES).map((c) => c.color) });
+        WHEEL_LENSES.filter((l) => l.group === g && !l.hidden).forEach((l) => out.push({ v: l.key, label: l.label, group: name, sw: l.bands.map((b) => b[1]) }));
+      });
+      return out;
+    }
+    function lensCurrent() { return state.lens || state.colorMode; }
+    function setColour(v) {
+      const lens = WHEEL_LENSES.some((l) => l.key === v) ? v : null;
+      state.lens = lens;
+      const base = lens ? 'branch' : v;          // under a lens the branch pills keep working as usual
+      if (state.colorMode !== base) document.getElementById('color-' + base).click();   // redraws the wheel
+      else { renderLegend(); renderChart(); }
+      lensKey(); lensMenuPaint();
+    }
+    function lensMenuPaint() {
+      const cur = lensCurrent(), o = lensOptions().find((x) => x.v === cur);
+      const b = document.getElementById('lens-btn'); if (b && o) b.firstElementChild.textContent = o.label;
+      document.querySelectorAll('#lens-panel [data-v]').forEach((x) => x.classList.toggle('on', x.dataset.v === cur));
+    }
+    (function () {
+      const sel = document.getElementById('color-by');
+      if (!sel) return;
+      const css = document.createElement('style');
+      css.textContent = `
+        #wh-lens-row, #wh-bar #wh-country-row.is-shown { margin-top:10px; padding-top:10px; border-top:1px solid rgba(221,214,200,.7); height:34px; box-sizing:content-box; display:flex; align-items:center; flex-wrap:nowrap; gap:14px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; }
+        #wh-lens-row::-webkit-scrollbar, #wh-bar #wh-country-row::-webkit-scrollbar { display:none; }
+        #wh-bar #wh-country-row.is-shown .tlb-label { padding-top:0; }
+        #wh-bar #wh-country-row.is-shown #legend-items { flex-wrap:nowrap !important; }
+        #wh-bar #wh-country-row.is-shown #legend-items > * { flex:none; white-space:nowrap; }
+        #wh-lens-row > * { flex:none; }
+        #wh-lens-row .lens-note { flex:1 1 0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:400 12px/1.3 Inter,system-ui,sans-serif; color:#6B736E; }
+        .lens-pick { position:relative; display:inline-flex; align-items:center; gap:4px; }
+        .lens-pick .arr { width:30px; height:32px; border:1px solid #DDD6C8; border-radius:8px; background:#fff; color:#1E2421; font:600 16px/1 Inter,system-ui,sans-serif; cursor:pointer; }
+        .lens-pick .arr:hover, #lens-btn:hover { border-color:#1E2421; }
+        #lens-btn { display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 10px; min-width:214px; border:1px solid #DDD6C8; border-radius:8px; background:#fff; cursor:pointer; font:600 12px/1 Inter,system-ui,sans-serif; color:#1E2421; }
+        #lens-btn::before { content:'Colour by'; font:600 10px/1 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6B736E; }
+        #lens-btn::after { content:''; margin-left:auto; width:7px; height:7px; border-right:1.6px solid #1E2421; border-bottom:1.6px solid #1E2421; transform:rotate(45deg) translateY(-2px); }
+        #lens-panel { position:absolute; right:0; top:calc(100% + 6px); z-index:60; width:min(640px, calc(100vw - 28px)); padding:14px; border:1px solid #DDD6C8; border-radius:14px; background:#fff; box-shadow:0 12px 32px rgba(30,36,33,.16); display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px 16px; }
+        #lens-panel[hidden] { display:none; }
+        #lens-panel h4 { margin:6px 0 4px; font:600 10px/1 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6B736E; }
+        #lens-panel .top { grid-column:1 / -1; }
+        #lens-panel [data-v] { display:flex; align-items:center; gap:9px; width:100%; padding:7px 9px; border:1px solid transparent; border-radius:9px; background:transparent; cursor:pointer; text-align:left; font:500 13px/1.25 Inter,system-ui,sans-serif; color:#1E2421; }
+        #lens-panel [data-v]:hover { background:#F6F3EC; }
+        #lens-panel [data-v].on { background:#F3EFE6; border-color:#1E2421; font-weight:600; }
+        #lens-panel .sw { display:inline-flex; flex:none; width:34px; height:14px; border-radius:4px; overflow:hidden; border:1px solid rgba(30,36,33,.15); }
+        #lens-panel .sw i { flex:1; }
+        @media (max-width:700px) { #lens-panel { grid-template-columns:1fr; right:auto; left:0; max-height:70vh; overflow-y:auto; } #lens-btn { min-width:0; } }`;
+      document.head.appendChild(css);
+      const opts = lensOptions(), box = document.createElement('div');
+      box.className = 'lens-pick';
+      const item = (o) => `<button type="button" data-v="${o.v}"><span class="sw">${o.sw.slice(0, 5).map((c) => `<i style="background:${c}"></i>`).join('')}</span>${o.label}</button>`;
+      const groups = [...new Set(opts.filter((o) => o.group).map((o) => o.group))];
+      box.innerHTML = `<button type="button" class="arr" id="lens-prev" aria-label="Previous colouring" title="Previous colouring">&lsaquo;</button><button type="button" id="lens-btn" aria-haspopup="true" aria-expanded="false"><span></span></button><button type="button" class="arr" id="lens-next" aria-label="Next colouring" title="Next colouring">&rsaquo;</button>
+        <div id="lens-panel" hidden><div class="top">${opts.filter((o) => !o.group).map(item).join('')}</div>${groups.map((g) => `<div><h4>${g}</h4>${opts.filter((o) => o.group === g).map(item).join('')}</div>`).join('')}</div>`;
+      const old = sel.closest('label') || sel; old.parentNode.replaceChild(box, old);
+      const panel = document.getElementById('lens-panel'), btn = document.getElementById('lens-btn');
+      const open = (on) => { panel.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+      btn.addEventListener('click', (e) => { e.stopPropagation(); open(panel.hidden); });
+      panel.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { setColour(b.dataset.v); open(false); } e.stopPropagation(); });
+      document.addEventListener('click', () => open(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+      const step = (d) => { const i = opts.findIndex((o) => o.v === lensCurrent()); setColour(opts[(i + d + opts.length) % opts.length].v); };
+      document.getElementById('lens-prev').addEventListener('click', () => step(-1));
+      document.getElementById('lens-next').addEventListener('click', () => step(1));
+      lensKey(); lensMenuPaint();
+    })();
+  </script>
+
+  <!-- Further back in the family tree: people beyond the wheel, exactly as the family tree gives them. -->
+  <style>#deep-box{margin-top:18px;border:1px solid #DDD6C8;border-radius:12px;background:#FBF8F1;font-family:Inter,system-ui,sans-serif}#deep-box summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:13.5px;color:#1E2421}#deep-box .dn{padding:0 14px 6px;font-size:12.5px;line-height:1.5;color:#6B4A1E}#deep-box ol{list-style:none;margin:0;padding:0 10px 12px}#deep-box li{padding:5px 4px;border-top:1px solid #EAE4D8;font-size:13px;line-height:1.35}#deep-box li b{font-weight:600}#deep-box .dr{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#7A7F7A;margin-right:6px}#deep-box .dp{display:block;font-size:12px;color:#545E58}</style>
+  <script>
+  {
+    const DEEP = {"65": [{"d": 0, "r": "Father", "n": "Isaac Jennings", "y": "1766–1828", "b": "Cecil, MD", "e": "Cincinnati, Hamilton County, Ohio"}, {"d": 0, "r": "Mother", "n": "Elizabeth Campbell", "y": "1766–1829", "b": "Cecil, MD", "e": "Hamilton, OH"}, {"d": 1, "r": "Father", "n": "David Campbell", "y": "", "b": "", "e": ""}, {"d": 1, "r": "Mother", "n": "Elizabeth Thompson", "y": "", "b": "", "e": ""}], "68": [{"d": 0, "r": "Father", "n": "Robert Stenson", "y": "1779–1852", "b": "England", "e": "Kingston, Ontario, Canada"}, {"d": 0, "r": "Mother", "n": "Sarah Cowlan", "y": "1776–", "b": "England", "e": "Nottingham, England"}], "69": [{"d": 0, "r": "Father", "n": "Joseph Osborne", "y": "", "b": "", "e": ""}, {"d": 0, "r": "Mother", "n": "Ann Kayes", "y": "", "b": "", "e": ""}], "80": [{"d": 0, "r": "Father", "n": "John Lunsford", "y": "", "b": "", "e": ""}, {"d": 0, "r": "Mother", "n": "Martha Hollingsworth", "y": "1775–1850", "b": "Ashe, North Carolina", "e": "Clay, Kentucky"}], "81": [{"d": 0, "r": "Father", "n": "Ambrose Bunyon Collins", "y": "1769–1846", "b": "Wilkes, North Carolina", "e": "Knott County, Kentucky"}, {"d": 1, "r": "Father", "n": "Samuel Thomas Collins", "y": "1734–1790", "b": "St George, Louisa Co, Virginia", "e": "North Carolina", "x": "The family tree records him as Saponi."}, {"d": 2, "r": "Father", "n": "Samuel Collens", "y": "", "b": "", "e": ""}, {"d": 2, "r": "Mother", "n": "Hannah Collens", "y": "", "b": "", "e": ""}, {"d": 0, "r": "Mother", "n": "Teletha Tillith Reed (Reid)", "y": "1773–1825", "b": "Wilkes Ashe, North Carolina Colony", "e": "Clay, Kentucky"}, {"d": 1, "r": "Mother", "n": "Susannah Drew", "y": "1752–1800", "b": "Wilkes Ashe, North Carolina Colony", "e": "Wilkes Ashe, North Carolina"}], "88": [{"d": 0, "r": "Father", "n": "Ambrose Brewer", "y": "1753–1854", "b": "Molina, Va Brunswick Co", "e": "Hancock, TN"}, {"d": 1, "r": "Father", "n": "Lanier Brewer", "y": "1716–1795", "b": "Surry, VA", "e": "Moore, NC"}, {"d": 2, "r": "Father", "n": "George Brewer", "y": "1670–1744", "b": "Isle Of Wight, VA", "e": "Brunswick, VA"}, {"d": 3, "r": "Father", "n": "John Brewer", "y": "1635–1705", "b": "Isle Of Wight, VA", "e": "Isle Of Wight, VA"}, {"d": 4, "r": "Father", "n": "John Brewer", "y": "1600–1669", "b": "London, Middlesex, England", "e": "Isle Wright, VA"}, {"d": 5, "r": "Father", "n": "John Brewer", "y": "1565–1635", "b": "London, England", "e": "Isle Wright, VA"}, {"d": 6, "r": "Father", "n": "Thomas Brewer", "y": "1540–1610", "b": "London, Middlesex, England", "e": "Warwick, VA"}, {"d": 7, "r": "Father", "n": "William Brewer", "y": "1520–1618", "b": "Somerset, England", "e": "Chard, Semount, Somerset, England"}, {"d": 8, "r": "Father", "n": "Joseph Edward Holden Brewer", "y": "1500–1591", "b": "Chard, Somerset, England", "e": "Chard, Somerset, England"}, {"d": 8, "r": "Mother", "n": "Margaret Hamlin (Brewer)", "y": "1502–1591", "b": "Chard, Semount, Somerset, England", "e": "London, London, England"}, {"d": 7, "r": "Mother", "n": "Deannes Baker", "y": "1520–1614", "b": "Crockehern, Somerset, England", "e": "Chard, Somerset, England"}, {"d": 6, "r": "Mother", "n": "Anne Drake", "y": "1543–1634", "b": "St Peters Church, Westcheapels, London, England", "e": "Warwick, VA"}, {"d": 5, "r": "Mother", "n": "Mary Grove", "y": "1565–1634", "b": "London, Middlesex, England", "e": ""}, {"d": 3, "r": "Mother", "n": "Elizabeth Rice", "y": "1648–1739", "b": "Sudbury, Middlesex, MA", "e": "Framingham, Middlesex, MA"}, {"d": 2, "r": "Mother", "n": "Sarah Lanier", "y": "1686–1724", "b": "Charles City, VA", "e": "Brunswick, VA"}, {"d": 1, "r": "Mother", "n": "Joanna Edmonds", "y": "1716–", "b": "Brunswick, VA", "e": ""}, {"d": 0, "r": "Mother", "n": "Mary Oma Richardson", "y": "1755–1847", "b": "Moore, NC", "e": "TN"}], "92": [{"d": 0, "r": "Father", "n": "William Johnson", "y": "1777–1830", "b": "Wilkes, Con", "e": "Floyd Coky"}], "106": [{"d": 0, "r": "Father", "n": "John Madison Davidson", "y": "1777–1850", "b": "Washington, Virginia", "e": "Clay, Kentucky"}, {"d": 1, "r": "Father", "n": "Daniel Davidson", "y": "1753–1832", "b": "Mocassin Creek, Washington, Virginia", "e": "Perry, Kentucky"}, {"d": 2, "r": "Father", "n": "James Moses Davidson", "y": "1725–1794", "b": "Augusta County, Virginia", "e": "Albemarle County, Virginia"}, {"d": 2, "r": "Mother", "n": "Mary Catherine McConnell", "y": "1741–1801", "b": "Virginia", "e": "Washington County, Virginia"}, {"d": 3, "r": "Father", "n": "John McConnell Sr", "y": "1721–1801", "b": "Northern Ireland", "e": "Iredell County, North Carolina"}, {"d": 3, "r": "Mother", "n": "Mary McConnell", "y": "1724–1812", "b": "Iredell County, North Carolina", "e": "Iredell County, North Carolina"}, {"d": 0, "r": "Mother", "n": "Elizabeth Smith", "y": "1781–1826", "b": "Wise, Virginia", "e": "Clay, Kentucky"}], "129": [{"d": 0, "r": "Father", "n": "Andrew Jones", "y": "1715–", "b": "Hopewell, Cumberland, NJ", "e": ""}], "256": [{"d": 0, "r": "Father", "n": "Thomas Harris", "y": "1657–1700", "b": "Middletown, Middlesex, CT", "e": "Middletown, Connecticut"}, {"d": 1, "r": "Father", "n": "Daniel Harris", "y": "1626–1701", "b": "Gloucestershire, England", "e": "Middletown, Middlesex County, Connecticut"}, {"d": 2, "r": "Father", "n": "Thomas Harris", "y": "1590–1634", "b": "Hatherop, Cotswold District, Gloucestershire, England", "e": "Chelsea, Suffolk County, Massachusetts"}, {"d": 3, "r": "Father", "n": "William Harris", "y": "1536–1599", "b": "Hatherop, Cotswold District, Gloucestershire, England", "e": "Hatherup, Gloucestershire, England"}, {"d": 4, "r": "Father", "n": "Sir John Percy Harris, Knight of Hatherup", "y": "1513–1554", "b": "Hatherup, Glo, England", "e": "Hatherop, Cotswold District, Gloucestershire, England"}, {"d": 5, "r": "Father", "n": "John Arthur Harris", "y": "1475–1537", "b": "Prittlewell near Rochford, Essex, England", "e": "Woodham, Mortimer, Essex, England"}, {"d": 6, "r": "Father", "n": "Sir William Harris (Knight)", "y": "1445–1480", "b": "Prittwell, Essex, England", "e": "Prittwell, Essex, England"}, {"d": 7, "r": "Father", "n": "John Harris", "y": "1425–1480", "b": "Prittlewell, Rochford Hd., Essex, England", "e": "Prittlewell, Rochford Hd, Essex, England"}, {"d": 7, "r": "Mother", "n": "Anne (Hartford) Harris", "y": "1425–1480", "b": "Hertfordshire, England", "e": "Rochford, Essex, England"}, {"d": 6, "r": "Mother", "n": "Lady Anne Jernigan", "y": "1445–", "b": "Somerleyton, Suffolk, England", "e": "Rochford, Essex, England"}, {"d": 5, "r": "Mother", "n": "Johanna Percy", "y": "1475–1547", "b": "Belford, Northumberland, England", "e": "Kingston Upon Thames, Surrey, England"}, {"d": 4, "r": "Mother", "n": "Anne Harris", "y": "1512–1585", "b": "Hatherup, Gloucestershire, England", "e": "Hatherop, Cotswold District, Gloucestershire, England"}, {"d": 3, "r": "Mother", "n": "Agnes Mason", "y": "1559–1586", "b": "Cheltenham, Gloucester, England", "e": "Hatherup, Gloucestershire, England"}, {"d": 2, "r": "Mother", "n": "Elizabeth Hills", "y": "1577–1670", "b": "Hatherop, Cotswold District, Gloucestershire, England", "e": "Charlestown, Suffolk County, Massachusetts"}, {"d": 3, "r": "Father", "n": "George Hill(s)", "y": "1552–1623", "b": "Blunham, Bedfordshire, England", "e": "Blunham, Bedfordshire, England"}, {"d": 1, "r": "Mother", "n": "Mary Weld", "y": "1627–1711", "b": "Sudbury, Suffolk, England", "e": "Middletown, Middlesex County, Connecticut"}, {"d": 2, "r": "Father", "n": "Joseph Weld", "y": "1599–1646", "b": "Sudbury, Suffolk, England", "e": "Roxbury, Suffolk, MA"}, {"d": 3, "r": "Father", "n": "Edmund Welde", "y": "1559–1608", "b": "Sudbury", "e": "Sudbury, Suffolk, England"}, {"d": 4, "r": "Father", "n": "Thomas Weld", "y": "1532–1597", "b": "St Peters, Sudsbury, Suffolk, England", "e": "Sudbury, Suffolk, England"}, {"d": 4, "r": "Mother", "n": "Alice Margaret Deresyle", "y": "1537–1593", "b": "Sudbury, Suffolk, England", "e": "Sudbury, Suffolk, England"}, {"d": 3, "r": "Mother", "n": "Amy Anne Brewster", "y": "1571–1608", "b": "Sudbury, Suffolk, England", "e": "Sudbury, Suffolk, England"}, {"d": 2, "r": "Mother", "n": "Elizabeth Shatswell", "y": "1600–1638", "b": "Sudbury, Suffolk, England", "e": "Roxbury, Suffolk, MA"}, {"d": 0, "r": "Mother", "n": "Ruth James", "y": "1664–1723", "b": "Southampton, Livingston, NY", "e": "Easthampton, Livingston, NY"}], "257": [{"d": 0, "r": "Father", "n": "Nicholas Johnson", "y": "1667–1732", "b": "Cohorsey, Cumberland, NJ", "e": "Cohansey, Salem, NJ"}, {"d": 0, "r": "Mother", "n": "Mary Coley", "y": "1677–1766", "b": "Fairfield, Fairfield, CT", "e": "Salem, Salem, NJ"}, {"d": 1, "r": "Father", "n": "Peter Coley", "y": "1641–1690", "b": "Milford, New Haven, CT", "e": "Fairfield, Fairfield, CT"}, {"d": 2, "r": "Father", "n": "Samuel Coley", "y": "1615–1684", "b": "Tring, Dacorum Borough, Hertfordshire, England", "e": "Milford, New Haven, CT"}, {"d": 3, "r": "Father", "n": "John Coley", "y": "1586–1674", "b": "Great Munden, Hertfordshire, England", "e": "Milford, CT"}, {"d": 2, "r": "Mother", "n": "Ann Prudden", "y": "1617–1689", "b": "Kings Walden, Hertfordshire, England", "e": "Milford, New Haven County, Connecticut"}, {"d": 3, "r": "Father", "n": "James Prudden", "y": "1591–1648", "b": "Kings Walden, Hertfordshire, England", "e": "Milford, New Haven, CT"}, {"d": 3, "r": "Mother", "n": "Sibil Mitchell", "y": "1593–1618", "b": "Kings Walden, Hertfordshire, England", "e": "Kings Walden, Hertfordshire, England"}, {"d": 1, "r": "Mother", "n": "Sarah Hide", "y": "1645–1695", "b": "Windsor, Hartford, CT", "e": "Fairfield, Fairfield, CT"}]};
+    const esc = (s) => String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const box = document.getElementById('dossier-content');
+    const draw = () => {
+      const rows = DEEP[state.selectedAhn];
+      const old = document.getElementById('deep-box');
+      if (!rows) { if (old) old.remove(); return; }
+      if (old && old.dataset.ahn === String(state.selectedAhn)) return;
+      if (old) old.remove();
+      const years = rows.map((r) => parseInt(r.y, 10)).filter(Boolean);
+      const el = document.createElement('details'); el.id = 'deep-box'; el.dataset.ahn = String(state.selectedAhn);
+      el.innerHTML = `<summary>Further back in the family tree: ${rows.length} more ${rows.length === 1 ? 'ancestor' : 'ancestors'}${years.length ? ', to ' + Math.min(...years) : ''}</summary>
+        <p class="dn">These names come from the family tree on Ancestry, exactly as entered there. No record has been checked for any of them yet, so read them as leads for a genealogist, not as findings.</p>
+        <ol>${rows.map((r) => `<li style="padding-left:${4 + Math.min(r.d, 9) * 14}px"><span class="dr">${esc(r.r)}</span><b>${esc(r.n)}</b>${r.y ? ' <span style="color:#545E58">' + esc(r.y) + '</span>' : ''}${(r.b || r.e) ? `<span class="dp">${r.b ? 'born ' + esc(r.b) : ''}${r.b && r.e ? ' · ' : ''}${r.e ? 'died ' + esc(r.e) : ''}</span>` : ''}${r.x ? `<span class="dp">${esc(r.x)}</span>` : ''}</li>`).join('')}</ol>`;
+      box.appendChild(el);
+    };
+    if (box) new MutationObserver(() => { try { draw(); } catch (e) {} }).observe(box, { childList: true });
+  }
   </script>
 </body>
 </html>
