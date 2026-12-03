@@ -221,22 +221,39 @@ header.top .lede { font-size: 1rem; }
 </style>
 <link rel="stylesheet" href="brand.css" />
 <script src="brand.js" defer></script>
-<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 0!important;box-sizing:border-box}nav.site-nav .site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#all-branches-tab,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style><style id="otd-tidy-css">
+<style id="home-tidy-css">
+  .disc-fact { display:block !important; padding:20px 24px !important; }
+  .disc-fact[hidden] { display:none !important; }
+  .disc-fact > .eyebrow { margin:0 0 10px; }
+  .disc-row { display:flex; align-items:flex-start; gap:14px; }
+  .disc-num { flex:none; min-width:0 !important; text-align:left; color:#fff; text-decoration:none; border-radius:10px; }
+  .disc-num b { font-size:54px !important; line-height:.9 !important; }
+  .disc-num:hover b, .disc-num:focus-visible b { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+  .disc-t { margin:2px 0 10px !important; font-size:17px !important; line-height:1.45 !important; }
+  .disc-body { padding:20px 24px !important; }
+  #disc h2 { margin-top:0 !important; }
+  @media (max-width:760px) { .disc-num b { font-size:46px !important; } }
+</style>
+<style id="pills-1024-css">
+  /* 900-1199 px: the pill row under the bar sits level with the other pages' (owner, 3 Dec 2026) */
+  @media (min-width:900px) and (max-width:1199px) { .fam.fam-phone { padding-top:3px !important; } }
+</style>
+<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 0!important;box-sizing:border-box}nav.site-nav .site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#all-branches-tab,.fam a,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style><style id="otd-tidy-css">
   #otd{align-items:center;gap:16px;padding:14px 18px 14px 14px}
-  #otd .leaf{align-self:center}
-  #otd .lab{margin:0 0 6px}
+  #otd .leaf{align-self:center;color:var(--ink);text-decoration:none;transition:box-shadow .15s,transform .15s}
+  #otd a.leaf:hover,#otd a.leaf:focus-visible{box-shadow:0 0 0 3px rgba(31,36,33,.14);transform:translateY(-1px)}
+  #otd .leaf .dd{padding:9px 0 10px!important;line-height:1!important;height:26px;box-sizing:content-box;display:flex!important;align-items:center;justify-content:center}
+  #otd .leaf .dd span{display:block;font-variant-numeric:lining-nums}
   #otd .ln{margin:0;padding-left:15px}
   #otd .ln i{margin-left:-15px}
   #otd .ln + .ln{margin-top:8px}
   #otd .ln .sub{display:block;margin:1px 0 0;font-size:13px;line-height:1.35;color:var(--muted)}
-  #otd .more{flex:none;align-self:center;font:600 13px/1 Inter,system-ui,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap;padding:9px 12px;border:1px solid var(--hair);border-radius:999px;background:#fff}
-  #otd .more:hover{border-color:var(--ink)}
-  @media(max-width:640px){#otd{flex-wrap:wrap;gap:12px}#otd .lines{flex:1 1 0}#otd .more{flex:1 0 100%;text-align:center}}
+  #otd .ln.more a{color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="sitebar">
-  <div class="fam" aria-label="Go to one side of the family"><a class="all" href="storymap.html?branch=all" title="All four branches on one map"><span>All<span class="pl-long">&nbsp;branches</span></span></a><a style="--c:var(--harris)" href="storymap.html?branch=harris&amp;line=all" title="Grandpa Bud: Harris, Stenson, Stockmann"><i></i>Harris</a><a style="--c:var(--lunsford)" href="storymap.html?branch=lunsford&amp;line=all" title="Grandma Margaret: Lunsford, Brewer"><i></i>Lunsford</a><a style="--c:var(--ledford)" href="storymap.html?branch=ledford&amp;line=all" title="Papa Carl: Ledford, Burns, Davidson"><i></i>Ledford</a><a style="--c:var(--gibson)" href="storymap.html?branch=gibson&amp;line=all" title="Granny Mildred: Gibson"><i></i>Gibson</a></div>
+  <div class="fam" aria-label="Go to one side of the family"><a class="all" href="storymap.html?branch=all" title="All four branches on one map"><span>All<span class="pl-long">&nbsp;branches</span></span></a><a style="--c:var(--harris)" href="wheel.html?branch=harris" title="Grandpa Bud: Harris, Stenson, Stockmann (opens the Wheel)"><i></i>Harris</a><a style="--c:var(--lunsford)" href="wheel.html?branch=lunsford" title="Grandma Margaret: Lunsford, Brewer (opens the Wheel)"><i></i>Lunsford</a><a style="--c:var(--ledford)" href="wheel.html?branch=ledford" title="Papa Carl: Ledford, Burns, Davidson (opens the Wheel)"><i></i>Ledford</a><a style="--c:var(--gibson)" href="wheel.html?branch=gibson" title="Granny Mildred: Gibson (opens the Wheel)"><i></i>Gibson</a></div>
   <nav class="site-nav" aria-label="Sections">
     <a href="wheel.html" class="site-tab">Wheel</a>
     <a href="storymap.html" class="site-tab">StoryMap</a>
@@ -245,7 +262,7 @@ header.top .lede { font-size: 1rem; }
   </nav>
   <span class="site-home is-here" aria-current="page" title="You are on the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
 </div>
-<div class="fam fam-phone" aria-label="Go to one side of the family"><a class="all" href="storymap.html?branch=all" title="All four branches on one map"><span>All<span class="pl-long">&nbsp;branches</span></span></a><a style="--c:var(--harris)" href="storymap.html?branch=harris&amp;line=all" title="Grandpa Bud: Harris, Stenson, Stockmann"><i></i>Harris</a><a style="--c:var(--lunsford)" href="storymap.html?branch=lunsford&amp;line=all" title="Grandma Margaret: Lunsford, Brewer"><i></i>Lunsford</a><a style="--c:var(--ledford)" href="storymap.html?branch=ledford&amp;line=all" title="Papa Carl: Ledford, Burns, Davidson"><i></i>Ledford</a><a style="--c:var(--gibson)" href="storymap.html?branch=gibson&amp;line=all" title="Granny Mildred: Gibson"><i></i>Gibson</a></div>
+<div class="fam fam-phone" aria-label="Go to one side of the family"><a class="all" href="storymap.html?branch=all" title="All four branches on one map"><span>All<span class="pl-long">&nbsp;branches</span></span></a><a style="--c:var(--harris)" href="wheel.html?branch=harris" title="Grandpa Bud: Harris, Stenson, Stockmann (opens the Wheel)"><i></i>Harris</a><a style="--c:var(--lunsford)" href="wheel.html?branch=lunsford" title="Grandma Margaret: Lunsford, Brewer (opens the Wheel)"><i></i>Lunsford</a><a style="--c:var(--ledford)" href="wheel.html?branch=ledford" title="Papa Carl: Ledford, Burns, Davidson (opens the Wheel)"><i></i>Ledford</a><a style="--c:var(--gibson)" href="wheel.html?branch=gibson" title="Granny Mildred: Gibson (opens the Wheel)"><i></i>Gibson</a></div>
 <div class="wrap">
   <header class="top">
     <div class="stripe" aria-hidden="true"><span style="background:var(--harris)"></span><span style="background:var(--lunsford)"></span><span style="background:var(--ledford)"></span><span style="background:var(--gibson)"></span></div>
@@ -255,9 +272,8 @@ header.top .lede { font-size: 1rem; }
 
   <main>
     <section id="otd" aria-label="On this day in the family" hidden>
-      <span class="leaf"><span class="mo" id="otd-mo"></span><span class="dd" id="otd-dd"></span></span>
-      <span class="lines"><span class="lab" style="display:block">On this day in the family</span><span id="otd-list"></span></span>
-      <a class="more" id="otd-more" href="calendar.html">Full calendar &rarr;</a>
+      <a class="leaf" id="otd-leaf" href="calendar.html" aria-label="Open the calendar on this day"><span class="mo" id="otd-mo"></span><span class="dd" id="otd-dd"></span></a>
+      <span class="lines"><span id="otd-list"></span></span>
     </section>
     <div class="cards">
       <a class="card" href="wheel.html">
@@ -367,11 +383,11 @@ header.top .lede { font-size: 1rem; }
     return '<span class="ln" style="display:block;--c:' + (BR[e.b] || '#545E58') + '"><i></i>' + (e.y ? '<b>' + e.y + '</b>' : '') + text + '</span>';
   };
   document.getElementById('otd-mo').textContent = MN[m - 1].slice(0, 3);
-  document.getElementById('otd-dd').textContent = d;
-  document.getElementById('otd-more').href = 'calendar.html?d=' + m + '-' + d;
+  document.getElementById('otd-dd').innerHTML = '<span>' + d + '</span>';
+  document.getElementById('otd-leaf').href = 'calendar.html?d=' + m + '-' + d;
   var box = document.getElementById('otd-list');
   if (ev.length) {
-    box.innerHTML = ev.slice(0, 3).map(line).join('') + (ev.length > 3 ? '<span class="ln" style="display:block;color:#57605B">and ' + (ev.length - 3) + ' more</span>' : '');
+    box.innerHTML = ev.slice(0, 3).map(line).join('') + (ev.length > 3 ? '<span class="ln more" style="display:block"><a href="calendar.html?d=' + m + '-' + d + '">and ' + (ev.length - 3) + ' more</a></span>' : '');
   } else {
     var key = function (e) { return ((e.m - m + 12) % 12) * 40 + (e.d - d) + (e.m === m && e.d < d ? 480 : 0); };
     var n = E.slice().sort(function (a, b) { return key(a) - key(b); })[0];
