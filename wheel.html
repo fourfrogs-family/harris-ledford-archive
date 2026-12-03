@@ -2336,6 +2336,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     const STORY_PEOPLE = /*STORY-PEOPLE-START*/{}/*STORY-PEOPLE-END*/;
     // The menu: Branch first, then three sections. Country (built into the page) leads 'origin'.
     const LENS_GROUPS = [['origin', 'Where they came from'], ['lives', 'Their lives'], ['research', 'Our research']];
+    const lensTypes = (p) => (p.images || []).concat((p.src || []).map((k) => SRC[k]).filter(Boolean)).map((s) => s.type);
+    const lensLiving = (p) => String(p.ahn) === '1' || (!p.deathDate && /^Living\b/.test(p.notes || ''));
     const lensRegion = (pl) => { if (!pl) return ''; const parts = String(pl).split(',').map((x) => x.trim()).filter(Boolean); const last = parts[parts.length - 1] || ''; return /^(Nottingham|Bristol)$/.test(last) ? 'England' : last; };
     const WHEEL_LENSES = [
       { key: 'crossed', hidden: true, group: 'origin', label: 'Who crossed the ocean', note: 'The ancestors who made the crossing themselves.',
@@ -2373,6 +2375,12 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       { key: 'twice', hidden: true, group: 'research', label: 'Twice in the tree', note: 'The family descends from these ancestors by two different lines, so they fill two places on the wheel.',
         bands: [['In the tree twice', '#7A3E5C'], ['Once', '#E9E4DA']],
         band: (p) => LENS_TWICE.has(p.pid) ? 0 : 1 },
+      { key: 'photo', group: 'research', label: 'Has a photo', note: 'Ancestors we have a picture of. Pale wedges are faces still to find.',
+        bands: [['A portrait', '#2F5D8A'], ['In a family photo', '#9DB8D2'], ['No photo yet', '#F4F0E7'], ['Living', LENS_BLANK]],
+        band: (p) => { if (lensLiving(p)) return 3; const t = lensTypes(p); return t.includes('Portrait') ? 0 : t.includes('Family Photo') ? 1 : 2; } },
+      { key: 'grave', group: 'research', label: 'Has a known grave', note: 'Ancestors whose gravestone is pictured here, or whose burial place is recorded.',
+        bands: [['Gravestone pictured', '#5C6458'], ['Burial place recorded', '#B9BFB2'], ['Not known yet', '#F4F0E7'], ['Living', LENS_BLANK]],
+        band: (p) => { if (lensLiving(p)) return 3; return lensTypes(p).includes('Gravestone') ? 0 : p.burial ? 1 : 2; } },
       { key: 'records', group: 'research', label: 'How much we have', note: 'Records and pictures on each person\'s page. Pale wedges are where to dig next.',
         bands: [['Nothing yet', '#F4F0E7'], ['1 or 2', '#CFE1D8'], ['3 to 5', '#9DC4B2'], ['6 to 10', '#5F9A84'], ['11 or more', '#2A6652']],
         band: (p) => { const n = (p.src || []).length + (p.images || []).length; return n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4; } },
