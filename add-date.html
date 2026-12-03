@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Add a date: Harris &amp; Ledford Family Archive</title>
 <meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Harris &amp; Ledford Family Archive" />
+<meta property="og:description" content="A family wheel, migration StoryMap, timeline and calendar for the Harris, Lunsford, Ledford and Gibson families." />
+<meta property="og:url" content="https://fourfrogs.family/harris-ledford-archive/add-date.html" />
 <meta name="description" content="Tell the Harris &amp; Ledford Family Archive about a birth, marriage, death or other family date. Nothing is shown on the site until it has been reviewed." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -95,6 +99,27 @@
 @media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 0; width:auto !important; min-width:0; padding:0 !important; font-size:12.5px; } }
 header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
 @media (max-width: 899px) { header.top { padding-left:16px !important; padding-right:16px !important; } header.top nav.site-nav { order:-2; margin-left:0; } header.top .site-home { order:-1; } header.top > div:first-child { flex:0 0 100%; } }
+</style>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#1E2421; border-color:#1E2421; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:11.5px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
 </style>
 </head>
 <body>

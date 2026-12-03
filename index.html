@@ -157,7 +157,61 @@
 .sitebar .site-home { margin-left:-10px; }
 @media (max-width: 860px) { .sitebar { justify-content:flex-start !important; padding:0 16px !important; height:57px !important; gap:8px !important; } .sitebar .site-home { margin-left:0; } .fam-phone { justify-content:flex-start !important; padding:0 16px !important; margin-top:2px; gap:6px; } .fam-phone a { flex:1 0 auto; justify-content:center; padding:5px 8px !important; font-size:11px !important; gap:4px !important; } .fam-phone a i { width:8px; height:8px; } }
 </style>
-<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 100%!important;box-sizing:border-box}nav.site-nav a.site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style></head>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#1E2421; border-color:#1E2421; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:11.5px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
+</style>
+<style id="home-slim-css">
+/* Slimmer home page (owner's choice, 3 Dec 2026): one column width for every section, and small cards for Wheel, StoryMap and Timeline. */
+.wrap { max-width: 880px; }
+header.top { padding: 30px 0 16px !important; }
+header.top .stripe { margin-bottom: 14px; }
+header.top h1 { font-size: clamp(1.8rem, 4.4vw, 2.5rem); margin-bottom: 8px; }
+header.top .lede { font-size: 1rem; }
+#otd, #add-to, #whats-new { max-width: none; }
+#otd { margin-bottom: 14px; }
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 0 14px; }
+.card { padding: 14px 16px 14px; border-radius: 14px; }
+.card svg { height: 70px; margin-bottom: 10px; }
+.card .eyebrow { font-size: .62rem; }
+.card h2 { font-size: 1.2rem; margin: 3px 0 4px; }
+.card p { font-size: .86rem; line-height: 1.4; margin: 0 0 8px; }
+.card .go { font-size: .84rem; }
+#disc { margin-bottom: 14px; border-radius: 14px; }
+.disc-fact { padding: 18px 22px !important; } .disc-body { padding: 18px 22px !important; }
+#disc h2 { font-size: 1.3rem; } #disc p { font-size: .9rem; margin-bottom: 12px; }
+#add-to { margin-top: 0; padding: 18px 22px; border-radius: 14px; }
+#add-to h2 { font-size: 20px; } #add-to p { font-size: 14.5px; margin-bottom: 12px; }
+#whats-new { margin-top: 30px; padding-top: 22px; }
+#whats-new h2 { font-size: 22px; }
+@media (max-width: 640px) {
+  .cards { gap: 8px; }
+  .card { padding: 10px 8px 10px; text-align: center; }
+  .card svg { height: 46px; margin-bottom: 6px; }
+  .card .eyebrow, .card p { display: none; }
+  .card h2 { font-size: .98rem; margin: 0 0 2px; }
+  .card h2::first-line { }
+  .card .go { font-size: 0; } .card .go::after { font-size: .9rem; content: "\2192"; }
+}
+</style>
+<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 0!important;box-sizing:border-box}nav.site-nav a.site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style></head>
 <body>
 <div class="sitebar">
   <div class="fam" aria-label="Go to one side of the family"><a class="all" href="storymap.html?branch=all" title="All four branches on one map"><span>All<span class="pl-long">&nbsp;branches</span></span></a><a style="--c:var(--harris)" href="storymap.html?branch=harris&amp;line=all" title="Grandpa Bud: Harris, Stenson, Stockmann"><i></i>Harris</a><a style="--c:var(--lunsford)" href="storymap.html?branch=lunsford&amp;line=all" title="Grandma Margaret: Lunsford, Brewer"><i></i>Lunsford</a><a style="--c:var(--ledford)" href="storymap.html?branch=ledford&amp;line=all" title="Papa Carl: Ledford, Burns, Davidson"><i></i>Ledford</a><a style="--c:var(--gibson)" href="storymap.html?branch=gibson&amp;line=all" title="Granny Mildred: Gibson"><i></i>Gibson</a></div>
@@ -167,13 +221,14 @@
     <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
     <a href="calendar.html" class="site-tab">Calendar</a>
   </nav>
+  <span class="site-home is-here" aria-current="page" title="You are on the home page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
 </div>
 <div class="fam fam-phone" aria-label="Go to one side of the family"><a class="all" href="storymap.html?branch=all" title="All four branches on one map"><span>All<span class="pl-long">&nbsp;branches</span></span></a><a style="--c:var(--harris)" href="storymap.html?branch=harris&amp;line=all" title="Grandpa Bud: Harris, Stenson, Stockmann"><i></i>Harris</a><a style="--c:var(--lunsford)" href="storymap.html?branch=lunsford&amp;line=all" title="Grandma Margaret: Lunsford, Brewer"><i></i>Lunsford</a><a style="--c:var(--ledford)" href="storymap.html?branch=ledford&amp;line=all" title="Papa Carl: Ledford, Burns, Davidson"><i></i>Ledford</a><a style="--c:var(--gibson)" href="storymap.html?branch=gibson&amp;line=all" title="Granny Mildred: Gibson"><i></i>Gibson</a></div>
 <div class="wrap">
   <header class="top">
     <div class="stripe" aria-hidden="true"><span style="background:var(--harris)"></span><span style="background:var(--lunsford)"></span><span style="background:var(--ledford)"></span><span style="background:var(--gibson)"></span></div>
     <h1>Harris &amp; Ledford Family Archive</h1>
-    <p class="lede">The Harris, Lunsford, Ledford and Gibson families: who they were, where they lived, and how four roads all led to Hamilton, Ohio. This is a living archive, and it grows as records and photographs turn up.</p>
+    <p class="lede">A living archive that grows every time a record, a photo or a story turns up.</p>
   </header>
 
   <main>
@@ -197,8 +252,8 @@
           </g>
         </svg>
         <span class="eyebrow">Who they were</span>
-        <h2>The Family Wheel</h2>
-        <p>A fan chart of the family back seven generations, with the Harris name carried two further. Click any name for dates, places, a life map and what is known about them. Switch to the full wheel, spin it, or search by name.</p>
+        <h2>Wheel</h2>
+        <p>Every known ancestor on one fan chart. Tap a name for their page.</p>
         <span class="go">Open the wheel</span>
       </a>
 
@@ -214,8 +269,8 @@
           <g stroke="#fff" stroke-width="2"><circle cx="232" cy="62" r="6" fill="#6B4E9B"/><circle cx="78" cy="74" r="6" fill="#6B4E9B"/><circle cx="248" cy="86" r="6" fill="#C29A2B"/><circle cx="92" cy="96" r="6" fill="#C29A2B"/><circle cx="222" cy="84" r="6" fill="#2A7F86"/><circle cx="60" cy="92" r="6" fill="#2A7F86"/><circle cx="212" cy="56" r="6" fill="#B5532A"/><circle cx="52" cy="66" r="6" fill="#B5532A"/></g>
         </svg>
         <span class="eyebrow">How they got here</span>
-        <h2>The StoryMap</h2>
-        <p>The journeys, told place by place on a map: from the Jersey shore, Nottingham, the Carolina hills and the Kentucky mountains to a Kansas homestead, the wheat country of Washington, and home to Hamilton. Includes a timeline for each branch.</p>
+        <h2>StoryMap</h2>
+        <p>The journeys, told place by place on a map.</p>
         <span class="go">Open the StoryMap</span>
       </a>
       <a class="card" href="storymap.html?view=timeline">
@@ -229,8 +284,8 @@
           </g>
         </svg>
         <span class="eyebrow">When it happened</span>
-        <h2>The Timeline</h2>
-        <p>Every stop and journey for a branch in date order, set beside what was happening around them: the Revolution, the canal, the Homestead Act, the 1913 flood and the road north from Kentucky.</p>
+        <h2>Timeline</h2>
+        <p>Every stop in date order, beside what the world was doing.</p>
         <span class="go">Open the timeline</span>
       </a>
     </div>
@@ -248,22 +303,20 @@
 
     <section id="whats-new" aria-labelledby="wn-h">
     <h2 id="wn-h">What's new</h2>
-    <p class="wn-upd">Last updated 2 December 2026</p>
+    <p class="wn-upd">Last updated 3 December 2026</p>
     <div class="wn-tally">
       <div><b>63</b><span>ancestors on the Wheel</span></div>
-      <div><b>8</b><span>family lines on the map</span></div>
-      <div><b>159</b><span>photos, records and stories</span></div>
+      <div><b>155</b><span>records and photos</span></div>
+      <div><b>4</b><span>family stories</span></div>
       <div><b>173</b><span>dated events</span></div>
     </div>
     <div class="wn-log">
       <h3>2 December 2026</h3>
       <ul>
-        <li>Every ancestor in the family tree can now be reached, back to 1425: "Further back in the family tree" on the <a href="wheel.html">Wheel</a>, earlier stops and five ocean crossings on the <a href="storymap.html?branch=all">StoryMap</a>, and all of them in the Calendar's <a href="calendar.html">Year by year</a>. Anything that rests on the tree alone says so.</li>
-        <li>52 census pages, draft cards, marriage, birth and death records and city directories are on the <a href="storymap.html?view=timeline">Timeline</a> and on each ancestor's page.</li>
-        <li>The <a href="wheel.html">Wheel</a> can be coloured ten ways, including by state of birth and by who stayed and who moved.</li>
-        <li>The archive opens with four views: the <a href="wheel.html">Family Wheel</a>, the <a href="storymap.html">StoryMap</a>, the <a href="storymap.html?view=timeline">Timeline</a> and the <a href="calendar.html">Family Calendar</a>.</li>
-        <li>Built from John Harris's family tree. Each link between generations is rated proven, probable or a working theory from the records checked so far; each ancestor's page says what is still open.</li>
-        <li>103 family photographs, gravestones and papers and four family stories from the family's Ancestry tree are on the <a href="wheel.html">Wheel</a> and the <a href="storymap.html?view=timeline">Timeline</a>. Each one names who first shared it.</li>
+        <li>Every ancestor in the family tree can now be reached, back to 1425, with five ocean crossings on the <a href="storymap.html?branch=all">StoryMap</a>. Anything that rests on the tree alone says so.</li>
+        <li>52 census pages, draft cards, marriage, birth and death records and city directories added.</li>
+        <li>103 family photographs, gravestones and papers and four family stories from the family's Ancestry tree. Each one names who first shared it.</li>
+        <li>Built from John Harris's family tree. Each link between generations is rated proven, probable or a working theory.</li>
       </ul>
     </div>
   </section>

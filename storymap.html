@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Harris &amp; Ledford Family Archive: StoryMap and Timeline</title>
-<meta name="robots" content="noindex" />
+  <meta name="robots" content="noindex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Harris &amp; Ledford Family Archive" />
+  <meta property="og:description" content="A family wheel, migration StoryMap, timeline and calendar for the Harris, Lunsford, Ledford and Gibson families." />
+  <meta property="og:url" content="https://fourfrogs.family/harris-ledford-archive/storymap.html" />
 
   <!-- Google Fonts: Playfair Display & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -303,7 +307,28 @@ header > div:has(> #branch-emblem) { display:none !important; }
 body > header { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; }
 @media (max-width: 899px) { header > nav.site-nav { order:-2; } header > .site-home { order:-1; margin-left:-4px; } header > div[role="tablist"] { flex:0 0 100%; } }
 </style>
-<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 100%!important;box-sizing:border-box}nav.site-nav a.site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style></head>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#1E2421; border-color:#1E2421; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:11.5px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
+</style>
+<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 0!important;box-sizing:border-box}nav.site-nav a.site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style></head>
 <body class="h-screen flex flex-col overflow-hidden">
 
   <!-- TOP NAVIGATION BAR: 4-Branch Switcher + View Mode Tabs -->
@@ -1550,20 +1575,70 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     // and its popup says so. Key: "branch|line|g" where g is the American stop.
     const PORTS = {
       'Hamburg': [53.545, 9.97], 'Bremen': [53.54, 8.58],
-      'New York': [40.70, -74.02], 'Boston': [42.36, -71.04], 'Quebec': [46.81, -71.20]
+      'New York': [40.70, -74.02], 'Boston': [42.36, -71.04], 'Quebec': [46.81, -71.20],
+      'Gothenburg': [57.70, 11.93], 'Hull': [53.74, -0.30], 'Liverpool': [53.41, -3.00], 'Dublin': [53.35, -6.20],
+      'Leith': [55.98, -3.17], 'Glasgow': [55.86, -4.26], 'Bergen': [60.39, 5.32], 'Drammen': [59.74, 10.22], 'Le Havre': [49.49, 0.11], 'Antwerp': [51.23, 4.40], 'London': [51.505, 0.0]
     };
     // open-water waypoints from each port out to the lane, and from the lane in to each port
+    const SEA_NORTH_SEA_DOWN = [[53.6, 4.6], [52.4, 3.2], [51.45, 1.95]];                       // off Holland to the Dover Strait
+    const SEA_CHANNEL = [[51.0, 1.5], [50.6, 0.6], [50.2, -1.6], [49.7, -5.3]];                 // Dover Strait to the Lizard
+    const SEA_HUMBER_IN = [[54.6, 1.8], [53.6, 0.4], [53.57, 0.1], [53.62, -0.08], [53.7, -0.24]];                                         // North Sea into the Humber
+    const SEA_LIVERPOOL_OUT = [[53.52, -3.3], [53.55, -4.2], [53.5, -4.85], [52.9, -5.4], [52.0, -6.0], [51.4, -7.6], [51.0, -10.5]];   // round Anglesey, down St George's Channel
     const PORT_EXIT = {
-      'Hamburg': [[53.95, 8.4], [53.3, 4.2], [51.05, 1.45], [50.2, -1.6], [49.6, -5.3]],
-      'Bremen': [[53.95, 7.9], [53.3, 4.2], [51.05, 1.45], [50.2, -1.6], [49.6, -5.3]]
+      'Hamburg': [[53.57, 9.7], [53.72, 9.45], [53.88, 9.0], [53.9, 8.7], [54.0, 8.3], [53.95, 6.5]].concat(SEA_NORTH_SEA_DOWN, SEA_CHANNEL),
+      'Bremen': [[53.62, 8.5], [53.85, 8.15], [53.97, 7.9], [53.95, 6.5]].concat(SEA_NORTH_SEA_DOWN, SEA_CHANNEL)
     };
+    const fixed = (name) => [PORTS[name][0], PORTS[name][1], 1];
+    // Whole European ends, port by port. "north" = round the north of Scotland to a higher lane.
+    const EU_PATHS = {
+      'Hamburg': { pts: [fixed('Hamburg')].concat(PORT_EXIT['Hamburg'], [[49.5, -10]]) },
+      'Bremen': { pts: [fixed('Bremen')].concat(PORT_EXIT['Bremen'], [[49.5, -10]]) },
+      'Antwerp': { pts: [fixed('Antwerp'), [51.35, 4.25], [51.4, 4.0], [51.35, 3.75], [51.42, 3.55], [51.45, 3.2], [51.3, 2.3]].concat(SEA_CHANNEL, [[49.5, -10]]) },
+      'London': { pts: [fixed('London'), [51.48, 0.3], [51.5, 0.75], [51.5, 1.2], [51.42, 1.6], [51.15, 1.6]].concat(SEA_CHANNEL, [[49.5, -10]]) },
+      // steamer to Hull, train to Liverpool, liner across
+      'Gothenburg, Hull and Liverpool': { pts: [fixed('Gothenburg'), [57.67, 11.7], [57.85, 11.2], [58.05, 10.2], [57.75, 8.0], [56.6, 5.0]].concat(SEA_HUMBER_IN, [fixed('Hull'), fixed('Liverpool')], SEA_LIVERPOOL_OUT) },
+      'Bergen, Hull and Liverpool': { pts: [fixed('Bergen'), [60.25, 5.2], [60.15, 5.05], [60.1, 4.7], [58.5, 3.5]].concat(SEA_HUMBER_IN, [fixed('Hull'), fixed('Liverpool')], SEA_LIVERPOOL_OUT) },
+      'Dublin and Liverpool': { pts: [fixed('Dublin'), [53.35, -6.0], [53.5, -4.9], [53.55, -4.2], [53.52, -3.3], fixed('Liverpool')].concat(SEA_LIVERPOOL_OUT) },
+      // documented for the Georgsens, 1863: steamer to Leith, across Scotland to Glasgow, out by the Clyde and the North Channel
+      'Hamburg, Leith and Glasgow': { north: true, pts: [fixed('Hamburg'), [53.57, 9.7], [53.72, 9.45], [53.88, 9.0], [53.9, 8.7], [54.0, 8.3], [54.6, 6.5], [55.8, 1.5], [56.25, -2.0], [56.13, -2.8], [56.03, -3.1], [55.98, -3.17, 1], [55.86, -4.26, 1],
+        [55.93, -4.5], [55.96, -4.75], [55.975, -4.88], [55.75, -4.98], [55.3, -5.1], [55.15, -5.5], [55.24, -5.95], [55.45, -6.5], [55.55, -7.5], [55.5, -9.0], [54.5, -13]] },
+      // sailing ship from western Norway straight across, between Orkney and Shetland
+      'Bergen': { north: true, pts: [fixed('Bergen'), [60.25, 5.2], [60.15, 5.05], [60.1, 4.7], [59.7, -1.8], [57.8, -12]] },
+      'Drammen and Le Havre': { pts: [fixed('Drammen'), [59.6, 10.42], [59.45, 10.5], [59.2, 10.6], [58.9, 10.5], [58.2, 9.8], [57.9, 8.5], [57.4, 6.5], [54.5, 3.5], [52.4, 3.2], [51.45, 1.95], [51.0, 1.5], [50.4, 0.6], [49.75, 0.05],
+        fixed('Le Havre'), [49.75, -0.3], [49.95, -1.6], [49.85, -2.6], [49.5, -5.5], [49.5, -10]] }
+    };
+    Object.assign(PORTS, { 'Bristol': [51.45, -2.60], 'Londonderry': [54.997, -7.32], 'Philadelphia': [39.945, -75.135], 'James River': [37.05, -76.55] });
+    Object.assign(EU_PATHS, {
+      // down the Avon and the Bristol Channel, clear of Lundy and Land's End
+      'Bristol': { pts: [fixed('Bristol'), [51.50, -2.72], [51.42, -3.05], [51.33, -3.6], [51.33, -4.4], [51.25, -5.2], [50.9, -6.6], [49.5, -10]] },
+      'Liverpool': { pts: [fixed('Liverpool')].concat(SEA_LIVERPOOL_OUT) },
+      // down the Foyle and Lough Foyle, out past Inishowen Head
+      'Londonderry': { north: true, pts: [fixed('Londonderry'), [55.04, -7.26], [55.07, -7.12], [55.13, -7.02], [55.198, -6.975], [55.35, -6.95], [55.6, -7.6], [55.5, -9.0], [54.5, -13]] }
+    });
     const PORT_APPROACH = {
-      'Quebec': [[46.5, -55.5], [47.55, -59.8], [48.8, -63.3], [49.5, -66.5], [48.75, -68.6], [47.5, -70.2]],
-      'New York': [[44.3, -55], [41.6, -66], [40.4, -70.5], [40.4, -73.6]],
+      // Quebec: south of Cape Race, through the Cabot Strait, across the Gulf, between the Gaspé and Anticosti,
+      // then up the middle of the St. Lawrence past Grosse Île and south of the Île d'Orléans. Every point is in water.
+      'Quebec': [[46.2, -52.6], [46.4, -55.8], [47.42, -59.9], [48.35, -62.1], [49.12, -64.0], [49.48, -65.3], [49.45, -66.6], [49.08, -67.5],
+                 [48.72, -68.6], [48.25, -69.3], [47.74, -69.85], [47.45, -70.2], [47.27, -70.42], [47.08, -70.68], [46.90, -70.87], [46.845, -71.0], [46.838, -71.12]],
+      'New York': [[44.3, -55], [41.6, -66], [40.4, -70.5], [40.35, -73.6], [40.5, -73.97], [40.61, -74.045]],   // in through the Narrows
       'Boston': [[44.3, -55], [43.0, -65.6], [42.5, -70.2]]
     };
+    Object.assign(PORT_APPROACH, {
+      // up Delaware Bay and the river, past New Castle
+      'Philadelphia': [[44.3, -55], [41.0, -66], [38.9, -73.6], [38.82, -74.95], [39.05, -75.17], [39.3, -75.38], [39.48, -75.55], [39.62, -75.56], [39.72, -75.5], [39.78, -75.45], [39.805, -75.41], [39.83, -75.35], [39.852, -75.29], [39.872, -75.21], [39.9, -75.14]],
+      // in between Cape Charles and Cape Henry, through Hampton Roads, up the James
+      'James River': [[36.2, -72.5], [36.95, -75.85], [36.98, -76.2], [36.955, -76.36], [36.99, -76.5]]
+    });
+    // dep / arr: a record names the port. usual: no record yet, so the line follows the route most emigrants
+    // from that place took in those years (eu = a key of EU_PATHS, arr = a port). Usual parts are drawn fainter.
+    const USUAL_TAIL = ' Drawn fainter because no record confirms it yet.';
     const CROSSINGS = {
-      // No port or ship is documented for any crossing in this family yet.
+      // No port or ship is documented for any crossing in this family yet: all five follow the usual route of their time.
+      'harris|Harris|2': { usual: {"eu": "Bristol", "arr": "Boston"}, note: "No ship or port is on record for the Harris crossing, which rests on the family tree alone. The line follows the Great Migration of the 1630s: families usually sailed from a port within a few days of home, which for Gloucestershire was Bristol, and landed at Boston or Charlestown. London was the busiest port and is just as possible." },
+      'harris|Stenson|12': { usual: {"eu": "Liverpool", "arr": "New York"}, note: "No passenger list found yet. The line follows the way most English emigrants travelled in the late 1840s: a sailing packet from Liverpool to New York. From there the usual road to Niagara was up the Hudson and along the Erie Canal." },
+      'harris|Stockmann|16': { usual: {"eu": "Bremen", "arr": "New York"}, note: "No passenger list found yet, and the tree does not say where in Germany the Stockmanns came from. The line follows the way most German emigrants travelled in the 1850s: from Bremen to New York. Baltimore and New Orleans were also common landings for families bound for the Ohio valley." },
+      'lunsford|Brewer|24': { usual: {"eu": "London", "arr": "James River", "lane": [[39.0, -28.0], [34.5, -48.0], [33.4, -62.5]]}, note: "No ship is on record for the Brewer crossing, which rests on the family tree alone. The line follows the usual course of London ships to Virginia in the 1630s: south to the Azores for the trade winds, west past Bermuda, in between the Virginia Capes and up the James River." },
+      'ledford|BurnsGroup|32': { usual: {"eu": "Londonderry", "arr": "Philadelphia"}, note: "No ship is on record for the McConnell crossing, which rests on the family tree alone. The line follows the way most Ulster families travelled in the 1720s and 1730s: from Londonderry or Belfast to Philadelphia or New Castle on the Delaware, then south down the valley road into Virginia." }
     };
 
     // Round each corner a little so the route reads as a course, not a zig-zag.
@@ -1604,10 +1679,11 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       const am = westbound ? b : a;
       const pts = [[eu.lat, eu.lng, 1]];
       const northern = !info.dep && eu.lat > 57.5;           // Norway and Sweden: round the north of Scotland
-      if (info.dep) {
-        pts.push([PORTS[info.dep][0], PORTS[info.dep][1], 1]);
-        PORT_EXIT[info.dep].forEach((p) => pts.push(p));
-        pts.push([49.5, -10]);
+      const usual = info.usual || {};
+      const euPath = EU_PATHS[info.depPath || info.dep || usual.eu];
+      const arrPort = info.arr || usual.arr;
+      if (euPath) {
+        euPath.pts.forEach((p) => pts.push(p));
       } else if (northern) {
         pts.push([59.7, -1.8]);
         pts.push([57.8, -12]);
@@ -1616,11 +1692,13 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       } else {
         pts.push([49.5, -8]);                                // the Western Approaches
       }
-      pts.push(northern ? [53.5, -30] : [49.5, -30]);        // mid-ocean, on the lane
-      pts.push([47.8, -45]);                                 // approaching the Grand Banks
-      if (info.arr) {
-        PORT_APPROACH[info.arr].forEach((p) => pts.push(p));
-        pts.push([PORTS[info.arr][0], PORTS[info.arr][1], 1]);
+      if (usual.lane) usual.lane.forEach((p) => pts.push(p)); else {
+        pts.push((euPath ? euPath.north : northern) ? [53.5, -30] : [49.5, -30]);        // mid-ocean, on the lane
+        pts.push([47.8, -45]);                                 // approaching the Grand Banks
+      }
+      if (arrPort) {
+        PORT_APPROACH[arrPort].forEach((p) => pts.push(p));
+        pts.push([PORTS[arrPort][0], PORTS[arrPort][1], 1]);
       } else {
         pts.push([44.3, -56]);
       }
@@ -1629,7 +1707,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       const coords = roundCorners(pts);
       const known = [info.dep ? info.dep : null, info.arr ? info.arr : null];
       let note = info.note || 'The ports for this crossing are not yet documented.';
-      if (!info.dep || !info.arr) note += ' The undocumented part is drawn along the usual North Atlantic shipping lane.';
+      if (!info.dep || !info.arr) note += (info.usual ? USUAL_TAIL : ' The undocumented part is drawn along the usual North Atlantic shipping lane.');
       return { coords: westbound ? coords : coords.slice().reverse(), dep: known[0], arr: known[1], note };
     }
 
@@ -3040,7 +3118,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     // =========================================================================
     // Family lore: the stories told and retold, each at its year. Add one by adding a line here.
     // b = branch, lk = line key, f = the file name of a clipping or record that goes with it (optional).
-    const FAMILY_LORE = [{"year": 1776, "title": "Silas and the militia", "place": "Stow Creek, New Jersey", "b": "harris", "lk": "Harris", "f": "", "desc": "Family tradition says Silas Harris served in the Cumberland County militia in 1776, two years after his neighbours burned a cargo of tea at Greenwich.", "ll": [39.456, -75.355], "pid": "STOW_CREEK_NJ"}, {"year": 1853, "title": "Deborah buys the home place", "place": "College Hill, Ohio", "b": "harris", "lk": "Harris", "f": "", "desc": "A lawyer who later searched the title wrote that the North Bend Road land came into the family by a deed of 15 June 1853 from John L. Scott to Deborah Harris, and remarked that it had reached the family \"through remarkably few conveyances\".", "ll": [39.202, -84.547], "pid": "COLLEGE_HILL_OH"}, {"year": 1878, "title": "A homestead on the Neosho", "place": "Dunlap, Kansas", "b": "harris", "lk": "Harris", "f": "", "desc": "On 7 March 1878 Winfield Scott Harris, 26, and his brother Oscar took up a homestead on the Neosho River in Kansas. Back in Ohio, it was said, his hands had been bent for life by quarrying rock for the county roads.", "ll": [38.576, -96.366], "pid": "DUNLAP_KS"}, {"year": 1886, "title": "A trade between brothers", "place": "Rosalia, Washington", "b": "harris", "lk": "Harris", "f": "", "desc": "When his son was three, Winfield left Kansas for wheat country near Rosalia. He traded his half of the Kansas homestead to his brother Oscar for Oscar's quarter of the home place in Cincinnati, which is how the Ohio land stayed in his line.", "ll": [47.236, -117.372], "pid": "ROSALIA_WA"}, {"year": 1898, "title": "The stagecoach in the rain", "place": "Rosalia, Washington", "b": "harris", "lk": "Harris", "f": "", "desc": "Hearing his father was ill, Winfield went home to Ohio to see him. On the way back to Washington he rode through a terrible rainstorm in a stagecoach, caught a fever, and died on 14 October 1898. He was 46.", "ll": [47.236, -117.372], "pid": "ROSALIA_WA"}, {"year": 1889, "title": "A cabin and a promised dance", "place": "Sand Lick, Kentucky", "b": "lunsford", "lk": "Brewer", "f": "", "desc": "Joseph and Dolly Brewer began married life in a one-room log cabin on Sand Lick. When neighbours helped him build a new house over the hill, Joseph, a very religious man, promised them a dance when it was finished, which his children later thought unlike him. (As told by his daughter Lucy to Mary Jane Brewer Jones, 1999.)", "ll": [37.474, -84.041], "pid": "WANETA_KY"}, {"year": 1898, "title": "Hoe-cakes at seven", "place": "Sand Lick, Kentucky", "b": "lunsford", "lk": "Brewer", "f": "", "desc": "While her parents were out gathering corn, seven-year-old Lucy Brewer decided to make hoe-cakes on the fire for the family. They were so pleased when they came in for dinner that, she said, \"I've been cooking ever since.\"", "ll": [37.474, -84.041], "pid": "WANETA_KY"}, {"year": 1906, "title": "Black Snake John", "place": "Rockcastle County, Kentucky", "b": "lunsford", "lk": "Brewer", "f": "", "desc": "Lucy, about fifteen, rode behind her father on his horse to a Baptist association meeting, where they met a distant cousin known as Black Snake John Brewer, who insisted they come home with him to Peach Orchard Mountain. The two men fell to arguing religion, and Lucy would have gone home if she could have seen her way down the mountain in the dark.", "ll": [37.37, -84.32], "pid": "ROCKCASTLE_CO"}, {"year": 1939, "title": "Hauling fish", "place": "Hamilton, Ohio", "b": "harris", "lk": "Harris", "f": "", "desc": "Bud Harris built two fishing lakes and went into the business of hauling live fish to stock them and other lakes, in partnership with Virgil St. Clair of Oak Harbor, Ohio. He kept at it from 1939 to 1976.", "ll": [39.383, -84.561], "pid": "HAMILTON_OH"}, {"year": 1991, "title": "Lucy at one hundred", "place": "Hamilton, Ohio", "b": "lunsford", "lk": "Lunsford", "f": "", "desc": "Lucy Brewer Lunsford, born in a log cabin on Sand Lick in 1891, celebrated her 100th birthday in Hamilton. The family has a photograph of the day.", "ll": [39.383, -84.561], "pid": "HAMILTON_OH"}];
+    const FAMILY_LORE = [{"year": 1776, "title": "Silas and the militia", "place": "Stow Creek, New Jersey", "b": "harris", "lk": "Harris", "f": "", "desc": "Family tradition says Silas Harris served in the Cumberland County militia in 1776, two years after his neighbours burned a cargo of tea at Greenwich.", "ll": [39.456, -75.355], "pid": "STOW_CREEK_NJ", "who": ["P061"]}, {"year": 1853, "title": "Deborah buys the home place", "place": "College Hill, Ohio", "b": "harris", "lk": "Harris", "f": "", "desc": "A lawyer who later searched the title wrote that the North Bend Road land came into the family by a deed of 15 June 1853 from John L. Scott to Deborah Harris, and remarked that it had reached the family \"through remarkably few conveyances\".", "ll": [39.202, -84.547], "pid": "COLLEGE_HILL_OH", "who": ["P031", "P008"]}, {"year": 1878, "title": "A homestead on the Neosho", "place": "Dunlap, Kansas", "b": "harris", "lk": "Harris", "f": "", "desc": "On 7 March 1878 Winfield Scott Harris, 26, and his brother Oscar took up a homestead on the Neosho River in Kansas. Back in Ohio, it was said, his hands had been bent for life by quarrying rock for the county roads.", "ll": [38.576, -96.366], "pid": "DUNLAP_KS", "who": ["P016"]}, {"year": 1886, "title": "A trade between brothers", "place": "Rosalia, Washington", "b": "harris", "lk": "Harris", "f": "", "desc": "When his son was three, Winfield left Kansas for wheat country near Rosalia. He traded his half of the Kansas homestead to his brother Oscar for Oscar's quarter of the home place in Cincinnati, which is how the Ohio land stayed in his line.", "ll": [47.236, -117.372], "pid": "ROSALIA_WA", "who": ["P016"]}, {"year": 1898, "title": "The stagecoach in the rain", "place": "Rosalia, Washington", "b": "harris", "lk": "Harris", "f": "", "desc": "Hearing his father was ill, Winfield went home to Ohio to see him. On the way back to Washington he rode through a terrible rainstorm in a stagecoach, caught a fever, and died on 14 October 1898. He was 46.", "ll": [47.236, -117.372], "pid": "ROSALIA_WA", "who": ["P016"]}, {"year": 1889, "title": "A cabin and a promised dance", "place": "Sand Lick, Kentucky", "b": "lunsford", "lk": "Brewer", "f": "", "desc": "Joseph and Dolly Brewer began married life in a one-room log cabin on Sand Lick. When neighbours helped him build a new house over the hill, Joseph, a very religious man, promised them a dance when it was finished, which his children later thought unlike him. (As told by his daughter Lucy to Mary Jane Brewer Jones, 1999.)", "ll": [37.474, -84.041], "pid": "WANETA_KY", "who": ["P022", "P023"]}, {"year": 1898, "title": "Hoe-cakes at seven", "place": "Sand Lick, Kentucky", "b": "lunsford", "lk": "Brewer", "f": "", "desc": "While her parents were out gathering corn, seven-year-old Lucy Brewer decided to make hoe-cakes on the fire for the family. They were so pleased when they came in for dinner that, she said, \"I've been cooking ever since.\"", "ll": [37.474, -84.041], "pid": "WANETA_KY", "who": ["P011"]}, {"year": 1906, "title": "Black Snake John", "place": "Rockcastle County, Kentucky", "b": "lunsford", "lk": "Brewer", "f": "", "desc": "Lucy, about fifteen, rode behind her father on his horse to a Baptist association meeting, where they met a distant cousin known as Black Snake John Brewer, who insisted they come home with him to Peach Orchard Mountain. The two men fell to arguing religion, and Lucy would have gone home if she could have seen her way down the mountain in the dark.", "ll": [37.37, -84.32], "pid": "ROCKCASTLE_CO", "who": ["P011", "P022"]}, {"year": 1939, "title": "Hauling fish", "place": "Hamilton, Ohio", "b": "harris", "lk": "Harris", "f": "", "desc": "Bud Harris built two fishing lakes and went into the business of hauling live fish to stock them and other lakes, in partnership with Virgil St. Clair of Oak Harbor, Ohio. He kept at it from 1939 to 1976.", "ll": [39.383, -84.561], "pid": "HAMILTON_OH", "who": ["P004"]}, {"year": 1991, "title": "Lucy at one hundred", "place": "Hamilton, Ohio", "b": "lunsford", "lk": "Lunsford", "f": "", "desc": "Lucy Brewer Lunsford, born in a log cabin on Sand Lick in 1891, celebrated her 100th birthday in Hamilton. The family has a photograph of the day.", "ll": [39.383, -84.561], "pid": "HAMILTON_OH", "who": ["P011"]}];
     function tlBranchList() {
       const order = ['harris', 'lunsford', 'ledford', 'gibson'].filter((b) => BRANCH_META[b]);
       const picked = state.tlBranches.size ? state.tlBranches : new Set([state.branch]);
@@ -4093,7 +4171,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
        The header keeps the top-right corner clear for the section switch, so no pill can slide underneath it
        at any window width; when there is not room, the pills drop to their own row. */
     @media (min-width: 900px) {
-      header:has(> .site-nav-spacer) { justify-content: flex-start !important; column-gap: 18px; padding-right: 450px !important; }
+      header:has(> .site-nav-spacer) { justify-content: flex-start !important; column-gap: 18px; padding-right: 404px !important; }
       header > .site-nav-spacer { display: none !important; }
     }
   </style>
@@ -4334,7 +4412,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     function ovWaveMarks() {
       document.querySelectorAll('[data-ov-wave]').forEach((b) => {
         const on = Number(b.dataset.ovWave) === OV.wave;
-        b.style.background = on ? '#F3EFE6' : '#fff'; b.style.borderColor = on ? '#1E2421' : '#DDD6C8'; b.setAttribute('aria-pressed', String(on));
+        const edge = on ? '#1E2421' : '#DDD6C8';
+        b.style.background = on ? '#F3EFE6' : '#fff'; b.style.borderTopColor = edge; b.style.borderRightColor = edge; b.style.borderBottomColor = edge;   // the left edge keeps its branch colour b.setAttribute('aria-pressed', String(on));
       });
     }
     function ovWaveClear() { OV.wave = -1; if (OV.hl) OV.hl.clearLayers(); ovWaveMarks(); }
@@ -4347,11 +4426,11 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         : 'Each coloured path follows the family the branch is named for. Short moves between neighbouring places are shown as one stop; each branch\'s own map shows every move. Tap a path to open that branch.';
       const waves = ovWaves();
       const rows = waves.map(({ w, n }) => `<button type="button" data-ov-wave="${n}" aria-pressed="false" style="display:block;width:100%;text-align:left;padding:9px 12px;border:1px solid #DDD6C8;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;cursor:pointer">
-            <span style="display:block;font:600 13.5px/1.35 Inter,system-ui,sans-serif;color:#1E2421"><span style="display:inline-block;min-width:76px;font-variant-numeric:tabular-nums">${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span>${escAttr(w.from)} &rarr; ${escAttr(w.to)}</span>
+            <span style="display:block;font:600 13.5px/1.35 Inter,system-ui,sans-serif;color:#1E2421"><span style="display:inline-block;min-width:98px;margin-right:10px;font-variant-numeric:tabular-nums">${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span>${escAttr(w.from)} &rarr; ${escAttr(w.to)}</span>
             <span style="display:block;margin-top:2px;font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:#545E58">${escAttr(w.who)}</span>
           </button>`).join('');
       return `<div role="group" aria-label="What the map shows" style="display:flex;gap:4px;padding:4px;border:1px solid #DDD6C8;border-radius:999px;background:#F3EFE6">${seg('journeys', 'Journeys')}${seg('everyone', 'Everyone')}</div>
-        ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 12px Inter,system-ui,sans-serif;color:#545E58">Zoom to</span>${chip('all', 'Whole map')}${chip('midwest', 'Ohio & Kentucky')}${chip('europe', 'Europe')}</div>` : ''}
+        ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 12px Inter,system-ui,sans-serif;color:#545E58">Zoom to</span>${chip('midwest', 'Ohio & Kentucky')}${chip('europe', 'Europe')}${chip('all', 'Whole map')}</div>` : ''}
         <div class="bg-parchmentDark/70 border border-hairline rounded-xl p-4">
           <div style="font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#545E58">${OV.min}–${OV.max}</div>
           <h2 style="margin:4px 0 8px;font:700 24px/1.2 'Playfair Display',Georgia,serif;color:#1E2421;display:flex;align-items:center;gap:8px">${all ? 'All four branches' : ovList().map(ovName).join(' + ')} <button type="button" id="ov-info" aria-label="How to read this map" aria-expanded="false" title="${escAttr(note)}" style="width:20px;height:20px;flex:none;border:1px solid #B9B2A3;border-radius:999px;background:transparent;color:#545E58;font:italic 600 12px Georgia,serif;line-height:1;cursor:pointer;padding:0">i</button></h2>
@@ -4394,6 +4473,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       ovFit('all'); ovDraw(OV.open); ovLink();
     }
 
+    function ovTipsOff() { const p = map.getPane('tooltipPane'); if (p) p.style.display = 'none'; }
+    function ovTipsOn() { const p = map.getPane('tooltipPane'); if (p) p.style.display = ''; }
     function ovEnter(mode) {
       if (state.overview || state.view !== 'storymap') return;
       stopTimeline();
@@ -4408,6 +4489,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       OV.prevMinZoom = map.getMinZoom(); map.setMinZoom(1);   // a phone needs to step further out to hold Europe and America together
       OV.layer = L.layerGroup().addTo(map); OV.hl = L.layerGroup().addTo(map); OV.labels = L.layerGroup().addTo(map); OV.wave = -1;
       map.on('zoomend moveend', ovLabels);
+      map.on('popupopen', ovTipsOff); map.on('popupclose', ovTipsOn);
 
       const aside = document.getElementById('sidecar-panel'), panel = document.getElementById('ov-panel');
       [...aside.children].forEach((ch) => { if (ch !== panel) { ch.dataset.ovHid = ch.classList.contains('hidden') ? '1' : '0'; ch.classList.add('hidden'); } });
@@ -4439,6 +4521,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       ovStop(); map.closePopup();
       state.overview = false;
       map.off('zoomend moveend', ovLabels);
+      map.off('popupopen', ovTipsOff); map.off('popupclose', ovTipsOn); ovTipsOn();
       if (OV.layer) { map.removeLayer(OV.layer); map.removeLayer(OV.labels); map.removeLayer(OV.hl); OV.layer = OV.labels = OV.hl = null; }
       map.setMinZoom(OV.prevMinZoom || 2);
       document.getElementById('sidecar-panel').style.height = '';
