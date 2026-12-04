@@ -284,6 +284,31 @@ header.top .lede { font-size: 1rem; }
     html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
   }
 </style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
+</style>
+<style id="space-tidy-css">
+  /* Wasted-space cuts W2-W4 (owner's go, 4 Dec 2026). */
+  .cards .card .eyebrow, .cards .card p { display: none !important; }
+  .cards .card h2 { margin-bottom: 6px !important; }
+  .disc-links { flex-wrap: nowrap !important; gap: 8px !important; }
+  .disc-links a { flex: 1 1 auto !important; min-width: 0; justify-content: center; text-align: center; padding: 0 10px !important; line-height: 1.2; white-space: nowrap; gap: 6px !important; }
+  #disc p { margin-bottom: 12px !important; }
+  @media (max-width: 760px) {
+    .disc-links a { flex: 1 1 0 !important; flex-direction: column; gap: 4px !important; padding: 8px 4px !important; min-height: 44px; font-size: 13px !important; white-space: normal; }
+  }
+  .proof-foot .proof-note { padding: 8px 14px !important; margin-top: 8px !important; margin-bottom: 16px !important; font-size: 15px !important; }
+  .proof-foot .proof-note svg.seal { width: 26px !important; height: 28px !important; }
+</style>
 </head>
 <body>
 <div class="sitebar">
@@ -301,7 +326,6 @@ header.top .lede { font-size: 1rem; }
   <header class="top">
     <div class="stripe" aria-hidden="true"><span style="background:var(--harris)"></span><span style="background:var(--lunsford)"></span><span style="background:var(--ledford)"></span><span style="background:var(--gibson)"></span></div>
     <h1>Harris &amp; Ledford Family Archive</h1>
-    <p class="lede">A living archive that grows every time a record, a photo or a story turns up.</p>
   </header>
 
   <main>
@@ -382,7 +406,6 @@ header.top .lede { font-size: 1rem; }
         <li>Every ancestor in John Harris's family tree on Ancestry can now be reached, back to 1425, with five ocean crossings on the <a href="storymap.html?branch=all">StoryMap</a>. Anything that rests on John Harris's family tree on Ancestry alone says so.</li>
         <li>52 census pages, draft cards, marriage, birth and death records and city directories added.</li>
         <li>103 family photographs, gravestones and papers and four family stories from the family's Ancestry tree. Each one names who first shared it.</li>
-        <li>Built from John Harris's family tree. Each link between generations is rated proven, probable or a working theory.</li>
       </ul>
     </div>
     <div id="add-row" role="group" aria-label="Add to the archive">

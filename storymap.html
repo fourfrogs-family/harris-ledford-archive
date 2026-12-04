@@ -409,6 +409,18 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
   }
 </style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
+</style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
 
@@ -4551,6 +4563,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     // ---- Written for this family. Another family's site gets its own summary and its own waves. ----
     // The years, places and reasons come from the branch stories on this page and from the Crossings page.
     const OV_SUMMARY = "Between 1634 and 1865, in five crossings, the family left England, the north of Ireland and Germany for North America. Three are early colonial crossings that rest on John Harris's family tree on Ancestry alone and are not yet proven: the Harrises to Massachusetts by 1634, the Brewers to Virginia by 1635 and the McConnells from Ulster before 1741. Two are more recent: the Stensons left Nottingham and were at Niagara Falls by 1850, and the Stockmanns left Germany and were in Kentucky by 1865. From the coast the families moved inland by different roads, through New Jersey, the Carolinas, Tennessee and the Kentucky mountains, and all four branches ended up in and around Hamilton, Ohio.";
+    const OV_LINE = "Five crossings, 1634 to 1865; all four branches ended up around Hamilton, Ohio.";  // W5: the one line the panel shows; OV_SUMMARY sits behind the (i)
     const OV_WAVES = [
       { y0: 1626, y1: 1634, b: 'harris', who: 'Harris', from: 'Gloucestershire, England', to: 'Massachusetts', a: [51.742, -1.775], z: [42.392, -71.033] },
       { y0: 1600, y1: 1635, b: 'lunsford', who: 'Brewer', from: 'London', to: 'Virginia', a: [51.507, -0.128], z: [36.91, -76.71] },
@@ -4604,9 +4617,9 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 12px Inter,system-ui,sans-serif;color:#545E58">Zoom to</span>${chip('midwest', 'Ohio & Kentucky')}${chip('europe', 'Europe')}${chip('all', 'Whole map')}</div>` : ''}
         <div class="bg-parchmentDark/70 border border-hairline rounded-xl p-4">
           <div style="font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#545E58">${OV.min}–${OV.max}</div>
-          <h2 style="margin:4px 0 8px;font:700 24px/1.2 'Playfair Display',Georgia,serif;color:#1E2421;display:flex;align-items:center;gap:8px">${all ? 'All four branches' : ovList().map(ovName).join(' + ')} <button type="button" id="ov-info" aria-label="How to read this map" aria-expanded="false" title="${escAttr(note)}" style="width:20px;height:20px;flex:none;border:1px solid #B9B2A3;border-radius:999px;background:transparent;color:#545E58;font:italic 600 12px Georgia,serif;line-height:1;cursor:pointer;padding:0">i</button></h2>
-          <p style="margin:0;font:400 14.5px/1.6 Inter,system-ui,sans-serif;color:#1E2421">${all ? OV_SUMMARY : 'The ocean crossings in these branches, oldest first. Switch all four branches on for the whole story.'}</p>
-          <p id="ov-info-text" hidden style="margin:8px 0 0;font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:#545E58">${note}</p>
+          <h2 style="margin:4px 0 8px;font:700 24px/1.2 'Playfair Display',Georgia,serif;color:#1E2421;display:flex;align-items:center;gap:8px">${all ? 'All four branches' : ovList().map(ovName).join(' + ')} <button type="button" id="ov-info" aria-label="More about these journeys" aria-expanded="false" title="${escAttr(note)}" style="width:20px;height:20px;flex:none;border:1px solid #B9B2A3;border-radius:999px;background:transparent;color:#545E58;font:italic 600 12px Georgia,serif;line-height:1;cursor:pointer;padding:0">i</button></h2>
+          <p style="margin:0;font:400 14.5px/1.6 Inter,system-ui,sans-serif;color:#1E2421">${all ? OV_LINE : 'The ocean crossings in these branches, oldest first. Switch all four branches on for the whole story.'}</p>
+          <p id="ov-info-text" hidden style="margin:8px 0 0;font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:#545E58">${all ? `<span style="display:block;margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#1E2421">${OV_SUMMARY}</span>` : ''}${note}</p>
           ${every ? `<div id="ov-count" style="margin-top:10px;font:600 12.5px Inter,system-ui,sans-serif;color:#1E2421"></div>` : ''}
         </div>
         ${rows ? `<div style="padding:4px 2px 0;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#545E58">${waves.length === 1 ? 'One wave' : waves.length + ' waves'}, oldest first &middot; tap one to see it</div>${rows}` : ''}`;
