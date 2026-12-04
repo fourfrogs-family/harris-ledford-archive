@@ -311,7 +311,7 @@
   function renderPills() {
     var all = !state.sel.size;
     var h = '<button class="pill all ' + (all ? 'on' : '') + '" data-b="" aria-pressed="' + all + '"><span>All<span class="pl-long">&nbsp;branches</span></span></button> ';
-    Object.keys(BR).forEach(function (k) { var on = all || state.sel.has(k); h += '<button class="pill ' + (on ? 'on' : '') + '" style="--c:' + BR[k][1] + '" data-b="' + k + '" aria-pressed="' + on + '"><span class="dot"></span>' + BR[k][0] + '</button> '; });
+    Object.keys(BR).forEach(function (k) { var on = !all && state.sel.has(k); h += '<button class="pill ' + (on ? 'on' : '') + '" style="--c:' + BR[k][1] + '" data-b="' + k + '" aria-pressed="' + on + '"><span class="dot"></span>' + BR[k][0] + '</button> '; });
     var box = $('pills'); if (!box) return; box.innerHTML = h;
     box.querySelectorAll('.pill').forEach(function (b) { b.addEventListener('click', function () {
       var k = b.dataset.b;
