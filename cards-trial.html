@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Family trading cards: Harris &amp; Ledford Family Archive</title>
+<meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Harris &amp; Ledford Family Archive" />
+<meta property="og:description" content="A family wheel, migration StoryMap, timeline and calendar for the Harris, Lunsford, Ledford and Gibson families." />
+<meta property="og:url" content="https://fourfrogs.family/harris-ledford-archive/cards-trial.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#1E2421; --muted:#545E58; --hair:#E2DDD3; --parch:#FAF8F4; --parch2:#F2EEE6; --harris:#B5532A; --lunsford:#2A7F86; --ledford:#6B4E9B; --gibson:#C29A2B; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parch); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
+  a { color:inherit; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:10px 24px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  .home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border:1px solid var(--hair); border-radius:8px; background:#fff; font:600 12px Inter,sans-serif; text-decoration:none; }
+  .badge { font:600 10px/1 Inter,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fff; background:var(--ink); padding:5px 8px; border-radius:4px; }
+  nav.site-nav { display:inline-flex; align-items:center; gap:4px; padding:4px; height:38px; border:1px solid var(--hair); border-radius:999px; background:var(--parch2); }
+  nav.site-nav .site-tab { width:86px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; font:500 12px Inter,sans-serif; color:var(--muted); text-decoration:none; }
+  nav.site-nav .site-tab:hover { color:var(--ink); }
+  nav.site-nav .site-tab.is-current { color:#fff; background:var(--ink); }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 24px 12px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  .lab { font:600 10px/1 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6B736E; margin-right:2px; }
+  /* Same start as every other page: Home, the branch pills, the section switch in the top right corner. */
+  header.top { padding-top:9px; padding-bottom:9px; }
+  header.top .lead { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; min-width:0; }
+  #pills { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid var(--hair); background:#fff; font:600 12px/16px Inter,sans-serif; color:var(--ink); cursor:pointer; }
+  .pill .dot { width:8px; height:8px; border-radius:999px; background:var(--c); }
+  .pill.on { background:color-mix(in srgb, var(--c) 12%, white); border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c); }
+  .pill.all.on { background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:none; }
+  main { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr); gap:24px; padding:22px 24px 40px; max-width:1320px; margin:0 auto; }
+  @media (max-width:900px){ main { grid-template-columns:1fr; padding:16px 16px 40px; } }
+  @media (max-width:640px){ .pl-long { display:none; } .pill { padding:5px 8px; font-size:11px; gap:4px; flex:1 0 auto; justify-content:center; white-space:nowrap; } .bar { gap:8px; } #pills { display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; scrollbar-width:none; max-width:100%; margin-left:0 !important; } #pills::-webkit-scrollbar { display:none; } nav.site-nav { max-width:100%; } nav.site-nav a { padding-left:12px !important; padding-right:12px !important; width:auto !important; flex:1; } }
+  @media (max-width:640px){ header.top { padding-left:16px; padding-right:16px; } }
+</style>
+<style id="site-home-css">
+/* One round button at the far right of every header: Home on every page, Discoveries on the home page.
+   Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
+   On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #DDD6C8; background:#fff; color:#1E2421; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#1E2421; outline:none; }
+.site-home svg { width:18px; height:18px; display:block; }
+@media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 auto; width:auto !important; min-width:0; padding:0 !important; font-size:12.5px; } nav.site-nav { gap:2px; } }
+header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
+@media (max-width: 899px) { header.top { padding-left:16px !important; padding-right:16px !important; } header.top nav.site-nav { order:-2; margin-left:0; } header.top .site-home { order:-1; } header.top > div:first-child { flex:0 0 100%; } header.top .lead > #pills { flex:1 1 auto; } }
+</style>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#1E2421; border-color:#1E2421; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:11.5px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
+/* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
+/* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
+   the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+/* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+</style>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<link rel="stylesheet" href="brand.css" />
+<script src="brand.js" defer></script>
+<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 0!important;box-sizing:border-box}nav.site-nav .site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#all-branches-tab,.fam a,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style><style id="hdr-one-row">
+  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="cards-css">
+  /* Family trading cards (trial, 4 Dec 2026, trading cards chat). A collector's binder: every card shows in its sleeve,
+     one deck per branch with the branch's own card at the front. Tapping a card opens it big; "Turn it over" shows the
+     back. Built for the least confident visitor: big words, one way out (top left), everything visible. */
+  main#cd { display:block; max-width:1100px; margin:0 auto; padding:10px 16px 32px; }
+  .cd-head { display:flex; align-items:center; gap:12px; min-height:44px; margin:0 0 12px; }
+  .cd-head h1 { margin:0; font:700 26px/1.15 'Playfair Display',Georgia,serif; }
+  .cd-back { flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border:1.5px solid #BDB5A6; border-radius:12px;
+    background:#fff; color:var(--ink); font:600 15px Inter,sans-serif; text-decoration:none; cursor:pointer; touch-action:manipulation; }
+  .binder { position:relative; border-radius:18px; background:#33302B; padding:14px 12px 18px; }
+  .deck { margin:0 0 18px; }
+  .deck:last-child { margin-bottom:0; }
+  .deck[hidden] { display:none; }
+  .deck + .deck { padding-top:16px; border-top:1px dashed rgba(255,255,255,.28); }
+  .sleeves { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  .sleeve { position:relative; padding:5px; border-radius:12px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.22); }
+  .sleeve::after { content:''; position:absolute; inset:5px; border-radius:8px; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.16) 0 12%, transparent 12% 70%, rgba(255,255,255,.08) 70% 74%, transparent 74%); }
+  /* the small card in a sleeve */
+  .mini { display:flex; flex-direction:column; width:100%; height:100%; padding:0; border:5px solid var(--c); border-radius:9px; background:#FBF7EE;
+    color:#1E2421; text-align:left; cursor:pointer; touch-action:manipulation; overflow:hidden; font:inherit; text-decoration:none; }
+  .mini:focus-visible, .cd-back:focus-visible, .big a:focus-visible, .cd-btn:focus-visible, .side:focus-visible { outline:3px solid #9DB3D6; outline-offset:2px; }
+  .mini .ph { position:relative; aspect-ratio:4 / 4.4; background:#EFE8DA; overflow:hidden; border-bottom:3px solid var(--c); }
+  .mini .ph img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
+  .mini .ph svg { width:100%; height:100%; display:block; }
+  .mini .no { position:absolute; top:6px; left:6px; min-width:30px; padding:2px 6px; border-radius:6px; background:#FBF7EE; color:#1E2421;
+    font:700 13px/1.3 Inter,sans-serif; font-variant-numeric:tabular-nums; text-align:center; box-shadow:0 0 0 1.5px var(--c); }
+  .mini .nm { display:block; padding:7px 8px 1px; font:700 16px/1.2 'Playfair Display',Georgia,serif; text-wrap:balance; }
+  .mini .yr { display:block; padding:0 8px 8px; font:500 14px/1.3 Inter,sans-serif; color:#3C4540; }
+  .mini.branch { background:var(--c); color:#fff; }
+  .mini.branch.gold { color:#1E2421; }
+  .mini.branch .ph { background:var(--c); border-bottom-color:rgba(255,255,255,.5); }
+  .mini.branch .yr { color:inherit; }
+  .mini.surprise { --c:#8A6A1E; background:#E9CD7B; }
+  .mini.surprise .ph { background:#E9CD7B; border-bottom-color:#8A6A1E; }
+  .mini.add { --c:#8A8172; border-style:dashed; background:#F2EEE6; justify-content:center; text-align:center; padding:14px 10px; min-height:180px; }
+  .mini.add .nm { padding:0 0 6px; } .mini.add .yr { padding:0; }
+  .mini:hover { filter:brightness(1.03); }
+  @media (min-width:640px) { .sleeves { grid-template-columns:repeat(auto-fill, minmax(176px, 1fr)); gap:14px; } .binder { padding:18px 22px 22px 64px; }
+    .binder::before { content:''; position:absolute; left:20px; top:30px; bottom:30px; width:20px;
+      background:radial-gradient(circle at 10px 10px, #FAF8F4 0 7px, #1d1b18 7px 9px, transparent 9px) 0 0 / 20px 120px repeat-y; } }
+  @media (min-width:900px) { main#cd { padding:14px 24px 36px; } .cd-head h1 { font-size:32px; } }
+
+  /* the opened card */
+  #cd-open { position:fixed; inset:0; z-index:4000; display:none; background:#2A2723; overflow:hidden; }
+  #cd-open.on { display:block; }
+  #cd-open .top { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:calc(10px + env(safe-area-inset-top)) 16px 8px; }
+  #cd-open .cnt { color:#F2EEE6; font:600 15px Inter,sans-serif; font-variant-numeric:tabular-nums; text-align:right; }
+  .stage { position:absolute; left:0; right:0; top:var(--top, 64px); height:var(--sh, 420px); display:flex; justify-content:center; perspective:1400px; }
+  .big { position:relative; width:var(--cw, 260px); height:var(--ch, 380px); transform-style:preserve-3d; transition:transform .5s ease; }
+  .big.over { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; display:flex; flex-direction:column; border:7px solid var(--c); border-radius:14px; background:#FBF7EE; color:#1E2421;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .face.back { transform:rotateY(180deg); }
+  .face .strip { display:flex; justify-content:space-between; align-items:center; padding:5px 10px; background:var(--c); color:#fff; font:700 13px/1.3 Inter,sans-serif; letter-spacing:.04em; }
+  .gold .face .strip, .gold .face .band, .face.gold .strip, .face.gold .band { color:#1E2421; }
+  .face .pic { position:relative; flex:1 1 auto; min-height:0; margin:8px 8px 0; border-radius:6px; overflow:hidden; background:#EFE8DA; box-shadow:inset 0 0 0 1.5px #C9A54B; }
+  .face .pic img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
+  .face .pic svg { width:100%; height:100%; display:block; }
+  .face a.pic { display:block; }
+  .face .cap { padding:4px 10px 0; font:600 13px/1.3 Inter,sans-serif; color:#3C4540; }
+  .face a.cap { text-decoration:underline; text-underline-offset:2px; }
+  .face .band { margin:6px 0 0; padding:6px 10px 7px; background:var(--c); color:#fff; }
+  .face .band b { display:block; font:700 20px/1.15 'Playfair Display',Georgia,serif; text-wrap:balance; }
+  .face .band i { display:block; font:500 15px/1.3 Inter,sans-serif; font-style:normal; }
+  .face .fun { padding:8px 10px 10px; font:500 16px/1.4 Inter,sans-serif; text-wrap:pretty; }
+  .face.back .scroll { flex:1 1 auto; overflow-y:auto; padding:10px 12px 12px; overscroll-behavior:contain; }
+  .face.back h3 { margin:0; font:700 20px/1.2 'Playfair Display',Georgia,serif; }
+  .face.back h3 a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .face.back .yrs { margin:0 0 8px; font:500 15px/1.3 Inter,sans-serif; color:#3C4540; }
+  .face.back p.story { margin:0 0 10px; font:400 16px/1.5 Inter,sans-serif; }
+  .face.back p.story a { color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+  .face.back dl { margin:0 0 10px; border-top:2px solid var(--c); }
+  .face.back dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 10px; padding:6px 0; border-bottom:1px solid #E2DDD3; }
+  .face.back dt { font:700 14px/1.35 Inter,sans-serif; color:#3C4540; }
+  .face.back dd { margin:0; font:500 15px/1.35 Inter,sans-serif; text-align:right; margin-left:auto; }
+  @media (max-width:639px) { .face.back dl div { display:block; } .face.back dd { text-align:left; font-size:16px; } }
+  .face.back .src { margin:0; font:400 14px/1.4 Inter,sans-serif; color:#545E58; }
+  .face.branchf .pic { background:var(--c); box-shadow:none; display:flex; align-items:center; justify-content:center; }
+  .under { position:absolute; left:0; right:0; top:calc(var(--top, 64px) + var(--sh, 420px) + 12px); display:flex; justify-content:center; }
+  .cd-btn { min-width:180px; min-height:48px; padding:0 20px; border:0; border-radius:12px; background:#FBF7EE; color:#1E2421;
+    font:700 17px Inter,sans-serif; cursor:pointer; touch-action:manipulation; }
+  .side { position:absolute; top:calc(var(--top, 64px) + var(--sh, 420px) / 2 - 36px); width:40px; height:72px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:2px; border:0; border-radius:12px; background:#FBF7EE; color:#1E2421; cursor:pointer;
+    font:700 13px/1 Inter,sans-serif; touch-action:manipulation; }
+  .side b { font:700 26px/1 Inter,sans-serif; }
+  .side.prev { left:max(8px, env(safe-area-inset-left)); } .side.next { right:max(8px, env(safe-area-inset-right)); }
+  .side[aria-disabled="true"] { opacity:.35; cursor:default; }
+  #cd-open .cd-back { background:#FBF7EE; border-color:#FBF7EE; }
+  @media (prefers-reduced-motion: reduce) { .big { transition:none; } }
+  @media (hover:none) { .mini:hover { filter:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="lead">
+    <span id="pills" role="group" aria-label="Branches"></span>
+  </div>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="wheel.html" class="site-tab">Wheel</a>
+    <a href="storymap.html" class="site-tab">StoryMap</a>
+    <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
+    <a href="calendar.html" class="site-tab">Calendar</a>
+  </nav>
+  <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+</header>
+<main id="cd">
+  <div class="cd-head"><a class="cd-back" href="discoveries.html">&lsaquo; Back</a><h1>Family trading cards</h1></div>
+  <div class="binder" id="cd-binder"></div>
+</main>
+<div id="cd-open" role="dialog" aria-modal="true" aria-label="Trading card">
+  <div class="top"><button type="button" class="cd-back" id="cd-close">&lsaquo; Back to the binder</button><span class="ff-sr-only" id="cd-cnt" aria-live="polite"></span></div>
+  <div class="stage" id="cd-stage"><div class="big" id="cd-big"></div></div>
+  <button type="button" class="side prev" id="cd-prev" aria-label="Previous card"><b aria-hidden="true">&lsaquo;</b>Prev</button>
+  <button type="button" class="side next" id="cd-next" aria-label="Next card"><b aria-hidden="true">&rsaquo;</b>Next</button>
+  <div class="under"><button type="button" class="cd-btn" id="cd-flip" aria-pressed="false">Turn it over</button></div>
+</div>
+<script>
+(function () {
+  /* Written by tools/cards/build_cards.py from the Wheel's own data and tools/cards/cards_text.py. Do not edit by hand. */
+  /*CARDS-START*/var CARD_DECKS = [{"k": "harris", "label": "Harris", "c": "#B5532A", "line": "Grandpa Bud • Harris • Stenson • Stockmann", "fun": "Seven generations, from Samuel Harris in 1697 to Bud’s fishing lakes.", "stats": [["On the Wheel", "22 ancestors"], ["Earliest born", "Samuel Harris Sr., 1697"], ["Farthest traveller", "John William Stenson, 4,552 miles"], ["Family stories", "6"]], "oldest": "P078", "cards": ["bud", "leonard-s", "deacon", "winfield", "stenson", "lizzie", "deborah", "silas", "edith"], "add": null}, {"k": "lunsford", "label": "Lunsford", "c": "#2A7F86", "line": "Grandma Margaret • Lunsford • Brewer • Johnson", "fun": "From the North Carolina Sandhills to the paper mills of Hamilton.", "stats": [["On the Wheel", "21 ancestors"], ["Earliest born", "Prettyman Brewer, 1787"], ["Farthest traveller", "Prettyman Brewer, 209 miles"], ["Family stories", "4"]], "oldest": "P051", "cards": ["prettyman", "blacksnake", "lucy", "joseph", "johnw"], "add": null}, {"k": "ledford", "label": "Ledford", "c": "#6B4E9B", "line": "Papa Carl • Ledford • Burns • Davidson", "fun": "Clay County, Kentucky, generation after generation.", "stats": [["On the Wheel", "13 ancestors"], ["Earliest born", "William Burns, 1795"], ["Farthest traveller", "Carl Ledford, 162 miles"]], "oldest": "P057", "cards": ["tommy", "bertha", "carl"], "add": null}, {"k": "gibson", "label": "Gibson", "c": "#C29A2B", "line": "Granny Mildred • Gibson • West", "fun": "From Bear Branch in Leslie County, Kentucky.", "stats": [["On the Wheel", "5 ancestors"], ["Earliest born", "Eliza Jane Gibson, 1848"], ["Farthest traveller", "Mildred Gibson, 167 miles"]], "oldest": "P029", "cards": ["dave"], "add": "Know a Gibson story? Share it"}];
+var CARDS = {"bud": {"id": "bud", "b": "harris", "pid": "P004", "name": "Leonard Burt “Bud” Harris", "years": "1913–1998", "photo": "images/P004_Bud-Harris-as-a-young-man_1930.jpg", "fun": "Paid a full day’s wage for half a day, because he got that much done.", "back": "Bud left school at Christmas in seventh grade. He milked for his father’s dairy and hauled the milk to the Coors Dairy, then worked at Alexander Thompson’s mansion on College Hill, washing the leaves of the banana plants in the glass house and scrubbing the pool tiles. Later he built two fishing lakes and hauled live fish to stock them.", "stats": [["Known as", "Bud"], ["Odd job", "Banana-leaf washer"], ["Hauled fish", "37 years, 1939 to 1976"]], "src": "From John Harris’s family notes and the StoryMap."}, "leonard-s": {"id": "leonard-s", "b": "harris", "pid": "P008", "name": "Leonard Stenson Harris", "years": "1883–1965", "photo": "images/P008_Leonard-Stenson-Harris-on-a-grey-horse_1930.jpg", "fun": "Came east for a sheriff’s sale, bought the farm, and never went back.", "back": "In 1904 the family’s home place on North Bend Road went to a sheriff’s sale after a lawsuit to split it. Nobody would bid the appraised price. On 28 May, at three in the afternoon, Leonard came in from Washington State and bought it for $3,750. He stayed in Ohio for good. His father [[P016|Winfield]] had kept the land in the line once already.", "stats": [["Big day", "28 May 1904, 3 pm"], ["Price", "$3,750"], ["Lived in", "Kansas, Washington, Ohio"], ["Farthest from home", "1,228 miles (Spokane, Washington)"]], "src": "From a 1904 lawyer’s letter in John Harris’s family notes."}, "deacon": {"id": "deacon", "b": "harris", "pid": null, "name": "Silas Fremont “Deacon” Harris", "years": "Dunlap, Kansas", "photo": null, "fun": "Signed by a big-league scout. Then the horses bolted.", "back": "Deacon pitched for the town team in Dunlap, Kansas, with his brother Isaac on the same side. A big-league scout signed him, but before training began a runaway team of horses broke his ankle. He became a tall, red-headed square-dance caller, farmed 240 acres in Chase County, and drove one of the first cars around: a 1914 Maxwell. He was a son of [[P016|Winfield Scott Harris]].", "stats": [["Known as", "Deacon"], ["Position", "Pitcher"], ["Ride", "1914 Maxwell"], ["Farm", "240 acres, Chase County"]], "src": "From John Harris’s family notes."}, "winfield": {"id": "winfield", "b": "harris", "pid": "P016", "name": "Winfield Scott Harris", "years": "1852–1898", "photo": "images/P016_Winfield-Scott-Harris.jpg", "fun": "Swapped half a Kansas homestead for a quarter of a Cincinnati farm.", "back": "In March 1878, at 26, Winfield and his brother Oscar took up a homestead on the Neosho River in Kansas. When he moved his family on to the wheat country near Rosalia, Washington, he traded his half of the homestead to Oscar for Oscar’s share of the home place in Cincinnati. That trade is how the Ohio land stayed in his line.", "stats": [["Homestead", "Neosho River, Kansas, 1878"], ["Moved to", "Rosalia, Washington"], ["Best trade", "Half a homestead for a quarter farm"], ["Farthest from home", "1,729 miles (Rosalia, Washington)"]], "src": "From the StoryMap’s family stories."}, "stenson": {"id": "stenson", "b": "harris", "pid": "P032", "name": "John William Stenson", "years": "1828–1910", "photo": "images/P032_John-W-Stenson.jpg", "fun": "Offered a share of the barbed-wire business. He said no thanks.", "back": "John sailed alone from Liverpool at nineteen, in March 1848, and lived on flour baked over the fire when his food went mouldy. Years later in DeKalb, Illinois, Joseph Glidden offered him a partner’s share in the new barbed wire in exchange for his 83-acre farm. He was afraid to risk it, and Glidden became a millionaire. He once saw Queen Victoria, wrote poems for the papers, and called his first car ride a lamb and a devil combined.", "stats": [["Born", "Nottingham, England"], ["Crossing", "About 40 days, 1848"], ["Saw", "Queen Victoria"], ["Generations he knew", "7"], ["Farthest from home", "4,552 miles (Fairfield, Washington)"]], "src": "From his own memoir, written 1903 to 1910."}, "lizzie": {"id": "lizzie", "b": "harris", "pid": "P017", "name": "Lizzie (Stenson) Harris", "years": "1864–1941", "photo": "images/P017_Lizzie-Stenson-known-as-Grandma-Trumbull_1935.jpg", "fun": "Didn’t care for farm work, so she ran a drugstore instead.", "back": "[[P032|John William Stenson]]’s daughter married [[P016|Winfield Scott Harris]] in Kansas in 1882, where the Harris and Stenson lines meet. Left on her own in 1898 and never fond of farm life, she moved to Portland, Oregon, and ran a drugstore, then a grocery in San Bernardino, California, and bought her own house in Colton.", "stats": [["Born", "Milan Township, Illinois"], ["Shops", "A drugstore and a grocery"], ["Own house", "Colton, California"], ["Farthest from home", "1,695 miles (Portland, Oregon)"]], "src": "From John Harris’s family notes."}, "deborah": {"id": "deborah", "b": "harris", "pid": "P031", "name": "Deborah (Jennings) Harris", "years": "1822–1859", "photo": "images/P031_Deborah-Jennings-Harris.jpg", "fun": "Her name is on the 1853 deed to the home place.", "back": "On 15 June 1853 John L. Scott sold the North Bend Road land to Deborah Harris. A lawyer who traced the title decades later remarked how few hands it had passed through. It stayed in her family, through her grandson [[P008|Leonard]]’s sheriff’s-sale rescue in 1904 and on.", "stats": [["Born", "Reily, Butler County, Ohio"], ["Deed", "15 June 1853"], ["The land", "North Bend Road, College Hill"], ["Farthest from home", "27 miles (Cincinnati, Ohio)"]], "src": "From the StoryMap’s family stories."}, "silas": {"id": "silas", "b": "harris", "pid": "P061", "name": "Silas Harris", "years": "1733–1820", "photo": null, "fun": "Everything he owned came to $306.72, psalm book included.", "back": "Family tradition says Silas served in the Cumberland County militia in 1776, two years after his neighbours burned a cargo of tea at Greenwich, New Jersey. The family book says his belongings were valued in 1820 at $306.72: a psalm book and a pair of steelyards together came to $1.37, and there was an old loom. He left $4 to each son and the rest to his daughter Margaret.", "stats": [["Militia", "1776"], ["Estate", "$306.72"], ["Psalm book and steelyards", "$1.37"]], "src": "From the StoryMap and the family book (a family tree story)."}, "edith": {"id": "edith", "b": "harris", "pid": null, "name": "Edith Winifred Harris", "years": "Cincinnati, Ohio", "photo": null, "fun": "Her father paid for college if she kept house. She didn’t. He paid anyway.", "back": "Around 1897 her father offered to pay for the University of Cincinnati as long as Edith kept house for him. She couldn’t stand it and went back to her mother’s, but he kept paying. She graduated and taught school, one of the first in the family to finish college.", "stats": [["College", "University of Cincinnati"], ["Job", "Schoolteacher"]], "src": "From John Harris’s family notes."}, "prettyman": {"id": "prettyman", "b": "lunsford", "pid": "P051", "name": "Prettyman Brewer", "years": "1787–1830", "photo": null, "fun": "With a first name like Prettyman, who needs a nickname?", "back": "Prettyman was born in Moore County, in the sandhills of North Carolina, in 1787. He took his family west into the hills of east Tennessee, where his son [[P038|Howell]] was born in 1822, and the Brewers kept moving on toward the Kentucky hills where Lucy would be born.", "stats": [["Born", "Moore County, North Carolina"], ["Moved to", "Hawkins County, Tennessee"], ["Name", "One of a kind on the Wheel"], ["Farthest from home", "209 miles (Hawkins County, Tennessee)"]], "src": "From the Wheel and the StoryMap."}, "blacksnake": {"id": "blacksnake", "b": "lunsford", "pid": null, "name": "“Black Snake John” Brewer", "years": "Peach Orchard Mountain", "photo": null, "fun": "Lived on top of Peach Orchard Mountain and never ducked an argument.", "back": "In 1906 Lucy, about fifteen, rode behind her father [[P022|Joseph]] to a Baptist meeting. A distant cousin known as Black Snake John insisted they come home with him, up Peach Orchard Mountain. He and Joseph argued religion far into the night, and Lucy would have gone home if she could have found her way down the mountain in the dark.", "stats": [["Known as", "Black Snake John"], ["Home", "Peach Orchard Mountain, Kentucky"], ["Favourite sport", "Arguing religion"]], "src": "From the StoryMap’s family stories, as Lucy told it."}, "lucy": {"id": "lucy", "b": "lunsford", "pid": "P011", "name": "Lucy (Brewer) Lunsford", "years": "1891–1992", "photo": "images/P011_Lucy-Brewer-Lunsford-on-her-100th-birthday_1991.jpg", "fun": "Made hoe-cakes at seven and never stopped cooking.", "back": "When her parents came in from gathering corn, seven-year-old Lucy had hoe-cakes ready on the fire, and she said she’d been cooking ever since. At seventeen, walking with her sister to a singing school, she saw [[P010|Johnny Lunsford]] and made up her mind about him. In 1991 she turned 100 in Hamilton, with 135 guests from nine states.", "stats": [["Born", "A log cabin on Sand Lick"], ["Voice", "Soprano"], ["At her 100th", "135 guests, 9 states"], ["Farthest from home", "139 miles (Hamilton, Ohio)"]], "src": "From the StoryMap and Lucy’s own story."}, "joseph": {"id": "joseph", "b": "lunsford", "pid": "P022", "name": "Joseph Brewer", "years": "1863–1943", "photo": null, "fun": "A Baptist preacher who promised the neighbours a dance.", "back": "Joseph and [[P023|Dolly]] started married life in a one-room log cabin on Sand Lick. When neighbours helped him build a new house over the hill, Joseph, a deeply religious man, promised them a dance when it was done, which his children thought most unlike him. He also taught singing schools with a tuning fork, and his daughter [[P011|Lucy]] sang soprano.", "stats": [["Job", "Ordained Baptist minister"], ["Side job", "Singing-school teacher"], ["First home", "One-room log cabin"]], "src": "From the Wheel and the StoryMap’s family stories."}, "johnw": {"id": "johnw", "b": "lunsford", "pid": "P010", "name": "John W. Lunsford", "years": "1884–1965", "photo": "images/P010-P011_John-and-Lucy-Lunsford.jpg", "fun": "Wouldn’t get in the rescue boat till every family was out.", "back": "In the 1913 flood in Hamilton, with [[P011|Lucy]] about to have their first baby, she was lifted out of the kitchen window into a boat. Johnny stayed to help a neighbour hoist a piano onto chairs, and would not leave Summer Street until every family was out. He went on to work at the paper mill.", "stats": [["Known as", "Johnny"], ["Married", "Lucy Brewer, 1912"], ["Work", "Paper mill, Hamilton"], ["Last off", "Summer Street, 1913"], ["Farthest from home", "135 miles (Hamilton, Ohio)"]], "src": "From Lucy’s own story."}, "tommy": {"id": "tommy", "b": "ledford", "pid": "P012", "name": "Thomas “Poppy” Ledford", "years": "1900–1998", "photo": "images/P012_Thomas-Poppy-Ledford.jpg", "fun": "A carpenter with thirteen children to build for.", "back": "Tommy, known to the family as Poppy, was a carpenter in the Clay County hills. He and [[P013|Bertha]] married in 1922 and raised thirteen children, moving between Big Creek, Goose Rock and the country around them.", "stats": [["Known as", "Poppy"], ["Trade", "Carpenter"], ["Children", "13, with Bertha"]], "src": "From the Wheel and the census pages."}, "bertha": {"id": "bertha", "b": "ledford", "pid": "P013", "name": "Bertha (Burns) Ledford", "years": "1903–1976", "photo": "images/P013_Bertha-Granny-Burns.jpg", "fun": "Granny to a very, very big family.", "back": "Bertha was born at Brutus in Clay County, Kentucky, and married [[P012|Tommy Ledford]] in 1922. Together they raised thirteen children in the hills around Big Creek.", "stats": [["Known as", "Granny"], ["Born", "Brutus, Clay County"], ["Children", "13, with Tommy"]], "src": "From the Wheel."}, "carl": {"id": "carl", "b": "ledford", "pid": "P006", "name": "Carl Ledford", "years": "1934–2011", "photo": "images/P006_Carl-Ledford_1960.jpg", "fun": "Driving a truck at sixteen, coon hunting on his nights off.", "back": "Carl was already driving a truck at sixteen, in 1950, and drove over the road most of his life. He belonged to the Butler County Coon Hunters Association. He and [[P007|Mildred]] made the move north from the Kentucky hills to Ohio.", "stats": [["Job", "Over-the-road trucker"], ["Club", "Butler County Coon Hunters"], ["Behind the wheel", "From age 16"], ["Farthest from home", "162 miles (Hamilton, Ohio)"]], "src": "From the Wheel and the family’s records."}, "dave": {"id": "dave", "b": "gibson", "pid": "P014", "name": "Dave Gibson", "years": "1881–1972", "photo": "images/P014_Dave-Gibson.jpg", "fun": "Granny Mildred’s father, from the Kentucky hills.", "back": "David Gibson was born in Kentucky in 1881 and married in Leslie County in 1916. He was still living in Leslie County in 1950, and his daughter [[P007|Mildred]] grew up there before she married Carl Ledford.", "stats": [["Known as", "Dave"], ["Home", "Leslie County, Kentucky"], ["Married", "1916"]], "src": "From the Wheel."}};/*CARDS-END*/
+  var BR = { harris:['Harris','#B5532A'], lunsford:['Lunsford','#2A7F86'], ledford:['Ledford','#6B4E9B'], gibson:['Gibson','#C29A2B'] };
+  var state = { sel:new Set(), list:[], i:0, seen:[], from:null };
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function links(t) { return esc(t).replace(/\[\[(P\d+)\|([^\]]+)\]\]/g, function (m, pid, nm) { return '<a href="wheel.html?person=' + pid + '">' + nm + '</a>'; }); }
+  function gold(k) { return k === 'gibson'; }
+
+  // ---- drawn stand-ins: plain line drawings, honest about being drawings ----
+  var ART = {
+    pitcher: '<circle cx="100" cy="92" r="34" fill="#fff" stroke="C" stroke-width="5"/><path d="M78 70c10 14 10 30 0 44M122 70c-10 14-10 30 0 44" fill="none" stroke="C" stroke-width="3" stroke-dasharray="4 5"/><path d="M40 170 150 120" stroke="#8A6A3B" stroke-width="12" stroke-linecap="round"/><path d="M28 205h144" stroke="C" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    drum: '<ellipse cx="100" cy="86" rx="52" ry="16" fill="#fff" stroke="C" stroke-width="5"/><path d="M48 86v64c0 9 23 16 52 16s52-7 52-16V86" fill="none" stroke="C" stroke-width="5"/><path d="M48 96l26 58 26-60 26 60 26-58" fill="none" stroke="C" stroke-width="3"/><path d="M70 60 128 22M130 60 72 22" stroke="#8A6A3B" stroke-width="6" stroke-linecap="round"/>',
+    cap: '<path d="M100 50 176 82 100 114 24 82z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M58 98v34c0 12 84 12 84 0V98" fill="none" stroke="C" stroke-width="5"/><path d="M168 86v46" stroke="C" stroke-width="4"/><circle cx="168" cy="138" r="7" fill="C"/><path d="M40 180h120" stroke="C" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    pine: '<path d="M100 26v150" stroke="#8A6A3B" stroke-width="7" stroke-linecap="round"/><path d="M100 40 70 70h60zM100 62 62 98h76zM100 88 56 128h88z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M20 182c40-14 120-14 160 0" fill="none" stroke="#C9A54B" stroke-width="6" stroke-linecap="round"/>',
+    mountain: '<path d="M14 182 82 62l26 40 18-24 60 104z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M68 86l14 10 12-8" fill="none" stroke="C" stroke-width="4" stroke-linejoin="round"/><path d="M142 34v20" stroke="#8A6A3B" stroke-width="4"/><rect x="132" y="54" width="20" height="26" rx="4" fill="#F2D27A" stroke="#8A6A3B" stroke-width="4"/><circle cx="60" cy="30" r="3" fill="C"/><circle cx="170" cy="22" r="2.5" fill="C"/><circle cx="30" cy="48" r="2" fill="C"/>',
+    fork: '<path d="M88 30v70c0 18 24 18 24 0V30" fill="none" stroke="#8A8172" stroke-width="7" stroke-linecap="round"/><path d="M100 116v66" stroke="#8A8172" stroke-width="8" stroke-linecap="round"/><path d="M140 52v46" stroke="C" stroke-width="4"/><ellipse cx="132" cy="100" rx="10" ry="7" fill="C"/><path d="M140 52l20 6" stroke="C" stroke-width="4"/><path d="M52 72v40" stroke="C" stroke-width="4"/><ellipse cx="44" cy="114" rx="10" ry="7" fill="C"/>'
+  };
+  function art(key, c) { return '<svg viewBox="0 0 200 200" style="background:#F4EFE3" role="img" aria-label="A drawing, not a photo"><rect width="200" height="200" fill="#F4EFE3"/>' + (ART[key] || '').replace(/"C"/g, '"' + c + '"') + '</svg>'; }
+  function emblem(d) {
+    var t = gold(d.k) ? '#1E2421' : '#fff';
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + esc(d.label) + ' deck"><circle cx="100" cy="96" r="62" fill="none" stroke="' + t + '" stroke-width="4" opacity=".75"/>' +
+      '<circle cx="100" cy="96" r="52" fill="none" stroke="' + t + '" stroke-width="1.5" opacity=".6"/>' +
+      '<text x="100" y="106" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="' + (d.label.length > 6 ? 21 : 27) + '" fill="' + t + '">' + esc(d.label) + '</text></svg>';
+  }
+
+  // ---- which cards are showing, in binder order ----
+  function decksOn() { return CARD_DECKS.filter(function (d) { return !state.sel.size || state.sel.has(d.k); }); }
+  function order() { var l = []; decksOn().forEach(function (d) { l.push('deck:' + d.k); d.cards.forEach(function (id) { l.push(id); }); }); return l; }
+  function deckOf(id) { var k = id.indexOf('deck:') === 0 ? id.slice(5) : CARDS[id].b; return CARD_DECKS.filter(function (d) { return d.k === k; })[0]; }
+
+  // ---- the binder ----
+  function renderBinder() {
+    var h = '';
+    decksOn().forEach(function (d, di) {
+      var n = d.cards.length + 1, g = gold(d.k) ? ' gold' : '';
+      h += '<section class="deck" style="--c:' + d.c + '" aria-label="' + esc(d.label) + ' deck"><h2 class="ff-sr-only">' + esc(d.label) + ' deck</h2><div class="sleeves">';
+      if (di === 0) h += '<div class="sleeve"><button type="button" class="mini surprise" data-surprise="1"><span class="ph"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#E9CD7B"/><rect x="52" y="34" width="96" height="132" rx="10" fill="#F6E3A8" stroke="#8A6A1E" stroke-width="4" transform="rotate(-8 100 100)"/><rect x="52" y="34" width="96" height="132" rx="10" fill="#FBF7EE" stroke="#8A6A1E" stroke-width="4" transform="rotate(6 100 100)"/><text x="100" y="128" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="84" fill="#5C4510">?</text></svg></span><span class="nm">Pull a surprise card</span><span class="yr">From the decks showing</span></button></div>';
+      h += '<div class="sleeve"><button type="button" class="mini branch' + g + '" data-id="deck:' + d.k + '"><span class="ph">' + emblem(d) + '<span class="no">1/' + n + '</span></span><span class="nm">The ' + esc(d.label) + ' deck</span><span class="yr">' + (n - 1) + ' family cards</span></button></div>';
+      d.cards.forEach(function (id, j) {
+        var c = CARDS[id];
+        var pic = c.photo ? '<img src="' + esc(c.photo) + '" alt="" loading="lazy">' : art(c.art, d.c);
+        h += '<div class="sleeve"><button type="button" class="mini" data-id="' + esc(id) + '"><span class="ph">' + pic + '<span class="no">' + (j + 2) + '/' + n + '</span></span><span class="nm">' + esc(c.name) + '</span><span class="yr">' + esc(c.years) + '</span></button></div>';
+      });
+      if (d.add) h += '<div class="sleeve"><a class="mini add" href="share.html"><span class="nm">' + esc(d.add) + '</span><span class="yr">Send a story or photo for the next card</span></a></div>';
+      h += '</div></section>';
+    });
+    $('cd-binder').innerHTML = h;
+    $('cd-binder').querySelectorAll('button.mini').forEach(function (b) { b.addEventListener('click', function () {
+      state.from = b; if (b.dataset.surprise) surprise(); else open(b.dataset.id);
+    }); });
+  }
+
+  // ---- one card, front and back ----
+  function faces(id) {
+    var d = deckOf(id), g = gold(d.k) ? ' gold' : '', list = order(), pos = list.indexOf(id);
+    var no = (id.indexOf('deck:') === 0 ? 1 : d.cards.indexOf(id) + 2) + ' of ' + (d.cards.length + 1);
+    if (id.indexOf('deck:') === 0) {
+      return '<div class="face front branchf' + g + '" style="--c:' + d.c + '"><div class="strip"><span>No. ' + no + '</span><span>' + esc(d.label) + '</span></div><div class="pic">' + emblem(d) + '</div>' +
+        '<div class="band"><b>The ' + esc(d.label) + ' deck</b><i>' + esc(d.line) + '</i></div><div class="fun">' + esc(d.fun) + '</div></div>' +
+        '<div class="face back' + g + '" style="--c:' + d.c + '"><div class="strip"><span>No. ' + no + '</span><span>' + esc(d.label) + '</span></div><div class="scroll"><h3>The ' + esc(d.label) + ' deck</h3><p class="yrs">' + esc(d.line) + '</p>' +
+        '<dl>' + d.stats.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl><p class="src">Counted from the Wheel and the StoryMap.</p></div></div>';
+    }
+    var c = CARDS[id], viewer = c.pid ? 'wheel.html?person=' + c.pid + '&amp;doc=' + encodeURIComponent((c.photo || '').split('/').pop()) + '&amp;from=cards' : '';
+    var pic = c.photo ? '<a class="pic" href="' + viewer + '" aria-label="Open the photo of ' + esc(c.name) + ' big"><img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '"></a>' +
+                        '<a class="cap" href="' + viewer + '">Photo' + (c.py ? ', ' + esc(c.py) : '') + ' &rsaquo;</a>'
+                      : '<div class="pic">' + art(c.art, d.c) + '</div><div class="cap">A drawing: no photo yet</div>';
+    var nm = c.pid ? '<a href="wheel.html?person=' + c.pid + '">' + esc(c.name) + '</a>' : esc(c.name);
+    return '<div class="face front' + g + '" style="--c:' + d.c + '"><div class="strip"><span>No. ' + no + '</span><span>' + esc(d.label) + '</span></div>' + pic +
+      '<div class="band"><b>' + esc(c.name) + '</b><i>' + esc(c.years) + '</i></div><div class="fun">' + esc(c.fun) + '</div></div>' +
+      '<div class="face back' + g + '" style="--c:' + d.c + '"><div class="strip"><span>No. ' + no + '</span><span>' + esc(d.label) + '</span></div><div class="scroll"><h3>' + nm + '</h3><p class="yrs">' + esc(c.years) + '</p>' +
+      '<dl>' + c.stats.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl><p class="story">' + links(c.back) + '</p><p class="src">' + esc(c.src) + '</p></div></div>';
+  }
+  function show() {
+    var list = state.list, id = list[state.i], d = deckOf(id), big = $('cd-big');
+    big.style.transition = 'none'; big.classList.remove('over'); void big.offsetWidth; big.style.transition = '';   // a new card arrives face up, without a spin
+    $('cd-flip').textContent = 'Turn it over'; $('cd-flip').setAttribute('aria-pressed', 'false');
+    big.innerHTML = faces(id);
+    big.querySelector('.face.back').setAttribute('aria-hidden', 'true'); big.querySelector('.face.back').setAttribute('inert', '');
+    $('cd-cnt').textContent = 'Card ' + (state.i + 1) + ' of ' + list.length;
+    $('cd-open').setAttribute('aria-label', id.indexOf('deck:') === 0 ? 'The ' + d.label + ' deck' : CARDS[id].name);
+    $('cd-prev').setAttribute('aria-disabled', String(state.i === 0));
+    $('cd-next').setAttribute('aria-disabled', String(state.i === list.length - 1));
+    try { history.replaceState(null, '', location.pathname + '?card=' + encodeURIComponent(id.replace('deck:', 'deck-'))); } catch (e) {}
+  }
+  function flip() {
+    var big = $('cd-big'), over = !big.classList.contains('over'), f = big.querySelector('.face.front'), b = big.querySelector('.face.back');
+    big.classList.toggle('over', over);
+    [[f, !over], [b, over]].forEach(function (x) { if (x[1]) { x[0].removeAttribute('aria-hidden'); x[0].removeAttribute('inert'); } else { x[0].setAttribute('aria-hidden', 'true'); x[0].setAttribute('inert', ''); } });
+    $('cd-flip').textContent = over ? 'Turn it back' : 'Turn it over'; $('cd-flip').setAttribute('aria-pressed', String(over));
+  }
+  function fit() {
+    var o = $('cd-open'), W = o.clientWidth, H = o.clientHeight;
+    var top = $('cd-close').getBoundingClientRect().bottom - o.getBoundingClientRect().top + 12;
+    var under = 48 + 24 + 12;
+    var sh = Math.max(260, H - top - under);
+    var tall = W < 640 ? 2.3 : 1.55;   // a phone card is taller and narrower, so the back's story fits
+    var cw = Math.min(400, W - 2 * (40 + 14), Math.floor(sh / 1.3));
+    var ch = Math.min(sh, Math.round(cw * tall));
+    o.style.setProperty('--top', top + 'px'); o.style.setProperty('--sh', ch + 'px');
+    o.style.setProperty('--cw', cw + 'px'); o.style.setProperty('--ch', ch + 'px');
+  }
+  function open(id) {
+    state.list = order(); state.i = Math.max(0, state.list.indexOf(id));
+    $('cd-open').classList.add('on'); document.documentElement.style.overflow = 'hidden';
+    fit(); show(); $('cd-close').focus();
+  }
+  function close() {
+    $('cd-open').classList.remove('on'); document.documentElement.style.overflow = '';
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    var f = state.from; state.from = null;
+    if (!f || !document.body.contains(f)) f = $('cd-binder').querySelector('[data-id="' + (state.list[state.i] || '') + '"]');
+    if (f) f.focus();
+  }
+  function step(n) { var j = state.i + n; if (j < 0 || j >= state.list.length) return; state.i = j; show(); }
+  // "Pull a surprise card": only people's cards from the decks showing, none repeated until all have been pulled.
+  function surprise() {
+    var pool = order().filter(function (id) { return id.indexOf('deck:') !== 0; });
+    var fresh = pool.filter(function (id) { return state.seen.indexOf(id) === -1; });
+    if (!fresh.length) { state.seen = []; fresh = pool; }
+    var id = fresh[Math.floor(Math.random() * fresh.length)]; state.seen.push(id); open(id);
+  }
+  $('cd-close').addEventListener('click', close);
+  $('cd-flip').addEventListener('click', flip);
+  $('cd-prev').addEventListener('click', function () { step(-1); });
+  $('cd-next').addEventListener('click', function () { step(1); });
+  $('cd-open').addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'Tab') {   // keep the keyboard inside the opened card
+      var f = Array.prototype.filter.call($('cd-open').querySelectorAll('button, a[href]'), function (x) { return !x.closest('[inert]'); });
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  // swipe left or right on the card steps through the deck
+  (function () { var x0 = null, y0 = null; var st = $('cd-stage');
+    st.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true });
+    st.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1); }, { passive:true }); })();
+  var fitT; addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(function () { if ($('cd-open').classList.contains('on')) fit(); }, 100); });
+  new MutationObserver(function () { if ($('cd-open').classList.contains('on')) setTimeout(fit, 30); }).observe(document.documentElement, { attributes:true, attributeFilter:['class'] });
+
+  // ---- branch pills: the same look and behaviour as the Calendar's ----
+  function renderPills() {
+    var all = !state.sel.size;
+    var h = '<button class="pill all ' + (all ? 'on' : '') + '" data-b="" aria-pressed="' + all + '"><span>All<span class="pl-long">&nbsp;branches</span></span></button> ';
+    Object.keys(BR).forEach(function (k) { var on = all || state.sel.has(k); h += '<button class="pill ' + (on ? 'on' : '') + '" style="--c:' + BR[k][1] + '" data-b="' + k + '" aria-pressed="' + on + '"><span class="dot"></span>' + BR[k][0] + '</button> '; });
+    var box = $('pills'); if (!box) return; box.innerHTML = h;
+    box.querySelectorAll('.pill').forEach(function (b) { b.addEventListener('click', function () {
+      var k = b.dataset.b;
+      if (!k) state.sel = new Set();
+      else if (!state.sel.size) state.sel = new Set([k]);
+      else { if (state.sel.has(k)) state.sel.delete(k); else state.sel.add(k); if (state.sel.size === Object.keys(BR).length) state.sel = new Set(); }
+      renderPills(); renderBinder();
+    }); });
+  }
+  var q = new URLSearchParams(location.search), br = (q.get('branch') || '').toLowerCase();
+  if (BR[br]) state.sel = new Set([br]);
+  renderPills(); renderBinder();
+  var want = (q.get('card') || '').replace('deck-', 'deck:');
+  if (want && (CARDS[want] || want.indexOf('deck:') === 0) && order().indexOf(want) !== -1) open(want);
+})();
+</script>
+</body>
+</html>

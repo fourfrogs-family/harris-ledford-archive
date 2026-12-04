@@ -1,0 +1,119 @@
+"""Fills the family trading cards trial page with its cards, from what the Wheel already publishes.
+
+    python3 -I tools/cards/build_cards.py wheel.html cards-trial.html
+
+Reads the Wheel's people (ANCESTORS), places (PLACES) and stories (STORY_PEOPLE), the words in
+tools/cards/cards_text.py and the branch lines in site.json, and writes one data block between
+/*CARDS-START*/ and /*CARDS-END*/. Stops if a photo is missing, a card names a living or private person,
+or a [[PID|name]] link points at someone not on the Wheel. Added 4 Dec 2026 by the trading cards chat.
+"""
+import json, math, os, re, sys
+
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+from cards_text import CARDS, BRANCH_CARDS, ADD_STORY  # noqa: E402
+
+wheel_path, out = sys.argv[1:3]
+root = os.path.dirname(os.path.abspath(out))
+s = open(wheel_path, encoding='utf-8').read()
+dec = json.JSONDecoder()
+
+
+def grab(name):
+    i = s.index('const ' + name + ' = ') + len('const ' + name + ' = ')
+    return dec.raw_decode(s[i:])[0]
+
+
+A = grab('ANCESTORS')
+P = grab('PLACES')
+a = s.index('/*STORY-PEOPLE-START*/') + len('/*STORY-PEOPLE-START*/')
+SP = json.loads(s[a:s.index('/*STORY-PEOPLE-END*/')])
+site = json.load(open(os.path.join(root, 'site.json'), encoding='utf-8'))
+
+BR = {'harris': ('Harris', '#B5532A'), 'lunsford': ('Lunsford', '#2A7F86'),
+      'ledford': ('Ledford', '#6B4E9B'), 'gibson': ('Gibson', '#C29A2B')}
+
+
+def living(p):
+    return p.get('private') or 'Living' in (p.get('notes') or '') or not p.get('lifespan')
+
+
+people = {p['pid']: p for p in A.values() if not living(p)}
+
+
+def miles(a, b):
+    a, b = P[a], P[b]
+    la1, lo1, la2, lo2 = map(math.radians, [a['lat'], a['lon'], b['lat'], b['lon']])
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 3958.8 * math.asin(math.sqrt(h))
+
+
+def short_place(code):
+    n = P[code]['n']
+    parts = [x.strip() for x in n.split(',')]
+    return parts[0] if len(parts) == 1 else parts[0] + ', ' + parts[-1]
+
+
+# Places known only to a state or country: their map point is a centre, not a home, so they are not measured.
+WIDE = {'Ohio', 'Kentucky', 'New York', 'Germany', 'Tennessee', 'Pennsylvania', 'Illinois', 'North Carolina', 'New Jersey',
+        'Kansas', 'Washington', 'Virginia', 'Indiana', 'England', 'United States'}
+
+
+def farthest(pid):
+    """Farthest any recorded place in the person's life lies from where they were born. A place known only
+    to its state or country is skipped, so the number is not stretched by a map centre."""
+    life = [x for x in people[pid]['life'] if x[2] in P and P[x[2]]['n'] not in WIDE]
+    if len(life) < 2:
+        return None
+    d, code = max((miles(life[0][2], x[2]), x[2]) for x in life)
+    return (round(d), short_place(code)) if d >= 25 else None
+
+
+LINK = re.compile(r'\[\[(P\d+)\|([^\]]+)\]\]')
+out_cards = []
+for c in CARDS:
+    pid = c.get('pid')
+    if pid:
+        assert pid in people, 'card %s names %s, who is living, private or not on the Wheel' % (c['id'], pid)
+    for lp, _ in LINK.findall(c['back']):
+        assert lp in people, 'card %s links %s, who is living, private or not on the Wheel' % (c['id'], lp)
+    if c.get('photo'):
+        assert os.path.exists(os.path.join(root, 'images', c['photo'])), 'missing photo ' + c['photo']
+    stats = list(c['stats'])
+    if pid:
+        f = farthest(pid)
+        if f:
+            stats.append(('Farthest from home', '{:,} miles ({})'.format(*f)))
+    years = c.get('years') or people[pid]['lifespan'].replace(' – ', '–')
+    out_cards.append({'id': c['id'], 'b': c['branch'], 'pid': pid, 'name': c['name'], 'years': years,
+                      'photo': (site['img_dir'].replace('./', '', 1) + c['photo']) if c.get('photo') else None,   # the site's own picture folder 'py': c.get('photo_year', ''), 'art': c.get('art', ''),
+                      'fun': c['fun'], 'back': c['back'], 'stats': stats, 'src': c['src']})
+
+# One card at the front of each deck for the branch itself, with numbers worked out from the Wheel.
+decks = []
+for k, (label, colour) in BR.items():
+    mine = [p for p in people.values() if p['branch'] == label]
+    oldest = min(mine, key=lambda p: int(re.match(r'\d{4}', p['lifespan']).group()))
+    far = [(farthest(p['pid']), p) for p in mine]
+    far = [x for x in far if x[0]]
+    stories = sorted({t for p in mine for t in SP.get(p['pid'], [])})
+    stats = [('On the Wheel', '%d ancestors' % len(mine)),
+             ('Earliest born', '%s, %s' % (oldest['name'].replace('"', '“', 1).replace('"', '”', 1),
+                                           oldest['lifespan'][:4]))]
+    if far:
+        (d, place), p = max(far, key=lambda x: x[0][0])
+        stats.append(('Farthest traveller', '%s, %s miles' % (p['name'].replace('"', ''), '{:,}'.format(d))))
+    if stories:
+        stats.append(('Family stories', str(len(stories))))
+    cards = [c for c in out_cards if c['b'] == k]
+    decks.append({'k': k, 'label': label, 'c': colour, 'line': site['branches'][label], 'fun': BRANCH_CARDS[k]['fun'],
+                  'stats': stats, 'oldest': oldest['pid'], 'cards': [c['id'] for c in cards], 'add': ADD_STORY.get(k)})
+
+data = 'var CARD_DECKS = ' + json.dumps(decks, ensure_ascii=False) + ';\nvar CARDS = ' + \
+       json.dumps({c['id']: c for c in out_cards}, ensure_ascii=False) + ';'
+page = open(out, encoding='utf-8').read()
+a, b = page.index('/*CARDS-START*/') + len('/*CARDS-START*/'), page.index('/*CARDS-END*/')
+open(out, 'w', encoding='utf-8').write(page[:a] + data + page[b:])
+print('wrote', out, '-', len(out_cards), 'people cards,', len(decks), 'branch cards')
+for d in decks:
+    print(' ', d['label'], len(d['cards']), d['stats'])
