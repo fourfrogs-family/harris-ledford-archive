@@ -1,0 +1,76 @@
+<style id="disc-css">
+  main.disc { max-width:1040px; margin:0 auto; padding:26px 24px 48px; }
+  .sronly { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:22px; }
+  .card { display:flex; flex-direction:column; padding:26px; border:1px solid var(--hair); border-radius:16px; background:#fff; color:var(--ink); text-decoration:none; transition:transform .15s, border-color .15s, opacity .15s; }
+  .card:hover { border-color:var(--ink); transform:translateY(-2px); }
+  .card:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .card svg { width:100%; height:110px; margin-bottom:16px; }
+  .eyebrow { font:600 13px/1 Inter,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .card h2 { margin:8px 0 8px; font:700 26px/1.2 'Playfair Display',Georgia,serif; }
+  .card p { margin:0 0 12px; flex:1; font:400 15px/1.55 Inter,sans-serif; color:var(--muted); }
+  .card .count { margin:0 0 16px; flex:none; font:600 15px/1.4 Inter,sans-serif; color:var(--ink); }
+  .card .go { display:inline-flex; align-items:center; min-height:44px; font:600 15px Inter,sans-serif; }
+  .card.dim { opacity:.45; }
+  @media (max-width:640px) { main.disc { padding:20px 16px 40px; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover { transform:none; } }
+</style>
+</head>
+<body>
+@@HEADER@@
+<main class="disc" id="disc">
+  <h1 class="sronly">Discoveries</h1>
+  <div class="cards">
+    <a class="card" id="card-highway" href="highway-trial.html">
+      <svg viewBox="0 0 300 110" aria-hidden="true">
+        <rect x="6" y="6" width="288" height="98" rx="10" fill="#F4F0E6"/>
+        <path d="M6 104 L6 70 Q30 46 54 66 Q74 40 100 64 Q118 50 134 72 L134 104 Z" fill="#6B8F5E" opacity=".55"/>
+        <path d="M6 104 L6 84 Q36 68 66 86 Q94 70 122 90 L122 104 Z" fill="#4E7346" opacity=".6"/>
+        <path d="M150 104 C176 60 214 70 236 38" fill="none" stroke="#7FA7C9" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+        <path d="M58 82 C110 74 150 66 196 56 S 252 40 262 36" fill="none" stroke="#1E2421" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" opacity=".7"/>
+        <rect x="244" y="44" width="40" height="40" rx="3" fill="#8C5A2B" opacity=".75"/>
+        <rect x="252" y="22" width="7" height="24" fill="#545E58"/><rect x="266" y="16" width="7" height="30" fill="#545E58"/>
+        <circle cx="256" cy="15" r="5" fill="#CFC7B8"/><circle cx="270" cy="8" r="5" fill="#CFC7B8"/>
+        <circle cx="58" cy="82" r="5" fill="#2A7F86"/><circle cx="262" cy="36" r="5" fill="#B5532A"/>
+      </svg>
+      <span class="eyebrow">Up the road and home again</span>
+      <h2>The Hillbilly Highway</h2>
+      <p>Seven trips between the Kentucky hills and the Ohio mill towns, from 1900 to 2011: by wagon, train and car, up to Hamilton for work, and home again to Big Creek and McKee.</p>
+      <span class="count" id="count-highway" aria-live="polite"></span>
+      <span class="go">Ride the Hillbilly Highway &rarr;</span>
+    </a>
+  </div>
+</main>
+<script>
+/* Discoveries: the playful pages. Written by tools/discoveries/make_discoveries.py. Do not edit by hand. */
+(function () {
+  /*DISC-START*//*DISC-END*/
+  var BR = { harris:['Harris','#B5532A'], lunsford:['Lunsford','#2A7F86'], ledford:['Ledford','#6B4E9B'], gibson:['Gibson','#C29A2B'] };
+  var sel = new Set();
+  function $(id) { return document.getElementById(id); }
+  function counts() {
+    var picked = sel.size ? Array.from(sel) : null;
+    var n = DISC_HIGHWAY.filter(function (b) { return !picked || b.some(function (k) { return picked.indexOf(k) !== -1; }); }).length;
+    var names = picked ? picked.map(function (k) { return BR[k][0]; }) : null;
+    var where = !names ? '' : names.length === 1 ? ' on the ' + names[0] + ' branch' : ' on the ' + names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] + ' branches';
+    $('count-highway').textContent = n ? (n === 1 ? '1 trip' : n + ' trips') + where : 'No trips' + where + ' yet';
+    $('card-highway').classList.toggle('dim', !n);
+  }
+  function renderPills() {
+    var all = !sel.size;
+    var h = '<button class="pill all ' + (all ? 'on' : '') + '" data-b="" aria-pressed="' + all + '"><span>All<span class="pl-long">&nbsp;branches</span></span></button> ';
+    Object.keys(BR).forEach(function (k) { var on = all || sel.has(k); h += '<button class="pill ' + (on ? 'on' : '') + '" style="--c:' + BR[k][1] + '" data-b="' + k + '" aria-pressed="' + on + '"><span class="dot"></span>' + BR[k][0] + '</button> '; });
+    var box = $('pills'); if (!box) return; box.innerHTML = h;
+    box.querySelectorAll('.pill').forEach(function (b) { b.addEventListener('click', function () {
+      var k = b.dataset.b;
+      if (!k) sel = new Set();
+      else if (!sel.size) sel = new Set([k]);
+      else { if (sel.has(k)) sel.delete(k); else sel.add(k); if (sel.size === Object.keys(BR).length) sel = new Set(); }
+      renderPills(); counts();
+    }); });
+  }
+  renderPills(); counts();
+})();
+</script>
+</body>
+</html>

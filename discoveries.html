@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Discoveries: Harris &amp; Ledford Family Archive</title>
+<meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Harris &amp; Ledford Family Archive" />
+<meta property="og:description" content="A family wheel, migration StoryMap, timeline and calendar for the Harris, Lunsford, Ledford and Gibson families." />
+<meta property="og:url" content="https://fourfrogs.family/harris-ledford-archive/discoveries.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#1E2421; --muted:#545E58; --hair:#E2DDD3; --parch:#FAF8F4; --parch2:#F2EEE6; --harris:#B5532A; --lunsford:#2A7F86; --ledford:#6B4E9B; --gibson:#C29A2B; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parch); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
+  a { color:inherit; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:10px 24px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  .home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border:1px solid var(--hair); border-radius:8px; background:#fff; font:600 12px Inter,sans-serif; text-decoration:none; }
+  .badge { font:600 10px/1 Inter,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fff; background:var(--ink); padding:5px 8px; border-radius:4px; }
+  nav.site-nav { display:inline-flex; align-items:center; gap:4px; padding:4px; height:38px; border:1px solid var(--hair); border-radius:999px; background:var(--parch2); }
+  nav.site-nav .site-tab { width:86px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; font:500 12px Inter,sans-serif; color:var(--muted); text-decoration:none; }
+  nav.site-nav .site-tab:hover { color:var(--ink); }
+  nav.site-nav .site-tab.is-current { color:#fff; background:var(--ink); }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 24px 12px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  .lab { font:600 10px/1 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6B736E; margin-right:2px; }
+  /* Same start as every other page: Home, the branch pills, the section switch in the top right corner. */
+  header.top { padding-top:9px; padding-bottom:9px; }
+  header.top .lead { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; min-width:0; }
+  #pills { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid var(--hair); background:#fff; font:600 12px/16px Inter,sans-serif; color:var(--ink); cursor:pointer; }
+  .pill .dot { width:8px; height:8px; border-radius:999px; background:var(--c); }
+  .pill.on { background:color-mix(in srgb, var(--c) 12%, white); border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c); }
+  .pill.all.on { background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:none; }
+  main { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr); gap:24px; padding:22px 24px 40px; max-width:1320px; margin:0 auto; }
+  @media (max-width:900px){ main { grid-template-columns:1fr; padding:16px 16px 40px; } }
+  @media (max-width:640px){ .pl-long { display:none; } .pill { padding:5px 8px; font-size:11px; gap:4px; flex:1 0 auto; justify-content:center; white-space:nowrap; } .bar { gap:8px; } #pills { display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; scrollbar-width:none; max-width:100%; margin-left:0 !important; } #pills::-webkit-scrollbar { display:none; } nav.site-nav { max-width:100%; } nav.site-nav a { padding-left:12px !important; padding-right:12px !important; width:auto !important; flex:1; } }
+  @media (max-width:640px){ header.top { padding-left:16px; padding-right:16px; } }
+</style>
+<style id="site-home-css">
+/* One round button at the far right of every header: Home on every page, Discoveries on the home page.
+   Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
+   On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #DDD6C8; background:#fff; color:#1E2421; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#1E2421; outline:none; }
+.site-home svg { width:18px; height:18px; display:block; }
+@media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 auto; width:auto !important; min-width:0; padding:0 !important; font-size:12.5px; } nav.site-nav { gap:2px; } }
+header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
+@media (max-width: 899px) { header.top { padding-left:16px !important; padding-right:16px !important; } header.top nav.site-nav { order:-2; margin-left:0; } header.top .site-home { order:-1; } header.top > div:first-child { flex:0 0 100%; } header.top .lead > #pills { flex:1 1 auto; } }
+</style>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#1E2421; border-color:#1E2421; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:11.5px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
+/* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
+/* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
+   the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+/* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+</style>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<link rel="stylesheet" href="brand.css" />
+<script src="brand.js" defer></script>
+<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 0!important;box-sizing:border-box}nav.site-nav .site-tab{flex:1 1 0!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:11.5px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#all-branches-tab,.fam a,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;gap:3px!important;justify-content:center}}</style><style id="hdr-one-row">
+  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="disc-css">
+  main.disc { max-width:1040px; margin:0 auto; padding:26px 24px 48px; }
+  .sronly { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:22px; }
+  .card { display:flex; flex-direction:column; padding:26px; border:1px solid var(--hair); border-radius:16px; background:#fff; color:var(--ink); text-decoration:none; transition:transform .15s, border-color .15s, opacity .15s; }
+  .card:hover { border-color:var(--ink); transform:translateY(-2px); }
+  .card:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .card svg { width:100%; height:110px; margin-bottom:16px; }
+  .eyebrow { font:600 13px/1 Inter,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .card h2 { margin:8px 0 8px; font:700 26px/1.2 'Playfair Display',Georgia,serif; }
+  .card p { margin:0 0 12px; flex:1; font:400 15px/1.55 Inter,sans-serif; color:var(--muted); }
+  .card .count { margin:0 0 16px; flex:none; font:600 15px/1.4 Inter,sans-serif; color:var(--ink); }
+  .card .go { display:inline-flex; align-items:center; min-height:44px; font:600 15px Inter,sans-serif; }
+  .card.dim { opacity:.45; }
+  @media (max-width:640px) { main.disc { padding:20px 16px 40px; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover { transform:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="lead">
+    <span id="pills" role="group" aria-label="Branches"></span>
+  </div>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="wheel.html" class="site-tab">Wheel</a>
+    <a href="storymap.html" class="site-tab">StoryMap</a>
+    <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
+    <a href="calendar.html" class="site-tab">Calendar</a>
+  </nav>
+  <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+</header>
+<main class="disc" id="disc">
+  <h1 class="sronly">Discoveries</h1>
+  <div class="cards">
+    <a class="card" id="card-highway" href="highway-trial.html">
+      <svg viewBox="0 0 300 110" aria-hidden="true">
+        <rect x="6" y="6" width="288" height="98" rx="10" fill="#F4F0E6"/>
+        <path d="M6 104 L6 70 Q30 46 54 66 Q74 40 100 64 Q118 50 134 72 L134 104 Z" fill="#6B8F5E" opacity=".55"/>
+        <path d="M6 104 L6 84 Q36 68 66 86 Q94 70 122 90 L122 104 Z" fill="#4E7346" opacity=".6"/>
+        <path d="M150 104 C176 60 214 70 236 38" fill="none" stroke="#7FA7C9" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+        <path d="M58 82 C110 74 150 66 196 56 S 252 40 262 36" fill="none" stroke="#1E2421" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8" opacity=".7"/>
+        <rect x="244" y="44" width="40" height="40" rx="3" fill="#8C5A2B" opacity=".75"/>
+        <rect x="252" y="22" width="7" height="24" fill="#545E58"/><rect x="266" y="16" width="7" height="30" fill="#545E58"/>
+        <circle cx="256" cy="15" r="5" fill="#CFC7B8"/><circle cx="270" cy="8" r="5" fill="#CFC7B8"/>
+        <circle cx="58" cy="82" r="5" fill="#2A7F86"/><circle cx="262" cy="36" r="5" fill="#B5532A"/>
+      </svg>
+      <span class="eyebrow">Up the road and home again</span>
+      <h2>The Hillbilly Highway</h2>
+      <p>Seven trips between the Kentucky hills and the Ohio mill towns, from 1900 to 2011: by wagon, train and car, up to Hamilton for work, and home again to Big Creek and McKee.</p>
+      <span class="count" id="count-highway" aria-live="polite"></span>
+      <span class="go">Ride the Hillbilly Highway &rarr;</span>
+    </a>
+  </div>
+</main>
+<script>
+/* Discoveries: the playful pages. Written by tools/discoveries/make_discoveries.py. Do not edit by hand. */
+(function () {
+  /*DISC-START*/var DISC_HIGHWAY = [["harris"], ["lunsford"], ["lunsford"], ["ledford", "lunsford"], ["lunsford"], ["ledford", "gibson"], ["ledford", "gibson"]];/*DISC-END*/
+  var BR = { harris:['Harris','#B5532A'], lunsford:['Lunsford','#2A7F86'], ledford:['Ledford','#6B4E9B'], gibson:['Gibson','#C29A2B'] };
+  var sel = new Set();
+  function $(id) { return document.getElementById(id); }
+  function counts() {
+    var picked = sel.size ? Array.from(sel) : null;
+    var n = DISC_HIGHWAY.filter(function (b) { return !picked || b.some(function (k) { return picked.indexOf(k) !== -1; }); }).length;
+    var names = picked ? picked.map(function (k) { return BR[k][0]; }) : null;
+    var where = !names ? '' : names.length === 1 ? ' on the ' + names[0] + ' branch' : ' on the ' + names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] + ' branches';
+    $('count-highway').textContent = n ? (n === 1 ? '1 trip' : n + ' trips') + where : 'No trips' + where + ' yet';
+    $('card-highway').classList.toggle('dim', !n);
+  }
+  function renderPills() {
+    var all = !sel.size;
+    var h = '<button class="pill all ' + (all ? 'on' : '') + '" data-b="" aria-pressed="' + all + '"><span>All<span class="pl-long">&nbsp;branches</span></span></button> ';
+    Object.keys(BR).forEach(function (k) { var on = all || sel.has(k); h += '<button class="pill ' + (on ? 'on' : '') + '" style="--c:' + BR[k][1] + '" data-b="' + k + '" aria-pressed="' + on + '"><span class="dot"></span>' + BR[k][0] + '</button> '; });
+    var box = $('pills'); if (!box) return; box.innerHTML = h;
+    box.querySelectorAll('.pill').forEach(function (b) { b.addEventListener('click', function () {
+      var k = b.dataset.b;
+      if (!k) sel = new Set();
+      else if (!sel.size) sel = new Set([k]);
+      else { if (sel.has(k)) sel.delete(k); else sel.add(k); if (sel.size === Object.keys(BR).length) sel = new Set(); }
+      renderPills(); counts();
+    }); });
+  }
+  renderPills(); counts();
+})();
+</script>
+</body>
+</html>
