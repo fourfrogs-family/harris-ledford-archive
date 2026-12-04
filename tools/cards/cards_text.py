@@ -5,13 +5,13 @@ claude/harris-storytelling-review-4dec.md and claude/harris-stories-from-transcr
 Rules: nobody living, no earlier or later spouses' names, light on death and illness, no quotes from other
 members' trees. [[P010|Johnny]] in a back story becomes a link to that person on the Wheel.
 
-Each card: id, branch, pid (the Wheel person, or None), name, years (None = from the Wheel), photo (file in
+Each card: id, role (the word in the corner, like a player's position), branch, pid (the Wheel person, or None), name, years (None = from the Wheel), photo (file in
 images/, or None for a drawn stand-in), art (stand-in drawing key), fun (front line), back (story),
 stats (label, value) and src (one short source line). Stats "Farthest from home" is worked out by build_cards.py.
 """
 
 BRANCH_CARDS = {
-    'harris': {'fun': 'Seven generations, from Samuel Harris in 1697 to Bud’s fishing lakes.'},
+    'harris': {'fun': 'From the New Jersey shore to Bud\u2019s fishing lakes in Ohio.'},   # no tree-only ancestor named as fact
     'lunsford': {'fun': 'From the North Carolina Sandhills to the paper mills of Hamilton.'},
     'ledford': {'fun': 'Clay County, Kentucky, generation after generation.'},
     'gibson': {'fun': 'From Bear Branch in Leslie County, Kentucky.'},
@@ -19,7 +19,7 @@ BRANCH_CARDS = {
 
 CARDS = [
     # ---------------- Harris ----------------
-    dict(id='bud', branch='harris', pid='P004', name='Leonard Burt “Bud” Harris',
+    dict(id='bud', role='Fish hauler', branch='harris', pid='P004', name='Leonard Burt “Bud” Harris',
          photo='P004_Bud-Harris-as-a-young-man_1930.jpg', photo_year='1930',
          fun='Paid a full day’s wage for half a day, because he got that much done.',
          back='Bud left school at Christmas in seventh grade. He milked for his father’s dairy and hauled the milk to '
@@ -28,7 +28,7 @@ CARDS = [
               'live fish to stock them.',
          stats=[('Known as', 'Bud'), ('Odd job', 'Banana-leaf washer'), ('Hauled fish', '37 years, 1939 to 1976')],
          src='From John Harris’s family notes and the StoryMap.'),
-    dict(id='leonard-s', branch='harris', pid='P008', name='Leonard Stenson Harris',
+    dict(id='leonard-s', role='Farm saver', branch='harris', pid='P008', name='Leonard Stenson Harris',
          photo='P008_Leonard-Stenson-Harris-on-a-grey-horse_1930.jpg', photo_year='1930',
          fun='Came east for a sheriff’s sale, bought the farm, and never went back.',
          back='In 1904 the family’s home place on North Bend Road went to a sheriff’s sale after a lawsuit to split it. '
@@ -37,7 +37,7 @@ CARDS = [
               'the line once already.',
          stats=[('Big day', '28 May 1904, 3 pm'), ('Price', '$3,750'), ('Lived in', 'Kansas, Washington, Ohio')],
          src='From a 1904 lawyer’s letter in John Harris’s family notes.'),
-    dict(id='deacon', branch='harris', pid=None, name='Silas Fremont “Deacon” Harris', years='Dunlap, Kansas',
+    dict(id='deacon', role='Pitcher', branch='harris', pid=None, name='Silas Fremont “Deacon” Harris', years='Dunlap, Kansas',
          photo=None, art='pitcher',
          fun='Signed by a big-league scout. Then the horses bolted.',
          back='Deacon pitched for the town team in Dunlap, Kansas, with his brother Isaac on the same side. A big-league scout '
@@ -46,7 +46,7 @@ CARDS = [
               'He was a son of [[P016|Winfield Scott Harris]].',
          stats=[('Known as', 'Deacon'), ('Position', 'Pitcher'), ('Ride', '1914 Maxwell'), ('Farm', '240 acres, Chase County')],
          src='From John Harris’s family notes.'),
-    dict(id='winfield', branch='harris', pid='P016', name='Winfield Scott Harris',
+    dict(id='winfield', role='Homesteader', branch='harris', pid='P016', name='Winfield Scott Harris',
          photo='P016_Winfield-Scott-Harris.jpg', photo_year='about 1882',
          fun='Swapped half a Kansas homestead for a quarter of a Cincinnati farm.',
          back='In March 1878, at 26, Winfield and his brother Oscar took up a homestead on the Neosho River in Kansas. When he '
@@ -54,7 +54,7 @@ CARDS = [
               'for Oscar’s share of the home place in Cincinnati. That trade is how the Ohio land stayed in his line.',
          stats=[('Homestead', 'Neosho River, Kansas, 1878'), ('Moved to', 'Rosalia, Washington'), ('Best trade', 'Half a homestead for a quarter farm')],
          src='From the StoryMap’s family stories.'),
-    dict(id='stenson', branch='harris', pid='P032', name='John William Stenson',
+    dict(id='stenson', role='Poet', branch='harris', pid='P032', name='John William Stenson',
          photo='P032_John-W-Stenson.jpg', photo_year='about 1858',
          fun='Offered a share of the barbed-wire business. He said no thanks.',
          back='John sailed alone from Liverpool at nineteen, in March 1848, and lived on flour baked over the fire when his '
@@ -63,7 +63,7 @@ CARDS = [
               'once saw Queen Victoria, wrote poems for the papers, and called his first car ride a lamb and a devil combined.',
          stats=[('Born', 'Nottingham, England'), ('Crossing', 'About 40 days, 1848'), ('Saw', 'Queen Victoria'), ('Generations he knew', '7')],
          src='From his own memoir, written 1903 to 1910.'),
-    dict(id='lizzie', branch='harris', pid='P017', name='Lizzie (Stenson) Harris',
+    dict(id='lizzie', role='Shopkeeper', branch='harris', pid='P017', name='Lizzie (Stenson) Harris',
          photo='P017_Lizzie-Stenson-known-as-Grandma-Trumbull_1935.jpg', photo_year='1935',
          fun='Didn’t care for farm work, so she ran a drugstore instead.',
          back='[[P032|John William Stenson]]’s daughter married [[P016|Winfield Scott Harris]] in Kansas in 1882, where the '
@@ -71,7 +71,7 @@ CARDS = [
               'Oregon, and ran a drugstore, then a grocery in San Bernardino, California, and bought her own house in Colton.',
          stats=[('Born', 'Milan Township, Illinois'), ('Shops', 'A drugstore and a grocery'), ('Own house', 'Colton, California')],
          src='From John Harris’s family notes.'),
-    dict(id='deborah', branch='harris', pid='P031', name='Deborah (Jennings) Harris',
+    dict(id='deborah', role='Landowner', branch='harris', pid='P031', name='Deborah (Jennings) Harris',
          photo='P031_Deborah-Jennings-Harris.jpg', photo_year='about 1852',
          fun='Her name is on the 1853 deed to the home place.',
          back='On 15 June 1853 John L. Scott sold the North Bend Road land to Deborah Harris. A lawyer who traced the title '
@@ -79,7 +79,7 @@ CARDS = [
               '[[P008|Leonard]]’s sheriff’s-sale rescue in 1904 and on.',
          stats=[('Born', 'Reily, Butler County, Ohio'), ('Deed', '15 June 1853'), ('The land', 'North Bend Road, College Hill')],
          src='From the StoryMap’s family stories.'),
-    dict(id='silas', branch='harris', pid='P061', name='Silas Harris',
+    dict(id='silas', role='Militiaman', branch='harris', pid='P061', name='Silas Harris',
          photo=None, art='drum',
          fun='Everything he owned came to $306.72, psalm book included.',
          back='Family tradition says Silas served in the Cumberland County militia in 1776, two years after his neighbours '
@@ -88,7 +88,7 @@ CARDS = [
               'each son and the rest to his daughter Margaret.',
          stats=[('Militia', '1776'), ('Estate', '$306.72'), ('Psalm book and steelyards', '$1.37')],
          src='From the StoryMap and the family book (a family tree story).'),
-    dict(id='edith', branch='harris', pid=None, name='Edith Winifred Harris', years='Cincinnati, Ohio',
+    dict(id='edith', role='Schoolteacher', branch='harris', pid=None, name='Edith Winifred Harris', years='Cincinnati, Ohio',
          photo=None, art='cap',
          fun='Her father paid for college if she kept house. She didn’t. He paid anyway.',
          back='Around 1897 her father offered to pay for the University of Cincinnati as long as Edith kept house for him. She '
@@ -97,7 +97,7 @@ CARDS = [
          stats=[('College', 'University of Cincinnati'), ('Job', 'Schoolteacher')],
          src='From John Harris’s family notes.'),
     # ---------------- Lunsford ----------------
-    dict(id='prettyman', branch='lunsford', pid='P051', name='Prettyman Brewer',
+    dict(id='prettyman', role='Pioneer', branch='lunsford', pid='P051', name='Prettyman Brewer',
          photo=None, art='pine',
          fun='With a first name like Prettyman, who needs a nickname?',
          back='Prettyman was born in Moore County, in the sandhills of North Carolina, in 1787. He took his family west into '
@@ -105,7 +105,7 @@ CARDS = [
               'toward the Kentucky hills where Lucy would be born.',
          stats=[('Born', 'Moore County, North Carolina'), ('Moved to', 'Hawkins County, Tennessee'), ('Name', 'One of a kind on the Wheel')],
          src='From the Wheel and the StoryMap.'),
-    dict(id='blacksnake', branch='lunsford', pid=None, name='“Black Snake John” Brewer', years='Peach Orchard Mountain',
+    dict(id='blacksnake', role='Mountain man', branch='lunsford', pid=None, name='“Black Snake John” Brewer', years='Peach Orchard Mountain',
          photo=None, art='mountain',
          fun='Lived on top of Peach Orchard Mountain and never ducked an argument.',
          back='In 1906 Lucy, about fifteen, rode behind her father [[P022|Joseph]] to a Baptist meeting. A distant cousin known '
@@ -113,7 +113,7 @@ CARDS = [
               'far into the night, and Lucy would have gone home if she could have found her way down the mountain in the dark.',
          stats=[('Known as', 'Black Snake John'), ('Home', 'Peach Orchard Mountain, Kentucky'), ('Favourite sport', 'Arguing religion')],
          src='From the StoryMap’s family stories, as Lucy told it.'),
-    dict(id='lucy', branch='lunsford', pid='P011', name='Lucy (Brewer) Lunsford',
+    dict(id='lucy', role='Cook and soprano', branch='lunsford', pid='P011', name='Lucy (Brewer) Lunsford',
          photo='P011_Lucy-Brewer-Lunsford-on-her-100th-birthday_1991.jpg', photo_year='1991',
          fun='Made hoe-cakes at seven and never stopped cooking.',
          back='When her parents came in from gathering corn, seven-year-old Lucy had hoe-cakes ready on the fire, and she said '
@@ -122,7 +122,7 @@ CARDS = [
               'from nine states.',
          stats=[('Born', 'A log cabin on Sand Lick'), ('Voice', 'Soprano'), ('At her 100th', '135 guests, 9 states')],
          src='From the StoryMap and Lucy’s own story.'),
-    dict(id='joseph', branch='lunsford', pid='P022', name='Joseph Brewer',
+    dict(id='joseph', role='Preacher', branch='lunsford', pid='P022', name='Joseph Brewer',
          photo=None, art='fork',
          fun='A Baptist preacher who promised the neighbours a dance.',
          back='Joseph and [[P023|Dolly]] started married life in a one-room log cabin on Sand Lick. When neighbours helped him '
@@ -131,7 +131,7 @@ CARDS = [
               '[[P011|Lucy]] sang soprano.',
          stats=[('Job', 'Ordained Baptist minister'), ('Side job', 'Singing-school teacher'), ('First home', 'One-room log cabin')],
          src='From the Wheel and the StoryMap’s family stories.'),
-    dict(id='johnw', branch='lunsford', pid='P010', name='John W. Lunsford',
+    dict(id='johnw', role='Mill man', branch='lunsford', pid='P010', name='John W. Lunsford',
          photo='P010-P011_John-and-Lucy-Lunsford.jpg', photo_year='about 1914',
          fun='Wouldn’t get in the rescue boat till every family was out.',
          back='In the 1913 flood in Hamilton, with [[P011|Lucy]] about to have their first baby, she was lifted out of the '
@@ -140,21 +140,21 @@ CARDS = [
          stats=[('Known as', 'Johnny'), ('Married', 'Lucy Brewer, 1912'), ('Work', 'Paper mill, Hamilton'), ('Last off', 'Summer Street, 1913')],
          src='From Lucy’s own story.'),
     # ---------------- Ledford ----------------
-    dict(id='tommy', branch='ledford', pid='P012', name='Thomas “Poppy” Ledford',
+    dict(id='tommy', role='Carpenter', branch='ledford', pid='P012', name='Thomas “Poppy” Ledford',
          photo='P012_Thomas-Poppy-Ledford.jpg', photo_year='about 1930',
          fun='A carpenter with thirteen children to build for.',
          back='Tommy, known to the family as Poppy, was a carpenter in the Clay County hills. He and [[P013|Bertha]] married in '
               '1922 and raised thirteen children, moving between Big Creek, Goose Rock and the country around them.',
          stats=[('Known as', 'Poppy'), ('Trade', 'Carpenter'), ('Children', '13, with Bertha')],
          src='From the Wheel and the census pages.'),
-    dict(id='bertha', branch='ledford', pid='P013', name='Bertha (Burns) Ledford',
+    dict(id='bertha', role='Granny', branch='ledford', pid='P013', name='Bertha (Burns) Ledford',
          photo='P013_Bertha-Granny-Burns.jpg', photo_year='about 1933',
          fun='Granny to a very, very big family.',
          back='Bertha was born at Brutus in Clay County, Kentucky, and married [[P012|Tommy Ledford]] in 1922. Together they '
               'raised thirteen children in the hills around Big Creek.',
          stats=[('Known as', 'Granny'), ('Born', 'Brutus, Clay County'), ('Children', '13, with Tommy')],
          src='From the Wheel.'),
-    dict(id='carl', branch='ledford', pid='P006', name='Carl Ledford',
+    dict(id='carl', role='Trucker', branch='ledford', pid='P006', name='Carl Ledford',
          photo='P006_Carl-Ledford_1960.jpg', photo_year='1960',
          fun='Driving a truck at sixteen, coon hunting on his nights off.',
          back='Carl was already driving a truck at sixteen, in 1950, and drove over the road most of his life. He belonged to '
@@ -163,7 +163,7 @@ CARDS = [
          stats=[('Job', 'Over-the-road trucker'), ('Club', 'Butler County Coon Hunters'), ('Behind the wheel', 'From age 16')],
          src='From the Wheel and the family’s records.'),
     # ---------------- Gibson ----------------
-    dict(id='dave', branch='gibson', pid='P014', name='Dave Gibson',
+    dict(id='dave', role='Leslie County', branch='gibson', pid='P014', name='Dave Gibson',
          photo='P014_Dave-Gibson.jpg', photo_year='about 1911',
          fun='Granny Mildred’s father, from the Kentucky hills.',
          back='David Gibson was born in Kentucky in 1881 and married in Leslie County in 1916. He was still living in Leslie '

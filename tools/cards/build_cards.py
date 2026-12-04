@@ -79,6 +79,7 @@ for c in CARDS:
         assert lp in people, 'card %s links %s, who is living, private or not on the Wheel' % (c['id'], lp)
     if c.get('photo'):
         assert os.path.exists(os.path.join(root, 'images', c['photo'])), 'missing photo ' + c['photo']
+    assert c.get('photo') or c.get('art'), 'card %s has neither a photo nor a drawing' % c['id']
     stats = list(c['stats'])
     if pid:
         f = farthest(pid)
@@ -86,15 +87,20 @@ for c in CARDS:
             stats.append(('Farthest from home', '{:,} miles ({})'.format(*f)))
     years = c.get('years') or people[pid]['lifespan'].replace(' – ', '–')
     out_cards.append({'id': c['id'], 'b': c['branch'], 'pid': pid, 'name': c['name'], 'years': years,
-                      'photo': (site['img_dir'].replace('./', '', 1) + c['photo']) if c.get('photo') else None,   # the site's own picture folder 'py': c.get('photo_year', ''), 'art': c.get('art', ''),
-                      'fun': c['fun'], 'back': c['back'], 'stats': stats, 'src': c['src']})
+                      # photos sit in the site's own picture folder (site.json img_dir)
+                      'photo': (site['img_dir'].replace('./', '', 1) + c['photo']) if c.get('photo') else None,
+                      'py': c.get('photo_year', ''), 'art': c.get('art', ''),
+                      'role': c.get('role', ''), 'fun': c['fun'], 'back': c['back'], 'stats': stats, 'src': c['src']})
 
 # One card at the front of each deck for the branch itself, with numbers worked out from the Wheel.
 decks = []
 for k, (label, colour) in BR.items():
     mine = [p for p in people.values() if p['branch'] == label]
-    oldest = min(mine, key=lambda p: int(re.match(r'\d{4}', p['lifespan']).group()))
-    far = [(farthest(p['pid']), p) for p in mine]
+    # "Earliest born" and "Farthest traveller" leave out ancestors the Wheel marks Working Theory (a link that rests on a
+    # family tree alone), so a branch card never states a tree-only link as a fact.
+    sure = [p for p in mine if p.get('uncertainty') != 'Working Theory'] or mine
+    oldest = min(sure, key=lambda p: int(re.match(r'\d{4}', p['lifespan']).group()))
+    far = [(farthest(p['pid']), p) for p in sure]
     far = [x for x in far if x[0]]
     stories = sorted({t for p in mine for t in SP.get(p['pid'], [])})
     stats = [('On the Wheel', '%d ancestors' % len(mine)),

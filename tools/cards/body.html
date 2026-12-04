@@ -1,105 +1,120 @@
 <style id="cards-css">
-  /* Family trading cards (trial, 4 Dec 2026, trading cards chat). A collector's binder: every card shows in its sleeve,
-     one deck per branch with the branch's own card at the front. Tapping a card opens it big; "Turn it over" shows the
-     back. Built for the least confident visitor: big words, one way out (top left), everything visible. */
-  main#cd { display:block; max-width:1100px; margin:0 auto; padding:10px 16px 32px; }
-  .cd-head { display:flex; align-items:center; gap:12px; min-height:44px; margin:0 0 12px; }
+  /* Family trading cards (trial, 4 Dec 2026, trading cards chat; design pass 2: Halley picked look A, the modern ball card, in a navy vinyl ring binder). A ring binder of sleeve pages, one page
+     per branch deck, the branch's card first. The cards look like real trading cards: a white card-stock border, the
+     photo to the edge of a coloured frame, a name plate, a "position" in the corner; the back is grey card stock printed
+     in the branch colour, with a stat box. Tapping a card opens it big; "Turn it over" shows the back. Built for the
+     least confident visitor: big words, one way out (top left), everything visible. */
+  main#cd { display:block; max-width:1100px; margin:0 auto; padding:10px 12px 32px; }
+  .cd-head { display:flex; align-items:center; gap:12px; min-height:44px; margin:0 4px 12px; }
   .cd-head h1 { margin:0; font:700 26px/1.15 'Playfair Display',Georgia,serif; }
   .cd-back { flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border:1.5px solid #BDB5A6; border-radius:12px;
     background:#fff; color:var(--ink); font:600 15px Inter,sans-serif; text-decoration:none; cursor:pointer; touch-action:manipulation; }
-  .binder { position:relative; border-radius:18px; background:#33302B; padding:14px 12px 18px; }
-  .deck { margin:0 0 18px; }
-  .deck:last-child { margin-bottom:0; }
-  .deck[hidden] { display:none; }
-  .deck + .deck { padding-top:16px; border-top:1px dashed rgba(255,255,255,.28); }
-  .sleeves { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
-  .sleeve { position:relative; padding:5px; border-radius:12px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.22); }
-  .sleeve::after { content:''; position:absolute; inset:5px; border-radius:8px; pointer-events:none;
-    background:linear-gradient(115deg, rgba(255,255,255,.16) 0 12%, transparent 12% 70%, rgba(255,255,255,.08) 70% 74%, transparent 74%); }
-  /* the small card in a sleeve */
-  .mini { display:flex; flex-direction:column; width:100%; height:100%; padding:0; border:5px solid var(--c); border-radius:9px; background:#FBF7EE;
-    color:#1E2421; text-align:left; cursor:pointer; touch-action:manipulation; overflow:hidden; font:inherit; text-decoration:none; }
-  .mini:focus-visible, .cd-back:focus-visible, .big a:focus-visible, .cd-btn:focus-visible, .side:focus-visible { outline:3px solid #9DB3D6; outline-offset:2px; }
-  .mini .ph { position:relative; aspect-ratio:4 / 4.4; background:#EFE8DA; overflow:hidden; border-bottom:3px solid var(--c); }
-  .mini .ph img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
-  .mini .ph svg { width:100%; height:100%; display:block; }
-  .mini .no { position:absolute; top:6px; left:6px; min-width:30px; padding:2px 6px; border-radius:6px; background:#FBF7EE; color:#1E2421;
-    font:700 13px/1.3 Inter,sans-serif; font-variant-numeric:tabular-nums; text-align:center; box-shadow:0 0 0 1.5px var(--c); }
-  .mini .nm { display:block; padding:7px 8px 1px; font:700 16px/1.2 'Playfair Display',Georgia,serif; text-wrap:balance; }
-  .mini .yr { display:block; padding:0 8px 8px; font:500 14px/1.3 Inter,sans-serif; color:#3C4540; }
-  .mini.branch { background:var(--c); color:#fff; }
-  .mini.branch.gold { color:#1E2421; }
-  .mini.branch .ph { background:var(--c); border-bottom-color:rgba(255,255,255,.5); }
-  .mini.branch .yr { color:inherit; }
-  .mini.surprise { --c:#8A6A1E; background:#E9CD7B; }
-  .mini.surprise .ph { background:#E9CD7B; border-bottom-color:#8A6A1E; }
-  .mini.add { --c:#8A8172; border-style:dashed; background:#F2EEE6; justify-content:center; text-align:center; padding:14px 10px; min-height:180px; }
-  .mini.add .nm { padding:0 0 6px; } .mini.add .yr { padding:0; }
-  .mini:hover { filter:brightness(1.03); }
-  @media (min-width:640px) { .sleeves { grid-template-columns:repeat(auto-fill, minmax(176px, 1fr)); gap:14px; } .binder { padding:18px 22px 22px 64px; }
-    .binder::before { content:''; position:absolute; left:20px; top:30px; bottom:30px; width:20px;
-      background:radial-gradient(circle at 10px 10px, #FAF8F4 0 7px, #1d1b18 7px 9px, transparent 9px) 0 0 / 20px 120px repeat-y; } }
-  @media (min-width:900px) { main#cd { padding:14px 24px 36px; } .cd-head h1 { font-size:32px; } }
 
-  /* the opened card */
-  #cd-open { position:fixed; inset:0; z-index:4000; display:none; background:#2A2723; overflow:hidden; }
+  /* ---- the binder: a padded vinyl cover, a spine with three metal rings, and sleeve pages ---- */
+  .binder { position:relative; padding:14px 10px 14px 34px; border-radius:16px; background:#24303F;
+    box-shadow:inset 0 0 0 2px #1A232F, inset 0 0 0 5px #2E3C4E, 0 6px 18px rgba(0,0,0,.25); }
+  .binder::before { /* stitching round the cover */ content:''; position:absolute; inset:7px; border:1.5px dashed rgba(255,255,255,.18); border-radius:11px; pointer-events:none; }
+  .rings { position:absolute; left:6px; top:0; bottom:0; width:30px; pointer-events:none; z-index:3; }
+  .rings i { position:absolute; left:0; width:30px; height:22px; border-radius:11px; border:5px solid #C9CED4;
+    border-right-color:#8E959C; border-bottom-color:#A7AEB5; box-shadow:0 1px 2px rgba(0,0,0,.5); }
+  .rings i:nth-child(1) { top:12%; } .rings i:nth-child(2) { top:calc(50% - 11px); } .rings i:nth-child(3) { bottom:12%; }
+  .page { position:relative; margin:0 0 12px; padding:10px 8px 10px 16px; border-radius:4px 10px 10px 4px; background:#F3F1EC;
+    box-shadow:0 1px 0 #D9D4C9, 0 2px 0 #E8E4DB, 0 3px 0 #D2CCC0, 0 5px 8px rgba(0,0,0,.25); }
+  .page:last-child { margin-bottom:0; }
+  .page::before { /* punched holes down the left edge */ content:''; position:absolute; left:4px; top:10px; bottom:10px; width:8px;
+    background:radial-gradient(circle at 4px 4px, #24303F 0 3.6px, transparent 4px) 0 50% / 8px 33% repeat-y; }
+  .sleeves { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0; border:2px solid #CFCAC0; border-radius:3px; background:#CFCAC0; }
+  .sleeve { position:relative; padding:7px 6px 6px; background:rgba(255,255,255,.55); box-shadow:inset 0 0 0 1px #CFCAC0; }
+  .sleeve::before { /* the open top edge of the pocket */ content:''; position:absolute; left:3px; right:3px; top:3px; height:2px; border-radius:2px; background:rgba(0,0,0,.12); }
+  .sleeve::after { /* the shine of clear plastic over the card */ content:''; position:absolute; inset:6px; border-radius:6px; pointer-events:none; z-index:2;
+    background:linear-gradient(118deg, rgba(255,255,255,.55) 0 9%, rgba(255,255,255,0) 9% 62%, rgba(255,255,255,.28) 62% 66%, rgba(255,255,255,0) 66%); }
+  @media (min-width:640px) { main#cd { padding:14px 24px 36px; } .binder { padding:22px 24px 22px 62px; } .rings { left:14px; width:40px; } .rings i { width:42px; height:26px; border-radius:13px; border-width:6px; }
+    .page { padding:16px 16px 16px 30px; } .page::before { left:9px; width:12px; background-size:12px 33%; background-image:radial-gradient(circle at 6px 6px, #24303F 0 5.5px, transparent 6px); }
+    .sleeves { grid-template-columns:repeat(3, minmax(0,1fr)); } .sleeve { padding:10px 9px 9px; } }
+  @media (min-width:900px) { .cd-head h1 { font-size:32px; } }
+
+  /* ---- a trading card (the small one in its sleeve, and the big one) ---- */
+  .tc { position:relative; display:flex; flex-direction:column; aspect-ratio:5 / 7; padding:6px; border-radius:7px; background:#FFFFFF;
+    box-shadow:0 1px 2px rgba(0,0,0,.25); color:#1E2421; text-align:left; overflow:hidden; }
+  .tc .win { position:relative; flex:1 1 auto; min-height:0; border-radius:4px; overflow:hidden; background:var(--c); box-shadow:0 0 0 3px var(--c); }
+  .tc .win img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
+  .tc .win svg { width:100%; height:100%; display:block; }
+  .tc .plate { position:relative; margin:6px -6px -6px; padding:6px 8px 7px; background:var(--c); color:#fff; clip-path:polygon(0 18%, 100% 0, 100% 100%, 0 100%); padding-top:10px; }
+  .tc.gold .plate, .tc.gold .pos, .tc.gold .cd-no { color:#1E2421; }
+  .tc .cd-nm { display:block; font:800 15px/1.15 Inter,sans-serif; text-wrap:balance; }
+  .tc .cd-yr { display:block; margin-top:2px; font:600 13px/1.2 Inter,sans-serif; opacity:.95; }
+  .tc .pos { position:absolute; top:10px; right:10px; z-index:1; max-width:70%; padding:2px 7px; border-radius:999px; background:var(--c); color:#fff;
+    font:700 13px/1.3 Inter,sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:0 0 0 2px #fff; }
+  .tc .cd-no { position:absolute; left:10px; top:10px; z-index:1; min-width:30px; height:30px; padding:0 5px; border-radius:999px; background:#fff; color:#1E2421;
+    display:flex; align-items:center; justify-content:center; font:800 13px/1 Inter,sans-serif; font-variant-numeric:tabular-nums; box-shadow:0 0 0 2.5px var(--c); }
+  .tc.branch .win { display:flex; align-items:center; justify-content:center; }
+  .tc.surprise { --c:#8A6A1E; }
+  .tc.surprise .win { background:#E9CD7B; }
+  .mini { display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; touch-action:manipulation; font:inherit; text-decoration:none; color:inherit; }
+  .mini:focus-visible, .cd-back:focus-visible, .big a:focus-visible, .cd-btn:focus-visible, .side:focus-visible { outline:3px solid #2F6FD0; outline-offset:2px; }
+  @media (max-width:639px) { .mini .pos { display:none; } }   /* the corner word shows on the opened card; a sleeve is too narrow */
+  .mini.add .tc { background:#F7F5EF; box-shadow:inset 0 0 0 2px #A39C8E; justify-content:center; text-align:center; padding:12px; }
+  .mini.add .cd-nm { font:800 15px/1.2 Inter,sans-serif; } .mini.add .cd-yr { margin-top:6px; font:500 14px/1.3 Inter,sans-serif; color:#3C4540; }
+
+  /* the big card */
+  #cd-open { position:fixed; inset:0; z-index:4000; display:none; background:#24303F; overflow:hidden; }
   #cd-open.on { display:block; }
-  #cd-open .top { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  #cd-open .cd-top { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:10px;
     padding:calc(10px + env(safe-area-inset-top)) 16px 8px; }
-  #cd-open .cnt { color:#F2EEE6; font:600 15px Inter,sans-serif; font-variant-numeric:tabular-nums; text-align:right; }
   .stage { position:absolute; left:0; right:0; top:var(--top, 64px); height:var(--sh, 420px); display:flex; justify-content:center; perspective:1400px; }
   .big { position:relative; width:var(--cw, 260px); height:var(--ch, 380px); transform-style:preserve-3d; transition:transform .5s ease; }
   .big.over { transform:rotateY(180deg); }
-  .face { position:absolute; inset:0; display:flex; flex-direction:column; border:7px solid var(--c); border-radius:14px; background:#FBF7EE; color:#1E2421;
-    backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
   .face.back { transform:rotateY(180deg); }
-  .face .strip { display:flex; justify-content:space-between; align-items:center; padding:5px 10px; background:var(--c); color:#fff; font:700 13px/1.3 Inter,sans-serif; letter-spacing:.04em; }
-  .gold .face .strip, .gold .face .band, .face.gold .strip, .face.gold .band { color:#1E2421; }
-  .face .pic { position:relative; flex:1 1 auto; min-height:0; margin:8px 8px 0; border-radius:6px; overflow:hidden; background:#EFE8DA; box-shadow:inset 0 0 0 1.5px #C9A54B; }
-  .face .pic img { width:100%; height:100%; object-fit:cover; object-position:50% 22%; display:block; }
-  .face .pic svg { width:100%; height:100%; display:block; }
-  .face a.pic { display:block; }
-  .face .cap { padding:4px 10px 0; font:600 13px/1.3 Inter,sans-serif; color:#3C4540; }
-  .face a.cap { text-decoration:underline; text-underline-offset:2px; }
-  .face .band { margin:6px 0 0; padding:6px 10px 7px; background:var(--c); color:#fff; }
-  .face .band b { display:block; font:700 20px/1.15 'Playfair Display',Georgia,serif; text-wrap:balance; }
-  .face .band i { display:block; font:500 15px/1.3 Inter,sans-serif; font-style:normal; }
-  .face .fun { padding:8px 10px 10px; font:500 16px/1.4 Inter,sans-serif; text-wrap:pretty; }
-  .face.back .scroll { flex:1 1 auto; overflow-y:auto; padding:10px 12px 12px; overscroll-behavior:contain; }
-  .face.back h3 { margin:0; font:700 20px/1.2 'Playfair Display',Georgia,serif; }
-  .face.back h3 a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
-  .face.back .yrs { margin:0 0 8px; font:500 15px/1.3 Inter,sans-serif; color:#3C4540; }
-  .face.back p.story { margin:0 0 10px; font:400 16px/1.5 Inter,sans-serif; }
-  .face.back p.story a { color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
-  .face.back dl { margin:0 0 10px; border-top:2px solid var(--c); }
-  .face.back dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 10px; padding:6px 0; border-bottom:1px solid #E2DDD3; }
-  .face.back dt { font:700 14px/1.35 Inter,sans-serif; color:#3C4540; }
-  .face.back dd { margin:0; font:500 15px/1.35 Inter,sans-serif; text-align:right; margin-left:auto; }
-  @media (max-width:639px) { .face.back dl div { display:block; } .face.back dd { text-align:left; font-size:16px; } }
-  .face.back .src { margin:0; font:400 14px/1.4 Inter,sans-serif; color:#545E58; }
-  .face.branchf .pic { background:var(--c); box-shadow:none; display:flex; align-items:center; justify-content:center; }
+  .face.front .tc { height:100%; aspect-ratio:auto; padding:10px; border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,.4); }
+  .face.front .tc .win { box-shadow:0 0 0 4px var(--c); }
+  .face.front .tc .cd-nm { font-size:22px; } .face.front .tc .cd-yr { font-size:16px; }
+  .face.front .tc .pos { top:16px; right:16px; font-size:15px; padding:3px 10px; }
+  .face.front .tc .cd-no { top:16px; left:16px; min-width:40px; height:40px; font-size:15px; }
+  .face.front .tc .plate { margin:8px -10px 0; padding:14px 14px 9px; }
+  .face.front .tc .fun { margin:0 -10px -10px; padding:9px 14px 12px; background:#fff; font:500 16px/1.4 Inter,sans-serif; color:#1E2421; text-wrap:pretty; }
+  .face.front .tc .fun.on-c { background:var(--c); color:#fff; padding-top:2px; }
+  .face.front .tc.gold .fun.on-c { color:#1E2421; }
+  .face.front a.pic { display:block; width:100%; height:100%; }
+  .face.front .photo-link { position:absolute; left:8px; bottom:8px; z-index:1; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.94); color:#1E2421;
+    font:700 13px/1.3 Inter,sans-serif; text-decoration:none; box-shadow:0 1px 3px rgba(0,0,0,.3); }
+  .face.front .drawn { position:absolute; left:8px; bottom:8px; z-index:1; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.94); color:#3C4540; font:600 13px/1.3 Inter,sans-serif; }
+  /* the back: grey card stock printed in the branch colour, as real card backs are */
+  .cb { height:100%; display:flex; flex-direction:column; padding:10px; border-radius:14px; background:#D8D2C4; color:#1E2421; box-shadow:0 12px 30px rgba(0,0,0,.4); overflow:hidden; }
+  .cb .hdr { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px 8px 0 0; background:var(--c); color:#fff; }
+  .cb.gold .hdr { color:#1E2421; }
+  .cb .hdr .cd-n { flex:none; min-width:36px; height:36px; border-radius:999px; background:#fff; color:#1E2421; display:flex; align-items:center; justify-content:center; font:800 15px/1 Inter,sans-serif; }
+  .cb .hdr h3 { margin:0; font:800 17px/1.15 Inter,sans-serif; text-transform:uppercase; letter-spacing:.01em; }
+  .cb .hdr h3 a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .cb .hdr .cd-y { display:block; font:600 14px/1.3 Inter,sans-serif; text-transform:none; letter-spacing:0; }
+  .cb .scroll { flex:1 1 auto; min-height:0; overflow-y:auto; padding:10px 10px 12px; border:2px solid var(--c); border-top:0; border-radius:0 0 8px 8px; background:#E9E4D8; overscroll-behavior:contain; }
+  .cb table { width:100%; margin:0 0 10px; border-collapse:collapse; background:#F6F3EC; }
+  .cb th, .cb td { padding:5px 8px; border:1.5px solid var(--c); text-align:left; vertical-align:top; }
+  .cb th { width:42%; font:800 13px/1.3 Inter,sans-serif; text-transform:uppercase; letter-spacing:.03em; color:#1E2421; background:color-mix(in srgb, var(--c) 16%, #F6F3EC); }
+  .cb td { font:600 15px/1.35 Inter,sans-serif; }
+  .cb p.story { margin:0 0 10px; font:400 16px/1.5 Inter,sans-serif; }
+  .cb p.story a { color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+  .cb .src { margin:0; font:500 14px/1.4 Inter,sans-serif; color:#3C4540; }
   .under { position:absolute; left:0; right:0; top:calc(var(--top, 64px) + var(--sh, 420px) + 12px); display:flex; justify-content:center; }
-  .cd-btn { min-width:180px; min-height:48px; padding:0 20px; border:0; border-radius:12px; background:#FBF7EE; color:#1E2421;
-    font:700 17px Inter,sans-serif; cursor:pointer; touch-action:manipulation; }
+  .cd-btn { min-width:180px; min-height:48px; padding:0 20px; border:0; border-radius:12px; background:#FBF7EE; color:#1E2421; font:700 17px Inter,sans-serif; cursor:pointer; touch-action:manipulation; }
   .side { position:absolute; top:calc(var(--top, 64px) + var(--sh, 420px) / 2 - 36px); width:40px; height:72px; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; gap:2px; border:0; border-radius:12px; background:#FBF7EE; color:#1E2421; cursor:pointer;
-    font:700 13px/1 Inter,sans-serif; touch-action:manipulation; }
+    align-items:center; justify-content:center; gap:2px; border:0; border-radius:12px; background:#FBF7EE; color:#1E2421; cursor:pointer; font:700 13px/1 Inter,sans-serif; touch-action:manipulation; }
   .side b { font:700 26px/1 Inter,sans-serif; }
   .side.prev { left:max(8px, env(safe-area-inset-left)); } .side.next { right:max(8px, env(safe-area-inset-right)); }
   .side[aria-disabled="true"] { opacity:.35; cursor:default; }
   #cd-open .cd-back { background:#FBF7EE; border-color:#FBF7EE; }
+
   @media (prefers-reduced-motion: reduce) { .big { transition:none; } }
-  @media (hover:none) { .mini:hover { filter:none; } }
 </style>
 </head>
 <body>
 @@HEADER@@
 <main id="cd">
   <div class="cd-head"><a class="cd-back" href="discoveries.html">&lsaquo; Back</a><h1>Family trading cards</h1></div>
-  <div class="binder" id="cd-binder"></div>
+  <div class="binder"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div><div id="cd-binder"></div></div>
 </main>
 <div id="cd-open" role="dialog" aria-modal="true" aria-label="Trading card">
-  <div class="top"><button type="button" class="cd-back" id="cd-close">&lsaquo; Back to the binder</button><span class="ff-sr-only" id="cd-cnt" aria-live="polite"></span></div>
+  <div class="cd-top"><button type="button" class="cd-back" id="cd-close">&lsaquo; Back to the binder</button><span class="ff-sr-only" id="cd-cnt" aria-live="polite"></span></div>
   <div class="stage" id="cd-stage"><div class="big" id="cd-big"></div></div>
   <button type="button" class="side prev" id="cd-prev" aria-label="Previous card"><b aria-hidden="true">&lsaquo;</b>Prev</button>
   <button type="button" class="side next" id="cd-next" aria-label="Next card"><b aria-hidden="true">&rsaquo;</b>Next</button>
@@ -128,30 +143,46 @@
   function art(key, c) { return '<svg viewBox="0 0 200 200" style="background:#F4EFE3" role="img" aria-label="A drawing, not a photo"><rect width="200" height="200" fill="#F4EFE3"/>' + (ART[key] || '').replace(/"C"/g, '"' + c + '"') + '</svg>'; }
   function emblem(d) {
     var t = gold(d.k) ? '#1E2421' : '#fff';
-    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + esc(d.label) + ' deck"><circle cx="100" cy="96" r="62" fill="none" stroke="' + t + '" stroke-width="4" opacity=".75"/>' +
-      '<circle cx="100" cy="96" r="52" fill="none" stroke="' + t + '" stroke-width="1.5" opacity=".6"/>' +
-      '<text x="100" y="106" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="' + (d.label.length > 6 ? 21 : 27) + '" fill="' + t + '">' + esc(d.label) + '</text></svg>';
+    return '<svg viewBox="0 0 200 200" role="img" aria-label="' + esc(d.label) + ' deck"><circle cx="100" cy="100" r="70" fill="none" stroke="' + t + '" stroke-width="4" opacity=".8"/>' +
+      '<circle cx="100" cy="100" r="60" fill="none" stroke="' + t + '" stroke-width="1.5" opacity=".6"/>' +
+      '<text x="100" y="94" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="' + t + '">THE</text>' +
+      '<text x="100" y="120" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="' + (d.label.length > 6 ? 24 : 30) + '" fill="' + t + '">' + esc(d.label) + '</text>' +
+      '<text x="100" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="' + t + '">DECK</text></svg>';
   }
+  var SURPRISE = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="52" y="34" width="96" height="132" rx="10" fill="#F6E3A8" stroke="#8A6A1E" stroke-width="4" transform="rotate(-8 100 100)"/><rect x="52" y="34" width="96" height="132" rx="10" fill="#FFFFFF" stroke="#8A6A1E" stroke-width="4" transform="rotate(6 100 100)"/><text x="100" y="128" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="84" fill="#5C4510">?</text></svg>';
 
   // ---- which cards are showing, in binder order ----
   function decksOn() { return CARD_DECKS.filter(function (d) { return !state.sel.size || state.sel.has(d.k); }); }
   function order() { var l = []; decksOn().forEach(function (d) { l.push('deck:' + d.k); d.cards.forEach(function (id) { l.push(id); }); }); return l; }
   function deckOf(id) { var k = id.indexOf('deck:') === 0 ? id.slice(5) : CARDS[id].b; return CARD_DECKS.filter(function (d) { return d.k === k; })[0]; }
+  function numOf(id) { var d = deckOf(id); return id.indexOf('deck:') === 0 ? 1 : d.cards.indexOf(id) + 2; }
 
-  // ---- the binder ----
+  // one card face: the same drawing in the sleeve and opened big
+  function front(id, big) {
+    var d = deckOf(id), g = gold(d.k) ? ' gold' : '', n = numOf(id), win, pos, nm, yr, fun = '';
+    if (id.indexOf('deck:') === 0) {
+      win = '<span class="win">' + emblem(d) + '</span>'; pos = d.label; nm = 'The ' + d.label + ' deck'; yr = big ? d.line : (d.cards.length + ' family cards');
+      if (big) fun = '<div class="fun on-c">' + esc(d.fun) + '</div>';
+      return '<span class="tc branch' + g + '" style="--c:' + d.c + '">' + win + '<span class="cd-no">' + n + '</span><span class="plate"><span class="cd-nm">' + esc(nm) + '</span><span class="cd-yr">' + esc(yr) + '</span></span>' + fun + '</span>';
+    }
+    var c = CARDS[id], viewer = c.pid ? 'wheel.html?person=' + c.pid + '&amp;doc=' + encodeURIComponent((c.photo || '').split('/').pop()) + '&amp;from=cards' : '';
+    var pic = c.photo ? '<img src="' + esc(c.photo) + '" alt="' + (big ? esc(c.name) : '') + '"' + (big ? '' : ' loading="lazy"') + '>' : art(c.art, d.c);
+    if (big && c.photo && viewer) win = '<span class="win"><a class="pic" href="' + viewer + '" tabindex="-1" aria-hidden="true">' + pic + '</a><a class="photo-link" href="' + viewer + '">Photo' + (c.py ? ', ' + esc(c.py) : '') + ' &rsaquo;</a></span>';
+    else win = '<span class="win">' + pic + (big && !c.photo ? '<span class="drawn">A drawing: no photo yet</span>' : '') + '</span>';
+    if (big) fun = '<div class="fun">' + esc(c.fun) + '</div>';
+    return '<span class="tc' + g + '" style="--c:' + d.c + '">' + win + '<span class="cd-no">' + n + '</span>' + (c.role ? '<span class="pos">' + esc(c.role) + '</span>' : '') +
+      '<span class="plate"><span class="cd-nm">' + esc(c.name) + '</span><span class="cd-yr">' + esc(c.years) + '</span></span>' + fun + '</span>';
+  }
+
+  // ---- the binder: one sleeve page per deck ----
   function renderBinder() {
     var h = '';
     decksOn().forEach(function (d, di) {
-      var n = d.cards.length + 1, g = gold(d.k) ? ' gold' : '';
-      h += '<section class="deck" style="--c:' + d.c + '" aria-label="' + esc(d.label) + ' deck"><h2 class="ff-sr-only">' + esc(d.label) + ' deck</h2><div class="sleeves">';
-      if (di === 0) h += '<div class="sleeve"><button type="button" class="mini surprise" data-surprise="1"><span class="ph"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#E9CD7B"/><rect x="52" y="34" width="96" height="132" rx="10" fill="#F6E3A8" stroke="#8A6A1E" stroke-width="4" transform="rotate(-8 100 100)"/><rect x="52" y="34" width="96" height="132" rx="10" fill="#FBF7EE" stroke="#8A6A1E" stroke-width="4" transform="rotate(6 100 100)"/><text x="100" y="128" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="84" fill="#5C4510">?</text></svg></span><span class="nm">Pull a surprise card</span><span class="yr">From the decks showing</span></button></div>';
-      h += '<div class="sleeve"><button type="button" class="mini branch' + g + '" data-id="deck:' + d.k + '"><span class="ph">' + emblem(d) + '<span class="no">1/' + n + '</span></span><span class="nm">The ' + esc(d.label) + ' deck</span><span class="yr">' + (n - 1) + ' family cards</span></button></div>';
-      d.cards.forEach(function (id, j) {
-        var c = CARDS[id];
-        var pic = c.photo ? '<img src="' + esc(c.photo) + '" alt="" loading="lazy">' : art(c.art, d.c);
-        h += '<div class="sleeve"><button type="button" class="mini" data-id="' + esc(id) + '"><span class="ph">' + pic + '<span class="no">' + (j + 2) + '/' + n + '</span></span><span class="nm">' + esc(c.name) + '</span><span class="yr">' + esc(c.years) + '</span></button></div>';
-      });
-      if (d.add) h += '<div class="sleeve"><a class="mini add" href="share.html"><span class="nm">' + esc(d.add) + '</span><span class="yr">Send a story or photo for the next card</span></a></div>';
+      h += '<section class="page" aria-label="' + esc(d.label) + ' deck"><h2 class="ff-sr-only">' + esc(d.label) + ' deck, ' + (d.cards.length + 1) + ' cards</h2><div class="sleeves">';
+      if (di === 0) h += '<div class="sleeve"><button type="button" class="mini" data-surprise="1"><span class="tc surprise"><span class="win">' + SURPRISE + '</span><span class="plate"><span class="cd-nm">Pull a surprise card</span><span class="cd-yr">From the decks showing</span></span></span></button></div>';
+      h += '<div class="sleeve"><button type="button" class="mini" data-id="deck:' + d.k + '">' + front('deck:' + d.k, false) + '</button></div>';
+      d.cards.forEach(function (id) { h += '<div class="sleeve"><button type="button" class="mini" data-id="' + esc(id) + '">' + front(id, false) + '</button></div>'; });
+      if (d.add) h += '<div class="sleeve"><a class="mini add" href="share.html"><span class="tc"><span class="cd-nm">' + esc(d.add) + '</span><span class="cd-yr">Send a story or photo for the next card</span></span></a></div>';
       h += '</div></section>';
     });
     $('cd-binder').innerHTML = h;
@@ -160,25 +191,14 @@
     }); });
   }
 
-  // ---- one card, front and back ----
+  // ---- one card opened: front, and the printed back ----
   function faces(id) {
-    var d = deckOf(id), g = gold(d.k) ? ' gold' : '', list = order(), pos = list.indexOf(id);
-    var no = (id.indexOf('deck:') === 0 ? 1 : d.cards.indexOf(id) + 2) + ' of ' + (d.cards.length + 1);
-    if (id.indexOf('deck:') === 0) {
-      return '<div class="face front branchf' + g + '" style="--c:' + d.c + '"><div class="strip"><span>No. ' + no + '</span><span>' + esc(d.label) + '</span></div><div class="pic">' + emblem(d) + '</div>' +
-        '<div class="band"><b>The ' + esc(d.label) + ' deck</b><i>' + esc(d.line) + '</i></div><div class="fun">' + esc(d.fun) + '</div></div>' +
-        '<div class="face back' + g + '" style="--c:' + d.c + '"><div class="strip"><span>No. ' + no + '</span><span>' + esc(d.label) + '</span></div><div class="scroll"><h3>The ' + esc(d.label) + ' deck</h3><p class="yrs">' + esc(d.line) + '</p>' +
-        '<dl>' + d.stats.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl><p class="src">Counted from the Wheel and the StoryMap.</p></div></div>';
-    }
-    var c = CARDS[id], viewer = c.pid ? 'wheel.html?person=' + c.pid + '&amp;doc=' + encodeURIComponent((c.photo || '').split('/').pop()) + '&amp;from=cards' : '';
-    var pic = c.photo ? '<a class="pic" href="' + viewer + '" aria-label="Open the photo of ' + esc(c.name) + ' big"><img src="' + esc(c.photo) + '" alt="' + esc(c.name) + '"></a>' +
-                        '<a class="cap" href="' + viewer + '">Photo' + (c.py ? ', ' + esc(c.py) : '') + ' &rsaquo;</a>'
-                      : '<div class="pic">' + art(c.art, d.c) + '</div><div class="cap">A drawing: no photo yet</div>';
-    var nm = c.pid ? '<a href="wheel.html?person=' + c.pid + '">' + esc(c.name) + '</a>' : esc(c.name);
-    return '<div class="face front' + g + '" style="--c:' + d.c + '"><div class="strip"><span>No. ' + no + '</span><span>' + esc(d.label) + '</span></div>' + pic +
-      '<div class="band"><b>' + esc(c.name) + '</b><i>' + esc(c.years) + '</i></div><div class="fun">' + esc(c.fun) + '</div></div>' +
-      '<div class="face back' + g + '" style="--c:' + d.c + '"><div class="strip"><span>No. ' + no + '</span><span>' + esc(d.label) + '</span></div><div class="scroll"><h3>' + nm + '</h3><p class="yrs">' + esc(c.years) + '</p>' +
-      '<dl>' + c.stats.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl><p class="story">' + links(c.back) + '</p><p class="src">' + esc(c.src) + '</p></div></div>';
+    var d = deckOf(id), g = gold(d.k) ? ' gold' : '', n = numOf(id), rows, title, yrs, story = '', src;
+    if (id.indexOf('deck:') === 0) { rows = d.stats; title = 'The ' + esc(d.label) + ' deck'; yrs = esc(d.line); src = 'Counted from the Wheel and the StoryMap.'; }
+    else { var c = CARDS[id]; rows = c.stats; title = c.pid ? '<a href="wheel.html?person=' + c.pid + '">' + esc(c.name) + '</a>' : esc(c.name); yrs = esc(c.years); story = '<p class="story">' + links(c.back) + '</p>'; src = c.src; }
+    return '<div class="face front">' + front(id, true) + '</div>' +
+      '<div class="face back"><div class="cb' + g + '" style="--c:' + d.c + '"><div class="hdr"><span class="cd-n">' + n + '</span><h3>' + title + '<span class="cd-y">' + yrs + '</span></h3></div>' +
+      '<div class="scroll"><table><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' + story + '<p class="src">' + esc(src) + '</p></div></div></div>';
   }
   function show() {
     var list = state.list, id = list[state.i], d = deckOf(id), big = $('cd-big');
@@ -203,9 +223,9 @@
     var top = $('cd-close').getBoundingClientRect().bottom - o.getBoundingClientRect().top + 12;
     var under = 48 + 24 + 12;
     var sh = Math.max(260, H - top - under);
-    var tall = W < 640 ? 2.3 : 1.55;   // a phone card is taller and narrower, so the back's story fits
-    var cw = Math.min(400, W - 2 * (40 + 14), Math.floor(sh / 1.3));
-    var ch = Math.min(sh, Math.round(cw * tall));
+    var tall = W < 640 ? 1.62 : 1.45;   // close to a real card's 5 x 7; a phone card is a little taller so the fun line fits
+    var cw = Math.min(420, W - 2 * (40 + 14), Math.floor(sh / tall));
+    var ch = Math.round(cw * tall);
     o.style.setProperty('--top', top + 'px'); o.style.setProperty('--sh', ch + 'px');
     o.style.setProperty('--cw', cw + 'px'); o.style.setProperty('--ch', ch + 'px');
   }
