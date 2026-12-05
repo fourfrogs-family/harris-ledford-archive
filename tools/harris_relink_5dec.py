@@ -191,7 +191,7 @@ for k in WILL:
 src[MARR]['pp'] = [['Andrew Harris', 'P670'], ['Ann Jennings', 'P045']]
 
 pl, p0, p1, pdump = block(h, 'PLACES')
-pl.setdefault('FRANKLIN_CO_IN', {'n': 'Franklin County, Indiana', 'lat': 39.41, 'lon': -85.06})
+pl.setdefault('FRANKLIN_CO_IN', {'n': 'Franklin County, Indiana', 'lat': 39.42, 'lon': -85.01})
 
 parts = sorted([(a0, a1, adump(new)), (f0, f1, fdump(fnew)), (s0, s1, sdump(src)), (p0, p1, pdump(pl))])
 out, last = [], 0

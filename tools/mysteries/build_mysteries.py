@@ -46,13 +46,6 @@ EVIDENCE = {'who-ledford-group': [], 'fish-truck-photos': ['m84b65a0f'], 'annive
 HOLD_TITLES = r'Group portrait filed under Hermann|Franklin Burns with Bertha and the twins|Death certificate of Carl|Daughters of|granddaughters'
 EVIDENCE_TYPES = r'^(Gravestone|Census|Death|Marriage|Birth|Church record|Draft card|Will|Land record|Record|Book page)'
 HAND = [
-  dict(id='most-wanted-leonard-b', kind='Most wanted', pid='P030', photo='m8e7e81e7', most=True,
-       q="Who were Leonard's parents?", chips={'father': 'Which Andrew?', 'mother': 'Susan or Ann?'},
-       known='His burial record says Andrew and Susan. The tree says Andrew and Ann, married December 1823. Or was it a younger Andrew?',
-       a=dict(type='choice', choices=[dict(t='Andrew and Susan Harris', src='his burial record', doc='m3c09cec2'),
-                                      dict(t='Andrew Harris and Ann Jennings', src='the family tree and the 1823 marriage', doc='mr61378TH-1-1795'),
-                                      dict(t='A younger Andrew, son of Jones Harris, and Susan', src='a guess from the 1820 census and Silas Harris\'s will'),
-                                      'Someone else', IDK])),
   dict(id='which-joseph-brewer-death', kind='Which is right?', pid='P022',
        q="When did Joseph die?", chips={'died': '4th or 9th?'},
        known='His death certificate was filed three years late, by a doctor who never saw him.',
@@ -78,11 +71,6 @@ HAND = [
        known='In June 1880 the census taker wrote him down as a baby two months old.',
        a=dict(type='choice', choices=[dict(t='1879', src='his headstone', doc='md7b54911'),
                                       dict(t='About April 1880', src='the 1880 census', doc='mr67424241150-00'), IDK])),
-  dict(id='which-andrew-age', kind='Which is right?', pid='P044',
-       q="When was Andrew born?", chips={'born': 'Two Andrews?'},
-       known='The 1820 census has him aged 16 to 26, and Silas Harris\'s will names a grandson Andrew. Two Andrews?',
-       a=dict(type='choice', choices=[dict(t='Born about 1765', src='the family tree'),
-                                      dict(t='Born about 1796, in Kentucky', src='the 1820 census and his son\'s censuses'), IDK])),
   dict(id='who-ledford-group', kind="Who's in the photo", pid='P024', photo='m0744174f',
        q='Who is in this photo?',
        known='It was kept with Taylor Ledford. Nobody is named on it.',
@@ -133,6 +121,14 @@ HAND = [
 # applied the matching data fix from harris-site-changes-from-qc.md (Round 5), so the Wheel and this list agree.
 ROUND5_LIVE = False
 RESEARCH_SOLVED = [
+  dict(date='2026-12-05', pid='P670', by='a records check', source="Jones Harris's 1845 will and the 1820 census",
+       q='When was Andrew born? Were there two Andrews?',
+       answer='Yes, two. Leonard\'s father Andrew was born about 1796 in Kentucky and was a son of Jones Harris. '
+              'The Andrew born in 1765, whom the family tree had as Leonard\'s father, was his uncle.'),
+  dict(date='2026-12-05', pid='P030', by='a records check', source="his grandfather Jones Harris's 1845 will",
+       q="Who were Leonard's parents?",
+       answer='His father was a younger Andrew Harris, a son of Jones Harris: Jones\'s will leaves a share to "Andrew Harris\'s heirs, '
+              'Leonard P. Harris, Mary Smith and younger sister". Whether his mother was Susan or Ann Jennings is still a mystery.'),
   dict(date='2026-12-04', pid='P010', by='a transcription', source="Lucy's own story, typed out",
        q='How did John and Lucy Lunsford get to Hamilton?',
        answer='By jolt wagon to the train at Berea, in the rain, in May 1912. Her secondhand red suit ran, and everything '
@@ -258,9 +254,9 @@ def main():
         if a['gen'] < 3 or a['gen'] > MAX_GEN or alive_or_private(a): continue
         if a['pid'] in SKIP: report.append('skipped ' + a['pid'] + ': ' + SKIP[a['pid']]); continue
         p = person(a['pid']); bd = a['birthDate'] or ''; by = (re.search(r'\d{4}', bd) or [''])[0]
-        if not re.match(r'^\d{1,2} \w{3} \d{4}$', bd):
-            mm = re.match(r'^(\w{3}) (\d{4})$', bd)
-            known = ('The family tree has ' + MONTHS[mm.group(1)] + ' ' + mm.group(2) + ', but no day.') if mm else \
+        if not re.match(r'^\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}$', bd):  # full month names since 5 Dec (date rules)
+            mm = re.match(r'^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*) (\d{4})$', bd)
+            known = ('The family tree has ' + MONTHS[mm.group(1)[:3]] + ' ' + mm.group(2) + ', but no day.') if mm else \
                     ('The family tree only guesses ' + bd + '.') if bd.startswith('about') else \
                     ('The family tree has ' + by + ', but no day or month.')
             auto.append(dict(p, id='birthday-' + a['pid'], kind='Missing birthday',
