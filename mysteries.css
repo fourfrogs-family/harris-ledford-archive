@@ -1,0 +1,135 @@
+/* Family mysteries on a person's Wheel card (5 Dec 2026, mysteries-on-cards build; Halley's picks A + C).
+   A: a "Family mysteries" section right after the facts, holding the person's deck of flash cards.
+   C: yellow "?" chips on the facts a mystery is about, each opening the deck at that card.
+   Used by mysteries.js. Nothing inside a card scrolls: the card is as tall as its words, and the dossier scrolls. */
+.mys { margin-top:4px; padding-top:14px; border-top:1px solid #E2DDD3; }
+.mys-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 10px; }
+.mys-head h3 { white-space:nowrap; margin:0; font:700 13px/1.2 Inter,system-ui,sans-serif; letter-spacing:.09em; text-transform:uppercase; color:#3C4540; }
+.mys-head span { font:500 14px/1.2 Inter,system-ui,sans-serif; color:#545E58; }
+
+/* The deck: the top card, with the edges of the cards behind it showing */
+.mys-stack { position:relative; padding:0 6px 10px 0; }
+.mys-stack.more::before, .mys-stack.more::after { content:''; position:absolute; border:1px solid #DDD6C8; border-radius:16px; background:#fff; }
+.mys-stack.more::before { left:10px; right:0; top:10px; bottom:0; z-index:0; }
+.mys-stack.more::after { left:5px; right:3px; top:5px; bottom:5px; z-index:0; }
+.mys-stack.three::before { box-shadow:4px 4px 0 -1px #fff, 4px 4px 0 0 #DDD6C8; }
+.mys-card { position:relative; z-index:1; border:1px solid #D8D1C3; border-top:6px solid var(--c, #351f38); border-radius:16px; background:#fff;
+  box-shadow:0 2px 10px rgba(30,36,33,.07); padding:12px 16px 14px; outline:none; color:#1E2421; }
+.mys-card:focus-visible { box-shadow:0 0 0 3px #9DB3D6; }
+.mys-tab { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; min-height:28px; margin-bottom:4px; }
+.mys-kind { font:700 13px/1.2 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--kc, #8A4A1F); }
+.mys-n { flex:none; font:500 14px/1.2 Inter,system-ui,sans-serif; color:#545E58; font-variant-numeric:tabular-nums; white-space:nowrap; }
+/* The question takes focus when a card turns (for screen readers); it can't be tabbed to, so it shows no ring */
+#dossier-mysteries .mys-q[tabindex]:focus, #dossier-mysteries .mys-q[tabindex]:focus-visible { outline:none !important; }
+.mys-q { margin:2px 0 6px; font:700 22px/1.22 'Playfair Display',Georgia,serif; color:#1E2421; text-wrap:balance; outline:none; }
+.mys-known { margin:0; font:400 16px/1.5 Inter,system-ui,sans-serif; color:#3C4540; }
+
+/* The records that help, or disagree: up to two tiles; a tap opens the picture whole */
+.mys-tiles { display:grid; gap:8px; margin-top:12px; grid-template-columns:minmax(0,1fr); }
+.mys-tiles.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+/* Bigger text on a narrow phone: the two records stack, so their labels keep whole words */
+@media (max-width:380px) { html.ff-big .mys-tiles.two { grid-template-columns:minmax(0,1fr); } }
+.mys-tile { display:flex; flex-direction:column; padding:0; border:1px solid #E2DDD3; border-radius:10px; overflow:hidden; background:#F2EEE6;
+  cursor:zoom-in; text-align:left; font:inherit; color:inherit; touch-action:manipulation; }
+.mys-tile img { display:block; width:100%; height:132px; object-fit:cover; object-position:center top; background:#F2EEE6; }
+.mys-tiles.one .mys-tile img { height:170px; }
+.mys-tile .lab { flex:1; display:flex; align-items:center; gap:6px; min-height:44px; padding:6px 8px; background:#fff; border-top:1px solid #E2DDD3;
+  font:600 14px/1.25 Inter,system-ui,sans-serif; color:#1E2421; }
+.mys-tile .lab b { flex:none; display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:6px; background:#351f38; color:#fff; font:700 13px Inter,sans-serif; }
+.mys-nopic { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:8px 8px 8px 12px; border:1.5px dashed #CFC7B8;
+  border-radius:10px; background:#FBF9F5; font:500 15px/1.35 Inter,sans-serif; color:#3C4540; }
+
+/* Buttons. Green "I know this" is darker than the mock's green so the white words pass contrast (5.1:1). */
+.mys-acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.mys-btn { flex:1 1 120px; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:8px 12px; border:2px solid #351f38;
+  border-radius:14px; background:#fff; color:#351f38; font:700 17px/1.2 Inter,system-ui,sans-serif; cursor:pointer; touch-action:manipulation; text-align:center; }
+.mys-btn.know { flex-grow:1.4; background:#2E7D32; border-color:#2E7D32; color:#fff; }
+.mys-btn.dark { flex-basis:100%; background:#351f38; color:#fff; }
+.mys-btn.person { flex-basis:100%; order:3; }
+.mys-btn[aria-disabled=true] { opacity:.5; cursor:default; }
+.mys-btn svg { width:19px; height:19px; flex:none; }
+.mys-quiet { display:inline-flex; align-items:center; min-height:44px; padding:0 4px; border:0; background:none; color:#351f38;
+  font:600 15px/1.2 Inter,system-ui,sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.mys-chipbtn { display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border:1.5px solid #BDB5A6; border-radius:12px; background:#fff;
+  color:#1E2421; font:600 15px Inter,system-ui,sans-serif; cursor:pointer; white-space:nowrap; text-decoration:none; }
+.mys-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; margin-top:6px; }
+.mys :is(.mys-btn, .mys-quiet, .mys-chipbtn, .mys-tile, .mys-pick):focus-visible,
+.mys-chip:focus-visible, .mys-view button:focus-visible { outline:3px solid #9DB3D6; outline-offset:2px; }
+
+/* The stamp: thank you, or solved */
+.mys-stamp { display:inline-block; margin-top:12px; padding:5px 10px; border:2.5px solid #351f38; border-radius:6px; color:#351f38; background:#fff;
+  font:800 13px/1.15 Inter,sans-serif; letter-spacing:.05em; text-transform:uppercase; transform:rotate(-3deg); }
+.mys-stamp small { display:block; font:600 13px/1.25 Inter,sans-serif; letter-spacing:0; text-transform:none; }
+
+/* The back of the card: the answer, one step at a time */
+.mys-back .mys-q { font-size:21px; }
+.mys-back h4.mys-q { margin-bottom:10px; }
+.mys-pick { display:flex; align-items:center; gap:12px; min-height:52px; margin:0 0 8px; padding:8px 12px; border:1.5px solid #BDB5A6; border-radius:12px;
+  background:#fff; font:500 16px/1.3 Inter,system-ui,sans-serif; color:#1E2421; cursor:pointer; touch-action:manipulation; }
+.mys-pick input { flex:none; width:22px; height:22px; margin:0; accent-color:#351f38; }
+.mys-pick:has(input:checked) { border-color:#351f38; box-shadow:inset 0 0 0 1px #351f38; background:#F7F3F7; }
+.mys-pick:has(input:focus-visible) { outline:3px solid #9DB3D6; outline-offset:2px; }
+.mys-pick .lt { font-weight:700; color:#351f38; margin-right:3px; }
+.mys-pick small { display:block; margin-top:2px; font:400 14px/1.3 Inter,sans-serif; color:#545E58; }
+.mys-hows { display:flex; flex-wrap:wrap; gap:8px; }
+.mys-hows .mys-pick { position:relative; margin:0; min-height:44px; padding:6px 14px; border-radius:999px; font-size:15px; }
+.mys-hows .mys-pick input { position:absolute; opacity:0; width:1px; height:1px; }
+.mys-hows .mys-pick:has(input:checked) { background:#351f38; border-color:#351f38; color:#fff; box-shadow:none; }
+.mys-back label.mys-lab { display:block; margin:0 0 6px; font:600 16px/1.35 Inter,sans-serif; }
+.mys-back .opt { font-weight:500; color:#545E58; }
+.mys-back input[type=text], .mys-back input[type=number], .mys-back select, .mys-back textarea { box-sizing:border-box; width:100%; padding:11px 12px;
+  border:1.5px solid #BDB5A6; border-radius:12px; background:#fff; color:#1E2421; font:400 17px/1.35 Inter,system-ui,sans-serif; }
+.mys-back textarea { min-height:112px; resize:vertical; }
+.mys-back :is(input,select,textarea):focus { outline:3px solid #9DB3D6; outline-offset:2px; border-color:#1E2421; }
+.mys-dmy { display:grid; grid-template-columns:1fr 1.7fr; gap:8px; }
+.mys-dmy label { font:500 14px/1.3 Inter,sans-serif; color:#545E58; }
+.mys-dmy label:last-child { grid-column:1; }
+.mys-err { display:block; margin:0 0 8px; font:600 15px/1.35 Inter,sans-serif; color:#9B2C2C; }
+.mys-trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.mys-add { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px; margin-top:6px; padding:8px 12px;
+  border:2px dashed #3E8E41; border-radius:14px; background:#F1F8EE; color:#1F5F22; font:700 16px/1.2 Inter,system-ui,sans-serif; cursor:pointer; touch-action:manipulation; }
+.mys-add[aria-disabled=true] { opacity:.55; cursor:default; }
+.mys-add svg { width:19px; height:19px; flex:none; }
+.mys-file { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+.mys-files { display:flex; align-items:center; gap:10px; min-height:44px; margin-top:4px; font:500 15px/1.3 Inter,sans-serif; color:#3C4540; }
+.mys-files span { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mys-help { margin:0 0 4px; font:400 16px/1.45 Inter,sans-serif; color:#3C4540; }
+.mys-fail { margin:10px 0 0; padding:12px 14px; border:1.5px solid #9B2C2C; border-radius:14px; background:#FBEFEF; color:#6B1D1D; font:500 15px/1.5 Inter,sans-serif; }
+.mys-mail { margin:6px 0 0; font:400 14px/1.45 Inter,sans-serif; color:#545E58; text-align:center; }
+.mys-mail b { color:#1E2421; }
+
+/* C: the yellow "?" chips on the facts */
+.mys-chip { display:inline-flex; align-items:center; gap:7px; min-height:44px; margin:6px 6px 2px 0; padding:4px 14px 4px 6px; border:1.5px solid #C9A227;
+  border-radius:999px; background:#FCEFC7; color:#4A3A00; font:700 14px/1.2 Inter,system-ui,sans-serif; letter-spacing:0; text-transform:none; cursor:pointer;
+  touch-action:manipulation; vertical-align:middle; white-space:nowrap; }
+.mys-chip .q { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:#E3B341; color:#2B2100; font:800 14px Inter,sans-serif; }
+.mys-chip:hover { background:#F9E6AA; }
+.mys-chiprow { display:block; }
+.mys-chipline { padding-left:calc(3.5rem + 8px); margin-top:-2px; margin-bottom:4px; }
+.mys-added { color:#545E58; font-style:italic; }
+
+/* A picture opened whole */
+.mys-view { position:fixed; inset:0; z-index:95; display:flex; flex-direction:column; gap:8px; padding:10px 12px 12px; background:#FBFAF7; }
+.mys-view .top { flex:none; display:flex; align-items:center; gap:10px; min-height:44px; }
+.mys-view .top span { min-width:0; font:600 15px/1.3 Inter,sans-serif; color:#3C4540; }
+.mys-view .pic { flex:1; min-height:0; border-radius:8px; background:#F2EEE6; overflow:auto; }
+.mys-view .pic img { display:block; width:100%; height:100%; object-fit:contain; }
+
+/* Bigger text: a little less padding so the words keep their room */
+html.ff-big .mys-card { padding:10px 12px 12px; }
+html.ff-big .mys-hows { gap:6px; }
+html.ff-big .mys-hows .mys-pick { padding:4px 11px; font-size:14px; }
+html.ff-big .mys-tile img { height:112px; }
+html.ff-big .mys-btn { font-size:16px; padding:8px 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mys-card.flip-out { transition:transform .13s ease-in; transform:perspective(900px) rotateY(88deg); }
+  .mys-card.flip-in { animation:mysflip .16s ease-out; }
+  @keyframes mysflip { from { transform:perspective(900px) rotateY(-88deg); } to { transform:none; } }
+  .mys-card.slide { animation:mysslide .2s ease-out; }
+  @keyframes mysslide { from { transform:translateX(28px); opacity:0; } to { transform:none; opacity:1; } }
+  .mys-stamp.thump { animation:mysthump .35s ease-out; }
+  @keyframes mysthump { from { transform:rotate(-3deg) scale(1.6); opacity:0; } to { transform:rotate(-3deg) scale(1); opacity:1; } }
+  .mys-card.lit { animation:myslit 1.1s ease-out; }
+  @keyframes myslit { 0% { box-shadow:0 0 0 4px #E3B341; } 100% { box-shadow:0 2px 10px rgba(30,36,33,.07); } }
+}
