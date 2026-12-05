@@ -13,5 +13,7 @@
     "site-v1"
   ],
   "note": "This site's own settings. tools/site_own.py checks every page against them. Never copy this file between sites.",
-  "publish_gate": true
+  "publish_gate": true,
+  "audience": "family",
+  "audience_note": "Family site (sheet §17, merge 12): the publish gate allows Public and Family site."
 }
