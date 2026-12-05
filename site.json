@@ -12,5 +12,6 @@
     "main",
     "site-v1"
   ],
-  "note": "This site's own settings. tools/site_own.py checks every page against them. Never copy this file between sites."
+  "note": "This site's own settings. tools/site_own.py checks every page against them. Never copy this file between sites.",
+  "publish_gate": true
 }
