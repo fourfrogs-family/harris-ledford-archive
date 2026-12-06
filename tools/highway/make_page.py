@@ -29,6 +29,8 @@ head = head[:i] + '\n'.join(keep) + '\n  @media (max-width:640px){ header.top { 
 assert '.monthhead' not in head and '#pills' in head
 hdr = hdr.replace('<span class="site-tab is-current" aria-current="page">Calendar</span>', '<a href="calendar.html" class="site-tab">Calendar</a>')
 assert 'is-current' not in hdr and 'id="pills"' in hdr
+hdr = hdr.replace('<a href="discoveries.html" class="site-tab">Discoveries</a>', '<a href="discoveries.html" class="site-tab is-current" aria-current="page">Discoveries</a>')
+assert hdr.count('aria-current="page">Discoveries') == 1, 'Discoveries tab not found in the Calendar header'
 body = open(body_path, encoding='utf-8').read()
 assert '@@HEADER@@' in body
 open(out, 'w', encoding='utf-8').write(head + body.replace('@@HEADER@@', hdr))

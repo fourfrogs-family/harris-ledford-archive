@@ -1,6 +1,6 @@
 """The Hillbilly Highway: builds the trips for highway.html from a hand-kept list, checked against the published Wheel.
 
-    python3 -I tools/highway/build_highway.py wheel.html highway-trial.html
+    python3 -I tools/highway/build_highway.py wheel.html highway.html
 
 Each trip is a move between the Kentucky hills and the Ohio factory towns, with its source. People are checked against
 the Wheel's ANCESTORS (they must be there, and must have died); places come from the Wheel's PLACES where it has them,

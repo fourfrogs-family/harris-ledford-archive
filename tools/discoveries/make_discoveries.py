@@ -1,7 +1,7 @@
 """Builds discoveries.html, the cards page for the playful pages, with the shared head and header taken from calendar.html
 (the same way tools/highway/make_page.py does), so it starts exactly like every other page.
 
-    python3 -I tools/discoveries/make_discoveries.py calendar.html tools/discoveries/body.html highway-trial.html discoveries.html
+    python3 -I tools/discoveries/make_discoveries.py calendar.html tools/discoveries/body.html highway.html discoveries.html
 
 The Hillbilly Highway card counts the trips on the branches picked; the trips' branches are read from the built
 highway page (HW_TRIPS), so run tools/highway/ first. Stops if the Calendar's head or header has changed shape.
@@ -30,6 +30,8 @@ head = head[:i] + '\n'.join(keep) + '\n  @media (max-width:640px){ header.top { 
 assert '.monthhead' not in head and '#pills' in head
 hdr = hdr.replace('<span class="site-tab is-current" aria-current="page">Calendar</span>', '<a href="calendar.html" class="site-tab">Calendar</a>')
 assert 'is-current' not in hdr and 'id="pills"' in hdr
+hdr = hdr.replace('<a href="discoveries.html" class="site-tab">Discoveries</a>', '<a href="discoveries.html" class="site-tab is-current" aria-current="page">Discoveries</a>')
+assert hdr.count('aria-current="page">Discoveries') == 1, 'Discoveries tab not found in the Calendar header'
 
 hw = open(hw_path, encoding='utf-8').read()
 m = re.search(r'const HW_TRIPS = ', hw)
