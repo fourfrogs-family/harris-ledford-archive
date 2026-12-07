@@ -1,0 +1,7 @@
+# Hide unfinished trial pages from public serving (founder prelaunch brief; CTO, 7 Dec 2026, 12:40 pm PT).
+# Kept in the repository: source and history intact, still visible on GitHub. Not access control.
+exclude:
+  - cards-trial.html
+  - mysteries-trial.html
+  - wheel-trial-marriages.html
+  - wheel-trial-mysteries.html
