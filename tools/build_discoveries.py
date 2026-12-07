@@ -391,7 +391,12 @@ STORY_STARS = [   # Surprise me draws from these: every story on this shelf (15)
 
 # A fun fact drawn from a family story: (number, the words after it, word above the number, is it a year).
 # Each one says only what the story itself says. The page adds a link to the book.
-STORY_FACTS = {}   # no fun facts written from this family's stories yet; the page makes its own from the data
+STORY_FACTS = {   # from the Bookshelf stories, in their own words (Numbers audit, founder go 7 Dec 2026)
+    'Lucy at one hundred': (135, 'guests from eight states came to Lucy\'s 100th birthday party in Hamilton, and she got 91 cards.', '', False),
+    'Hauling fish': (37, 'years of hauling live fish: Bud Harris kept at it from 1939 to 1976.', '', False),
+    'Hoe-cakes at seven': (7, 'years old, Lucy Brewer made hoe-cakes on the fire for the family while her parents were out gathering corn.', '', False),
+    'Everything came out red': (1, 'suitcase and one secondhand red suit: by Hamilton, all of Lucy and Johnny\'s clothes were red.', '', False),
+}
 
 
 
@@ -732,6 +737,10 @@ def main():
             unit = (m_.get('unit') or '')
             conflict = m_.get('conflict') or ''
             if re.search(r'to check|Possible', unit):
+                continue
+            # A war named only because a lineage-society application is cited, or only in a story's title, is a lead to
+            # follow, not service (Numbers audit, 7 Dec 2026: two people 'served' in a war that began after they died).
+            if re.search(r'cited in an? [^)]*application|from a story title', unit + ' ' + conflict, re.I):
                 continue
             # Clint's sheet puts the record type in brackets after the war: "First World War (draft registration)",
             # "American Revolution (cited in a ... application)". The war is the part before the bracket; a draft card
