@@ -16,7 +16,8 @@ TOWNS = {
     'LONDON': ('London', 37.129, -84.083), 'MT_VERNON': ('Mount Vernon', 37.353, -84.340),
     'PARIS': ('Paris', 38.210, -84.253), 'CYNTHIANA': ('Cynthiana', 38.390, -84.294), 'FALMOUTH': ('Falmouth', 38.677, -84.330),
     # Trip starts with no verified town (Research Desk, 8 Dec): label the region, never a town.
-    'KY_BIRTH': ('Kentucky (exact birthplace not seen)', 38.930, -84.560), 'E_KY': ('eastern Kentucky', 37.420, -83.900),
+    'KY_BIRTH': ('Kentucky', 38.930, -84.560), 'E_KY': ('E. Kentucky', 37.420, -83.900),
+    'CLAY_CO': ('Clay County', 37.160, -83.720),
 }
 # Short names for the places the Wheel has
 SHORT = {'HAMILTON_OH': 'Hamilton', 'CINCINNATI': 'Cincinnati', 'WANETA_KY': 'Sand Lick', 'JACKSON_CO_KY': 'McKee',
@@ -62,10 +63,10 @@ TRIPS = [
        src="their marriage and Carl's obituary",
        legs=[dict(mode='car', guess=True, path=CLAY + ROAD[1:])]),
   dict(id='home-big-creek', when='2009 and 2011', short='2011', b=['ledford', 'gibson'], who=['P006', 'P007'], title='Home again',
-       line='Mildred died in January 2009 and Carl in November 2011, at Hospice of Hamilton. They share a headstone, '
+       line='Mildred died in January 2009. Carl died in November 2011, at Hospice of Hamilton. They share a headstone, '
             'and his obituary gives the burial as the Ledford Family Cemetery.',
        src="their headstone and Carl's obituary",
-       legs=[dict(mode='car', guess=True, back=True, path=rev(CLAY[1:] + ROAD[1:]))]),
+       legs=[dict(mode='car', guess=True, back=True, path=rev(['CLAY_CO'] + ROAD[1:]))]),
 ]
 
 def grab(page, name):
