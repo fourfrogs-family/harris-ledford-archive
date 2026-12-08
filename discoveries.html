@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* Crossings is now its own page, Across the ocean (8 Dec 2026). Old links still land there. */
+(function () { var q = new URLSearchParams(location.search); if (q.get('view') !== 'crossings') return; var p = [];
+  if (q.get('branch')) p.push('branch=' + encodeURIComponent(q.get('branch'))); if (q.get('boat')) p.push('j=' + encodeURIComponent(q.get('boat')));
+  location.replace('across.html' + (p.length ? '?' + p.join('&') : '')); })();</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Discoveries: Harris &amp; Ledford Family Archive</title>
@@ -805,6 +810,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   /* Controls that fill a clipped frame: the ring sits just inside the edge. */
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
+<style id="dseg-fit">@media (max-width:899px){#disc-sub{min-width:0;max-width:100%}#disc-sub .dseg{max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}#disc-sub .dseg::-webkit-scrollbar{display:none}}</style>
 </head>
 <body>
 <!-- The same header as every other page: branch pills, the five-tab section switch, Home at the top left.
@@ -821,10 +827,10 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
 </header>
 <div class="bar" id="disc-sub"><span class="dseg" id="switch" role="group" aria-label="Discoveries pages">
-  <a href="discoveries.html?view=crossings" data-view="crossings" class="site-tab">Crossings</a>
+  <a href="across.html" class="site-tab">Across the ocean</a>
   <a href="discoveries.html?view=stories" data-view="stories" class="site-tab">Bookshelf</a>
   <a href="discoveries.html?view=numbers" data-view="numbers" class="site-tab">Numbers</a>
-  <a href="highway.html" class="site-tab">Hillbilly Highway</a>
+  <a href="highway.html" class="site-tab">Up the road and home again</a>
 </span></div>
 <script>
   /* On a phone Discoveries' own pages come straight after the five tabs, before the branch pills (owner, 3 Dec 2026, C4):
@@ -870,7 +876,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       <p>Every family story as a book on a shelf, oldest first. Pull one down: hoe-cakes at seven, a stagecoach in the rain, Black Snake John.</p>
       <span class="go">Open the Bookshelf &rarr;</span>
     </a>
-    <a class="card" href="discoveries.html?view=crossings" data-view="crossings">
+    <a class="card" href="across.html">
       <svg viewBox="0 0 300 110" aria-hidden="true">
         <rect x="14" y="10" width="272" height="92" rx="10" fill="#EEF2F1"/>
         <path d="M14 30 Q50 22 70 40 Q84 60 66 80 Q50 96 14 98 Z" fill="#E6DFD0"/>
@@ -881,9 +887,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <circle cx="244" cy="62" r="5" fill="#2A7F86"/><circle cx="60" cy="72" r="5" fill="#2A7F86"/>
       </svg>
       <span class="eyebrow">Leaving home</span>
-      <h2>Crossings</h2>
+      <h2>Across the ocean</h2>
       <p>Every ocean crossing we know of, from 1634 to 1865: who went, how old they were, and the ship and ports where a record or a strong theory gives them. Each family has its own boat.</p>
-      <span class="go">Open Crossings &rarr;</span>
+      <span class="go">Open the map &rarr;</span>
     </a>
     <a class="card" href="highway.html">
       <svg viewBox="0 0 300 110" aria-hidden="true">
@@ -892,10 +898,10 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <path d="M40 92 C80 70 110 82 150 60 S230 36 262 22" fill="none" stroke="#2A7F86" stroke-width="3" stroke-linecap="round" opacity=".8"/>
         <circle cx="40" cy="92" r="6" fill="#fff" stroke="#1E2421" stroke-width="2.5"/><circle cx="262" cy="22" r="6" fill="#1E2421"/>
       </svg>
-      <span class="eyebrow">Up north and home again</span>
-      <h2>The Hillbilly Highway</h2>
+      <span class="eyebrow">Kentucky to Ohio</span>
+      <h2>Up the road and home again</h2>
       <p>Seven family trips between the Kentucky hills and the Ohio mill towns, from 1900 to 2011, each with the wagon, train or car of its day.</p>
-      <span class="go">Ride the Hillbilly Highway &rarr;</span>
+      <span class="go">Open the map &rarr;</span>
     </a>
   </div>
 </main>
@@ -1083,7 +1089,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     var card = function (x, k) {
       return '<div class="ev" style="--c:' + col(x.p.br) + '"><div class="k">' + k + '</div><p class="fig">Age ' + esc(x.a.text) + '</p><p class="who">' + link(x.p) + '</p><div class="dates">Born ' + esc(dateText(x.p.b)) + '; emigrated ' + x.p.em + '</div>' + tags(x.p, x.p.b.q === 'c' ? ['Birth year is an estimate'] : []) + '</div>';
     };
-    h += '<div class="two">' + card(A[0], 'Youngest emigrant') + (A.length > 1 ? card(A[A.length - 1], 'Oldest emigrant') : '') + '</div><a class="more" href="discoveries.html?view=crossings" data-view="crossings">See every crossing &rarr;</a>';
+    h += '<div class="two">' + card(A[0], 'Youngest emigrant') + (A.length > 1 ? card(A[A.length - 1], 'Oldest emigrant') : '') + '</div><a class="more" href="across.html">See every crossing &rarr;</a>';
     return h + '</section>';
   }
 
@@ -1922,7 +1928,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       add(peak, 'ancestors were alive at the same time in ' + at + ', the fullest year.');
     }
     var E = P.filter(function (p) { return p.em; }), EA = E.map(function (p) { return { p: p, a: ageBetween(p.b, { y: p.em, q: '' }) }; }).filter(function (x) { return x.a; }).sort(function (a, b) { return a.a.n - b.a.n; });
-    if (E.length > 1) { var ys = E.map(function (p) { return p.em; }); add(E.length, 'ancestors crossed an ocean, the first in ' + Math.min.apply(null, ys) + ' and the last in ' + Math.max.apply(null, ys) + '. <a href="discoveries.html?view=crossings" data-view="crossings">See the crossings</a>.'); }
+    if (E.length > 1) { var ys = E.map(function (p) { return p.em; }); add(E.length, 'ancestors crossed an ocean, the first in ' + Math.min.apply(null, ys) + ' and the last in ' + Math.max.apply(null, ys) + '. <a href="across.html">See the crossings</a>.'); }
     if (EA.length > 1) add(EA[EA.length - 1].a.n - EA[0].a.n, 'years in age between the youngest to cross, ' + link(EA[0].p) + ', and the oldest, ' + link(EA[EA.length - 1].p) + '.');
     var W = (window.FAMILY_EVENTS || []).filter(function (e) { return e.m && e.e === 'Marriage' && has(e.b); }), wc = [0,0,0,0,0,0,0,0,0,0,0,0]; W.forEach(function (e) { wc[e.m - 1]++; });
     var wm = Math.max.apply(null, wc); if (W.length >= 12 && wc.filter(function (v) { return v === wm; }).length === 1) add(wm, 'of the ' + W.length + ' weddings we can date were in ' + MN[wc.indexOf(wm)] + ', the favourite month.');
@@ -1971,7 +1977,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     var teens = EA.filter(function (x) { return x.a.n >= 13 && x.a.n <= 19; }); if (teens.length) f(teens.length, (teens.length === 1 ? 'ancestor crossed the ocean as a teenager: ' : 'ancestors crossed the ocean as teenagers, among them ') + link(teens[0].p) + '.');
     var X = (window.DISCOVERY_CROSSINGS || []).filter(function (c) { return has(c.b); });
     if (X.length > 2) {
-      f(X.length, 'boats on the <a href="discoveries.html?view=crossings" data-view="crossings">Crossings</a> page, one for every family that sailed.');
+      f(X.length, 'boats on the <a href="across.html">Across the ocean</a> map, one for every family that sailed.');
       var gap = 0, ga = 0, gb = 0; for (var q = 1; q < X.length; q++) if (X[q].yL - X[q - 1].yL > gap) { gap = X[q].yL - X[q - 1].yL; ga = X[q - 1].yL; gb = X[q].yL; }
       if (gap > 20) f(gap, 'years with nobody at sea, between the crossings of ' + ga + ' and ' + gb + '.');
       var named = X.filter(function (c) { return c.ship.n; }).length; if (named) f(named, (named === 1 ? 'ship' : 'ships') + ' we know by name. Every other boat on the Crossings page is an educated guess.');
