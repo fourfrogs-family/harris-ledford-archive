@@ -20,7 +20,7 @@ TOWNS = {
 SHORT = {'HAMILTON_OH': 'Hamilton', 'CINCINNATI': 'Cincinnati', 'WANETA_KY': 'Sand Lick', 'JACKSON_CO_KY': 'McKee',
          'BIG_CREEK_KY': 'Big Creek', 'MANCHESTER_KY': 'Manchester', 'INDEPENDENCE_KY': 'Independence', 'MILL_CREEK_TWP': 'Mill Creek'}
 
-# The two ways north drawn on the map: the old Dixie Highway (US 25) and the railroad from Berea to Cincinnati.
+# The two ways north drawn on the map: the road north (later US 25; named the Dixie Highway from 1915) and the railroad from Berea to Cincinnati.
 ROAD = ['LONDON', 'MT_VERNON', 'BEREA', 'RICHMOND', 'LEXINGTON', 'GEORGETOWN', 'WILLIAMSTOWN', 'COVINGTON', 'CINCINNATI', 'HAMILTON_OH']
 RAIL = ['LONDON', 'MT_VERNON', 'BEREA', 'RICHMOND', 'PARIS', 'CYNTHIANA', 'FALMOUTH', 'COVINGTON', 'CINCINNATI', 'HAMILTON_OH']
 CLAY = ['BIG_CREEK_KY', 'MANCHESTER_KY', 'LONDON']
@@ -29,41 +29,41 @@ def rev(l): return list(reversed(l))
 # mode: wagon, train, car. guess=True: the way they went is our best guess (drawn dotted, and the page says so).
 TRIPS = [
   dict(id='stockmann', when='By 1900', short='1900', b=['harris'], who=['P018'], title='The shortest trip',
-       line='Henry Stockmann was born in 1865 at Independence, Kentucky, a few miles south of the Ohio River. '
-            'By 1900 he lived just across it, outside Cincinnati, where he stayed for good.',
+       line='Henry Stockmann was born in Kentucky in 1865. By 1900 he was a blacksmith in Winton Place, '
+            'a village outside Cincinnati, across the Ohio River.',
        src='his 1900 census',
-       legs=[dict(mode='wagon', guess=True, path=['INDEPENDENCE_KY', 'COVINGTON', 'CINCINNATI', 'MILL_CREEK_TWP'])]),
+       legs=[dict(mode='wagon', guess=True, path=['COVINGTON', 'CINCINNATI', 'MILL_CREEK_TWP'])]),
   dict(id='lunsford-1908', when='About 1908', short='1908', b=['lunsford'], who=['P010', 'P011'], title='Up to the paper mill',
-       line='Johnny Lunsford left Sand Lick to work at the Champion paper mill in Hamilton. '
-            "When he came home, 17-year-old Lucy wouldn't go out with anyone else.",
-       src="Lucy's own story",
+       line='A family-written account of Lucy\'s life says Johnny went to Hamilton to work at the Champion paper mill, '
+            "and that when he came home, Lucy, 17, wouldn't date anyone else.",
+       src="a family-written account of Lucy's life",
        legs=[dict(mode='wagon', guess=True, path=['WANETA_KY', 'BEREA']), dict(mode='train', guess=True, path=RAIL[2:])]),
   dict(id='lunsford-1912', when='May 1912', short='1912', b=['lunsford'], who=['P010', 'P011'], title='Everything came out red',
-       line='Two days after the wedding, a jolt wagon took them to Berea in pouring rain, and they missed the train. '
-            "Lucy's secondhand red suit ran, and in Hamilton everything in their one suitcase came out red.",
-       src="Lucy's own story",
+       line='The same account says that a few days after their May 1912 wedding they rode a wagon to Berea in the rain '
+            "and missed the train. Lucy's secondhand red suit ran, and by Hamilton all their clothes were red.",
+       src="a family-written account of Lucy's life",
        legs=[dict(mode='wagon', path=['WANETA_KY', 'BEREA']), dict(mode='train', path=RAIL[2:])]),
   dict(id='gordon-1918', when='September 1918', short='1918', b=['ledford', 'lunsford'], who=['P012', 'P010'], title='Two families, one street',
-       line='At 18, Thomas Ledford gave Gordon Avenue, Hamilton, on his draft card. So did John Lunsford: two sides of this '
-            'family on one street. By 1920 Thomas was home on Big Creek.',
+       line='In September 1918, Thomas Ledford, 18, and John Lunsford both registered for the draft giving Gordon Avenue in '
+            "Hamilton: Thomas at 126, John at 106. Thomas's card gives his permanent home as Anna Lee, Clay County, Kentucky. "
+            "By January 1920 he was back in his father's household in Big Creek precinct.",
        src='their 1918 draft cards and the 1920 census',
        legs=[dict(mode='wagon', guess=True, path=CLAY), dict(mode='train', guess=True, path=RAIL),
              dict(mode='train', guess=True, back=True, path=rev(RAIL)), dict(mode='wagon', guess=True, back=True, path=rev(CLAY))]),
-  dict(id='dixon-1925', when='1925 and 1926', short='1925', b=['lunsford'], who=['P021'], title='His mother came too',
-       line="By 1925 John's widowed mother, Susan, had come up from Jackson County too. "
-            'She died in Hamilton the next year and was taken home to be buried at McKee.',
-       src='the 1925 Hamilton city directory and her burial',
-       legs=[dict(mode='train', guess=True, path=['JACKSON_CO_KY', 'BEREA'] + RAIL[3:]),
-             dict(mode='train', guess=True, back=True, path=rev(['JACKSON_CO_KY', 'BEREA'] + RAIL[3:]))]),
+  dict(id='dixon-1925', when='1925 and 1926', short='1925', b=['lunsford'], who=['P021'], title='Susan in Hamilton',
+       line='By 1925, Susan Lunsford, widow of William, lived at 2 Gordon Avenue in Hamilton. Her headstone gives 11 Nov 1926.',
+       src='the 1925 Hamilton city directory and her headstone',
+       legs=[dict(mode='train', guess=True, path=RAIL[2:])]),
   dict(id='ledford-1955', when='After 1955', short='1955', b=['ledford', 'gibson'], who=['P006', 'P007'], title='Over the road',
-       line='Carl Ledford and Mildred Gibson married at Manchester in 1955 and came up from Clay County. '
-            'Carl drove a truck most of his life, so he knew this road well.',
+       line='Carl Ledford married Mildred Gibson in Manchester, Kentucky, on 27 August 1955. He worked most of his life as an '
+            'over-the-road truck driver, and later lived in Morgan Township, Butler County, Ohio.',
        src="their marriage and Carl's obituary",
        legs=[dict(mode='car', guess=True, path=CLAY + ROAD[1:])]),
-  dict(id='home-big-creek', when='2009 and 2011', short='2011', b=['ledford', 'gibson'], who=['P006', 'P007'], title='Home to Big Creek',
-       line='Mildred died in 2009 and Carl in 2011, both in Ohio. Both were taken back down the road to be buried at Big Creek.',
-       src='their burials',
-       legs=[dict(mode='car', guess=True, back=True, path=rev(CLAY + ROAD[1:]))]),
+  dict(id='home-big-creek', when='2009 and 2011', short='2011', b=['ledford', 'gibson'], who=['P006', 'P007'], title='Home again',
+       line='Mildred died in January 2009 and Carl in November 2011, at Hospice of Hamilton. They share a headstone, '
+            'and his obituary gives the burial as the Ledford Family Cemetery.',
+       src="their headstone and Carl's obituary",
+       legs=[dict(mode='car', guess=True, back=True, path=rev(CLAY[1:] + ROAD[1:]))]),
 ]
 
 def grab(page, name):
