@@ -805,7 +805,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   /* Controls that fill a clipped frame: the ring sits just inside the edge. */
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
-<style id="dseg-fit">@media (max-width:899px){#disc-sub{min-width:0;max-width:100%}#disc-sub .dseg{max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}#disc-sub .dseg::-webkit-scrollbar{display:none}}</style>
+<style id="dseg-fit">@media (max-width:899px){#disc-sub{min-width:0;max-width:100%}#disc-sub .dseg{max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:thin;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}</style>
 </head>
 <body>
 <!-- The same header as every other page: branch pills, the five-tab section switch, Home at the top left.
