@@ -15,6 +15,8 @@ TOWNS = {
     'GEORGETOWN': ('Georgetown', 38.210, -84.559), 'WILLIAMSTOWN': ('Williamstown', 38.638, -84.561), 'COVINGTON': ('Covington', 39.084, -84.509),
     'LONDON': ('London', 37.129, -84.083), 'MT_VERNON': ('Mount Vernon', 37.353, -84.340),
     'PARIS': ('Paris', 38.210, -84.253), 'CYNTHIANA': ('Cynthiana', 38.390, -84.294), 'FALMOUTH': ('Falmouth', 38.677, -84.330),
+    # Trip starts with no verified town (Research Desk, 8 Dec): label the region, never a town.
+    'KY_BIRTH': ('Kentucky (exact birthplace not seen)', 38.930, -84.560), 'E_KY': ('eastern Kentucky', 37.420, -83.900),
 }
 # Short names for the places the Wheel has
 SHORT = {'HAMILTON_OH': 'Hamilton', 'CINCINNATI': 'Cincinnati', 'WANETA_KY': 'Sand Lick', 'JACKSON_CO_KY': 'McKee',
@@ -32,7 +34,7 @@ TRIPS = [
        line='Henry Stockmann was born in Kentucky in 1865. By 1900 he was a blacksmith in Winton Place, '
             'a village outside Cincinnati, across the Ohio River.',
        src='his 1900 census',
-       legs=[dict(mode='wagon', guess=True, path=['COVINGTON', 'CINCINNATI', 'MILL_CREEK_TWP'])]),
+       legs=[dict(mode='wagon', guess=True, path=['KY_BIRTH', 'CINCINNATI', 'MILL_CREEK_TWP'])]),
   dict(id='lunsford-1908', when='About 1908', short='1908', b=['lunsford'], who=['P010', 'P011'], title='Up to the paper mill',
        line='A family-written account of Lucy\'s life says Johnny went to Hamilton to work at the Champion paper mill, '
             "and that when he came home, Lucy, 17, wouldn't date anyone else.",
@@ -53,7 +55,7 @@ TRIPS = [
   dict(id='dixon-1925', when='1925 and 1926', short='1925', b=['lunsford'], who=['P021'], title='Susan in Hamilton',
        line='By 1925, Susan Lunsford, widow of William, lived at 2 Gordon Avenue in Hamilton. Her headstone gives 11 Nov 1926.',
        src='the 1925 Hamilton city directory and her headstone',
-       legs=[dict(mode='train', guess=True, path=RAIL[2:])]),
+       legs=[dict(mode='train', guess=True, path=['E_KY'] + RAIL[2:])]),
   dict(id='ledford-1955', when='After 1955', short='1955', b=['ledford', 'gibson'], who=['P006', 'P007'], title='Over the road',
        line='Carl Ledford married Mildred Gibson in Manchester, Kentucky, on 27 August 1955. He worked most of his life as an '
             'over-the-road truck driver, and later lived in Morgan Township, Butler County, Ohio.',
