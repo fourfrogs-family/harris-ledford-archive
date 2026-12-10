@@ -3757,8 +3757,10 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 
     // Play speed: pauses and line-drawing stretch or shrink; camera flights keep their own pace
     const paced = (ms) => Math.round(ms / (state.playSpeed || 1));
+    // one speed choice for every journey map (globe, close-ups, archive maps): localStorage ff-journey-speed (founder, 9 Dec 2026)
+    try { const pref = { slow: 0.6, normal: 1, fast: 1.9 }[localStorage.getItem('ff-journey-speed')]; if (pref) { state.playSpeed = pref; document.querySelectorAll('#play-speed .speed-btn').forEach((b) => { const on = Math.abs(parseFloat(b.dataset.speed) - pref) < 0.01; b.className = 'speed-btn px-2 py-1 rounded-full text-[10px] ' + (on ? 'font-semibold bg-ink text-white' : 'font-medium text-inkMuted'); }); } } catch (e) {}
     document.querySelectorAll('#play-speed .speed-btn').forEach((btn) => btn.addEventListener('click', () => {
-      state.playSpeed = parseFloat(btn.dataset.speed) || 1;
+      state.playSpeed = parseFloat(btn.dataset.speed) || 1; try { localStorage.setItem('ff-journey-speed', state.playSpeed < 0.8 ? 'slow' : state.playSpeed > 1.4 ? 'fast' : 'normal'); } catch (e) {}
       document.querySelectorAll('#play-speed .speed-btn').forEach((b) => {
         const on = b === btn;
         b.className = 'speed-btn px-2 py-1 rounded-full text-[10px] ' + (on ? 'font-semibold bg-ink text-white' : 'font-medium text-inkMuted');
@@ -4701,7 +4703,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         <input id="ov-slider" type="range" min="${OV.min}" max="${OV.max}" step="1" value="${OV.open}" class="time-slider w-full cursor-pointer" aria-label="Year" /></div>`;
       stage.appendChild(ctl);
       document.getElementById('ov-play').addEventListener('click', ovPlay);
-      document.querySelectorAll('#ov-speed .speed-btn').forEach((btn) => btn.addEventListener('click', () => { state.playSpeed = parseFloat(btn.dataset.speed) || 1; ovSpeedPaint(); }));
+      document.querySelectorAll('#ov-speed .speed-btn').forEach((btn) => btn.addEventListener('click', () => { state.playSpeed = parseFloat(btn.dataset.speed) || 1; try { localStorage.setItem('ff-journey-speed', state.playSpeed < 0.8 ? 'slow' : state.playSpeed > 1.4 ? 'fast' : 'normal'); } catch (e) {} ovSpeedPaint(); }));
       ovSpeedPaint();
       document.getElementById('ov-slider').addEventListener('input', (ev) => { ovStop(); OV.fresh = false; ovWaveClear(); ovDraw(Number(ev.target.value)); });
 
