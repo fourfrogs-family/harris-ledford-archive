@@ -9,36 +9,11 @@
   <meta property="og:title" content="Harris &amp; Ledford Family Archive" />
   <meta property="og:description" content="A family wheel, migration StoryMap, timeline and calendar for the Harris, Lunsford, Ledford and Gibson families." />
   <meta property="og:url" content="https://fourfrogs.family/harris-ledford-archive/wheel.html" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            parchment: '#F9F7F2',
-            paper: '#FFFFFF',
-            ink: '#1E2421',
-            muted: '#57605B',
-            hairline: '#E5DFD3',
-            harris: '#B5532A',
-            lunsford: '#2A7F86',
-            ledford: '#6B4E9B',
-            gibson: '#C29A2B',
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="vendor/tailwind-wheel.css" />
+  <script src="vendor/d3.v7.min.js"></script>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <script src="vendor/leaflet/leaflet.js"></script>
   <style>
     html, body {
       background-color: #F9F7F2;
