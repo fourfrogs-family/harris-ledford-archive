@@ -250,7 +250,7 @@ const HW_PEOPLE = {"P018": {"name": "Henry Herman Stockmann", "short": "Henry St
   labels.push({ at: AT.BEREA, cls: 'transfer' });
   towns.CINCINNATI = 1; towns.MT_VERNON = 1; towns.LONDON = 1;
   var SIDE = { WINTON_PLACE: 'l', MORGAN_TWP_OH: 'l', MANCHESTER_KY: 'l', BIG_CREEK_KY: 'l', LONDON: 'l', MT_VERNON: 'l', LEDFORD_CEM: 'r', BEREA: 'r' };
-  Object.keys(towns).forEach(function (k) { labels.push({ at: AT[k], t: k === 'LEDFORD_CEM' ? 'Ledford Family Cemetery (place approx.)' : P[k].n, cls: 'town', always: true, side: SIDE[k] || 'r' }); });
+  Object.keys(towns).forEach(function (k) { labels.push({ at: AT[k], t: k === 'LEDFORD_CEM' ? 'Ledford Family Cemetery (place approx.)' : P[k].n, name: P[k].n, cls: 'town', always: true, side: SIDE[k] || 'r' }); });
   window.JM_DATA = { unit: 'trip', journeys: J,
     groups: { harris: ['Harris', '#B5532A'], lunsford: ['Lunsford', '#2A7F86'], ledford: ['Ledford', '#6B4E9B'], gibson: ['Gibson', '#C29A2B'] },
     base: { sea: false, water: [[[-70, 40], [24, 40]]], road: [AT.LONDON, AT.MT_VERNON, AT.BEREA, [6, 72], [6, 6], AT.HAMILTON_OH],
@@ -274,6 +274,6 @@ const HW_PEOPLE = {"P018": {"name": "Henry Herman Stockmann", "short": "Henry St
   }
 })();
 </script>
-<script src="journeys.js?v=20261211c"></script>
+<script src="journeys.js?v=20261211d"></script>
 </body>
 </html>
