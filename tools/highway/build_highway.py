@@ -16,8 +16,8 @@ TOWNS = {
     'LONDON': ('London', 37.129, -84.083), 'MT_VERNON': ('Mount Vernon', 37.353, -84.340),
     # Sand Lick: the GNIS flat point (Gem Design, 10 Dec 2026), not the Wheel's Waneta point 2.5 km off
     'SAND_LICK': ('Sand Lick', 37.4617, -84.0171),
-    # Ledford Family Cemetery: drawn at Big Creek, Clay County, for the map only (the burial place is from Carl's obituary)
-    'LEDFORD_CEM': ('Ledford Family Cemetery', 37.166, -83.582),
+    # Ledford Family Cemetery: no record places it (Desk, 11 Dec 2026); drawn at the Wheel's Big Creek point and labelled approximate
+    'LEDFORD_CEM': ('Ledford Family Cemetery (approximate location, Clay County, Ky.)', 37.166, -83.582),
     'PARIS': ('Paris', 38.210, -84.253), 'CYNTHIANA': ('Cynthiana', 38.390, -84.294), 'FALMOUTH': ('Falmouth', 38.677, -84.330),
 }
 # Short names for the places the Wheel has
@@ -68,7 +68,7 @@ TRIPS = [
        src="Carl's obituary",
        legs=[dict(mode='mark', guess=True, path=['MANCHESTER_KY', 'MORGAN_TWP_OH'])]),
   dict(id='home-big-creek', when='2009 and 2011', short='2011', b=['ledford', 'gibson'], who=['P006', 'P007'], title='The Ledford Family Cemetery',
-       line='Mildred died in January 2009 and Carl in November 2011, at Hospice of Hamilton. They share a headstone, '
+       line='Mildred died in January 2009. Carl died in November 2011, at Hospice of Hamilton. They share a headstone, '
             'and his obituary gives the burial as the Ledford Family Cemetery.',
        src="their headstone and Carl's obituary",
        legs=[dict(mode='mark', path=['LEDFORD_CEM'])]),
