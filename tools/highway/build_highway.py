@@ -26,7 +26,7 @@ RAIL = ['LONDON', 'MT_VERNON', 'BEREA', 'RICHMOND', 'PARIS', 'CYNTHIANA', 'FALMO
 CLAY = ['BIG_CREEK_KY', 'MANCHESTER_KY', 'LONDON']
 def rev(l): return list(reversed(l))
 
-# mode: wagon, train, car. guess=True: the way they went is our best guess (drawn dotted, and the page says so).
+# mode: wagon, train, car, or mark (not known: a plain marker). guess=True: the way they went is our best guess (drawn dotted, and the page says so).
 TRIPS = [
   dict(id='stockmann', when='By 1900', short='1900', b=['harris'], who=['P018'], title='The shortest trip',
        line='Henry Stockmann was born in 1865 at Independence, Kentucky, a few miles south of the Ohio River. '
@@ -37,7 +37,8 @@ TRIPS = [
        line='Johnny Lunsford left Sand Lick to work at the Champion paper mill in Hamilton. '
             "When he came home, 17-year-old Lucy wouldn't go out with anyone else.",
        src="Lucy's own story",
-       legs=[dict(mode='wagon', guess=True, path=['WANETA_KY', 'BEREA']), dict(mode='train', guess=True, path=RAIL[2:])]),
+       # How Johnny travelled about 1908 isn't recorded (Council, 10 Dec 2026): a plain marker on the likely way, dotted.
+       legs=[dict(mode='mark', guess=True, path=['WANETA_KY', 'BEREA'] + RAIL[3:])]),
   dict(id='lunsford-1912', when='May 1912', short='1912', b=['lunsford'], who=['P010', 'P011'], title='Everything came out red',
        line='Two days after the wedding, a jolt wagon took them to Berea in pouring rain, and they missed the train. '
             "Lucy's secondhand red suit ran, and in Hamilton everything in their one suitcase came out red.",
