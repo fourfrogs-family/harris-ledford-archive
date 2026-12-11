@@ -37,6 +37,7 @@
   @media (max-width:640px){ .pl-long { display:none; } .pill { padding:5px 8px; font-size:11px; gap:4px; flex:1 0 auto; justify-content:center; white-space:nowrap; } .bar { gap:8px; } #pills { display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; scrollbar-width:none; max-width:100%; margin-left:0 !important; } #pills::-webkit-scrollbar { display:none; } nav.site-nav { max-width:100%; } nav.site-nav a { padding-left:12px !important; padding-right:12px !important; width:auto !important; flex:1; } }
   @media (max-width:640px){ header.top { padding-left:16px; padding-right:16px; } }
 </style>
+<style id="j-line-css">.jmap .j-views{display:flex;gap:6px;flex-basis:100%;margin:6px 0 2px}.jmap .j-views a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--purple);background:#fff;color:var(--purple);font:600 15px Inter,system-ui,sans-serif;text-decoration:none}.jmap .j-views a[aria-current]{background:var(--purple);color:#fff}.jmap .j-under .j-key.j-key-line{display:none}.jmap.jline .j-under .j-key.j-key-line{display:flex}.jmap.jline .j-under .j-key:not(.j-key-line){display:none}.jmap.jline .j-landbg{fill:#f6f0e2}.jmap.jline .j-water{stroke:#9cc3d5;stroke-width:6;opacity:.7}.jmap.jline .j-road{stroke:#8a8392;stroke-width:1.5;stroke-dasharray:4 4;opacity:.9}.jmap.jline .j-route path{stroke:var(--g,#b79fba);stroke-width:4;opacity:.85}.jmap.jline .j-route path.guess{stroke-dasharray:2 6}.jmap.jline .j-route.on path{stroke:var(--g,#b79fba);stroke-width:6;opacity:1;filter:drop-shadow(0 0 2px #cad942)}.jmap.jline .j-lab.state{fill:#f6f0e2;stroke:#3f5228}.jmap .j-xfer{fill:var(--ribbon);stroke:var(--purple);stroke-width:2}.jmap .j-xfer.in{fill:var(--purple);stroke:none}.jmap .j-tick{stroke:var(--purple);stroke-width:2;stroke-linecap:round}</style>
 <style id="site-home-css">
 /* One round button at the far right of every header: Home on every page, Discoveries on the home page.
    Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
@@ -129,12 +130,12 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
 </header>
 <main class="jmap" id="jmap">
-  <div class="jhead"><a class="jback" href="discoveries.html">&lsaquo; Back</a><h1>Up the road and home again</h1><p>Kentucky hills to Ohio mill towns, 1900 to 2011</p></div>
+  <div class="jhead"><a class="jback" href="discoveries.html">&lsaquo; Back</a><h1>Up the road and home again</h1><p>Kentucky hills to Ohio mill towns, 1900 to 2011</p><nav class="j-views" aria-label="How to show the trips"><a href="highway.html" data-view="map" aria-current="page">Map</a><a href="highway.html?view=line" data-view="line">Line diagram</a></nav></div>
   <div class="j-stage">
     <div class="j-mapbox">
       <p id="year" aria-hidden="true" hidden></p>
       <svg id="map" tabindex="0" role="img" aria-roledescription="map" data-zoom="off" aria-label="Map of Kentucky and southern Ohio with this family’s trips between the hills and the mill towns. Every trip on it is also in the list."></svg>
-      <div class="j-under"><ul class="j-key" aria-label="Map key"><li><svg width="26" height="10" aria-hidden="true"><rect width="26" height="10" rx="2" fill="#688243"/><path d="M2 5h22" stroke="#e9e2c8" stroke-width="2" stroke-linecap="round"/></svg>Later Dixie Highway / U.S. 25 corridor, for orientation, not a recorded route</li><li><svg width="26" height="10" aria-hidden="true"><rect width="26" height="10" rx="2" fill="#688243"/><path d="M2 5h22" stroke="#3f5228" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/></svg>Railroad, for orientation</li><li><svg width="26" height="10" aria-hidden="true"><path d="M2 5h22" stroke="#4a2f4e" stroke-width="2.4" stroke-dasharray="1.5 5" stroke-linecap="round"/></svg>Our best guess at the way</li></ul><div class="j-speed" id="speed" role="group" aria-label="Speed"><span>Speed</span><button type="button" data-speed="slow" aria-pressed="false">Slow</button><button type="button" data-speed="normal" aria-pressed="true">Medium</button><button type="button" data-speed="fast" aria-pressed="false">Fast</button></div></div>
+      <div class="j-under"><ul class="j-key" aria-label="Map key"><li><svg width="26" height="10" aria-hidden="true"><rect width="26" height="10" rx="2" fill="#688243"/><path d="M2 5h22" stroke="#e9e2c8" stroke-width="2" stroke-linecap="round"/></svg>Later Dixie Highway / U.S. 25 corridor, for orientation, not a recorded route</li><li><svg width="26" height="10" aria-hidden="true"><rect width="26" height="10" rx="2" fill="#688243"/><path d="M2 5h22" stroke="#3f5228" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/></svg>Railroad, for orientation</li><li><svg width="26" height="10" aria-hidden="true"><path d="M2 5h22" stroke="#4a2f4e" stroke-width="2.4" stroke-dasharray="1.5 5" stroke-linecap="round"/></svg>Our best guess at the way</li></ul><ul class="j-key j-key-line" aria-label="Key"><li><svg width="26" height="10" aria-hidden="true"><path d="M2 5h22" stroke="#8a8392" stroke-width="1.5" stroke-dasharray="4 4"/></svg>Later Dixie Highway / U.S. 25 corridor, for orientation, not a recorded route</li><li><svg width="26" height="18" aria-hidden="true"><circle cx="13" cy="9" r="7" fill="#f1e7cf" stroke="#351f38" stroke-width="2"/><circle cx="13" cy="9" r="3.5" fill="#351f38"/></svg>Change of vehicle: Berea, May 1912, the only one recorded</li><li><svg width="26" height="10" aria-hidden="true"><path d="M7 5h12" stroke="#351f38" stroke-width="2" stroke-linecap="round"/></svg>Possible stop, not named</li><li><svg width="26" height="10" aria-hidden="true"><path d="M2 5h22" stroke="#4a2f4e" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/></svg>Our best guess at the way. Places are in order, not to scale</li></ul><div class="j-speed" id="speed" role="group" aria-label="Speed"><span>Speed</span><button type="button" data-speed="slow" aria-pressed="false">Slow</button><button type="button" data-speed="normal" aria-pressed="true">Medium</button><button type="button" data-speed="fast" aria-pressed="false">Fast</button></div></div>
     </div>
     <div class="j-ctl" role="group" aria-label="Map controls">
 <button id="zoomin" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoomout" type="button" aria-label="Zoom out" title="Zoom out">&minus;</button>
@@ -214,7 +215,65 @@ const HW_PEOPLE = {"P018": {"name": "Henry Herman Stockmann", "short": "Henry St
   window.JM_READY = function (jm) { if (sel.length) jm.filter(sel.slice()); };
   render();
 })();
+/* The Highway as a line diagram (Gem Design, Phase 1 and 2 sketches, 10-11 Dec 2026). Trips, cards and rules come from
+   the live page's data above (build_highway.py); only the drawing changes: places sit on a grid in order, not to scale. */
+(function () {
+  if (new URLSearchParams(location.search).get('view') !== 'line') return;
+  document.getElementById('jmap').classList.add('jline');
+  var P = HW_PLACES;
+  var AT = { HAMILTON_OH: [0, 0], MORGAN_TWP_OH: [-30, -10], WINTON_PLACE: [-16, 26], CINCINNATI: [0, 30], BEREA: [0, 78],
+             SAND_LICK: [0, 100], MANCHESTER_KY: [-54, 90], BIG_CREEK_KY: [-42, 104], LEDFORD_CEM: [-28, 112],
+             MT_VERNON: [-12, 92], LONDON: [-22, 104] };
+  // each trip's legs, drawn on the grid: station keys and bends [x, y]
+  var WAY = {
+    'lunsford-1908': [['SAND_LICK', [-8, 92], [-8, 8], 'HAMILTON_OH']],
+    'lunsford-1912': [['SAND_LICK', 'BEREA'], ['BEREA', 'CINCINNATI', 'HAMILTON_OH']],
+    'gordon-1918': [['HAMILTON_OH', [-4, 4], [-36, 4], [-36, 98], 'BIG_CREEK_KY']],
+    'ledford-1955': [['MANCHESTER_KY', [-54, 14], 'MORGAN_TWP_OH']]
+  };
+  function pt(k) { return typeof k === 'string' ? AT[k] : k; }
+  function region(k) { return k === 'HAMILTON_OH' || k === 'CINCINNATI' || k === 'WINTON_PLACE' || k === 'MORGAN_TWP_OH' ? 'Ohio' : 'Kentucky'; }
+  var towns = {};
+  var J = HW_TRIPS.map(function (t) {
+    var pts = [], modes = [], guess = [], legs = WAY[t.id] || t.legs.map(function (lg) { return lg.path; });
+    legs.forEach(function (path, li) { var lg = t.legs[li]; path.forEach(function (k, n) { if (n || !pts.length) pts.push(pt(k)); if (n) { modes.push(lg.mode); guess.push(!!lg.guess); } }); towns[path[0]] = 1; towns[path[path.length - 1]] = 1; });
+    var first = t.legs[0].path[0], last = t.legs[t.legs.length - 1].path.slice(-1)[0], stop = pts.length < 2;
+    var yrs = (t.when.match(/\d{4}/g) || []).map(Number);
+    return { id: t.id, group: t.b[0], groups: t.b, title: t.title, when: t.when, y0: yrs[0], y1: yrs[yrs.length - 1],
+      eyebrow: stop ? region(first) : region(first) + ' to ' + region(last), from: P[first].n, to: stop ? '' : (t.to || P[last].n),
+      text: t.line, facts: [['Source', t.src.charAt(0).toUpperCase() + t.src.slice(1)]].concat(modes.indexOf('mark') >= 0 ? [['How', 'Not recorded']] : []),
+      people: t.who.map(function (id) { var p = HW_PEOPLE[id]; return { n: p.short || p.name, href: 'wheel.html?person=' + id }; }),
+      theory: guess.length > 0 && guess.every(Boolean), pts: pts, modes: modes, guess: guess };
+  });
+  var labels = [{ at: [14, 16], t: 'OHIO', cls: 'state' }, { at: [16, 60], t: 'KENTUCKY', cls: 'state' }, { at: [-58, 36], t: 'Ohio River', cls: 'water' }];
+  [[0, 70], [0, 62], [0, 54], [0, 47]].forEach(function (q) { labels.push({ at: q, cls: 'tick' }); });
+  labels.push({ at: AT.BEREA, cls: 'transfer' });
+  towns.CINCINNATI = 1; towns.MT_VERNON = 1; towns.LONDON = 1;
+  var SIDE = { WINTON_PLACE: 'l', MORGAN_TWP_OH: 'l', MANCHESTER_KY: 'l', BIG_CREEK_KY: 'l', LONDON: 'l', MT_VERNON: 'l', LEDFORD_CEM: 'r', BEREA: 'r' };
+  Object.keys(towns).forEach(function (k) { labels.push({ at: AT[k], t: k === 'LEDFORD_CEM' ? 'Ledford Family Cemetery (place approx.)' : P[k].n, cls: 'town', always: true, side: SIDE[k] || 'r' }); });
+  window.JM_DATA = { unit: 'trip', journeys: J,
+    groups: { harris: ['Harris', '#B5532A'], lunsford: ['Lunsford', '#2A7F86'], ledford: ['Ledford', '#6B4E9B'], gibson: ['Gibson', '#C29A2B'] },
+    base: { sea: false, water: [[[-70, 40], [24, 40]]], road: [AT.LONDON, AT.MT_VERNON, AT.BEREA, [6, 72], [6, 6], AT.HAMILTON_OH],
+      bounds: [-68, -18, 26, 118], labels: labels } };
+})();
+
+/* Map / Line diagram switch: keeps the branch choice; the map is the default (founder, 11 Dec 2026) */
+(function () {
+  var line = new URLSearchParams(location.search).get('view') === 'line';
+  document.querySelectorAll('.j-views a').forEach(function (a) {
+    var on = (a.dataset.view === 'line') === line; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var u = new URL(location.href); u.searchParams.delete('j'); if (a.dataset.view === 'line') u.searchParams.set('view', 'line'); else u.searchParams.delete('view');
+      a.href = u.pathname + u.search;
+    });
+  });
+  if (line) {
+    var svg = document.getElementById('map');
+    svg.setAttribute('aria-label', 'Line diagram of this family’s trips between the Kentucky hills and the Ohio mill towns. Places are in order, not to scale. Every trip on it is also in the list.');
+  }
+})();
 </script>
-<script src="journeys.js?v=20261211b"></script>
+<script src="journeys.js?v=20261211c"></script>
 </body>
 </html>
