@@ -544,25 +544,19 @@ def load_moves(path):
 # the year, and the words shown). The branch lines meet at the end and run to one last stop, "The next generation":
 # no living person is named (owner's privacy rule). Lane order top to bottom is SUBWAY_ORDER; the trunk of each
 # branch sits next to the branch it meets.
-SUBWAY_ORDER = ['georgeson|NewEngland', 'georgeson|Dain', 'georgeson|DaileyGroup', 'georgeson|Georgeson',
-                'rosenow|Rosenow', 'rosenow|RaimannGroup', 'rosenow|MullerGroup',
-                'hiam|WunderGroup', 'hiam|Moldrem', 'hiam|Lee', 'hiam|Hiam',
-                'berg|Berg', 'berg|Aronson', 'berg|Zbytovsky', 'berg|JungGroup']
-SUBWAY_TRUNK = {'georgeson': 'georgeson|Georgeson', 'rosenow': 'rosenow|Rosenow', 'hiam': 'hiam|Hiam', 'berg': 'berg|Berg'}
-SUBWAY_MEET = [['georgeson', 'rosenow'], ['hiam', 'berg']]
+SUBWAY_ORDER = ['harris|Stenson', 'harris|Stockmann', 'harris|Harris',
+                'lunsford|Lunsford', 'lunsford|Brewer',
+                'ledford|BurnsGroup', 'ledford|Ledford',
+                'gibson|Gibson']
+SUBWAY_TRUNK = {'harris': 'harris|Harris', 'lunsford': 'lunsford|Lunsford', 'ledford': 'ledford|Ledford', 'gibson': 'gibson|Gibson'}
+SUBWAY_MEET = [['harris', 'lunsford'], ['ledford', 'gibson']]
 JOINS = [
-    # (line, joins this line, at its station (ALL_ERAS index), year or None, words)
-    ('georgeson|NewEngland', 'georgeson|Dain', 12, 1878, 'James Addison Dain marries Mary Catherine Hoisington'),
-    ('georgeson|Dain', 'georgeson|DaileyGroup', 12, 1905, 'Frank Dailey marries Lucy Dain'),
-    ('georgeson|DaileyGroup', 'georgeson|Georgeson', 18, 1929, 'Clitus Georgeson marries Mary Dailey'),
-    ('rosenow|MullerGroup', 'rosenow|Rosenow', 37, 1890, 'Ernst Rosenow marries Bertha Müller'),
-    ('rosenow|RaimannGroup', 'rosenow|Rosenow', 40, 1928, 'Walter Rosenow marries Jenny Raymann'),
-    ('hiam|Moldrem', 'hiam|Lee', 54, 1892, 'Tom Lee marries Agnes Moldrem'),
-    ('hiam|Lee', 'hiam|Hiam', 57, 1909, 'George Hiam marries Thea Lee'),
-    ('hiam|WunderGroup', 'hiam|Hiam', 57, 1929, 'Clifford Hiam marries Katherine Wunder'),
-    ('berg|Aronson', 'berg|Berg', 27, None, 'Carl Justin Berg marries Anna Maria Aronson'),
-    ('berg|JungGroup', 'berg|Zbytovsky', 27, 1912, 'Frank Zbytovsky marries Minnie Jung'),
-    ('berg|Zbytovsky', 'berg|Berg', 27, 1937, 'Elmo Berg marries Emily Zbytovsky'),
+    # (line, joins this line, at its station (ALL_ERAS index), year or None, words). Every couple named here has died
+    # (dates on the public Wheel); the lines meet without naming anyone, and the last stop names no one.
+    ('harris|Stenson', 'harris|Harris', 7, None, 'Winfield Scott Harris marries Lizzie Stenson'),
+    ('harris|Stockmann', 'harris|Harris', 6, 1905, 'Leonard Stenson Harris marries Rose Stockman'),
+    ('lunsford|Brewer', 'lunsford|Lunsford', 20, 1912, 'John W. Lunsford marries Lucy Brewer'),
+    ('ledford|BurnsGroup', 'ledford|Ledford', 29, 1922, 'Thomas "Poppy" Ledford marries Bertha Burns'),
 ]
 
 
@@ -578,6 +572,7 @@ def load_subway(path):
     routes, _ = json.JSONDecoder().raw_decode(src[m.end():])
     eras = js_literal(src, 'ALL_ERAS')
     labels = dict(re.findall(r"\{ key: '(\w+)', label: '([^']+)' \}", src))
+    labels.update(re.findall(r'"key": "(\w+)",\s*"label": "([^"]+)"', src))   # this StoryMap writes its line filters as JSON
     lines, used = [], set()
     for k in SUBWAY_ORDER:
         if k not in routes:
@@ -781,7 +776,7 @@ def main():
     for line in missing:
         print('  ' + line)
     print('At your age: %d dated life events for %d ancestors' % (life_events(people, anc, stories), sum(1 for p in people if p.get('ev'))))
-    subway = {'ln': [], 'st': [], 'jn': []}   # no Subway map on this site yet
+    subway = load_subway('storymap.html')   # Subway map, same as the other archives (Halley, 11 Dec 2026: no design differences)
     print('Subway map: %d lines, %d stations, %d joins' % (len(subway['ln']), len(subway['st']), len(subway['jn'])))
     moves = load_moves('storymap.html')
     print('Moves for Miles travelled: %d, %d miles in all' % (len(moves), sum(r[2] for r in moves)))
