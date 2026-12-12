@@ -371,7 +371,7 @@
   .openbook .cv-rule { width:90px; height:0; border-top:1px solid #C9A955; border-bottom:1px solid #C9A955; padding-top:3px; }
   .openbook .cover small { font:700 13px/1 Inter,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#D9BD6A; }
   .openbook .cv-back { transform:rotateY(180deg); background-color:#EBE1CB; background-size:100% 100%; background-repeat:no-repeat;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='140' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpattern id='s' width='400' height='54' patternUnits='userSpaceOnUse'%3E%3Crect width='400' height='54' fill='%23EBE1CB'/%3E%3Crect y='2' width='400' height='11' fill='%237A3E5C' fill-opacity='.5'/%3E%3Crect y='17' width='400' height='9' fill='%233B5B8C' fill-opacity='.45'/%3E%3Crect y='30' width='400' height='7' fill='%232E5E4E' fill-opacity='.42'/%3E%3Crect y='41' width='400' height='4' fill='%23B8963F' fill-opacity='.6'/%3E%3Crect y='48' width='400' height='2' fill='%235A3816' fill-opacity='.35'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='-80' y='-80' width='560' height='860' fill='url(%23s)' filter='url(%23m)'/%3E%3C/svg%3E"); }   /* the marbled endpaper, same paper as the phone's flyleaf */
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='140' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpattern id='s' width='400' height='54' patternUnits='userSpaceOnUse'%3E%3Crect width='400' height='54' fill='%23f1e7cf'/%3E%3Crect y='2' width='400' height='11' fill='%23351f38' fill-opacity='.5'/%3E%3Crect y='17' width='400' height='9' fill='%238a6a8d' fill-opacity='.45'/%3E%3Crect y='30' width='400' height='7' fill='%23688243' fill-opacity='.42'/%3E%3Crect y='41' width='400' height='4' fill='%23d9982b' fill-opacity='.6'/%3E%3Crect y='48' width='400' height='2' fill='%234a2f4e' fill-opacity='.35'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='-80' y='-80' width='560' height='860' fill='url(%23s)' filter='url(%23m)'/%3E%3C/svg%3E"); }   /* the marbled endpaper, same paper as the phone's flyleaf */
   .openbook.opened .cover { transform:rotateY(-178deg); }
   /* computer: the cover is the right-hand page's size and hinges on the spine; the left half opens up as it swings */
   @media (min-width:641px) {
@@ -596,7 +596,7 @@
     h1 { font-size:28px; }
     .pl-long { display:none; }
     .switch { display:flex; width:100%; margin:0; } .switch a { flex:1; justify-content:center; padding:0 6px; font-size:12px; }
-    #pills { flex-wrap:nowrap; gap:6px; width:100%; overflow-x:auto; scrollbar-width:none; }
+    #pills { flex-wrap:nowrap; gap:6px; width:100%; overflow-x:auto; scrollbar-width:none; } header.top > #disc-sub { min-width:0; max-width:100%; } header.top > #disc-sub .dseg { min-width:0; }
     #pills::-webkit-scrollbar { display:none; }
     .pill { flex:1 0 auto; justify-content:center; padding:5px 8px; font-size:11px; gap:4px; white-space:nowrap; }
     .pill .dot { flex:none; width:7px; height:7px; }
@@ -611,12 +611,12 @@
 </style>
 <style id="disc-sub-place-css">
 /* Crossings / Bookshelf / Numbers sit directly under the five-tab switch, lined up with its right edge,
-   so they read as Discoveries' own pages (owner, 3 Dec 2026). Kept apart from disc-sub-css, which
+   so they read as Discoveries' own pages (Halley, 3 Dec 2026). Kept apart from disc-sub-css, which
    tools/home/discoveries_header.py writes. */
 #disc-sub { justify-content:flex-end; padding:6px 24px 8px; border-bottom:1px solid var(--hair); }
 @media (max-width: 899px) { #disc-sub { padding:6px 16px 8px; }
   header.top > #disc-sub { order:-1; flex:0 0 100%; padding:0; border:0; justify-content:flex-start; background:none; }
-  header.top > #disc-sub .dseg { width:100%; } header.top > #disc-sub .dseg .site-tab { flex:1 1 0; justify-content:center; padding:7px 6px; }
+  header.top > #disc-sub .dseg { width:100%; max-width:100%; box-sizing:border-box; overflow-x:auto; scrollbar-width:none; } header.top > #disc-sub .dseg .site-tab { flex:1 1 0; justify-content:center; padding:7px 6px; }
   header.top > #disc-sub ~ .lead { flex:0 0 100%; } }
 </style>
 <style id="disc-sub-css">
@@ -706,14 +706,14 @@ button, a, .pill, input, select, label { touch-action:manipulation; }
   .turnpg.tp-prev { left:4px; } .turnpg.tp-next { right:4px; }
   .turnpg span { width:44px; height:44px; font-size:32px; }
   /* F5, F31: a one-page book on a phone: a dark spine down the left, a deep block of page edges down the right and along the bottom */
-  #bookstage .openbook { border-left:7px solid #4E3B28; border-radius:4px 8px 8px 4px;
+  #bookstage .openbook { border-left:7px solid #351f38; border-radius:4px 8px 8px 4px;
     background-image:linear-gradient(90deg, #E9DEC6 0, #FFFCF4 5%, #FFFCF4 95%, #F1E8D4 100%);
-    box-shadow:1px 1px 0 #CDBFA2, 2px 2px 0 #F6EFE0, 3px 3px 0 #CDBFA2, 4px 4px 0 #F6EFE0, 5px 5px 0 #CDBFA2, 6px 6px 0 #F6EFE0, 7px 7px 0 #CDBFA2, 8px 8px 0 #F6EFE0, 9px 9px 0 #CDBFA2, 10px 10px 0 #F6EFE0, 11px 11px 0 #CDBFA2, 12px 12px 0 #F6EFE0, 14px 14px 0 #6B5238, 15px 15px 0 #4E3B28, 0 26px 50px -16px rgba(0,0,0,.75); }
+    box-shadow:1px 1px 0 #CDBFA2, 2px 2px 0 #F6EFE0, 3px 3px 0 #CDBFA2, 4px 4px 0 #F6EFE0, 5px 5px 0 #CDBFA2, 6px 6px 0 #F6EFE0, 7px 7px 0 #CDBFA2, 8px 8px 0 #F6EFE0, 9px 9px 0 #CDBFA2, 10px 10px 0 #F6EFE0, 11px 11px 0 #CDBFA2, 12px 12px 0 #F6EFE0, 14px 14px 0 #4a2f4e, 15px 15px 0 #351f38, 0 26px 50px -16px rgba(0,0,0,.75); }
   /* the cover swings fully open on the spine (no fade), then the marbled endpaper turns, then the pages riffle */
   .openbook.opened .cover { transform:rotateY(-178deg); opacity:1; transition:transform .95s cubic-bezier(.45,.05,.3,1); }
   .openbook .flyleaf { position:absolute; inset:0; z-index:2; transform-origin:left center; border-radius:2px 8px 8px 2px; pointer-events:none;   /* under the cover until the cover has swung away */
     background-color:#EBE1CB; background-size:100% 100%; background-repeat:no-repeat;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='140' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpattern id='s' width='400' height='54' patternUnits='userSpaceOnUse'%3E%3Crect width='400' height='54' fill='%23EBE1CB'/%3E%3Crect y='2' width='400' height='11' fill='%237A3E5C' fill-opacity='.5'/%3E%3Crect y='17' width='400' height='9' fill='%233B5B8C' fill-opacity='.45'/%3E%3Crect y='30' width='400' height='7' fill='%232E5E4E' fill-opacity='.42'/%3E%3Crect y='41' width='400' height='4' fill='%23B8963F' fill-opacity='.6'/%3E%3Crect y='48' width='400' height='2' fill='%235A3816' fill-opacity='.35'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='-80' y='-80' width='560' height='860' fill='url(%23s)' filter='url(%23m)'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='140' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpattern id='s' width='400' height='54' patternUnits='userSpaceOnUse'%3E%3Crect width='400' height='54' fill='%23f1e7cf'/%3E%3Crect y='2' width='400' height='11' fill='%23351f38' fill-opacity='.5'/%3E%3Crect y='17' width='400' height='9' fill='%238a6a8d' fill-opacity='.45'/%3E%3Crect y='30' width='400' height='7' fill='%23688243' fill-opacity='.42'/%3E%3Crect y='41' width='400' height='4' fill='%23d9982b' fill-opacity='.6'/%3E%3Crect y='48' width='400' height='2' fill='%234a2f4e' fill-opacity='.35'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='-80' y='-80' width='560' height='860' fill='url(%23s)' filter='url(%23m)'/%3E%3C/svg%3E");
     box-shadow:inset 0 0 0 10px rgba(255,252,244,.0), inset 6px 0 14px rgba(60,40,20,.25); transition:transform .6s cubic-bezier(.35,.1,.35,1), opacity .2s ease .45s; }
   .openbook .flyleaf.go { transform:rotateY(-178deg); opacity:0; }
 }
@@ -744,6 +744,76 @@ button, a, .pill, input, select, label { touch-action:manipulation; }
 /* a divider grows to fit a long group name (e.g. "2nd great-grandparents") instead of cutting it off */
 .divider { height:auto; min-height:140px; padding:8px 0; } .divider span { max-height:200px; } .book.hit { transform:translateY(-6px); box-shadow:inset 0 0 0 1px rgba(0,0,0,.22), 0 0 0 3px #F3E3B0; }
 @media (max-width:640px) { .shelfsearch { flex-basis:100%; } .arrange { flex:1; } .arrange label { flex:1; justify-content:center; } }
+</style>
+<style id="bookshelf-brand-css">
+/* Bookshelf, brand pass (8 Dec 2026, Halley: "fit our brand better while still being accessible").
+   A purple bookcase on a ribbon-cream back, lettered in the brand's colours. Every spine is a deep cloth shade of its
+   branch, so each title reads at 7:1 or better (ported from the example archive 12 Dec 2026; the old brown-wood shelf is gone). Colours: design-bible-02-colour.md. */
+#view-stories, #bookstage { --harris:#79381C; --lunsford:#1B5256; --ledford:#563F7C; --gibson:#DDB24A; --gilt:#E0A33A; }
+/* the top board: purple, the count in cream, controls on the right; the tab above already says Bookshelf, so the name is for screen readers */
+.crown { padding:8px 12px; gap:8px 14px; border-radius:12px 12px 0 0; background:#351f38; box-shadow:0 4px 10px -6px rgba(53,31,56,.7); }
+.crown h1 { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.crown .name p { font:600 14px/1.3 Inter,sans-serif; color:#f1e7cf; }
+.sortlab { color:#e9dcea; letter-spacing:.06em; }
+.sortseg { background:#4a2f4e; gap:2px; }
+.sortseg button { min-height:44px; padding:0 14px; font:600 15px Inter,sans-serif; color:#f1e7cf; white-space:nowrap; }
+.sortseg button:hover { background:rgba(241,231,207,.12); }
+.sortseg button.on { background:#cad942; color:#2a1a2c; }
+.surprise { min-height:44px; padding:0 16px; border:0; background:#f1e7cf; color:#2a1a2c; font:700 15px Inter,sans-serif; display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+.surprise::before { content:'\2726'; font-size:15px; color:#8a6a8d; }
+.surprise:hover { background:#fff; }
+.crown :focus-visible { outline:3px solid #cad942 !important; outline-offset:2px !important; }
+/* the case: purple sides, a ribbon-cream back with a soft shadow under each shelf */
+.bookcase { border:8px solid #351f38; border-top-width:0; border-bottom-width:10px; border-radius:0 0 12px 12px; padding:0 8px;
+  background:linear-gradient(#ebdfc2, #f1e7cf 22px); box-shadow:none; }
+.shelfrow { height:216px; gap:3px; border-bottom:10px solid #351f38; box-shadow:0 8px 10px -8px rgba(53,31,56,.55);
+  background:linear-gradient(transparent calc(100% - 26px), rgba(53,31,56,.07)); }
+.shelfrow::after { bottom:-10px; height:2px; background:#8a6a8d; }
+/* books: deep cloth, a mustard gilt band near the head and foot, cream lettering; a gold branch is lettered in frog ink */
+.book { padding:20px 0 7px; border-radius:4px 4px 2px 2px; color:#F8F5EE;
+  background-image:linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.12) 18%, rgba(255,255,255,0) 45%, rgba(0,0,0,0) 74%, rgba(0,0,0,.24));
+  box-shadow:inset 0 0 0 1px rgba(42,26,44,.55), 0 1px 0 rgba(42,26,44,.3); }
+.book::before { top:8px; border-color:var(--gilt); }
+.book::after { bottom:28px; border-top-color:var(--gilt); }
+.book .ttl, .book-probe { font:600 15px/1.2 Inter,sans-serif; writing-mode:vertical-rl; padding:6px 0; box-sizing:border-box; white-space:normal; }
+.book .ttl { overflow:visible; }
+.book .yr { font:700 15px/1 Inter,sans-serif; color:#F2C75C; letter-spacing:.02em; }
+.book[data-b="gibson"] { color:#2a1a2c; --gilt:#2a1a2c; background-color:color-mix(in srgb, var(--c) calc(100% - var(--dk, 0%)), #B9801E);
+  background-image:linear-gradient(90deg, rgba(90,50,0,.22), rgba(255,255,255,.22) 18%, rgba(255,255,255,0) 45%, rgba(0,0,0,0) 74%, rgba(90,50,0,.2)); }
+.book[data-b="gibson"] .yr { color:#2a1a2c; }
+.book:hover { transform:translateY(-5px); }
+.book:focus-visible { outline:3px solid #351f38; outline-offset:2px; transform:translateY(-5px); }
+.book.hit { box-shadow:inset 0 0 0 1px rgba(42,26,44,.55), 0 0 0 3px #351f38; }
+/* group markers: purple bookends lettered in lime */
+.divider { width:32px; min-height:120px; border-radius:4px 4px 0 0; background:#351f38; box-shadow:inset 0 0 0 1px #2a1a2c, inset 0 2px 0 rgba(202,217,66,.35); }
+.divider span { font:700 15px/1 Inter,sans-serif; letter-spacing:.04em; text-transform:none; color:#cad942; }
+/* the open book: a purple dimmer, the branch's cloth on the cover, plain ink for the small print */
+#bookstage { background:rgba(53,31,56,.8); }
+.openbook .cv-frame { border-color:var(--gilt); outline-color:rgba(224,163,58,.55); }
+.openbook .cv-t { color:#F2C75C; }
+.openbook .cv-orn, .openbook .cover small { color:#E9C46F; }
+.openbook .cv-rule { border-color:var(--gilt); }
+.openbook[data-b="gibson"] .cv-front { color:#2a1a2c; --gilt:#2a1a2c; }
+.openbook[data-b="gibson"] .cv-t { color:#2a1a2c; text-shadow:0 1px 0 rgba(255,240,200,.45); }
+.openbook[data-b="gibson"] .cv-orn, .openbook[data-b="gibson"] .cover small { color:#2a1a2c; }
+.openbook[data-b="gibson"] .cv-frame { outline-color:rgba(42,26,44,.45); }
+.openbook .k, .openbook .page .pfoot.k { color:#4a4250; }
+.openbook .page .pfoot.k::before { content:''; display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:999px; background:var(--c); box-shadow:inset 0 0 0 1px rgba(42,26,44,.5); vertical-align:0; }
+.shelfback { min-height:44px; border:0; background:#f1e7cf; color:#2a1a2c; font:700 15px/1 Inter,sans-serif; }
+.shelfback:hover, .shelfback:focus-visible { background:#fff; outline:3px solid #cad942; outline-offset:2px; }
+.turnpg span { background:#f1e7cf; color:#351f38; }
+.turnpg:focus-visible span { outline-color:#cad942; }
+@media (max-width:640px) {
+  .crown { padding:8px; } .crown .name p { font-size:13px; }
+  .crownctl { flex-wrap:wrap; gap:8px; }
+  .sortseg { flex:1 1 100%; order:2; } .sortseg button { flex:1; padding:0 6px; font-size:15px; }
+  .surprise { position:absolute; top:8px; right:8px; min-height:44px; padding:0 12px; font-size:15px; }
+  .crown { position:sticky; } .crown .name { min-height:44px; align-items:center; padding-right:130px; }
+  .bookcase { border-width:6px; border-top-width:0; border-bottom-width:8px; padding:0 4px; }
+  .shelfrow { height:206px; gap:2px; }
+}
+/* 320 px with Bigger text: the three sort buttons may break onto two lines rather than push the page sideways (06, 12 Dec 2026) */
+@media (max-width:400px) { .sortseg { min-width:0; } .sortseg button { min-width:0; white-space:normal; line-height:1.15; padding:2px 4px; } }
 </style>
 <style id="site-home-css">
 /* One round button at the far right of every header: Home on every page, Discoveries on the home page.
@@ -789,13 +859,44 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=20261212fam2" />
 <script src="brand.js?v=20261212fam2" defer></script>
-<script src="ff-footer.js?v=1c98db17" data-variant="archive" defer></script>
+<script src="ff-footer.js?v=92eeebab" data-variant="archive" defer></script>
 <style id="hdr-one-row">
   /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
   @media (min-width: 1152px) and (max-width: 1279px) {
     :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
     html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
   }
+</style>
+<style id="bookshelf-openbook-css">
+/* Open book, redesign (12 Dec 2026, Halley: "another sheet outside of the cover on the left", "the broken transition to the marble page",
+   "the empty pages that are skimmed should look like blurred-out book pages").
+   - The left half of the spread opens exactly behind the swinging cover (the script follows the cover's edge), so no page shows beside it.
+   - The cover's inside and the free endpaper make a marbled spread; the endpaper then turns over like a page, and the pages riffle on top of it.
+   - Every page that flicks past, and the page underneath while they do, carries soft blurred lines of text, never a bare sheet. */
+.openbook { --marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='140' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpattern id='s' width='400' height='54' patternUnits='userSpaceOnUse'%3E%3Crect width='400' height='54' fill='%23f1e7cf'/%3E%3Crect y='2' width='400' height='11' fill='%23351f38' fill-opacity='.5'/%3E%3Crect y='17' width='400' height='9' fill='%238a6a8d' fill-opacity='.45'/%3E%3Crect y='30' width='400' height='7' fill='%23688243' fill-opacity='.42'/%3E%3Crect y='41' width='400' height='4' fill='%23d9982b' fill-opacity='.6'/%3E%3Crect y='48' width='400' height='2' fill='%234a2f4e' fill-opacity='.35'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='-80' y='-80' width='560' height='860' fill='url(%23s)' filter='url(%23m)'/%3E%3C/svg%3E"); --blurtext:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 564' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-5%' y='-5%' width='110%' height='110%'%3E%3CfeGaussianBlur stdDeviation='3.2 2.1'/%3E%3C/filter%3E%3Cg fill='%233a2e22' fill-opacity='.27' filter='url(%23b)'%3E%3Crect x='0' y='8' width='250' height='13' rx='4'/%3E%3Crect x='0' y='30' width='170' height='13' rx='4'/%3E%3Crect x='22' y='66' width='34' height='7' rx='3'/%3E%3Crect x='62' y='66' width='23' height='7' rx='3'/%3E%3Crect x='91' y='66' width='39' height='7' rx='3'/%3E%3Crect x='136' y='66' width='55' height='7' rx='3'/%3E%3Crect x='197' y='66' width='17' height='7' rx='3'/%3E%3Crect x='220' y='66' width='18' height='7' rx='3'/%3E%3Crect x='244' y='66' width='48' height='7' rx='3'/%3E%3Crect x='298' y='66' width='20' height='7' rx='3'/%3E%3Crect x='324' y='66' width='37' height='7' rx='3'/%3E%3Crect x='367' y='66' width='33' height='7' rx='3'/%3E%3Crect x='0' y='92' width='17' height='7' rx='3'/%3E%3Crect x='23' y='92' width='46' height='7' rx='3'/%3E%3Crect x='75' y='92' width='27' height='7' rx='3'/%3E%3Crect x='108' y='92' width='16' height='7' rx='3'/%3E%3Crect x='130' y='92' width='19' height='7' rx='3'/%3E%3Crect x='155' y='92' width='41' height='7' rx='3'/%3E%3Crect x='202' y='92' width='40' height='7' rx='3'/%3E%3Crect x='248' y='92' width='18' height='7' rx='3'/%3E%3Crect x='272' y='92' width='29' height='7' rx='3'/%3E%3Crect x='307' y='92' width='19' height='7' rx='3'/%3E%3Crect x='332' y='92' width='49' height='7' rx='3'/%3E%3Crect x='387' y='92' width='13' height='7' rx='3'/%3E%3Crect x='0' y='118' width='17' height='7' rx='3'/%3E%3Crect x='23' y='118' width='50' height='7' rx='3'/%3E%3Crect x='79' y='118' width='21' height='7' rx='3'/%3E%3Crect x='106' y='118' width='28' height='7' rx='3'/%3E%3Crect x='140' y='118' width='54' height='7' rx='3'/%3E%3Crect x='200' y='118' width='54' height='7' rx='3'/%3E%3Crect x='260' y='118' width='51' height='7' rx='3'/%3E%3Crect x='317' y='118' width='17' height='7' rx='3'/%3E%3Crect x='340' y='118' width='50' height='7' rx='3'/%3E%3Crect x='0' y='144' width='51' height='7' rx='3'/%3E%3Crect x='57' y='144' width='39' height='7' rx='3'/%3E%3Crect x='102' y='144' width='17' height='7' rx='3'/%3E%3Crect x='125' y='144' width='28' height='7' rx='3'/%3E%3Crect x='159' y='144' width='16' height='7' rx='3'/%3E%3Crect x='181' y='144' width='49' height='7' rx='3'/%3E%3Crect x='236' y='144' width='22' height='7' rx='3'/%3E%3Crect x='264' y='144' width='32' height='7' rx='3'/%3E%3Crect x='302' y='144' width='40' height='7' rx='3'/%3E%3Crect x='348' y='144' width='23' height='7' rx='3'/%3E%3Crect x='377' y='144' width='23' height='7' rx='3'/%3E%3Crect x='0' y='170' width='21' height='7' rx='3'/%3E%3Crect x='27' y='170' width='50' height='7' rx='3'/%3E%3Crect x='83' y='170' width='33' height='7' rx='3'/%3E%3Crect x='122' y='170' width='49' height='7' rx='3'/%3E%3Crect x='177' y='170' width='57' height='7' rx='3'/%3E%3Crect x='240' y='170' width='25' height='7' rx='3'/%3E%3Crect x='271' y='170' width='20' height='7' rx='3'/%3E%3Crect x='297' y='170' width='51' height='7' rx='3'/%3E%3Crect x='354' y='170' width='46' height='7' rx='3'/%3E%3Crect x='0' y='196' width='26' height='7' rx='3'/%3E%3Crect x='32' y='196' width='37' height='7' rx='3'/%3E%3Crect x='75' y='196' width='20' height='7' rx='3'/%3E%3Crect x='101' y='196' width='49' height='7' rx='3'/%3E%3Crect x='156' y='196' width='18' height='7' rx='3'/%3E%3Crect x='180' y='196' width='50' height='7' rx='3'/%3E%3Crect x='236' y='196' width='17' height='7' rx='3'/%3E%3Crect x='259' y='196' width='24' height='7' rx='3'/%3E%3Crect x='22' y='232' width='27' height='7' rx='3'/%3E%3Crect x='55' y='232' width='45' height='7' rx='3'/%3E%3Crect x='106' y='232' width='57' height='7' rx='3'/%3E%3Crect x='169' y='232' width='48' height='7' rx='3'/%3E%3Crect x='223' y='232' width='41' height='7' rx='3'/%3E%3Crect x='270' y='232' width='34' height='7' rx='3'/%3E%3Crect x='310' y='232' width='43' height='7' rx='3'/%3E%3Crect x='359' y='232' width='41' height='7' rx='3'/%3E%3Crect x='0' y='258' width='43' height='7' rx='3'/%3E%3Crect x='49' y='258' width='37' height='7' rx='3'/%3E%3Crect x='92' y='258' width='33' height='7' rx='3'/%3E%3Crect x='131' y='258' width='29' height='7' rx='3'/%3E%3Crect x='166' y='258' width='25' height='7' rx='3'/%3E%3Crect x='197' y='258' width='58' height='7' rx='3'/%3E%3Crect x='261' y='258' width='29' height='7' rx='3'/%3E%3Crect x='296' y='258' width='19' height='7' rx='3'/%3E%3Crect x='321' y='258' width='50' height='7' rx='3'/%3E%3Crect x='377' y='258' width='23' height='7' rx='3'/%3E%3Crect x='0' y='284' width='47' height='7' rx='3'/%3E%3Crect x='53' y='284' width='45' height='7' rx='3'/%3E%3Crect x='104' y='284' width='35' height='7' rx='3'/%3E%3Crect x='145' y='284' width='42' height='7' rx='3'/%3E%3Crect x='193' y='284' width='32' height='7' rx='3'/%3E%3Crect x='231' y='284' width='52' height='7' rx='3'/%3E%3Crect x='289' y='284' width='18' height='7' rx='3'/%3E%3Crect x='313' y='284' width='21' height='7' rx='3'/%3E%3Crect x='340' y='284' width='46' height='7' rx='3'/%3E%3Crect x='0' y='310' width='40' height='7' rx='3'/%3E%3Crect x='46' y='310' width='24' height='7' rx='3'/%3E%3Crect x='76' y='310' width='35' height='7' rx='3'/%3E%3Crect x='117' y='310' width='23' height='7' rx='3'/%3E%3Crect x='146' y='310' width='45' height='7' rx='3'/%3E%3Crect x='197' y='310' width='40' height='7' rx='3'/%3E%3Crect x='243' y='310' width='16' height='7' rx='3'/%3E%3Crect x='265' y='310' width='56' height='7' rx='3'/%3E%3Crect x='327' y='310' width='18' height='7' rx='3'/%3E%3Crect x='351' y='310' width='49' height='7' rx='3'/%3E%3Crect x='0' y='336' width='34' height='7' rx='3'/%3E%3Crect x='40' y='336' width='35' height='7' rx='3'/%3E%3Crect x='81' y='336' width='58' height='7' rx='3'/%3E%3Crect x='145' y='336' width='36' height='7' rx='3'/%3E%3Crect x='187' y='336' width='52' height='7' rx='3'/%3E%3Crect x='245' y='336' width='21' height='7' rx='3'/%3E%3Crect x='22' y='372' width='51' height='7' rx='3'/%3E%3Crect x='79' y='372' width='43' height='7' rx='3'/%3E%3Crect x='128' y='372' width='18' height='7' rx='3'/%3E%3Crect x='152' y='372' width='19' height='7' rx='3'/%3E%3Crect x='177' y='372' width='31' height='7' rx='3'/%3E%3Crect x='214' y='372' width='44' height='7' rx='3'/%3E%3Crect x='264' y='372' width='58' height='7' rx='3'/%3E%3Crect x='328' y='372' width='56' height='7' rx='3'/%3E%3Crect x='0' y='398' width='18' height='7' rx='3'/%3E%3Crect x='24' y='398' width='17' height='7' rx='3'/%3E%3Crect x='47' y='398' width='58' height='7' rx='3'/%3E%3Crect x='111' y='398' width='33' height='7' rx='3'/%3E%3Crect x='150' y='398' width='55' height='7' rx='3'/%3E%3Crect x='211' y='398' width='50' height='7' rx='3'/%3E%3Crect x='267' y='398' width='57' height='7' rx='3'/%3E%3Crect x='330' y='398' width='42' height='7' rx='3'/%3E%3Crect x='378' y='398' width='22' height='7' rx='3'/%3E%3Crect x='0' y='424' width='38' height='7' rx='3'/%3E%3Crect x='44' y='424' width='56' height='7' rx='3'/%3E%3Crect x='106' y='424' width='36' height='7' rx='3'/%3E%3Crect x='148' y='424' width='15' height='7' rx='3'/%3E%3Crect x='169' y='424' width='43' height='7' rx='3'/%3E%3Crect x='218' y='424' width='36' height='7' rx='3'/%3E%3Crect x='260' y='424' width='24' height='7' rx='3'/%3E%3Crect x='290' y='424' width='53' height='7' rx='3'/%3E%3Crect x='349' y='424' width='21' height='7' rx='3'/%3E%3Crect x='376' y='424' width='24' height='7' rx='3'/%3E%3Crect x='0' y='450' width='17' height='7' rx='3'/%3E%3Crect x='23' y='450' width='27' height='7' rx='3'/%3E%3Crect x='56' y='450' width='32' height='7' rx='3'/%3E%3Crect x='94' y='450' width='22' height='7' rx='3'/%3E%3Crect x='122' y='450' width='29' height='7' rx='3'/%3E%3Crect x='157' y='450' width='39' height='7' rx='3'/%3E%3Crect x='202' y='450' width='39' height='7' rx='3'/%3E%3Crect x='247' y='450' width='45' height='7' rx='3'/%3E%3Crect x='298' y='450' width='19' height='7' rx='3'/%3E%3Crect x='323' y='450' width='24' height='7' rx='3'/%3E%3Crect x='353' y='450' width='42' height='7' rx='3'/%3E%3Crect x='0' y='476' width='39' height='7' rx='3'/%3E%3Crect x='45' y='476' width='49' height='7' rx='3'/%3E%3Crect x='100' y='476' width='31' height='7' rx='3'/%3E%3Crect x='137' y='476' width='22' height='7' rx='3'/%3E%3Crect x='165' y='476' width='41' height='7' rx='3'/%3E%3Crect x='212' y='476' width='49' height='7' rx='3'/%3E%3Crect x='267' y='476' width='31' height='7' rx='3'/%3E%3Crect x='304' y='476' width='40' height='7' rx='3'/%3E%3Crect x='350' y='476' width='36' height='7' rx='3'/%3E%3Crect x='0' y='502' width='57' height='7' rx='3'/%3E%3Crect x='63' y='502' width='38' height='7' rx='3'/%3E%3Crect x='107' y='502' width='28' height='7' rx='3'/%3E%3Crect x='141' y='502' width='23' height='7' rx='3'/%3E%3Crect x='170' y='502' width='19' height='7' rx='3'/%3E%3Crect x='195' y='502' width='25' height='7' rx='3'/%3E%3Crect x='226' y='502' width='23' height='7' rx='3'/%3E%3Crect x='255' y='502' width='28' height='7' rx='3'/%3E%3Crect x='289' y='502' width='56' height='7' rx='3'/%3E%3Crect x='351' y='502' width='28' height='7' rx='3'/%3E%3Crect x='385' y='502' width='14' height='7' rx='3'/%3E%3Crect x='0' y='528' width='51' height='7' rx='3'/%3E%3Crect x='57' y='528' width='25' height='7' rx='3'/%3E%3Crect x='88' y='528' width='30' height='7' rx='3'/%3E%3Crect x='124' y='528' width='32' height='7' rx='3'/%3E%3Crect x='162' y='528' width='14' height='7' rx='3'/%3E%3Crect x='182' y='528' width='23' height='7' rx='3'/%3E%3Crect x='211' y='528' width='33' height='7' rx='3'/%3E%3C/g%3E%3C/svg%3E"); }
+.openbook .blurpg, .pgturn.riff { background-color:#FFFCF4; background-repeat:repeat-y, no-repeat; background-origin:content-box, border-box; background-clip:content-box, border-box; }
+.openbook .blurpg { position:absolute; z-index:-1; top:0; bottom:0; box-sizing:border-box; padding:30px 22px 70px 14px; pointer-events:none; transition:opacity .35s ease;
+  background-image:var(--blurtext), linear-gradient(90deg, #F1E8D4 0, #FFFCF4 9%, #FFFCF4 92%, #F3EBD9 100%); background-size:100% 564px, 100% 100%; }
+.openbook .blurpg.r { left:50%; right:0; }
+.openbook .blurpg.l { left:0; right:50%; padding:30px 14px 70px 22px; background-image:var(--blurtext), linear-gradient(90deg, #F3EBD9 0, #FFFCF4 8%, #FFFCF4 91%, #F1E8D4 100%); }
+.pgturn.riff { box-sizing:border-box; padding:30px 22px 70px 14px; background-image:var(--blurtext), linear-gradient(90deg, #EFE6D2 0, #FBF6EA 14%, #FFFCF4 60%, #F3EBD9 100%); background-size:100% 564px, 100% 100%; }
+.pgturn.riff:nth-of-type(even) { background-color:#FBF6EA; background-image:var(--blurtext), linear-gradient(90deg, #EAE0CA 0, #F8F2E4 14%, #FCF8EE 60%, #EFE5CF 100%); background-size:100% 564px, 100% 100%; background-position:0 -26px, 0 0; background-repeat:repeat-y, no-repeat; background-origin:content-box, border-box; background-clip:content-box, border-box; }
+.pgturn.riff.keep { opacity:1 !important; transition:transform .55s cubic-bezier(.35,.1,.35,1), opacity .35s ease; }   /* on a computer a turned page lies on the left until the story shows */
+.openbook.settle .pgturn, .openbook.settle .blurpg { opacity:0 !important; transition:opacity .35s ease !important; transition-delay:0s !important; }
+.openbook.turning .blurpg { animation:blurout .7s ease both; }
+@keyframes blurout { 0%, 35% { opacity:1; } 100% { opacity:0; } }
+@media (min-width:641px) {
+  /* the free endpaper: marbled, the right-hand page's size; it lies under the cover until the cover has swung over, then turns */
+  #bookstage .openbook .flyleaf { display:block; position:absolute; top:0; bottom:0; left:50%; right:0; z-index:2; transform-origin:left center; border-radius:2px 8px 8px 2px; pointer-events:none;
+    background-color:#EBE1CB; background-size:100% 100%; background-repeat:no-repeat; background-image:var(--marble);
+    box-shadow:inset 8px 0 14px -6px rgba(60,40,20,.35); transition:transform .55s cubic-bezier(.35,.1,.35,1); }
+  #bookstage .openbook .flyleaf.go { z-index:4; transform:rotateY(-180deg); }
+}
+@media (max-width:640px) {
+  .openbook .blurpg.r, .openbook .blurpg.l { left:0; right:0; padding:26px 18px 70px; }
+  .openbook .blurpg.l { display:none; }
+  .pgturn.riff.full { padding:26px 18px 70px; }
+}
 </style>
 <style id="focus-room-css">
   /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
@@ -832,6 +933,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   <a href="discoveries.html?view=stories" data-view="stories" class="site-tab">Bookshelf</a>
   <a href="discoveries.html?view=numbers" data-view="numbers" class="site-tab">Numbers</a>
   <a href="highway.html" class="site-tab">Up the road and home again</a>
+  <a href="discoveries.html?view=subway" data-view="subway" class="site-tab">Subway map</a>
 </span></div>
 <script>
   /* On a phone Discoveries' own pages come straight after the five tabs, before the branch pills (owner, 3 Dec 2026, C4):
@@ -904,6 +1006,18 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       <p>Seven family trips between the Kentucky hills and the Ohio mill towns, from 1900 to 2011, each with the wagon, train or car of its day.</p>
       <span class="go">Open the map &rarr;</span>
     </a>
+    <a class="card" href="discoveries.html?view=subway" data-view="subway">
+      <svg viewBox="0 0 300 110" aria-hidden="true">
+        <path d="M14 26 H120 L150 54 H286" fill="none" stroke="#B5532A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 82 H120 L150 58 H286" fill="none" stroke="#6B4E9B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 54 H286" fill="none" stroke="#2A7F86" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+        <g fill="#fff" stroke="#2a1a2c" stroke-width="2.5"><circle cx="50" cy="26" r="6"/><circle cx="90" cy="82" r="6"/><circle cx="70" cy="54" r="6"/><rect x="142" y="44" width="16" height="24" rx="8"/><circle cx="210" cy="56" r="6"/><circle cx="276" cy="56" r="9"/></g>
+      </svg>
+      <span class="eyebrow">All aboard</span>
+      <h2>Subway map</h2>
+      <p>Every family line as a subway line through the towns where they lived, joining at the weddings and running together to one last stop: the next generation.</p>
+      <span class="go">Open the Subway map &rarr;</span>
+    </a>
   </div>
 </main>
 
@@ -918,6 +1032,14 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     </div>
   </div>
   <div class="bookcase" id="st-list"></div>
+</main>
+<main id="view-subway" hidden>
+  <h1 class="sronly">Subway map</h1>
+  <div class="sub-top"><p class="sub-say">Every family line is a subway line through the towns where it lived. Lines join at the weddings that joined the families, and every train ends at the same last stop.</p>
+    <div class="sub-ctl"><button type="button" class="btn" id="sub-play" aria-pressed="false">All aboard</button><input type="range" id="sub-range" aria-label="Year"><span class="sub-year" id="sub-year"></span></div></div>
+  <p class="sub-now" id="sub-now" aria-live="polite"></p>
+  <div class="sub-scroll" id="sub-scroll"><svg id="sub-map" role="img" aria-label="Subway map of the family lines"></svg></div>
+  <div class="sub-card" id="sub-card" hidden></div>
 </main>
 
 
@@ -985,7 +1107,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 </div>
 
 <script src="calendar-data.js"></script>
-<script src="discoveries-data.js?v=a3ff358a"></script>
+<script src="discoveries-data.js?v=c75341b2"></script>
 <script>
 (function () {
   'use strict';
@@ -1145,9 +1267,18 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.600-6-10.200A6 6 0 0 1 18 10.800c0 4.600-6 10.200-6 10.200z"/><circle cx="12" cy="10.500" r="2.200"/></svg>';
   /* ---- Bookshelf: books packed into shelves that fit the width ---- */
   var shelf = { list: [], open: -1, label: [] };
+  /* Book size (brand pass, 8 Dec 2026): a short title makes a short book. The width is measured from the real lettering,
+     so the whole title always shows on the spine, never cut off. */
+  var probe = null;
   function bookSize(x) {
-    var n = x.t.length, two = n > 21, chars = two ? Math.ceil(n / 2) + 3 : n;
-    return { w: two ? 50 : 36, h: Math.max(128, Math.min(206, 64 + Math.round(chars * 8.2))) };
+    var phone = window.innerWidth <= 640, n = x.t.length;
+    var h = Math.max(phone ? 140 : 150, Math.min(phone ? 192 : 200, 60 + Math.round(n * 7.2)));
+    if (!probe) { probe = document.createElement('span'); probe.className = 'ttl book-probe'; probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;width:auto;'; }
+    var host = document.getElementById('st-list') || document.body; if (probe.parentNode !== host) host.appendChild(probe);
+    probe.style.height = (h - 50) + 'px'; probe.textContent = x.t;
+    var w = Math.ceil(probe.getBoundingClientRect().width / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1));
+    return { w: Math.max(44, w + 14), h: h };
   }
   /* Ways to sort the shelf: [button label, group name for a story]. A century with more than 20 stories is split in half. */
   var SORTS = {
@@ -1243,7 +1374,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (phone ? 4 : 8), gap = phone ? 2 : 3;
     var rows = [[]], used = state.draft ? 60 : 0;   // draft: room for the gold "Surprise me" book at the start of the top shelf
     S.forEach(function (x, i) {
-      var z = bookSize(x), w = z.w + 4 + (shelf.label[i] ? 26 + gap : 0);
+      var z = bookSize(x), w = z.w + 4 + (shelf.label[i] ? 32 + gap : 0);
       if (used + w > room && rows[rows.length - 1].length) { rows.push([]); used = 0; }
       rows[rows.length - 1].push(i); used += w + gap;
     });
@@ -1251,10 +1382,11 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       return '<div class="shelfrow">' + (state.draft && ri === 0 ? GOLDBOOK : '') + r.map(function (i) {
         var x = S[i], z = bookSize(x), h = 0; for (var c = 0; c < x.t.length; c++) h = (h * 31 + x.t.charCodeAt(c)) % 9973;   // steady per title, so a book looks the same however the shelf is sorted
         return (shelf.label[i] ? '<div class="divider"><span>' + esc(shelf.label[i]) + '</span></div>' : '') +
-          '<button type="button" class="book s' + (h % 3) + '" data-book="' + i + '" aria-expanded="false" aria-label="' + esc(x.y + ': ' + x.t) + '" style="--c:' + col(x.b) + ';--dk:' + [0, 8, 14, 4, 18][h % 5] + '%;width:' + (z.w + [0, 2, 4][h % 3]) + 'px;height:' + z.h + 'px"><span class="ttl" style="' + 'height:' + (z.h - 48) + 'px">' + esc(x.t) + '</span><span class="yr">' + esc(x.y) + '</span></button>';
+          '<button type="button" class="book s' + (h % 3) + '" data-b="' + esc(x.b) + '" data-book="' + i + '" aria-expanded="false" aria-label="' + esc(x.t + ', ' + x.y + ', ' + BRNAME[x.b] + ' branch') + '" style="--c:' + col(x.b) + ';--dk:' + [0, 6, 12, 3, 9][h % 5] + '%;width:' + (z.w + [0, 2, 4][h % 3]) + 'px;height:' + z.h + 'px"><span class="ttl" style="' + 'height:' + (z.h - 50) + 'px">'  + esc(x.t) + '</span><span class="yr">' + esc(x.y) + '</span></button>';
       }).join('') + '</div>';
     }).join('');
     shelf.width = box.clientWidth;
+    if (!shelf.fontsWait && document.fonts && document.fonts.status !== 'loaded') { shelf.fontsWait = true; document.fonts.ready.then(function () { if (!document.getElementById('view-stories').hidden) packShelves(); }); }
     applySearch();
     if (shelf.open >= 0) { var o = shelf.open; shelf.open = -1; openBook(o, true); }
   }
@@ -1266,6 +1398,21 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     if (b) { b.classList.remove('out'); b.setAttribute('aria-expanded', 'false'); if (refocus) b.focus(); }
     shelf.open = -1;
   }
+  // Soft blurred pages of text under the turning sheets (owner, 12 Dec: skimmed pages "should look like blurred out book pages").
+  function blurPages(el, both) {
+    (both ? ['l', 'r'] : ['r']).forEach(function (k) { var d = document.createElement('div'); d.className = 'blurpg ' + k; d.setAttribute('aria-hidden', 'true'); el.appendChild(d); });
+  }
+  // On a computer the left half of the spread opens only behind the cover's edge as it swings over, so no page shows beside it (owner, 12 Dec).
+  function followCover(el) {
+    var cv = el.querySelector('.cover'), t0 = performance.now();
+    (function tick(now) {
+      if (!el.isConnected) return;
+      var er = el.getBoundingClientRect(), half = er.width / 2, x = half;
+      if (cv && cv.isConnected) { var cl = cv.getBoundingClientRect().left - er.left; if (cl < half) x = cl - 16 * (1 - cl / half); }
+      if (now - t0 < 1000 && x > -15) { el.style.clipPath = 'inset(-40px -40px -80px ' + x.toFixed(1) + 'px round 8px)'; requestAnimationFrame(tick); }
+      else { el.classList.remove('closedbk'); el.style.clipPath = ''; }
+    })(t0);
+  }
   function openBook(i, quiet) {
     var same = shelf.open === i;
     closeBook(false);
@@ -1275,7 +1422,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     btn.classList.add('out'); btn.setAttribute('aria-expanded', 'true');
     var el = document.createElement('div');
     el.className = 'openbook';
-    el.style.setProperty('--c', col(x.b));
+    el.style.setProperty('--c', col(x.b)); el.setAttribute('data-b', x.b);
     var src = function (f) { return encodeURI(f).replace(/#/g, '%23').replace(/\?/g, '%3F'); };
     // A cloth-bound cover: spine on the left, gilt frame, title stamped in gold. Its inside face is a marbled endpaper.
     el.innerHTML = '<div class="cover" aria-hidden="true"><div class="cv-front"><div class="cv-frame"><i class="cv-orn">&#10086;</i><span class="cv-t">' + esc(x.t) + '</span><i class="cv-rule"></i><small>' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + '</small></div></div><div class="cv-back"></div></div>' +
@@ -1310,23 +1457,24 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       el.style.transform = 'translate(' + tx + 'px,' + (r.top + r.height / 2 - e.top - e.height / 2) + 'px) scale(' + s + ',' + sy + ')';
       el.getBoundingClientRect();   // start from the spine
       el.classList.add('fly'); el.style.transform = '';
-      setTimeout(function () { if (el.isConnected) { el.classList.add('opened'); el.classList.remove('closedbk'); } }, 450);
-      var R0 = 1250, GAPR = 85, NRIFF = 10;   // ten pages riffle over (owner, 3 Dec: "a little bit more")
-      if (phone) {   // F31: on a phone the cover swings fully open, the marbled endpaper shows, turns, then the pages riffle
-        R0 = 1900;
-        setTimeout(function () { var fl = el.querySelector('.flyleaf'); if (fl && el.isConnected) { var c = el.querySelector('.cover'); if (c) c.classList.add('gone'); fl.classList.add('go'); } }, 1650);
-      }
+      blurPages(el, false);   // the next page down is a page of (blurred) text, never a bare sheet
+      setTimeout(function () { if (el.isConnected) { el.classList.add('opened'); if (phone) el.classList.remove('closedbk'); else followCover(el); } }, 450);
+      // Then the marbled endpaper turns over like a page, and ten pages riffle after it (owner, 3 Dec: "a little bit more").
+      var FL = phone ? 1450 : 1350, NRIFF = 10, GAPR = 70, R0 = FL + 300;
+      setTimeout(function () { var fl = el.querySelector('.flyleaf'); if (fl && el.isConnected) { if (phone) { var c = el.querySelector('.cover'); if (c) c.classList.add('gone'); } fl.classList.add('go'); } }, FL);
       setTimeout(function () {
         if (!el.isConnected) return;
         for (var q = 0; q < NRIFF; q++) (function (q) {
-          var sh = document.createElement('div'); sh.className = 'pgturn fwd riff' + (phone ? ' full' : ''); sh.setAttribute('aria-hidden', 'true');
+          // each page starts flat, exactly over the blurred page beneath, so nothing pops in; on a computer it stays on the left once turned
+          var sh = document.createElement('div'); sh.className = 'pgturn fwd riff' + (phone ? ' full' : ' keep'); sh.setAttribute('aria-hidden', 'true');
           sh.style.transitionDelay = (q * GAPR / 1000) + 's, ' + (q * GAPR / 1000 + 0.42) + 's'; el.appendChild(sh);
           sh.getBoundingClientRect(); sh.classList.add('go');
-          setTimeout(function () { sh.remove(); }, q * GAPR + 700);
         })(q);
       }, R0);
-      setTimeout(function () { el.classList.remove('riffling'); var c = el.querySelector('.cover'); if (c) c.classList.add('gone'); }, R0 + (NRIFF - 1) * GAPR + 380);
-      setTimeout(function () { var c = el.querySelector('.cover'); if (c) c.remove(); var fl = el.querySelector('.flyleaf'); if (fl) fl.remove(); }, R0 + (NRIFF - 1) * GAPR + 900);
+      var DONE = R0 + (NRIFF - 1) * GAPR + 560;
+      // Every page has landed: the cover and endpaper underneath go, and the story fades in as the blurred pages fade out.
+      setTimeout(function () { if (!el.isConnected) return; ['.cover', '.flyleaf'].forEach(function (k) { var n = el.querySelector(k); if (n) n.remove(); }); el.classList.remove('riffling'); el.classList.add('settle'); }, DONE);
+      setTimeout(function () { el.classList.remove('settle'); el.querySelectorAll('.pgturn, .blurpg').forEach(function (n) { n.remove(); }); }, DONE + 420);
     }
     if (!quiet) el.querySelector('h3').focus({ preventScroll: true });
   }
@@ -1406,7 +1554,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var el = document.querySelector('#bookstage .openbook'); if (!el) return;
     var phone = window.innerWidth <= 640, NT = 4, GT = 70;   // F1: a few pages turn, not one sheet (owner, 3 Dec)
-    el.classList.add('turning');
+    el.classList.add('turning'); blurPages(el, !phone);   // the spread shows blurred pages, not empty ones, until the next story fades in
     for (var q = 0; q < NT; q++) (function (q) {
       var sheet = document.createElement('div');
       sheet.className = 'pgturn riff ' + (d > 0 ? 'fwd' : 'back') + (phone ? ' full' : ''); sheet.setAttribute('aria-hidden', 'true');
@@ -1414,7 +1562,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       el.appendChild(sheet); sheet.getBoundingClientRect(); sheet.classList.add('go');
       setTimeout(function () { sheet.remove(); }, q * GT + 720);
     })(q);
-    setTimeout(function () { el.classList.remove('turning'); }, (NT - 1) * GT + 720);
+    setTimeout(function () { el.classList.remove('turning'); el.querySelectorAll('.blurpg').forEach(function (n) { n.remove(); }); }, (NT - 1) * GT + 720);
   }
   document.addEventListener('keydown', function (e) {
     var vOpen = !document.getElementById('viewer').hidden;
@@ -1472,7 +1620,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
      stations in the order the family reached them, weddings joining lines, branches meeting at the end and running
      to one last stop, "The next generation" (no living person is named). Time runs left to right, squeezed in the
      early centuries so the busy 1800s have room; stations keep at least a set gap so names do not collide. */
-  var SUBC = { harris: ['#B5532A'], lunsford: ['#2A7F86'], ledford: ['#6B4E9B'], gibson: ['#C29A2B'] };   // no Subway map on this site yet
+  var SUBC = { harris: ['#B5532A', '#CF8F75', '#76361B'], lunsford: ['#2A7F86', '#75ACB0'], ledford: ['#6B4E9B', '#9F8CBE'], gibson: ['#C29A2B', '#D7BD75'] };
   var sub = { y: null, on: false, built: false };
   function subT(y) {   // year -> 0..1, squeezed before 1750
     var k = [[1500, 0], [1750, .2], [1850, .47], [1950, .9], [2005, 1]];
@@ -2501,11 +2649,11 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   }
 
   /* ---- pills, views, history ---- */
-  var VIEWS = { numbers: ['By the numbers', renderNumbers], stories: ['Bookshelf', renderStories], crossings: ['Crossings', renderCrossings] };
+  var VIEWS = { numbers: ['By the numbers', renderNumbers], stories: ['Bookshelf', renderStories], crossings: ['Crossings', renderCrossings], subway: ['Subway map', renderSubway] };
   // LIVE-HIDE: pages still being tried out on staging are left off the live copy at fourfrogs.family (owner, 3 December 2026).
   // Remove a page's name from this list when it is ready to show there. Any other address (a local test copy) shows everything. Since 5 Dec 2026 there is no separate staging site.
   (function () {
-    var NOT_LIVE_YET = [];   // no Subway map on this site; nothing else held back
+    var NOT_LIVE_YET = ['subway'];   // the Subway map is built here as on the other two archives, and held back on all three until Halley says it is finished
     if (!/(^|\.)fourfrogs\.family$/.test(location.hostname)) return;
     NOT_LIVE_YET.forEach(function (v) { delete VIEWS[v]; Array.prototype.forEach.call(document.querySelectorAll('[data-view="' + v + '"]'), function (el) { el.remove(); }); });
   })();
