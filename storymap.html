@@ -387,6 +387,78 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
   }
 </style>
+<style id="mapfirst-css">
+  #mf-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 24px;border-bottom:1px solid #e4dccf;background:#f8f5ee;z-index:25;flex-shrink:0}
+  #mf-bar #line-filters{display:flex;flex-wrap:wrap;gap:6px}
+  #mf-tools{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+  #mf-tools .mf-space{flex:1}
+  #mf-tools > *{flex-shrink:0}
+  #mf-bar .mf-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #e4dccf;background:#fff;font:500 14px Inter,sans-serif;color:#2a1a2c;text-decoration:none!important}
+  #mf-bar .mf-btn[aria-pressed="true"]{background:#2a1a2c;color:#fff;border-color:#2a1a2c}
+  #mf-bar #legend-toggle-btn,#mf-bar #reset-overview-btn{font-size:14px!important}
+  #sidecar-panel{position:absolute!important;z-index:600;top:12px;right:12px;bottom:92px;width:min(420px,calc(100% - 24px))!important;height:auto!important;border:1px solid #e4dccf!important;border-radius:16px;box-shadow:0 8px 28px rgba(30,36,33,.18);overflow:hidden}
+  #sidecar-panel.sidecar-collapsed{display:none!important}
+  #sidecar-show-btn{display:none!important}
+  #view-storymap{flex-direction:column!important}
+  #mf-card{position:absolute;z-index:450;left:80px;bottom:96px;width:min(460px,calc(100% - 160px));background:#fff;border:1px solid #e4dccf;border-radius:16px;box-shadow:0 6px 24px rgba(30,36,33,.16);padding:16px 18px}
+  #mf-card .mf-eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mf-branch,#3B5B8C)}
+  #mf-card .mf-title{margin:6px 0 2px;font:700 21px/1.25 "Playfair Display",Georgia,serif;color:#2a1a2c}
+  #mf-card .mf-text{margin:6px 0 0;font:400 15px/1.55 Inter,sans-serif;color:#2a1a2c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #mf-card .mf-read{margin-top:12px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#2a1a2c;color:#fff;font:600 14px Inter,sans-serif}
+  #mf-bar .mf-maps{display:flex;gap:2px;padding:3px;border:1px solid #e4dccf;border-radius:10px;background:#F2EEE6}
+  #mf-bar .basemap-btn{font-size:14px!important;min-height:36px;padding:0 12px!important;border-radius:8px!important}
+  #play-pause-btn{width:48px!important;height:48px!important}
+  .mf-arrow{position:absolute;z-index:450;top:42%;width:48px;height:48px;border-radius:50%;border:1px solid #e4dccf;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.14);font:600 24px/1 Inter,sans-serif;color:#2a1a2c;touch-action:manipulation}
+  .mf-arrow:disabled{opacity:.35}
+  #mf-prev{left:16px} #mf-next{right:16px}
+  body.mf-drawer #mf-next{right:448px}
+  body.mf-ov #mf-card, body.mf-ov .mf-arrow, body.mf-ov #mf-bar #line-filters{display:none!important}
+  @media (max-width:1023px){
+    #mf-bar{padding:8px 12px;gap:8px;flex-direction:column;align-items:stretch}
+    #mf-bar{width:100%;box-sizing:border-box;min-width:0}
+    #mf-bar #line-filters,#mf-tools{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;min-width:0;box-sizing:border-box;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+    #mf-bar #line-filters > *{flex-shrink:0}
+    #mf-tools .mf-space{display:none}
+    #mf-card{padding:12px 14px} #mf-card .mf-title{font-size:18px} #mf-card .mf-text{-webkit-line-clamp:2;font-size:15px}
+    #sidecar-panel{top:auto;left:0;right:0;bottom:0;width:100%!important;height:72dvh!important;border-radius:18px 18px 0 0}
+    #mf-card{left:12px;right:12px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom))}
+    .mf-arrow{top:30%} #mf-prev{left:8px} #mf-next{right:8px} body.mf-drawer #mf-next{right:8px}
+  }
+</style>
+<style id="mockb-css">
+  /* map on top, card strip under it */
+  #map-stage{flex:1 1 auto!important;min-height:0}
+  #mf-strip{position:relative;flex:0 0 auto;display:flex;align-items:stretch;gap:0;background:#fff;border-top:1px solid #e4dccf;z-index:30}
+  #mf-strip #mf-card{position:static!important;left:auto;bottom:auto;width:auto!important;flex:1 1 auto;min-width:0;border:0;border-radius:0;box-shadow:none;padding:14px 8px 16px}
+  #mf-strip .mf-arrow{position:static!important;flex:0 0 56px;align-self:center;margin:0 6px;top:auto}
+  #mf-card .mf-read{background:#fff;color:#2a1a2c;border:1px solid #e4dccf}
+  #mf-card.open .mf-text{-webkit-line-clamp:unset;display:block;max-height:34dvh;overflow:auto}
+  #mf-card .mf-back{display:none}
+  @media (max-width:1023px){ #map-stage{flex:0 0 46dvh!important} #mf-below{flex:1 1 auto;overflow:auto} #mf-card .mf-text{-webkit-line-clamp:3} }
+  /* the play bar lives in the block under the map, not on the map (Halley, 4 Dec 12:44 am) */
+  #mf-below{flex:0 0 auto;display:flex;flex-direction:column;background:#fff;border-top:1px solid #e4dccf;z-index:30;min-height:0}
+  #mf-below > .mf-play{position:static!important;inset:auto!important;margin:0!important;border:0!important;border-bottom:1px solid #e4dccf!important;border-radius:0!important;box-shadow:none!important;background:#f8f5ee!important;backdrop-filter:none!important;padding:6px 16px!important}
+  #mf-strip{border-top:0!important}
+  #mf-card .mf-read{background:none;border:0;padding:0;min-height:44px;margin:0;font:600 15px Inter,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset: .3em}
+  @media (min-width:1024px){
+    #mf-strip{padding:0 8%} #mf-card{padding:10px 8px 10px!important}
+    #mf-card .mf-eyebrow{font-size:13px} #mf-card .mf-title{font-size:19px;margin:2px 0 0} #mf-card .mf-text{-webkit-line-clamp:2;font-size:15px;line-height:1.45;margin-top:4px}
+    #mf-card .mf-place{display:inline-block!important;margin:4px 18px 0 0!important}
+    #mf-strip .mf-arrow{flex-basis:48px;width:48px;height:48px}
+  }
+  @media (max-width:1023px){ #mf-bar #mf-tools{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;row-gap:8px} }   /* the row wraps instead of running off the edge */
+  #sidecar-panel{display:none!important}  /* the story drawer is replaced by the card opening in place */
+  #mf-story{display:none!important}
+</style>
+<style id="short-screen-css">
+  /* phones and small tablets: the page scrolls. Map first (about half the screen), then the play bar and the stop card. */
+  @media (max-width: 1023px) {
+    html, html body { height: auto !important; min-height: 100% !important; overflow-y: auto !important; }
+    html body #view-storymap { flex: none !important; overflow: visible !important; }
+    html body #map-stage { flex: none !important; height: 52dvh !important; min-height: 260px !important; }
+    html body #mf-below { flex: none !important; overflow: visible !important; }
+  }
+</style>
 <style id="focus-room-css">
   /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
   /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
@@ -630,7 +702,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
 
             <button type="button" id="reset-overview-btn" class="text-xs font-medium text-branch hover:underline flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            Reset Framing
+            Reset the map
           </button>
           </div>
         </div>
@@ -5015,6 +5087,348 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     const b = e.target.closest && e.target.closest('#lb-next, #lb-prev, #photo-lightbox [aria-label="Next"], #photo-lightbox [aria-label="Previous"], #lb-close, #lightbox-close-btn');
     if (b) ['lb-img', 'lightbox-img'].forEach(function (id) { const im = document.getElementById(id); if (im) delete im.dataset.zfDone; });
   }, true);
+})();
+</script>
+<script id="mapfirst-js">
+(function () {
+  const $ = (id) => document.getElementById(id);
+  function visibleIdx() {
+    return [...document.querySelectorAll('#era-cards-list .era-card, .era-card')]
+      .filter((c) => !c.classList.contains('hidden') && c.dataset.idx !== undefined)
+      .map((c) => parseInt(c.dataset.idx, 10)).filter((n, i, a) => !Number.isNaN(n) && a.indexOf(n) === i);
+  }
+  function setDrawer(open) {
+    setSidecar(open);
+    document.body.classList.toggle('mf-drawer', open);
+    const b = $('mf-story'); if (b) b.setAttribute('aria-pressed', open ? 'true' : 'false');
+    $('mf-card').style.display = open ? 'none' : '';
+  }
+  function fillCard(idx) {
+    const card = $('mf-card'); const c = $('era-card-' + idx);
+    if (!c) { card.style.visibility = 'hidden'; return; }
+    card.style.visibility = '';
+    const spans = c.querySelectorAll('span');
+    const years = spans[0] ? spans[0].textContent.trim() : '';
+    const line = spans[1] ? spans[1].textContent.trim() : '';
+    card.querySelector('.mf-eyebrow').textContent = [years, line].filter(Boolean).join(' · ');
+    card.querySelector('.mf-title').textContent = (c.querySelector('h3') || {}).textContent || '';
+    card.querySelector('.mf-text').textContent = (c.querySelector('p') || {}).textContent || '';
+    try { card.style.setProperty('--mf-branch', BRANCH_META[state.branch].color); } catch (e) {}
+    const list = visibleIdx(), pos = list.indexOf(idx);
+    $('mf-prev').disabled = pos <= 0; $('mf-next').disabled = pos === -1 || pos >= list.length - 1;
+  }
+  function step(d) {
+    const list = visibleIdx(); if (!list.length) return;
+    let pos = list.indexOf(state.activeEraIndex);
+    pos = pos === -1 ? 0 : Math.min(list.length - 1, Math.max(0, pos + d));
+    selectEra(list[pos], 'mf');
+  }
+  function build() {
+    const view = $('view-storymap');
+    const bar = document.createElement('div'); bar.id = 'mf-bar';
+    view.parentElement.insertBefore(bar, view);
+    bar.appendChild($('line-filters'));
+    const tools = document.createElement('div'); tools.id = 'mf-tools'; bar.appendChild(tools);
+    // The row belongs to the map: on the Timeline view it hides with the map (site chat, 3 Dec 2026).
+    const syncView = () => { bar.style.display = view.classList.contains('hidden') ? 'none' : ''; };
+    new MutationObserver(syncView).observe(view, { attributes: true, attributeFilter: ['class'] }); syncView();
+    const maps = $('sidecar-show-btn').parentElement, mapRow = maps.parentElement;
+    const lbl = [...document.querySelectorAll('#sidecar-panel span')].find((e) => /filter by family line/i.test(e.textContent));
+    if (lbl) lbl.style.display = 'none';
+    maps.classList.add('mf-maps'); tools.appendChild(maps);
+    const sp = document.createElement('span'); sp.className = 'mf-space'; tools.appendChild(sp); mapRow.style.display = 'none';
+    const story = document.createElement('button'); story.type = 'button'; story.id = 'mf-story'; story.className = 'mf-btn'; story.textContent = 'Story'; story.setAttribute('aria-pressed', 'false');
+    story.addEventListener('click', () => setDrawer(!document.body.classList.contains('mf-drawer')));
+    tools.appendChild(story);
+    ['legend-toggle-btn', 'reset-overview-btn'].forEach((id) => { const el = $(id); el.classList.add('mf-btn'); tools.appendChild(el); });
+    const stage = $('map-stage');
+    const card = document.createElement('div'); card.id = 'mf-card';
+    card.innerHTML = '<div class="mf-eyebrow"></div><div class="mf-title"></div><p class="mf-text"></p><button type="button" class="mf-read">Read this stop</button>';
+    stage.appendChild(card);
+    card.querySelector('.mf-read').addEventListener('click', () => { setDrawer(true); highlightEra(state.activeEraIndex, 'center'); });
+    [['mf-prev', 'Previous stop', '‹', -1], ['mf-next', 'Next stop', '›', 1]].forEach(([id, label, ch, d]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'mf-arrow'; b.setAttribute('aria-label', label); b.title = label; b.textContent = ch;
+      b.addEventListener('click', () => step(d)); stage.appendChild(b);
+    });
+    const orig = window.highlightEra;
+    window.highlightEra = function (idx) { const r = orig.apply(this, arguments); fillCard(idx); return r; };
+    setDrawer(false);
+    // All branches: the shared map's own story (waves of crossings) lives in the drawer; no stop card yet.
+    const ov = $('ov-panel');
+    const syncOv = () => document.body.classList.toggle('mf-ov', !ov.classList.contains('hidden'));
+    new MutationObserver(syncOv).observe(ov, { attributes: true, attributeFilter: ['class'] }); syncOv();
+    const list = visibleIdx(); fillCard(state.activeEraIndex != null && list.includes(state.activeEraIndex) ? state.activeEraIndex : list[0]);
+    if (state.activeEraIndex == null && list.length) state.activeEraIndex = list[0];
+  }
+  if (document.readyState === 'complete') setTimeout(build, 0); else window.addEventListener('load', () => setTimeout(build, 0));
+})();
+</script>
+<script id="mockb-js">
+window.addEventListener('load', () => setTimeout(() => {
+  const card = document.getElementById('mf-card'), stage = document.getElementById('map-stage');
+  if (!card) return;
+  const strip = document.createElement('div'); strip.id = 'mf-strip';
+  stage.parentElement.insertBefore(strip, stage.nextSibling);
+  strip.appendChild(document.getElementById('mf-prev')); strip.appendChild(card); strip.appendChild(document.getElementById('mf-next'));
+  const below = document.createElement('div'); below.id = 'mf-below'; stage.parentElement.insertBefore(below, strip);
+  const play = document.getElementById('play-pause-btn'); const bar = play && play.closest('.absolute');
+  if (bar) { bar.classList.add('mf-play'); below.appendChild(bar); }
+  below.appendChild(strip);
+  card.style.display = '';
+  const rb = card.querySelector('.mf-read'); rb.textContent = 'Read more';
+  rb.replaceWith(rb.cloneNode(true)); const r2 = card.querySelector('.mf-read'); const pl = card.querySelector('.mf-place'); if (pl) card.insertBefore(r2, pl.nextSibling);
+  r2.addEventListener('click', () => { const o = card.classList.toggle('open'); r2.textContent = o ? 'Show less' : 'Read more'; });
+  setTimeout(() => { try { map.invalidateSize(); } catch (e) {} const rf = document.getElementById('reset-overview-btn'); if (rf) rf.click(); }, 80);   // re-frame the map in its new, shorter box
+}, 400));
+</script>
+<style id="ph-css">
+  /* Places on the map (4 Dec 2026; side panel, list and Previous/Next 12 Dec 2026) */
+  #map-stage.ph-on .leaflet-marker-pane, #map-stage.ph-on .leaflet-overlay-pane, #map-stage.ph-on .leaflet-tooltip-pane, #map-stage.ph-on .leaflet-popup-pane { display: none; }
+  .ph-icon { background: none; border: 0; }
+  .ph-dot { position: absolute; inset: 0; margin: auto; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--c); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); color: #fff; font: 700 14px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  .ph-small { width: 13px; height: 13px; }
+  .ph-big { width: 36px; height: 36px; border-width: 3px; }
+  .ph-big::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid var(--c); animation: ph-pulse 1.6s ease-out 4; opacity: 0; }
+  @keyframes ph-pulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ph-big::after { animation: none; } }
+  .ph-sel { outline: 3px solid #351f38; outline-offset: 2px; }
+  .ph-small.ph-sel { width: 17px; height: 17px; }
+  .leaflet-marker-icon.ph-icon:focus-visible { outline: none; }
+  .leaflet-marker-icon.ph-icon:focus-visible .ph-dot { outline: 3px solid #351f38; outline-offset: 3px; }
+  #ph-panel { padding: 14px 18px 18px; font: 400 15px/1.5 Inter, system-ui, sans-serif; color: #2a1a2c; }
+  #ph-panel[hidden] { display: none; }
+  #ph-panel .ph-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  #ph-panel .ph-label { font: 600 13px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #4A524D; }
+  #ph-panel .ph-name { margin: 0; font: 700 21px/1.25 'Playfair Display', Georgia, serif; }
+  #ph-panel .ph-meta { margin: 2px 0 6px; color: #4A524D; font-size: 15px; }
+  #ph-panel p { margin: 0 0 6px; }
+  #ph-panel a { color: #2a1a2c; font-weight: 600; text-decoration: underline; text-decoration-color: #B9B1A2; text-underline-offset: .3em; }
+  #ph-panel .ph-all { display: inline-block; margin-top: 4px; }
+  #ph-panel button { font: 600 15px Inter, sans-serif; color: #2a1a2c; cursor: pointer; }
+  #ph-back, #ph-panel .ph-nav button, #ph-panel .ph-zoom { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #e4dccf; background: #fff; }
+  #ph-panel .ph-nav { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+  #ph-panel .ph-nav .ph-pos { flex: 1; text-align: center; font-size: 15px; color: #4A524D; white-space: nowrap; }
+  #ph-panel .ph-nav button:disabled { opacity: .4; cursor: default; }
+  #ph-panel .ph-listbox { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e4dccf; }
+  #ph-panel .ph-listbox summary { min-height: 44px; display: flex; align-items: center; gap: 8px; font: 600 15px Inter, sans-serif; cursor: pointer; }
+  #ph-panel .ph-listbox summary .ph-zoom { margin-left: auto; }
+  #ph-panel .ph-list { list-style: none; margin: 4px 0 0; padding: 0; }
+  #ph-panel .ph-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; text-align: left; font-weight: 500; }
+  #ph-panel .ph-list button:hover { background: #F2EEE6; }
+  #ph-panel .ph-list button[aria-current="true"] { background: #EFE9F1; font-weight: 700; }
+  #ph-panel .ph-list .ph-sw { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+  #ph-panel .ph-list .ph-n { margin-left: auto; color: #4A524D; font-size: 14px; font-weight: 500; white-space: nowrap; }
+  @media (max-width: 700px) { .ph-big { width: 30px; height: 30px; font-size: 12px; } }
+  @media (max-width: 1023px) { #ph-panel { padding: 12px 14px 16px; } #ph-panel .ph-name { font-size: 19px; } }
+</style>
+<script id="ph-js">
+(function () {
+  const PH = [{"id":"CLAY_CO_KY","n":"Clay County, Kentucky","lat":37.16,"lng":-83.71,"b":"ledford","br":["ledford","lunsford"],"yr":[1830,1933],"t":"John Lunsford was born in Clay County in 1829. His wife Easter Henson died in June 1859, leaving young children.","ev":11,"np":10,"ph":0,"dc":0,"ppl":[["Elijah Johnson","P040"],["Franklin Burns","P026"],["Malvory Brewer","P027"]],"s":21},{"id":"HAMILTON_OH","n":"Hamilton, Butler County, Ohio","lat":39.383,"lng":-84.561,"b":"harris","br":["harris","lunsford","ledford"],"yr":[1905,2011],"t":"By the 1950 census Leonard and Rose, and their son Bud, were each farming in St. Clair Township outside Hamilton. Bud built fishing lakes and hauled fish to stock them from 1939 to 1976. He married Margaret Lunsford in 1959.","ev":12,"np":8,"ph":0,"dc":0,"ppl":[["Margaret Eva Lunsford","P005"],["Leonard Stenson Harris","P008"],["Rose Elizabeth Stockman","P009"]],"s":20},{"id":"JACKSON_CO_KY","n":"Jackson County, Kentucky","lat":37.42,"lng":-84.01,"b":"lunsford","br":["lunsford"],"yr":[1852,1953],"t":"","ev":9,"np":8,"ph":0,"dc":0,"ppl":[["Elijah Johnson","P040"],["Linda (Dolly) Johnson","P023"],["William Buckner Lunsford","P020"]],"s":17},{"id":"CINCINNATI","n":"Cincinnati, Ohio","lat":39.1,"lng":-84.5125,"b":"harris","br":["harris"],"yr":[1859,1949],"t":"Rose Stockman was born in Hamilton County on 4 May 1884 and married Leonard Stenson Harris in 1905. Elizabeth Freier was born in Cincinnati in 1861 and died there in 1949.","ev":8,"np":6,"ph":0,"dc":0,"ppl":[["Hermann Diedrich Heinrich Stockmann","P034"],["Louise Stockmann","P035"],["Leonard B. Harris","P030"]],"s":14},{"id":"NOTTINGHAM","n":"Nottingham, United Kingdom","lat":52.967,"lng":-1.15,"b":"harris","br":["harris"],"yr":[1801,1845],"t":"John William Stenson was born here on 30 June 1828, in a town of lace and stocking frames. The Luddites began breaking machines nearby in 1811, and the castle was burned in the Reform riots of 1831. John William later wrote an autobiography.","ev":8,"np":5,"ph":0,"dc":0,"ppl":[["John Stenson","P047"],["Sarah Osborne","P048"],["Sarah Cowlan","P066"]],"s":13},{"id":"MANCHESTER_KY","n":"Manchester, Clay County, Kentucky","lat":37.153,"lng":-83.763,"b":"ledford","br":["ledford"],"yr":[1827,1981],"t":"","ev":5,"np":7,"ph":0,"dc":0,"ppl":[["Perry Arthur Burns","P042"],["Sarah Davidson","P043"],["Armilda Robberts","P025"]],"s":12},{"id":"SUDBURY_SUFFOLK","n":"Sudbury, Suffolk, United Kingdom","lat":52.038,"lng":0.731,"b":"harris","br":["harris"],"yr":[1593,1627],"t":"","ev":6,"np":6,"ph":0,"dc":0,"ppl":[["Joseph Weld","P108"],["Thomas Weld","P125"],["Edmund Welde","P116"]],"s":12},{"id":"HATHEROP","n":"Hatherop, Gloucestershire, United Kingdom","lat":51.742,"lng":-1.775,"b":"harris","br":["harris"],"yr":[1554,1599],"t":"William Harris died at Hatherop in 1599; his son Thomas was born there in 1590. Hatherop is a small stone village near Fairford, in sheep and wool country.","ev":5,"np":5,"ph":0,"dc":0,"ppl":[["Anne Harris","P124"],["Elizabeth Hills","P107"],["Sir John Percy Harris, Knight of Hatherup","P123"]],"s":10},{"id":"KENTUCKY","n":"Kentucky","lat":37.5,"lng":-85.3,"b":"lunsford","br":["lunsford","gibson"],"yr":[1806,1936],"t":"","ev":6,"np":4,"ph":0,"dc":0,"ppl":[["Mildred Gibson","P007"],["Margaret Mcguire","P054"],["David Gibson","P014"]],"s":10},{"id":"HAMILTON_CO_OH","n":"Hamilton County, Ohio","lat":39.2,"lng":-84.54,"b":"harris","br":["harris"],"yr":[1849,1913],"t":"Winfield Scott Harris was born in Hamilton County in 1852. A deed of 15 June 1853 put the North Bend Road land in his mother Deborah's name, and it stayed in the family for a century. Deborah died on Christmas Eve 1859; Leonard then married Mary Skillman.","ev":4,"np":5,"ph":0,"dc":0,"ppl":[["Leonard Burt \"Bud\" Harris","P004"],["Rose Elizabeth Stockman","P009"],["Winfield Scott Harris","P016"]],"s":9},{"id":"MILFORD_CT","n":"Milford, Connecticut","lat":41.222,"lng":-73.057,"b":"harris","br":["harris"],"yr":[1640,1689],"t":"","ev":5,"np":4,"ph":0,"dc":0,"ppl":[["John Coley","P118"],["Samuel Coley","P110"],["Ann Prudden","P111"]],"s":9},{"id":"MIDDLETOWN_CT","n":"Middletown, Connecticut","lat":41.562,"lng":-72.651,"b":"harris","br":["harris"],"yr":[1657,1711],"t":"Daniel Harris and Mary Weld lived at Middletown, where their son Thomas was born on 20 May 1657. Daniel died there in 1701. Mary Weld's parents came from Sudbury in Suffolk to Roxbury, Massachusetts. Their grandson Samuel's mother was a Coley; the Coleys and Pruddens came from Hertfordshire to Milford, Connecticut.","ev":4,"np":3,"ph":0,"dc":0,"ppl":[["Thomas Harris","P088"],["Mary Weld","P099"],["Daniel Harris","P098"]],"s":7},{"id":"ROXBURY_MA","n":"Roxbury, Massachusetts","lat":42.315,"lng":-71.09,"b":"harris","br":["harris"],"yr":[1638,1648],"t":"","ev":3,"np":4,"ph":0,"dc":0,"ppl":[["Joseph Weld","P108"],["Elizabeth Shatswell","P109"],["Daniel Harris","P098"]],"s":7},{"id":"BIG_CREEK_KY","n":"Big Creek, Clay County, Kentucky","lat":37.166,"lng":-83.582,"b":"ledford","br":["ledford"],"yr":[1934,1998],"t":"Thomas \"Poppy\" Ledford was born at Peabody in 1900 and died at Big Creek in 1998, just short of 98. He married Bertha Burns of Brutus. Their son Carl was born at Big Creek in 1934.","ev":3,"np":3,"ph":0,"dc":0,"ppl":[["Carl Ledford","P006"],["Bertha Burns","P013"],["Thomas \"Poppy\" Ledford","P012"]],"s":6},{"id":"FAIRFIELD_CT","n":"Fairfield, Connecticut","lat":41.141,"lng":-73.264,"b":"harris","br":["harris"],"yr":[1677,1697],"t":"John William Stenson died at Fairfield on Christmas Eve 1910, aged 82, about 25 miles from his son-in-law's grave at Rosalia.","ev":3,"np":3,"ph":0,"dc":0,"ppl":[["Peter Coley","P100"],["Mary Coley","P091"],["Samuel Harris Sr.","P078"]],"s":6},{"id":"BUTLER_CO_OH","n":"Butler County, Ohio","lat":39.44,"lng":-84.58,"b":"gibson","br":["gibson","harris"],"yr":[1823,2009],"t":"Mildred died at home in Butler County on 26 January 2009, the day after her 73rd birthday.","ev":2,"np":3,"ph":0,"dc":0,"ppl":[["Mildred Gibson","P007"],["Andrew Harris","P670"],["Ann Jennings","P045"]],"s":5},{"id":"LONDON_ENG","n":"London, United Kingdom","lat":51.507,"lng":-0.128,"b":"lunsford","br":["lunsford"],"yr":[1591,1601],"t":"John Brewer was born in London in 1600 and died in Isle of Wight County, Virginia, in 1669.","ev":2,"np":3,"ph":0,"dc":0,"ppl":[["John Brewer","P121"],["Mary Grove","P122"],["Margaret Hamlin (Brewer)","P136"]],"s":5},{"id":"CHARD","n":"Chard, Somerset, United Kingdom","lat":50.873,"lng":-2.958,"b":"lunsford","br":["lunsford"],"yr":[1591,1614],"t":"Joseph Brewer was born at Chard in 1500 and his son William in Somerset in 1520. William's son Thomas was born in London in 1540.","ev":2,"np":2,"ph":0,"dc":0,"ppl":[["Joseph Edward Holden Brewer","P135"],["Deannes Baker","P132"]],"s":4},{"id":"ENGLAND","n":"England, United Kingdom","lat":52.56,"lng":-1.46,"b":"harris","br":["harris"],"yr":[1776,1779],"t":"","ev":2,"np":2,"ph":0,"dc":0,"ppl":[["Robert Stenson","P065"],["Sarah Cowlan","P066"]],"s":4},{"id":"IREDELL_CO","n":"Iredell County, North Carolina","lat":35.81,"lng":-80.87,"b":"ledford","br":["ledford"],"yr":[1801,1812],"t":"","ev":2,"np":2,"ph":0,"dc":0,"ppl":[["Mary McConnell","P105"],["John McConnell Sr","P104"]],"s":4},{"id":"KINGS_WALDEN","n":"Kings Walden, Hertfordshire, United Kingdom","lat":51.893,"lng":-0.318,"b":"harris","br":["harris"],"yr":[1617,1618],"t":"","ev":2,"np":2,"ph":0,"dc":0,"ppl":[["Ann Prudden","P111"],["Sibil Mitchell","P120"]],"s":4},{"id":"LESLIE_CO","n":"Leslie County, Kentucky","lat":37.09,"lng":-83.38,"b":"gibson","br":["gibson"],"yr":[1971,1972],"t":"","ev":2,"np":2,"ph":0,"dc":0,"ppl":[["David Gibson","P014"],["Sally Davidson West","P015"]],"s":4},{"id":"OWSLEY_CO","n":"Owsley County, Kentucky","lat":37.41,"lng":-83.69,"b":"lunsford","br":["lunsford"],"yr":[1800,1863],"t":"Joseph Brewer was born in Owsley County on 11 November 1863, in the middle of the Civil War. He was the youngest son, and his mother Polly lived with him in her last years.","ev":2,"np":2,"ph":0,"dc":0,"ppl":[["Cornelius Thomas","P053"],["Joseph Brewer","P022"]],"s":4},{"id":"PRITTLEWELL","n":"Prittlewell, Essex, United Kingdom","lat":51.551,"lng":0.707,"b":"harris","br":["harris"],"yr":[1475,1480],"t":"A John Harris lived at Prittlewell, near Rochford, before 1425, with his son Sir William Harris, a knight, and a grandson John Arthur Harris, born there in 1475.","ev":2,"np":2,"ph":0,"dc":0,"ppl":[["Sir William Harris (Knight)","P133"],["John Arthur Harris","P129"]],"s":4},{"id":"ESTILL_CO","n":"Estill County, Kentucky","lat":37.69,"lng":-83.96,"b":"lunsford","br":["lunsford"],"yr":[1823,1823],"t":"","ev":1,"np":2,"ph":0,"dc":0,"ppl":[["Cornelius Thomas","P053"],["Margaret Mcguire","P054"]],"s":3},{"id":"FLOYD_CO_KY","n":"Floyd County, Kentucky","lat":37.56,"lng":-82.75,"b":"lunsford","br":["lunsford"],"yr":[1820,1820],"t":"","ev":1,"np":2,"ph":0,"dc":0,"ppl":[["Herod Johnson","P055"],["Elizabeth Isaacs","P056"]],"s":3},{"id":"HOPEWELL_MERCER","n":"Hopewell, Mercer County, New Jersey","lat":40.389,"lng":-74.762,"b":"harris","br":["harris"],"yr":[1697,1761],"t":"","ev":2,"np":1,"ph":0,"dc":0,"ppl":[["Sara Johnson","P079"]],"s":3},{"id":"LEWISTOWN_IL","n":"Lewistown, Illinois","lat":40.393,"lng":-90.155,"b":"harris","br":["harris"],"yr":[1850,1850],"t":"","ev":1,"np":2,"ph":0,"dc":0,"ppl":[["John William Stenson","P032"],["Charlotte Flora Pierce","P033"]],"s":3},{"id":"MADISON_CO_KY","n":"Madison County, Kentucky","lat":37.72,"lng":-84.28,"b":"lunsford","br":["lunsford"],"yr":[1857,1857],"t":"","ev":1,"np":2,"ph":0,"dc":0,"ppl":[["Elijah Johnson","P040"],["Carlisle Martin","P041"]],"s":3},{"id":"NEW_ENGLAND","n":"New England","lat":43.5,"lng":-71.5,"b":"harris","br":["harris"],"yr":[1620,1620],"t":"","ev":1,"np":2,"ph":0,"dc":0,"ppl":[["Joseph Weld","P108"],["Elizabeth Shatswell","P109"]],"s":3},{"id":"NEW_HAVEN","n":"New Haven, Connecticut","lat":41.308,"lng":-72.928,"b":"harris","br":["harris"],"yr":[1664,1664],"t":"","ev":1,"np":2,"ph":0,"dc":0,"ppl":[["Peter Coley","P100"],["Sarah Hide","P101"]],"s":3},{"id":"NIAGARA_FALLS_NY","n":"Niagara Falls, New York","lat":43.1,"lng":-79.017,"b":"harris","br":["harris"],"yr":[1850,1850],"t":"John Stenson died at Niagara Falls on 2 September 1850, and his father Robert died at Kingston, Ontario, two years later. The family had left Nottingham for North America by then.","ev":2,"np":1,"ph":0,"dc":0,"ppl":[["John Stenson","P047"]],"s":3},{"id":"WASHINGTON_CO_VA","n":"Washington County, Virginia","lat":36.72,"lng":-81.96,"b":"ledford","br":["ledford"],"yr":[1799,1799],"t":"","ev":1,"np":2,"ph":0,"dc":0,"ppl":[["John Madison Davidson","P076"],["Elizabeth Smith","P077"]],"s":3},{"id":"BEAR_BRANCH_KY","n":"Bear Branch, Leslie County, Kentucky","lat":37.164,"lng":-83.549,"b":"gibson","br":["gibson"],"yr":[1936,1936],"t":"Thomas \"Poppy\" Ledford was born at Peabody in 1900 and died at Big Creek in 1998, just short of 98. He married Bertha Burns of Brutus. Their son Carl was born at Big Creek in 1934.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Mildred Gibson","P007"]],"s":2},{"id":"BELFORD","n":"Belford, Northumberland, United Kingdom","lat":55.598,"lng":-1.829,"b":"harris","br":["harris"],"yr":[1475,1475],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Johanna Percy","P130"]],"s":2},{"id":"BLUNHAM","n":"Blunham, Bedfordshire, United Kingdom","lat":52.146,"lng":-0.321,"b":"harris","br":["harris"],"yr":[1623,1623],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["George HILL(s)","P115"]],"s":2},{"id":"BRISTOL_ENG","n":"Bristol, United Kingdom","lat":51.455,"lng":-2.588,"b":"harris","br":["harris"],"yr":[1828,1828],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Charlotte Flora Pierce","P033"]],"s":2},{"id":"BRUNSWICK_CO_VA","n":"Brunswick County, Virginia","lat":36.76,"lng":-77.86,"b":"lunsford","br":["lunsford"],"yr":[1744,1744],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["George Brewer","P094"]],"s":2},{"id":"BRUTUS_KY","n":"Brutus, Clay County, Kentucky","lat":37.247,"lng":-83.577,"b":"ledford","br":["ledford"],"yr":[1903,1903],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Bertha Burns","P013"]],"s":2},{"id":"CHARLESTOWN_MA","n":"Charlestown, Massachusetts","lat":42.378,"lng":-71.06,"b":"harris","br":["harris"],"yr":[1670,1670],"t":"Thomas Harris died at Chelsea, then called Winnisimmet, on 11 April 1634, and his widow Elizabeth died at Charlestown in 1670. Their son Daniel, born in Gloucestershire in 1626, would have crossed as a small boy in the years of the Puritan Great Migration.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Elizabeth Hills","P107"]],"s":2},{"id":"CHELSEA_MA","n":"Chelsea, Massachusetts","lat":42.392,"lng":-71.033,"b":"harris","br":["harris"],"yr":[1634,1634],"t":"Thomas Harris died at Chelsea, then called Winnisimmet, on 11 April 1634, and his widow Elizabeth died at Charlestown in 1670. Their son Daniel, born in Gloucestershire in 1626, would have crossed as a small boy in the years of the Puritan Great Migration.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Thomas Harris","P106"]],"s":2},{"id":"COHANSEY_NJ","n":"Cohansey, New Jersey","lat":39.39,"lng":-75.27,"b":"harris","br":["harris"],"yr":[1732,1732],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Nicholas Johnson","P090"]],"s":2},{"id":"CUMBERLAND_CO_NJ","n":"Cumberland County, New Jersey","lat":39.37,"lng":-75.11,"b":"harris","br":["harris"],"yr":[1808,1808],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Margaret Jones","P062"]],"s":2},{"id":"DEKALB_CO_IL","n":"DeKalb County, Illinois","lat":41.89,"lng":-88.77,"b":"harris","br":["harris"],"yr":[1870,1870],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Charlotte Flora Pierce","P033"]],"s":2},{"id":"DUNLAP_KS","n":"Dunlap, Morris County, Kansas","lat":38.576,"lng":-96.366,"b":"harris","br":["harris"],"yr":[1883,1883],"t":"Family notes say Winfield, 26, and his brother Oscar took up land on the Neosho River on 7 March 1878. He married Lizzie Stenson, an Illinois farmer's daughter, and their son Leonard Stenson Harris was born at Dunlap on 26 January 1883.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Leonard Stenson Harris","P008"]],"s":2},{"id":"FAIRFIELD_WA","n":"Fairfield, Spokane County, Washington","lat":47.385,"lng":-117.175,"b":"harris","br":["harris"],"yr":[1910,1910],"t":"John William Stenson died at Fairfield on Christmas Eve 1910, aged 82, about 25 miles from his son-in-law's grave at Rosalia.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["John William Stenson","P032"]],"s":2},{"id":"FRAMINGHAM","n":"Framingham, Massachusetts","lat":42.279,"lng":-71.416,"b":"lunsford","br":["lunsford"],"yr":[1739,1739],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Elizabeth Rice","P103"]],"s":2},{"id":"HOPEWELL_CUMB","n":"Hopewell, Cumberland County, New Jersey","lat":39.438,"lng":-75.282,"b":"harris","br":["harris"],"yr":[1775,1775],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Samuel Harris Sr.","P078"]],"s":2},{"id":"ILLINOIS","n":"Illinois","lat":40.0,"lng":-89.2,"b":"harris","br":["harris"],"yr":[1875,1875],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Ann Jennings","P045"]],"s":2},{"id":"INDEPENDENCE_KY","n":"Independence, Kenton County, Kentucky","lat":38.951,"lng":-84.55,"b":"harris","br":["harris"],"yr":[1865,1865],"t":"Henry Herman Stockmann was born at Independence on 21 August 1865. Northern Kentucky and Cincinnati had one of the largest German communities in the country.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Henry Herman Stockmann","P018"]],"s":2},{"id":"IRVINE_KY","n":"Irvine, Estill County, Kentucky","lat":37.7,"lng":-83.974,"b":"lunsford","br":["lunsford"],"yr":[1878,1878],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Ephraim Sihon Lunsford","P049"]],"s":2},{"id":"KINGSTON_THAMES","n":"Kingston upon Thames, Surrey, United Kingdom","lat":51.41,"lng":-0.3,"b":"harris","br":["harris"],"yr":[1547,1547],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Johanna Percy","P130"]],"s":2},{"id":"KINGSTON_ONT","n":"Kingston, Ontario, Canada","lat":44.231,"lng":-76.486,"b":"harris","br":["harris"],"yr":[1852,1852],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Robert Stenson","P065"]],"s":2},{"id":"KNOTT_CO","n":"Knott County, Kentucky","lat":37.35,"lng":-82.95,"b":"lunsford","br":["lunsford"],"yr":[1846,1846],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Ambrose Bunyon Collins","P071"]],"s":2},{"id":"LEE_CO_KY","n":"Lee County, Kentucky","lat":37.59,"lng":-83.72,"b":"lunsford","br":["lunsford"],"yr":[1876,1876],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Cornelius Thomas","P053"]],"s":2},{"id":"LOUISA_CO","n":"Louisa County, Virginia","lat":38.03,"lng":-78.0,"b":"lunsford","br":["lunsford"],"yr":[1734,1734],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Samuel Thomas Collins","P083"]],"s":2},{"id":"MILAN_DEKALB_IL","n":"Milan Township, DeKalb County, Illinois","lat":41.845,"lng":-88.877,"b":"harris","br":["harris"],"yr":[1864,1864],"t":"Lizzie Stenson was born at Milan on 8 August 1864. Her mother Charlotte, born in Bristol, died in 1870 when Lizzie was five. Barbed wire was patented in DeKalb four years later.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Sarah D. Lizzie Stenson","P017"]],"s":2},{"id":"NEW_YORK","n":"New York","lat":42.9,"lng":-75.5,"b":"gibson","br":["gibson"],"yr":[1898,1898],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Sally Davidson West","P015"]],"s":2},{"id":"NORTH_COLLEGE_HILL","n":"North College Hill, Hamilton County, Ohio","lat":39.2175,"lng":-84.552,"b":"harris","br":["harris"],"yr":[1913,1913],"t":"Winfield Scott Harris was born in Hamilton County in 1852. A deed of 15 June 1853 put the North Bend Road land in his mother Deborah's name, and it stayed in the family for a century. Deborah died on Christmas Eve 1859; Leonard then married Mary Skillman.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Leonard Burt \"Bud\" Harris","P004"]],"s":2},{"id":"PEABODY_KY","n":"Peabody, Clay County, Kentucky","lat":37.139,"lng":-83.591,"b":"ledford","br":["ledford"],"yr":[1900,1900],"t":"Thomas \"Poppy\" Ledford was born at Peabody in 1900 and died at Big Creek in 1998, just short of 98. He married Bertha Burns of Brutus. Their son Carl was born at Big Creek in 1934.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Thomas \"Poppy\" Ledford","P012"]],"s":2},{"id":"REILY_OH","n":"Reily, Butler County, Ohio","lat":39.438,"lng":-84.754,"b":"harris","br":["harris"],"yr":[1822,1822],"t":"Leonard B. Harris was born at Reily in December 1823, the first of the family born in Ohio. Southwest Ohio was filling with settlers from New Jersey and Pennsylvania, and the Miami and Erie Canal reached Hamilton a few years later. Deborah Jennings, his future wife, was born at Reily too.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Deborah Jennings","P031"]],"s":2},{"id":"ROCHFORD","n":"Rochford, Essex, United Kingdom","lat":51.582,"lng":0.707,"b":"harris","br":["harris"],"yr":[1480,1480],"t":"A John Harris lived at Prittlewell, near Rochford, before 1425, with his son Sir William Harris, a knight, and a grandson John Arthur Harris, born there in 1475.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Anne (Hartford) Harris","P138"]],"s":2},{"id":"ROSALIA_WA","n":"Rosalia, Whitman County, Washington","lat":47.236,"lng":-117.372,"b":"harris","br":["harris"],"yr":[1898,1898],"t":"Winfield traded his half of the Kansas homestead for his brother's share of the Cincinnati home place and joined his brother-in-law Frank Campbell in wheat country near Rosalia. In 1898 he went home to see his sick father, was caught in a rainstorm in a stagecoach on the way back, took a fever and died on 14 October.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Winfield Scott Harris","P016"]],"s":2},{"id":"SALEM_CO_NJ","n":"Salem County, New Jersey","lat":39.58,"lng":-75.36,"b":"harris","br":["harris"],"yr":[1766,1766],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Mary Coley","P091"]],"s":2},{"id":"SAN_BERNARDINO","n":"San Bernardino, California","lat":34.108,"lng":-117.29,"b":"harris","br":["harris"],"yr":[1941,1941],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Sarah D. Lizzie Stenson","P017"]],"s":2},{"id":"STOW_CREEK_NJ","n":"Stow Creek, Cumberland County, New Jersey","lat":39.456,"lng":-75.355,"b":"harris","br":["harris"],"yr":[1820,1820],"t":"Silas Harris was born here in 1733 and died at Stow Creek in 1820. This was Cohansey country, flat farmland running down to Delaware Bay, where Greenwich men burned a cargo of tea in 1774. Family tradition says Silas served in the Cumberland County militia in 1776.","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Silas Harris","P061"]],"s":2},{"id":"SUDBURY_MA","n":"Sudbury, Massachusetts","lat":42.383,"lng":-71.416,"b":"lunsford","br":["lunsford"],"yr":[1648,1648],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Elizabeth Rice","P103"]],"s":2},{"id":"TENNESSEE","n":"Tennessee","lat":35.8,"lng":-86.4,"b":"lunsford","br":["lunsford"],"yr":[1847,1847],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["Mary Oma Richardson","P074"]],"s":2},{"id":"WOODHAM_MORTIMER","n":"Woodham Mortimer, Essex, United Kingdom","lat":51.713,"lng":0.622,"b":"harris","br":["harris"],"yr":[1537,1537],"t":"","ev":1,"np":1,"ph":0,"dc":0,"ppl":[["John Arthur Harris","P129"]],"s":2}];
+  const TOP = 5, PAGE = '';
+  const COL = {};
+  const NAME = {"ledford": "Ledford", "gibson": "Gibson", "harris": "Harris", "lunsford": "Lunsford"};
+  const esc = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const count = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+  const colour = (b) => { try { return BRANCH_META[b].color; } catch (e) {} return COL[b] || '#4a4250'; };
+  let layer = null, on = false, btn = null, panel = null, body = null, side = null, stage = null, cur = -1;
+  const wide = () => window.matchMedia('(min-width:1024px)').matches;
+
+  function build() {
+    const old = document.getElementById('mf-places');
+    side = document.getElementById('mf-side'); stage = document.getElementById('map-stage');
+    if (!old || !side || typeof map === 'undefined' || typeof L === 'undefined') return setTimeout(build, 100);
+    btn = document.createElement('button'); btn.type = 'button'; btn.id = 'mf-places'; btn.className = old.className;
+    btn.textContent = 'Places'; btn.setAttribute('aria-pressed', 'false'); old.replaceWith(btn);
+    panel = document.createElement('section'); panel.id = 'ph-panel'; panel.hidden = true; panel.setAttribute('aria-label', 'Places');
+    panel.innerHTML =
+      '<div class="ph-head"><span class="ph-label">Places</span><button type="button" id="ph-back">Back to the story</button></div>' +
+      '<div class="ph-nav"><button type="button" class="ph-prev" aria-label="Previous place">‹ Previous</button>' +
+      '<span class="ph-pos" aria-live="polite"></span>' +
+      '<button type="button" class="ph-next" aria-label="Next place">Next ›</button></div>' +
+      '<div class="ph-body"></div>' +
+      '<details class="ph-listbox"><summary>All places (' + PH.length + ')</summary>' +
+      '<button type="button" class="ph-zoom">Show all on the map</button>' +
+      '<ol class="ph-list">' + PH.map((q, j) => '<li><button type="button" data-i="' + j + '"><span class="ph-sw" style="--c:' + colour(q.b) + '"></span>' +
+        esc(q.n) + '<span class="ph-n">' + count(q.ev, 'event', 'events') + '</span></button></li>').join('') + '</ol></details>';
+    side.appendChild(panel);
+    body = panel.querySelector('.ph-body');
+    panel.querySelector('#ph-back').addEventListener('click', stop);
+    panel.querySelector('.ph-prev').addEventListener('click', () => show(cur - 1));
+    panel.querySelector('.ph-next').addEventListener('click', () => show(cur + 1));
+    panel.querySelector('.ph-zoom').addEventListener('click', () => map.flyToBounds(L.latLngBounds(PH.map((q) => [q.lat, q.lng])), { padding: [24, 24], duration: 0.8 }));
+    panel.querySelectorAll('.ph-list button').forEach((b) => b.addEventListener('click', () => show(+b.dataset.i)));
+    map.createPane('phPane'); map.getPane('phPane').style.zIndex = 640;
+    layer = L.layerGroup();
+    PH.forEach((p, i) => {
+      const big = i < TOP, c = colour(p.b);
+      const icon = L.divIcon({ className: 'ph-icon', iconSize: big ? [44, 44] : [28, 28],
+        html: '<span class="ph-dot ' + (big ? 'ph-big' : 'ph-small') + '" style="--c:' + c + '">' + (big ? p.ev : '') + '</span>' });
+      p.m = L.marker([p.lat, p.lng], { icon, pane: 'phPane', keyboard: true, title: p.n + (big ? ', ' + count(p.ev, 'event', 'events') : ''), alt: p.n, zIndexOffset: big ? 1000 - i : 0, riseOnHover: true })
+        .on('click', () => show(i));
+      layer.addLayer(p.m);
+    });
+    btn.addEventListener('click', () => (on ? stop() : start()));
+  }
+
+  function start() {
+    on = true; btn.setAttribute('aria-pressed', 'true');
+    try { if (state.isPlaying) stopTimeline(); } catch (e) {}
+    map.closePopup();
+    stage.classList.add('ph-on'); side.classList.add('ph-on'); document.body.classList.add('ph-mode'); panel.hidden = false;
+    panel.querySelector('.ph-listbox').open = wide();
+    layer.addTo(map);
+    setTimeout(() => {
+      try { map.invalidateSize(); } catch (e) {}
+      // the map opens close on the five busiest places (Halley, 4 Dec 2026); "Show all on the map" zooms out to every one
+      map.fitBounds(L.latLngBounds(PH.slice(0, TOP).map((p) => [p.lat, p.lng])), { padding: [34, 34] });
+    }, 30);
+    show(0, true);
+  }
+
+  function stop() {
+    on = false; btn.setAttribute('aria-pressed', 'false');
+    map.removeLayer(layer);
+    stage.classList.remove('ph-on'); side.classList.remove('ph-on'); document.body.classList.remove('ph-mode'); panel.hidden = true;
+    setTimeout(() => { try { map.invalidateSize(); } catch (e) {}
+      try { highlightEra(state.activeEraIndex); } catch (e) { const r = document.getElementById('reset-overview-btn'); if (r) r.click(); } }, 30);
+    btn.focus();
+  }
+
+  function show(i, quiet) {
+    if (i < 0 || i >= PH.length) return;
+    cur = i; const p = PH[i];
+    if (!quiet) map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 6), { duration: 0.8 });   // close enough that neighbouring dots come apart
+    PH.forEach((q, j) => { const el = q.m.getElement(); if (el) el.querySelector('.ph-dot').classList.toggle('ph-sel', j === i); });
+    const yrs = p.yr.length ? (p.yr[0] === p.yr[1] ? p.yr[0] : p.yr[0] + '–' + p.yr[1]) : '';
+    const fam = p.br.map((b) => NAME[b]).filter(Boolean).join(' and ');
+    const meta = [yrs, fam ? fam + ' family' : ''].filter(Boolean).join(' · ');
+    const who = p.ppl.map((x) => x[1] ? '<a href="wheel.html?person=' + esc(x[1]) + '">' + esc(x[0]) + '</a>' : esc(x[0]));
+    const more = p.np - p.ppl.length;
+    const whoLine = who.length ? who.join(', ') + (more > 0 ? ' and ' + count(more, 'other', 'others') : '') : '';
+    const pics = [p.ph ? count(p.ph, 'photo', 'photos') : '', p.dc ? count(p.dc, 'document', 'documents') : ''].filter(Boolean).join(' and ');
+    const nums = [p.ev ? count(p.ev, 'event', 'events') : '', pics].filter(Boolean).join(' · ');
+    const short = p.n.split(',')[0];
+    body.innerHTML =
+      '<h2 class="ph-name">' + esc(p.n) + '</h2>' + (meta ? '<p class="ph-meta">' + esc(meta) + '</p>' : '') +
+      (p.t ? '<p>' + esc(p.t) + '</p>' : '') +
+      (whoLine ? '<p>' + whoLine + '</p>' : '') +
+      (nums ? '<p class="ph-meta">' + esc(nums) + '</p>' : '') +
+      (PAGE ? '<a class="ph-all" href="' + PAGE + '?p=' + encodeURIComponent(p.id) + '">Everything that happened in ' + esc(short) + ' ›</a>' : '');
+    panel.querySelector('.ph-pos').textContent = (i + 1) + ' of ' + PH.length;
+    panel.querySelector('.ph-prev').disabled = i === 0;
+    panel.querySelector('.ph-next').disabled = i === PH.length - 1;
+    panel.querySelectorAll('.ph-list button').forEach((b) => { if (+b.dataset.i === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (!quiet && !wide()) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  if (document.readyState === 'complete') setTimeout(build, 600); else window.addEventListener('load', () => setTimeout(build, 600));
+})();
+</script>
+<style id="places-links-css">
+  #mf-card .mf-place{display:block;width:fit-content;margin:2px 0 12px;font:600 15px Inter,sans-serif;color:#2a1a2c;text-decoration:underline;text-decoration-color:#C9C2B4;text-underline-offset: .3em}
+  #mf-places{text-decoration:none;display:inline-flex;align-items:center}
+  /* one more button in the map row: on a narrow computer screen the row may take two lines instead of running off the edge */
+  @media (min-width:1024px){ #mf-bar{flex-wrap:wrap;row-gap:8px} #mf-tools{min-width:max-content} }
+</style>
+<script id="places-links-js">
+(function () {
+  const ERA_PLACE = {};
+  const PAGE = 'places.html';
+  function sync() {
+    const card = document.getElementById('mf-card'); if (!card) return;
+    let a = card.querySelector('.mf-place');
+    if (!a) { a = document.createElement('a'); a.className = 'mf-place'; card.insertBefore(a, card.querySelector('.mf-read')); }
+    const el = document.getElementById('era-card-' + state.activeEraIndex);
+    const hit = el ? ERA_PLACE[el.dataset.gidx] : null;
+    a.hidden = !hit;
+    if (hit) { a.href = PAGE + '?p=' + encodeURIComponent(hit[0]); a.textContent = 'Everything that happened in ' + hit[1] + ' \u203a'; }
+  }
+  function build() {
+    const story = document.getElementById('mf-story');
+    if (!story) return setTimeout(build, 50);
+    if (!document.getElementById('mf-places')) {
+      const b = document.createElement('a'); b.id = 'mf-places'; b.className = 'mf-btn'; b.href = PAGE; b.textContent = 'Places';
+      story.insertAdjacentElement('afterend', b);
+    }
+    const orig = window.highlightEra;
+    window.highlightEra = function () { const r = orig.apply(this, arguments); sync(); return r; };
+    sync();
+  }
+  if (document.readyState === 'complete') setTimeout(build, 30); else window.addEventListener('load', () => setTimeout(build, 30));
+})();
+</script>
+<style id="mapside-css">
+  /* One StoryMap layout (12 Dec 2026). Computer: map full height, play bar under it, details on the right. */
+  #mf-row { flex: 1 1 auto; min-height: 0; display: flex; }
+  #mf-mapcol { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  #mf-mapcol > #map-stage { flex: 1 1 auto !important; min-height: 0; }
+  html body:not(#ff-r4):not(.ff-r4) #mf-mapcol > :is(.mf-play, #ov-controls) { position: static !important; inset: auto !important; margin: 0 !important; border: 0 !important; border-top: 1px solid #e4dccf !important; border-radius: 0 !important; box-shadow: none !important; background: #f8f5ee !important; backdrop-filter: none !important; padding: 6px 16px !important; flex: none; width: auto !important; max-width: none !important; }
+  html body:not(#ff-r4):not(.ff-r4) #mf-mapcol > #ov-controls { display: flex !important; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 2px; }
+  html body.ph-mode:not(#ff-r4):not(.ff-r4) #mf-mapcol > :is(.mf-play, #ov-controls) { display: none !important; }
+  #mf-side { flex: 0 0 380px; min-height: 0; overflow-y: auto; background: #fff; border-left: 1px solid #e4dccf; overscroll-behavior: contain; }
+  #mf-side.ph-on > #mf-strip { display: none !important; }
+  body.mf-ov #mf-side:not(.ph-on):not(.has-lines) { display: none; }
+  #mf-side-lines { padding: 14px 18px 18px; }
+  #mf-side-lines[hidden], #mf-side.ph-on > #mf-side-lines { display: none !important; }
+  html body:not(#ff-r4):not(.ff-r4) #mf-side-lines #line-filters.ov-grouped { display: flex !important; flex-direction: column; align-items: stretch; gap: 10px; }
+  #mf-below { display: none !important; }
+  /* the stop card in the panel: Previous / Next on top, the whole story under them */
+  #mf-side #mf-strip { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 18px 18px !important; border: 0 !important; }
+  #mf-side #mf-strip .mf-arrow { position: static !important; width: auto !important; height: auto !important; min-height: 44px; margin: 0 !important; padding: 0 12px; border-radius: 10px; box-shadow: none; font: 600 15px Inter, sans-serif; flex: none !important; }
+  #mf-side #mf-prev { grid-row: 1; grid-column: 1; justify-self: start; } #mf-side #mf-next { grid-row: 1; grid-column: 2; justify-self: end; }
+  #mf-side #mf-card { grid-row: 2; }
+  #mf-side #mf-card { grid-column: 1 / -1; padding: 4px 0 0 !important; }
+  #mf-side #mf-card .mf-text { -webkit-line-clamp: unset !important; display: block !important; max-height: none !important; overflow: visible !important; font-size: 15px; }
+  #mf-side #mf-card .mf-read { display: none !important; }
+  #mf-side #mf-card .mf-place { display: block !important; margin: 10px 0 0 !important; }
+  @media (max-width: 1023px) {
+    #mf-row { flex-direction: column; flex: none; }
+    #mf-mapcol { flex: none; }
+    #mf-mapcol > #map-stage { flex: none !important; }
+    #mf-side { flex: none; overflow: visible; border-left: 0; border-top: 1px solid #e4dccf; }
+    #mf-side #mf-strip { padding: 12px 14px 16px !important; }
+  }
+</style>
+<script id="mapside-js">
+(function () {
+  const $ = (id) => document.getElementById(id);
+  function build() {
+    const stage = $('map-stage'), below = $('mf-below'), strip = $('mf-strip');
+    const play = $('play-pause-btn') && $('play-pause-btn').closest('.mf-play');
+    if (!stage || !below || !strip || !play) return setTimeout(build, 100);
+    if ($('mf-row')) return;
+    const row = document.createElement('div'); row.id = 'mf-row';
+    const col = document.createElement('div'); col.id = 'mf-mapcol';
+    const side = document.createElement('aside'); side.id = 'mf-side'; side.setAttribute('aria-label', 'Stop details');
+    stage.parentElement.insertBefore(row, stage);
+    col.appendChild(stage); col.appendChild(play); row.appendChild(col); row.appendChild(side); side.appendChild(strip);
+    const words = () => {
+      const w = window.matchMedia('(min-width:1024px)').matches;
+      $('mf-prev').textContent = w ? '‹ Previous stop' : '‹';
+      $('mf-next').textContent = w ? 'Next stop ›' : '›';
+    };
+    words(); window.matchMedia('(min-width:1024px)').addEventListener('change', words);
+    // the all-branches view brings its own play bar: it goes in the same place as the story's
+    const keepBar = () => { const c = $('ov-controls'); if (c && c.parentElement === stage) stage.after(c); };
+    new MutationObserver(keepBar).observe(stage, { childList: true }); keepBar();
+    // All branches with several picked: Family lines and the counts go in the panel, not over the map
+    const lines = $('line-filters'), slot = document.createElement('div'); slot.id = 'mf-side-lines'; slot.hidden = true;
+    side.insertBefore(slot, side.firstChild);
+    const mark = document.createComment('line-filters'); lines.parentElement.insertBefore(mark, lines);
+    const syncLines = () => {
+      const want = window.matchMedia('(min-width:1024px)').matches && document.body.classList.contains('mf-ov') && lines.classList.contains('ov-grouped');
+      if (want && lines.parentElement !== slot) slot.appendChild(lines);
+      else if (!want && lines.parentElement === slot) mark.after(lines);
+      slot.hidden = !want; side.classList.toggle('has-lines', want);
+    };
+    new MutationObserver(syncLines).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(syncLines).observe(lines, { attributes: true, attributeFilter: ['class'] });
+    window.matchMedia('(min-width:1024px)').addEventListener('change', syncLines); syncLines();
+    let t = 0;
+    new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { try { map.invalidateSize(); } catch (e) {} }, 60); }).observe(stage);
+    setTimeout(() => { try { map.invalidateSize(); } catch (e) {} const rf = $('reset-overview-btn'); if (rf) rf.click(); }, 80);
+  }
+  if (document.readyState === 'complete') setTimeout(build, 450); else window.addEventListener('load', () => setTimeout(build, 450));
 })();
 </script>
 </body>
