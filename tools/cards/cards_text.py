@@ -20,7 +20,7 @@ BRANCH_CARDS = {
 CARDS = [
     # ---------------- Harris ----------------
     dict(id='bud', role='Fish hauler', branch='harris', pid='P004', name='Leonard Burt “Bud” Harris',
-         photo='P004_Bud-Harris-as-a-young-man_1930.jpg', photo_year='1930',
+         photo='img-hzfv94ae4w.jpg', photo_year='1930',
          fun='Paid a full day’s wage for half a day, because he got that much done.',
          back='Bud left school at Christmas in seventh grade. He milked for his father’s dairy and hauled the milk to '
               'the Coors Dairy, then worked at Alexander Thompson’s mansion on College Hill, washing the leaves of the '
@@ -29,7 +29,7 @@ CARDS = [
          stats=[('Known as', 'Bud'), ('Odd job', 'Banana-leaf washer'), ('Hauled fish', '37 years, 1939 to 1976')],
          src='From John Harris’s family notes and the StoryMap.'),
     dict(id='leonard-s', role='Farm saver', branch='harris', pid='P008', name='Leonard Stenson Harris',
-         photo='P008_Leonard-Stenson-Harris-on-a-grey-horse_1930.jpg', photo_year='1930',
+         photo='img-udg8d55aci.jpg', photo_year='1930',
          fun='Came east for a sheriff’s sale, bought the farm, and never went back.',
          back='In 1904 the family’s home place on North Bend Road went to a sheriff’s sale after a lawsuit to split it. '
               'Nobody would bid the appraised price. On 28 May, at three in the afternoon, Leonard came in from Washington '
@@ -47,7 +47,7 @@ CARDS = [
          stats=[('Known as', 'Deacon'), ('Position', 'Pitcher'), ('Ride', '1914 Maxwell'), ('Farm', '240 acres, Chase County')],
          src='From John Harris’s family notes.'),
     dict(id='winfield', role='Homesteader', branch='harris', pid='P016', name='Winfield Scott Harris',
-         photo='P016_Winfield-Scott-Harris.jpg', photo_year='about 1882',
+         photo='img-u3my3p4vke.jpg', photo_year='about 1882',
          fun='Swapped half a Kansas homestead for a quarter of a Cincinnati farm.',
          back='In March 1878, at 26, Winfield and his brother Oscar took up a homestead on the Neosho River in Kansas. When he '
               'moved his family on to the wheat country near Rosalia, Washington, he traded his half of the homestead to Oscar '
@@ -55,7 +55,7 @@ CARDS = [
          stats=[('Homestead', 'Neosho River, Kansas, 1878'), ('Moved to', 'Rosalia, Washington'), ('Best trade', 'Half a homestead for a quarter farm')],
          src='From the StoryMap’s family stories.'),
     dict(id='stenson', role='Poet', branch='harris', pid='P032', name='John William Stenson',
-         photo='P032_John-W-Stenson.jpg', photo_year='about 1858',
+         photo='img-tnct7mgpvv.jpg', photo_year='about 1858',
          fun='Offered a share of the barbed-wire business. He said no thanks.',
          back='John sailed alone from Liverpool at nineteen, in March 1848, and lived on flour baked over the fire when his '
               'food went mouldy. Years later in DeKalb, Illinois, Joseph Glidden offered him a partner’s share in the new '
@@ -64,7 +64,7 @@ CARDS = [
          stats=[('Born', 'Nottingham, England'), ('Crossing', 'About 40 days, 1848'), ('Saw', 'Queen Victoria'), ('Generations he knew', '7')],
          src='From his own memoir, written 1903 to 1910.'),
     dict(id='lizzie', role='Shopkeeper', branch='harris', pid='P017', name='Lizzie (Stenson) Harris',
-         photo='P017_Lizzie-Stenson-known-as-Grandma-Trumbull_1935.jpg', photo_year='1935',
+         photo='img-sfpwsxqgfh.jpg', photo_year='1935',
          fun='Didn’t care for farm work, so she ran a drugstore instead.',
          back='[[P032|John William Stenson]]’s daughter married [[P016|Winfield Scott Harris]] in Kansas in 1882, where the '
               'Harris and Stenson lines meet. Left on her own in 1898 and never fond of farm life, she moved to Portland, '
@@ -72,7 +72,7 @@ CARDS = [
          stats=[('Born', 'Milan Township, Illinois'), ('Shops', 'A drugstore and a grocery'), ('Own house', 'Colton, California')],
          src='From John Harris’s family notes.'),
     dict(id='deborah', role='Landowner', branch='harris', pid='P031', name='Deborah (Jennings) Harris',
-         photo='P031_Deborah-Jennings-Harris.jpg', photo_year='about 1852',
+         photo='img-ig9q8gp7gx.jpg', photo_year='about 1852',
          fun='Her name is on the 1853 deed to the home place.',
          back='On 15 June 1853 John L. Scott sold the North Bend Road land to Deborah Harris. A lawyer who traced the title '
               'decades later remarked how few hands it had passed through. It stayed in her family, through her grandson '
@@ -132,7 +132,7 @@ CARDS = [
          stats=[('Job', 'Ordained Baptist minister'), ('Side job', 'Singing-school teacher'), ('First home', 'One-room log cabin')],
          src='From the Wheel and the StoryMap’s family stories.'),
     dict(id='johnw', role='Mill man', branch='lunsford', pid='P010', name='John W. Lunsford',
-         photo='P010-P011_John-and-Lucy-Lunsford.jpg', photo_year='about 1914',
+         photo='img-9zjim5bvf4.jpg', photo_year='about 1914',
          fun='Wouldn’t get in the rescue boat till every family was out.',
          back='In the 1913 flood in Hamilton, with [[P011|Lucy]] about to have their first baby, she was lifted out of the '
               'kitchen window into a boat. Johnny stayed to help a neighbour hoist a piano onto chairs, and would not leave '
@@ -141,14 +141,14 @@ CARDS = [
          src='From Lucy’s own story.'),
     # ---------------- Ledford ----------------
     dict(id='tommy', role='Carpenter', branch='ledford', pid='P012', name='Thomas “Poppy” Ledford',
-         photo='P012_Thomas-Poppy-Ledford.jpg', photo_year='about 1930',
+         photo='img-kjpbsygnga.jpg', photo_year='about 1930',
          fun='A carpenter with thirteen children to build for.',
          back='Tommy, known to the family as Poppy, was a carpenter in the Clay County hills. He and [[P013|Bertha]] married in '
               '1922 and raised thirteen children, moving between Big Creek, Goose Rock and the country around them.',
          stats=[('Known as', 'Poppy'), ('Trade', 'Carpenter'), ('Children', '13, with Bertha')],
          src='From the Wheel and the census pages.'),
     dict(id='bertha', role='Granny', branch='ledford', pid='P013', name='Bertha (Burns) Ledford',
-         photo='P013_Bertha-Granny-Burns.jpg', photo_year='about 1933',
+         photo='img-w4n94nuq8i.jpg', photo_year='about 1933',
          fun='Granny to a very, very big family.',
          back='Bertha was born at Brutus in Clay County, Kentucky, and married [[P012|Tommy Ledford]] in 1922. Together they '
               'raised thirteen children in the hills around Big Creek.',
@@ -164,7 +164,7 @@ CARDS = [
          src='From the Wheel and the family’s records.'),
     # ---------------- Gibson ----------------
     dict(id='dave', role='Leslie County', branch='gibson', pid='P014', name='Dave Gibson',
-         photo='P014_Dave-Gibson.jpg', photo_year='about 1911',
+         photo='img-bijrixbrzs.jpg', photo_year='about 1911',
          fun='Granny Mildred’s father, from the Kentucky hills.',
          back='David Gibson was born in Kentucky in 1881 and married in Leslie County in 1916. He was still living in Leslie '
               'County in 1950, and his daughter [[P007|Mildred]] grew up there before she married Carl Ledford.',
