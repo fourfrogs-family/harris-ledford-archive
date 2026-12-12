@@ -114,7 +114,7 @@ CARDS = [
          stats=[('Known as', 'Black Snake John'), ('Home', 'Peach Orchard Mountain, Kentucky'), ('Favourite sport', 'Arguing religion')],
          src='From the StoryMap’s family stories, as Lucy told it.'),
     dict(id='lucy', role='Cook and soprano', branch='lunsford', pid='P011', name='Lucy (Brewer) Lunsford',
-         photo='P011_Lucy-Brewer-Lunsford-on-her-100th-birthday_1991.jpg', photo_year='1991',
+         photo='', photo_year='1991',
          fun='Made hoe-cakes at seven and never stopped cooking.',
          back='When her parents came in from gathering corn, seven-year-old Lucy had hoe-cakes ready on the fire, and she said '
               'she’d been cooking ever since. At seventeen, walking with her sister to a singing school, she saw '
@@ -155,7 +155,7 @@ CARDS = [
          stats=[('Known as', 'Granny'), ('Born', 'Brutus, Clay County'), ('Children', '13, with Tommy')],
          src='From the Wheel.'),
     dict(id='carl', role='Trucker', branch='ledford', pid='P006', name='Carl Ledford',
-         photo='P006_Carl-Ledford_1960.jpg', photo_year='1960',
+         photo='', photo_year='1960',
          fun='Driving a truck at sixteen, coon hunting on his nights off.',
          back='Carl was already driving a truck at sixteen, in 1950, and drove over the road most of his life. He belonged to '
               'the Butler County Coon Hunters Association. He and [[P007|Mildred]] made the move north from the Kentucky hills '
