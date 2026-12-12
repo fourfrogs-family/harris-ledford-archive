@@ -20,7 +20,7 @@ NEW = {
                     'leaving one dollar each to the heirs of his sons William '
                     'and Silas and to his son Lewis.'),
         'citation': SRC_LINE, 'type': 'Vital/Church Record',
-        'f': 'zrec-P030_Will-of-Jones-Harris-page-1_1845.jpg',
+        'f': 'img-vhyfwragka.jpg',
         'sx': SRC_LINE, 'kd': '1845',
         'pp': [['Leonard B. Harris', 'P030']],
         'hk': 'Vital/Church Record · 1845',
@@ -32,7 +32,7 @@ NEW = {
                     'and Andrew Harris\'s heirs, "Leonard P. Harris, Mary Smith '
                     'and younger sister name not known".'),
         'citation': SRC_LINE, 'type': 'Vital/Church Record',
-        'f': 'zrec-P030_Will-of-Jones-Harris-page-2_1845.jpg',
+        'f': 'img-6bb3v5wthr.jpg',
         'sx': SRC_LINE, 'kd': '1845',
         'pp': [['Leonard B. Harris', 'P030']],
         'hk': 'Vital/Church Record · 1845',
