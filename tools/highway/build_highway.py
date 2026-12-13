@@ -46,7 +46,7 @@ TRIPS = [
        # How he went isn't recorded, nor the way: one dotted line, a plain marker, no Berea (Council 10 Dec, Desk 11 Dec 2026)
        legs=[dict(mode='mark', guess=True, path=['SAND_LICK', 'HAMILTON_OH'])]),
   dict(id='lunsford-1912', when='May 1912, a few days after the wedding', short='1912', b=['lunsford'], who=['P010', 'P011'], title='Everything came out red',
-       line='The same account says that a few days after their May 1912 wedding they rode a wagon to Berea in the rain and missed the train. '
+       line="A family-written account of Lucy's life says that a few days after their May 1912 wedding" ' they rode a wagon to Berea in the rain and missed the train. '
             "Lucy's secondhand red suit ran, and by Hamilton all their clothes were red.",
        src="a family-written account of Lucy's life",
        # The account gives the wagon and the train, not the way: both legs dotted. Berea is the only change.
