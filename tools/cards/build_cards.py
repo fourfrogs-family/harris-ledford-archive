@@ -1,6 +1,6 @@
-"""Fills the family trading cards trial page with its cards, from what the Wheel already publishes.
+"""Fills the family trading cards page (cards.html, live since 13 Dec 2026) with its cards, from what the Wheel already publishes.
 
-    python3 -I tools/cards/build_cards.py wheel.html cards-trial.html
+    python3 -I tools/cards/build_cards.py wheel.html cards.html
 
 Reads the Wheel's people (ANCESTORS), places (PLACES) and stories (STORY_PEOPLE), the words in
 tools/cards/cards_text.py and the branch lines in site.json, and writes one data block between
