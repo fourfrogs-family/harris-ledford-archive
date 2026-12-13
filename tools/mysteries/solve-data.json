@@ -1,0 +1,450 @@
+{
+ "archive": "Harris & Ledford Family Archive",
+ "demo": false,
+ "description": "Family Mysteries: open questions the Harris, Lunsford, Ledford and Gibson families are still working on.",
+ "intro": "Each question keeps what the records say apart from what they only suggest. Nothing here is settled until a record settles it. Know something that could help? <a href=\"share.html?kind=memory\">Share a memory</a> or <a href=\"share.html?kind=fix\">send a correction</a>.",
+ "askIntro": "The offices that hold the records these questions need, with the cost and the words to send. You send it yourself; this page never sends anything for you.",
+ "foot": "Your answers to the clues stay on this page. They aren't saved and change nothing on the family tree.",
+ "questions": [
+  {
+   "id": "lunsford-parents",
+   "short": "John Lunsford's parents",
+   "b": "lunsford",
+   "q": "Who were John W. Lunsford's parents?",
+   "tree": "Probable",
+   "records": [
+    {
+     "b": "A sister's marriage record, 1923",
+     "t": "Names her parents as William Lunsford and Susan Dixon."
+    },
+    {
+     "b": "Another sister's birth entry",
+     "t": "Names the same parents."
+    },
+    {
+     "b": "Hamilton, Ohio, 1925",
+     "t": "Susan, widow of William, lived on the same street as John."
+    }
+   ],
+   "suggests": "William and Susan are probably John's parents too. It fits, but no record of John's own names them.",
+   "missing": "A record of John's own that names his parents.",
+   "where": [
+    "His death certificate, Hamilton, Ohio, 1965. Ohio death certificates of that time ask for both parents.",
+    "His marriage record."
+   ],
+   "clue": {
+    "legend": "Which records name William and Susan?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "John's own records"
+     },
+     {
+      "k": "y",
+      "t": "His sisters' records"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. Two of his sisters' records name them. That's why the tree says Probable: no record of John's own has been seen yet.",
+     "n": "Look again: no record of John's own has been seen. The names come from two of his sisters' records, which is why the tree says Probable.",
+     "u": "The names come from two of his sisters' records. A record of John's own, like his death certificate, would settle it."
+    }
+   },
+   "asks": [
+    "ohc-email"
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P010",
+     "t": "John on the family tree"
+    },
+    {
+     "href": "wheel.html?person=P020",
+     "t": "William Buckner Lunsford"
+    },
+    {
+     "href": "wheel.html?person=P021",
+     "t": "Susan Dixon"
+    }
+   ]
+  },
+  {
+   "id": "stenson-mother",
+   "short": "Lizzie Stenson's mother",
+   "b": "harris",
+   "q": "Who was Lizzie Stenson's mother?",
+   "tree": "Probable",
+   "records": [
+    {
+     "b": "1870 census",
+     "t": "Lists Lizzie, aged 6, in John Stenson's household."
+    },
+    {
+     "b": "Her son Leonard's marriage licence, 1905",
+     "t": "Gives her maiden name as Stenson."
+    },
+    {
+     "b": "Family tree",
+     "t": "Names her mother as Charlotte Flora Pierce."
+    }
+   ],
+   "suggests": "John Stenson is probably her father. Charlotte may be her mother, but no record we've seen says so.",
+   "missing": "A record that names Lizzie's mother.",
+   "where": [
+    "Her death certificate, Colton, San Bernardino County, California, 1941, under her later name, Trumbull. California death certificates of that time ask for both parents.",
+    "Her second marriage, to Albert L. Trumbull, Portland, Oregon, 1903."
+   ],
+   "clue": {
+    "legend": "Does the 1870 census say how the people in a house were related?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "Yes"
+     },
+     {
+      "k": "y",
+      "t": "No"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The 1880 census was the first to say how people were related. In 1870 it only lists who lived in the house, so it can't prove who her mother was.",
+     "n": "Look again: the 1870 census lists who lived in the house, but not how they were related. That started in 1880.",
+     "u": "The 1870 census lists who lived together but not how they were related, so it can't prove who her mother was."
+    }
+   },
+   "asks": [
+    "sbc-post"
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P017",
+     "t": "Lizzie on the family tree"
+    },
+    {
+     "href": "wheel.html?person=P032",
+     "t": "John William Stenson"
+    },
+    {
+     "href": "wheel.html?person=P033",
+     "t": "Charlotte Flora Pierce"
+    }
+   ]
+  },
+  {
+   "id": "stockmann-parents",
+   "short": "Henry Stockmann's parents",
+   "b": "harris",
+   "q": "Who were Henry Stockmann's parents?",
+   "tree": "Working theory",
+   "records": [
+    {
+     "b": "Family tree",
+     "t": "Names his parents as Hermann and Louise Stockmann, married in Cincinnati on 2 June 1881."
+    },
+    {
+     "b": "Henry's birth",
+     "t": "21 August 1865, Independence, Kentucky: sixteen years before that marriage."
+    },
+    {
+     "b": "Family tree",
+     "t": "Gives Hermann's life as 1818 to 1929 and Louise's as 1840 to 1946, which would make them 111 and 106."
+    }
+   ],
+   "suggests": "The dates don't fit well. The tree may have joined two different Stockmann couples into one, and Henry's parents may be another couple.",
+   "missing": "A record from Henry's own life that names his parents.",
+   "where": [
+    "His death certificate, Cincinnati, 14 December 1938. Ohio death certificates of that time ask for both parents.",
+    "His marriage to Elizabeth Freier, Cincinnati, 1891. Hamilton County marriage records can be searched free online."
+   ],
+   "clue": {
+    "legend": "Henry was born in 1865. Hermann and Louise married in 1881. What does that tell us?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "They must be his parents"
+     },
+     {
+      "k": "y",
+      "t": "Something doesn't fit"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. With the other dates, it looks as if two couples were joined into one. Henry's death certificate should say who his parents were.",
+     "n": "Not necessarily: the dates don't fit well, and the tree has Hermann living to 111. Henry's death certificate should say who his parents were.",
+     "u": "The dates don't fit well, so the tree's answer is only a working theory. Henry's death certificate should name his parents."
+    }
+   },
+   "asks": [
+    "ohc-form",
+    "hcpc-search"
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P018",
+     "t": "Henry on the family tree"
+    },
+    {
+     "href": "wheel.html?person=P034",
+     "t": "Hermann Stockmann"
+    },
+    {
+     "href": "wheel.html?person=P035",
+     "t": "Louise Stockmann"
+    },
+    {
+     "href": "wheel.html?person=P019",
+     "t": "Elizabeth Freier"
+    }
+   ]
+  },
+  {
+   "id": "leonard-mother",
+   "short": "Leonard B. Harris's mother",
+   "b": "harris",
+   "q": "Who was Leonard B. Harris's mother?",
+   "tree": "Working theory",
+   "records": [
+    {
+     "b": "Will of Jones Harris, Franklin County, Indiana, 1845",
+     "t": "Leaves a share to \"Andrew Harris's heirs, Leonard P. Harris, Mary Smith and younger sister\"."
+    },
+    {
+     "b": "Leonard's death register and burial card, Cincinnati, 1900",
+     "t": "Give his parents as \"Andrew & Susan Harris\"."
+    },
+    {
+     "b": "Marriage, Butler County, Ohio, 20 December 1823",
+     "t": "Andrew Harris married Ann Jennings. Leonard was born that same month."
+    }
+   ],
+   "suggests": "Andrew is his father. His mother was probably Susan, as his death record says, not Ann Jennings, as the family tree has it.",
+   "missing": "A record from Leonard's early life that names his mother.",
+   "where": [
+    "A marriage of Andrew Harris and a Susan, before 1823, probably in or near Butler County, Ohio.",
+    "Leonard's own marriage record, which may name his parents."
+   ],
+   "clue": {
+    "legend": "Which record names Leonard's mother?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "The family tree"
+     },
+     {
+      "k": "y",
+      "t": "His 1900 death record"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. His death record says Andrew and Susan. It was written 77 years after he was born, so it isn't proof, but it's the only record that names her.",
+     "n": "The family tree says Ann, but no record backs that up. His 1900 death record says Susan.",
+     "u": "His 1900 death record names his mother as Susan. The family tree says Ann, but no record backs that up."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P030",
+     "t": "Leonard on the family tree"
+    },
+    {
+     "href": "wheel.html?person=P670",
+     "t": "Andrew Harris"
+    },
+    {
+     "href": "wheel.html?person=P045",
+     "t": "Ann Jennings"
+    }
+   ]
+  }
+ ],
+ "asks": [
+  {
+   "id": "ohc-email",
+   "short": "Ohio History Connection",
+   "who": "Ohio History Connection, Archives & Library",
+   "kind": "email",
+   "costShort": "They tell you the cost",
+   "cost": "Not listed on their page. They tell you the cost when they reply.",
+   "holds": "Ohio death certificates from 1908 to 1970, including deaths in Hamilton, Butler County, in 1965.",
+   "why": "Ohio death certificates of that time ask for the person's father and mother.",
+   "email": {
+    "to": "reference@ohiohistory.org",
+    "subject": "Copy of a 1965 Ohio death certificate: John W. Lunsford",
+    "body": "Hello,\n\nI am researching my family history. Could you tell me how to get a copy of this Ohio death certificate, and what it costs?\n\nName: John W. Lunsford\nDied: 5 May 1965\nPlace: Hamilton, Butler County, Ohio\nBorn: 26 October 1884, Jackson County, Kentucky\n\nThank you,\n[Your name]\n[Your email]"
+   },
+   "next": "They write back with the cost and how to pay.",
+   "sources": [
+    {
+     "t": "Ohio History Connection's death records guide",
+     "url": "https://ohiohistory.libguides.com/vital/death"
+    }
+   ],
+   "checked": "13 December 2026"
+  },
+  {
+   "id": "ohc-form",
+   "short": "Ohio History Connection",
+   "who": "Ohio History Connection, death certificate order form",
+   "kind": "form",
+   "costShort": "Price shown at checkout",
+   "cost": "Shown in their online store when you check out.",
+   "holds": "Ohio death certificates from 20 December 1908 to 1953, including Cincinnati in 1938.",
+   "why": "Ohio death certificates of that time ask for the person's father and mother.",
+   "free": {
+    "t": "Ohio death certificates from 1908 to 1953 can be seen free on FamilySearch, with a free account. Search for Henry Stockmann, died 1938. If you find it there, you don't need to order a copy.",
+    "url": "https://www.familysearch.org/search/collection/1307272",
+    "label": "Search Ohio deaths on FamilySearch"
+   },
+   "form": {
+    "url": "https://resources.ohiohistory.org/death/request.php",
+    "label": "Open their order form",
+    "fields": [
+     {
+      "label": "First Name",
+      "value": "Henry"
+     },
+     {
+      "label": "Last Name",
+      "value": "Stockmann"
+     },
+     {
+      "label": "Year",
+      "value": "1938"
+     },
+     {
+      "label": "Month/Day",
+      "value": "12/14"
+     },
+     {
+      "label": "County",
+      "value": "Hamilton"
+     }
+    ]
+   },
+   "pay": "Press \"Request Certificate\", then \"Store\" to pay in the Ohio History Store. You can also print the form and mail it.",
+   "next": "They post the copy to you.",
+   "sources": [
+    {
+     "t": "the order form",
+     "url": "https://resources.ohiohistory.org/death/request.php"
+    }
+   ],
+   "checked": "13 December 2026"
+  },
+  {
+   "id": "hcpc-search",
+   "short": "Hamilton County marriage records (free)",
+   "who": "Hamilton County Probate Court, Cincinnati",
+   "kind": "search",
+   "costShort": "Free to search",
+   "cost": "Free to search online.",
+   "holds": "Hamilton County marriage licences from 1808 to 1973, with older wills, estates, births and deaths.",
+   "why": "Henry married Elizabeth Freier in Cincinnati in 1891. A marriage record can give the couple's parents' names.",
+   "search": {
+    "url": "https://www.probatect.org/court-records",
+    "label": "Open the court's records search",
+    "open": "On their page, choose the Marriage License Archive Search, for 1808 to 1973.",
+    "fields": [
+     {
+      "label": "Last name",
+      "value": "Stockmann"
+     },
+     {
+      "label": "First name",
+      "value": "Henry"
+     }
+    ],
+    "look": "A marriage in 1891 to Elizabeth Freier. Try Stockman with one n too: names were often spelled more than one way."
+   },
+   "next": "If you find it, use \"Share a memory\" at the top of this page to send us what it says.",
+   "sources": [
+    {
+     "t": "Hamilton County Probate Court's records page",
+     "url": "https://www.probatect.org/court-records"
+    }
+   ],
+   "checked": "13 December 2026"
+  },
+  {
+   "id": "sbc-post",
+   "short": "San Bernardino County",
+   "who": "San Bernardino County Assessor-Recorder-County Clerk",
+   "kind": "post",
+   "costShort": "$26",
+   "cost": "$26 a copy.",
+   "time": "Ordering online takes 2 to 3 weeks; they don't give a time for post.",
+   "holds": "Death certificates for deaths in San Bernardino County, which includes Colton.",
+   "why": "California death certificates of that time ask for the person's father and mother.",
+   "post": {
+    "formUrl": "https://arc.sbcounty.gov/wp-content/uploads/sites/70/arcforms/Application-for-Certifed-Copy-English-Mail-Only-07-01-2026.pdf",
+    "formLabel": "Open the form to print",
+    "formNote": "Print the county's form, \"Application for Certified Copy (Mail Requests Only)\". Tick Option 1, Informational Copy: that kind doesn't need a notary.",
+    "fields": [
+     {
+      "label": "First Name - Name on Certificate",
+      "value": "Sarah"
+     },
+     {
+      "label": "Middle Name",
+      "value": "D."
+     },
+     {
+      "label": "Last Name on Certificate",
+      "value": "Trumbull"
+     },
+     {
+      "label": "City or Town of Event",
+      "value": "Colton"
+     },
+     {
+      "label": "Mother/Parent Maiden Name",
+      "skip": "Leave blank: this is what we want to find."
+     },
+     {
+      "label": "Father/Parent Name",
+      "value": "John Stenson"
+     },
+     {
+      "label": "Date of Event",
+      "value": "14 October 1941"
+     },
+     {
+      "label": "Number of Copies Requested",
+      "value": "1"
+     }
+    ],
+    "payee": "San Bernardino County",
+    "amount": "$26.00",
+    "address": "San Bernardino County\n222 W. Hospitality Lane, 1st Floor\nSan Bernardino, CA 92415-0022"
+   },
+   "next": "They post the copy to you. An informational copy is stamped as not valid for identity, which is fine for family history.",
+   "sources": [
+    {
+     "t": "the county's vital records page",
+     "url": "https://arc.sbcounty.gov/vital-records/"
+    },
+    {
+     "t": "its mail form",
+     "url": "https://arc.sbcounty.gov/wp-content/uploads/sites/70/arcforms/Application-for-Certifed-Copy-English-Mail-Only-07-01-2026.pdf"
+    }
+   ],
+   "checked": "13 December 2026"
+  }
+ ]
+}
