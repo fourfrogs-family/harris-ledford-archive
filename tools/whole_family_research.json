@@ -1,0 +1,134 @@
+{
+  "note": "Where records research disagrees with John Carl Harris's Ancestry tree. Halley, 13 Dec 2026: our research wins on the site; the tree's version stays visible, marked for John Carl to review. Source of each item: 'Harris Family Tree: changes from the records' (https://claude.ai/artifact/CL9AANnwsiwoL8RUHwFyB8). People are named as in the GEDCOM (name + birth year) so no Ancestry ids are published.",
+  "fixlist": "https://claude.ai/artifact/CL9AANnwsiwoL8RUHwFyB8",
+  "merge": [
+    {
+      "keep": [
+        "Allie Gibson",
+        1933
+      ],
+      "drop": [
+        "Allie Gibson",
+        null
+      ],
+      "note": "John Carl's tree has Allie twice (one profile without dates). Shown here once."
+    },
+    {
+      "keep": [
+        "Jim Gibson",
+        1922
+      ],
+      "drop": [
+        "Jim Gibson",
+        null
+      ],
+      "note": "John Carl's tree has Jim twice (one profile without dates). Shown here once."
+    },
+    {
+      "keep": [
+        "Lawton Gibson",
+        1919
+      ],
+      "drop": [
+        "Lawton Gibson",
+        null
+      ],
+      "note": "John Carl's tree has Lawton twice (one profile without dates). Shown here once."
+    }
+  ],
+  "notes": [
+    {
+      "who": [
+        "Andrew Harris",
+        1765,
+        "fams"
+      ],
+      "note": "John Carl's tree has Leonard B. Harris's father as an Andrew Harris born in 1765, son of Silas Harris and Margaret Jones, and has that Andrew twice. A records check in December 2026 (Jones Harris's 1845 will) points to a younger Andrew, born about 1796, son of Jones Harris. The Andrew born 1765 is shown separately, as Jones's brother."
+    },
+    {
+      "who": [
+        "Winnie Stinson",
+        null
+      ],
+      "note": "Probably the same baby as Charlotte Stenson (born 14 Jan 1870): the 1870 census calls her Minnie, 8 months. Waiting on John Carl before merging."
+    },
+    {
+      "who": [
+        "Charlotte Stenson",
+        1870
+      ],
+      "note": "Probably the same baby as \"Winnie Stinson\", who is also in John Carl's tree. Waiting on John Carl before merging."
+    },
+    {
+      "who": [
+        "Henry Herman Stockmann",
+        1865
+      ],
+      "note": "Records check (his 1938 death certificate, and the 1929 certificate of Hermann Diedrich Heinrich Stockmann, born 1851): the tree's parents can't be right, since that Hermann was 14 when Henry was born. His father was a Herman Stockmann; his mother is not known."
+    },
+    {
+      "who": [
+        "Hermann Diedrich Heinrich Stockmann",
+        null
+      ],
+      "note": "Records check: born 5 April 1851 in Osnabrück (the tree says 1818) and died 5 March 1929 (the tree says 8 March). He is probably not Henry Herman Stockmann's father."
+    }
+  ],
+  "unlink": [
+    {
+      "child": [
+        "Sarah D. Harris",
+        1856
+      ],
+      "parent": [
+        "Mary Skillman",
+        null
+      ],
+      "note": "John Carl's tree also lists her as Mary Skillman's daughter. Records say she is Deborah Jennings's daughter (Mary Skillman was born in 1841 and married Leonard B. in 1861)."
+    },
+    {
+      "child": [
+        "Mary Janet Harris",
+        1859
+      ],
+      "parent": [
+        "Mary Skillman",
+        null
+      ],
+      "note": "John Carl's tree also lists her as Mary Skillman's daughter. Records say she is Deborah Jennings's daughter: Deborah died of childbed fever in December 1859, 11 days after the birth."
+    },
+    {
+      "child": [
+        "Mollie (Monk) Gibson",
+        1904
+      ],
+      "parent": [
+        "Sally Davidson West",
+        null
+      ],
+      "note": "John Carl's tree gives Sally West as her mother. Records say she is the daughter of David Gibson's first wife, \"Pallie\" (Polly), who is not in the tree yet: Sally was born in 1898."
+    },
+    {
+      "child": [
+        "Robert Gibson",
+        1909
+      ],
+      "parent": [
+        "Sally Davidson West",
+        null
+      ],
+      "note": "John Carl's tree gives Sally West as his mother. Records say he is the son of David Gibson's first wife, \"Pallie\" (Polly), who is not in the tree yet (1910 census)."
+    },
+    {
+      "child": [
+        "George Brewer",
+        1670
+      ],
+      "parent": [
+        "Elizabeth Rice",
+        null
+      ],
+      "note": "John Carl's tree gives Elizabeth Rice as his mother. That Elizabeth Rice married a different John Brewer, in Massachusetts; George was born in Virginia. His mother is not known."
+    }
+  ]
+}
