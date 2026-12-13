@@ -3,7 +3,7 @@
  "keySolid": "A move shown by records",
  "keyDashed": "From a family tree, not yet proven by records",
  "fine": "Each line joins the place a family left to the place they went; it shows the move, not the road they took. Press play to see every move in turn.",
- "landing": "How the family moved, on five maps: Across the ocean; Up the road and home again; Out to Kansas and Washington, and back; The Stensons go west; and Down the Great Wagon Road.",
+ "landing": "How the family moved, on five maps: Across the ocean; Up the road and home again; Out to Kansas and Washington, and back; The Stensons go west; and Down the Great Wagon Road. And Graveyards: where they rest.",
  "maps": [
   {
    "slug": "kansas-palouse",
