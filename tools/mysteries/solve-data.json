@@ -162,7 +162,7 @@
    "missing": "A record from Henry's own life that names his parents.",
    "where": [
     "His death certificate, Cincinnati, 14 December 1938. Ohio death certificates of that time ask for both parents.",
-    "His marriage to Elizabeth Freier, Cincinnati, 1891. Hamilton County marriage records can be searched free online."
+    "His marriage to Elizabeth Freier, Cincinnati, 1891. Hamilton County's old marriage records can be searched online."
    ],
    "clue": {
     "legend": "Henry was born in 1865. Hermann and Louise married in 1881. What does that tell us?",
@@ -279,16 +279,16 @@
    "short": "Ohio History Connection",
    "who": "Ohio History Connection, Archives & Library",
    "kind": "email",
-   "costShort": "They tell you the cost",
-   "cost": "Not listed on their page. They tell you the cost when they reply.",
-   "holds": "Ohio death certificates from 1908 to 1970, including deaths in Hamilton, Butler County, in 1965.",
+   "costShort": "Ask them",
+   "cost": "Not listed. Ask them when you write.",
+   "holds": "Ohio death certificates from 1908 to 1970. Those from 1954 to 1970, like John's from 1965, can be seen only on the computers in their Reading Room in Columbus. They can't be ordered online.",
    "why": "Ohio death certificates of that time ask for the person's father and mother.",
    "email": {
     "to": "reference@ohiohistory.org",
-    "subject": "Copy of a 1965 Ohio death certificate: John W. Lunsford",
-    "body": "Hello,\n\nI am researching my family history. Could you tell me how to get a copy of this Ohio death certificate, and what it costs?\n\nName: John W. Lunsford\nDied: 5 May 1965\nPlace: Hamilton, Butler County, Ohio\nBorn: 26 October 1884, Jackson County, Kentucky\n\nThank you,\n[Your name]\n[Your email]"
+    "subject": "Looking up a 1965 Ohio death certificate: John W. Lunsford",
+    "body": "Hello,\n\nI am researching my family history. I understand 1965 Ohio death certificates can be seen in your Reading Room. I can't visit. Is there a way to get a copy of this one, or someone who could look it up for me? What would it cost?\n\nName: John W. Lunsford\nDied: 5 May 1965\nPlace: Hamilton, Butler County, Ohio\nBorn: 26 October 1884, Jackson County, Kentucky\n\nThank you,\n[Your name]\n[Your email]"
    },
-   "next": "They write back with the cost and how to pay.",
+   "next": "They write back to say how you can get it and what it costs.",
    "sources": [
     {
      "t": "Ohio History Connection's death records guide",
@@ -349,11 +349,11 @@
   },
   {
    "id": "hcpc-search",
-   "short": "Hamilton County marriage records (free)",
+   "short": "Hamilton County marriage records",
    "who": "Hamilton County Probate Court, Cincinnati",
    "kind": "search",
-   "costShort": "Free to search",
-   "cost": "Free to search online.",
+   "costShort": "Search online",
+   "cost": "Search the court's online archive. Their page doesn't give a cost.",
    "holds": "Hamilton County marriage licences from 1808 to 1973, with older wills, estates, births and deaths.",
    "why": "Henry married Elizabeth Freier in Cincinnati in 1891. A marriage record can give the couple's parents' names.",
    "search": {
@@ -386,15 +386,15 @@
    "short": "San Bernardino County",
    "who": "San Bernardino County Assessor-Recorder-County Clerk",
    "kind": "post",
-   "costShort": "$26",
-   "cost": "$26 a copy.",
+   "costShort": "$29.50 by post",
+   "cost": "$26 a copy, plus a $3.50 fee for mail orders.",
    "time": "Ordering online takes 2 to 3 weeks; they don't give a time for post.",
-   "holds": "Death certificates for deaths in San Bernardino County, which includes Colton.",
+   "holds": "Death certificates for deaths in San Bernardino County, which includes Colton. Their page doesn't say which years they keep, so if they write back that they don't have 1941, the California Department of Public Health is the next place to ask.",
    "why": "California death certificates of that time ask for the person's father and mother.",
    "post": {
     "formUrl": "https://arc.sbcounty.gov/wp-content/uploads/sites/70/arcforms/Application-for-Certifed-Copy-English-Mail-Only-07-01-2026.pdf",
     "formLabel": "Open the form to print",
-    "formNote": "Print the county's form, \"Application for Certified Copy (Mail Requests Only)\". Tick Option 1, Informational Copy: that kind doesn't need a notary.",
+    "formNote": "Print the county's mail application (on their page it's called \"Vital Records Application for Services by Mail\"). Tick Option 1, Informational Copy: that kind doesn't need a notary.",
     "fields": [
      {
       "label": "First Name - Name on Certificate",
@@ -430,7 +430,7 @@
      }
     ],
     "payee": "San Bernardino County",
-    "amount": "$26.00",
+    "amount": "$29.50",
     "address": "San Bernardino County\n222 W. Hospitality Lane, 1st Floor\nSan Bernardino, CA 92415-0022"
    },
    "next": "They post the copy to you. An informational copy is stamped as not valid for identity, which is fine for family history.",
