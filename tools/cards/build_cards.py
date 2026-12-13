@@ -35,7 +35,12 @@ BR = cards_text.BRANCHES   # each archive's own branch keys, labels and colours 
 
 
 def living(p):
-    return p.get('private') or 'Living' in (p.get('notes') or '') or not p.get('lifespan')
+    # Private, no dates, notes that open with 'Living', or born after 1925 with no death year: kept off the cards.
+    # (A note like 'Living in Wisconsin by 1932' is about where someone lived, so only the opening word counts.)
+    notes, span = p.get('notes') or '', p.get('lifespan') or ''
+    m = re.match(r'b\. (?:c\. )?(\d{4})$', span.strip())
+    return (p.get('private') or not span or re.match(r'\s*Living\b', notes) or 'Living people' in notes
+            or (m and int(m.group(1)) > 1925))
 
 
 people = {p['pid']: p for p in A.values() if not living(p)}
@@ -69,6 +74,15 @@ def farthest(pid):
     return (round(d), short_place(code)) if d >= 25 else None
 
 
+def curly(name):
+    return name.replace('"', '“', 1).replace('"', '”', 1)
+
+
+def born_year(p):
+    m = re.match(r'(?:c\. |b\. |b\. c\. )?(\d{4})', p['lifespan'])
+    return int(m.group(1)) if m else None
+
+
 LINK = re.compile(r'\[\[(P\d+)\|([^\]]+)\]\]')
 out_cards = []
 for c in CARDS:
@@ -99,16 +113,18 @@ for k, (label, colour) in BR.items():
     # "Earliest born" and "Farthest traveller" leave out ancestors the Wheel marks Working Theory (a link that rests on a
     # family tree alone), so a branch card never states a tree-only link as a fact.
     sure = [p for p in mine if p.get('uncertainty') != 'Working Theory'] or mine
-    oldest = min(sure, key=lambda p: int(re.match(r'\d{4}', p['lifespan']).group()))
+    # Birth year from the lifespan: '1857 – 1928', 'c. 1828 – 1931' or 'b. 1846'; a 'd. 1658' (death only) has none.
+    born = [p for p in sure if born_year(p)]
+    oldest = min(born, key=born_year)
     far = [(farthest(p['pid']), p) for p in sure]
     far = [x for x in far if x[0]]
     stories = sorted({t for p in mine for t in SP.get(p['pid'], [])})
     stats = [('On the Wheel', '%d ancestors' % len(mine)),
-             ('Earliest born', '%s, %s' % (oldest['name'].replace('"', '“', 1).replace('"', '”', 1),
-                                           oldest['lifespan'][:4]))]
+             ('Earliest born', '%s, %s' % (curly(oldest['name']),
+                                           ('about ' if oldest['lifespan'].startswith('c.') else '') + str(born_year(oldest))))]
     if far:
         (d, place), p = max(far, key=lambda x: x[0][0])
-        stats.append(('Farthest traveller', '%s, %s miles' % (p['name'].replace('"', ''), '{:,}'.format(d))))
+        stats.append(('Farthest traveller', '%s, %s miles' % (curly(p['name']), '{:,}'.format(d))))
     if stories:
         stats.append(('Family stories', str(len(stories))))
     cards = [c for c in out_cards if c['b'] == k]

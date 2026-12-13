@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 <style>
-  :root { --ink:#1E2421; --muted:#545E58; --hair:#E2DDD3; --parch:#FAF8F4; --parch2:#F2EEE6; --harris:#B5532A; --lunsford:#2A7F86; --ledford:#6B4E9B; --gibson:#C29A2B; }
+  :root { --ink:#1E2421; --muted:#545E58; --hair:#E2DDD3; --parch:#FAF8F4; --parch2:#F2EEE6; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--parch); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
   a { color:inherit; }
@@ -192,6 +192,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   .cb .hdr h3 a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
   .cb .hdr .cd-y { display:block; font:600 14px/1.3 Inter,sans-serif; text-transform:none; letter-spacing:0; }
   .cb .scroll { flex:1 1 auto; min-height:0; overflow-y:auto; padding:10px 10px 12px; border:2px solid var(--c); border-top:0; border-radius:0 0 8px 8px; background:#E9E4D8; overscroll-behavior:contain; }
+  /* 06 F-54a: a shadow at the foot shows there is more story below; the box takes keyboard focus so arrow keys scroll it */
+  .cb .scroll { background:linear-gradient(rgba(233,228,216,0), #E9E4D8 70%) bottom / 100% 28px no-repeat local, radial-gradient(farthest-side at 50% 100%, rgba(30,36,33,.22), transparent) bottom / 100% 12px no-repeat scroll, #E9E4D8; }
+  .cb .scroll:focus-visible { outline:3px solid #1E2421; outline-offset:-3px; }
   .cb table { width:100%; margin:0 0 10px; border-collapse:collapse; background:#F6F3EC; }
   .cb th, .cb td { padding:5px 8px; border:1.5px solid var(--c); text-align:left; vertical-align:top; }
   .cb th { width:42%; font:800 13px/1.3 Inter,sans-serif; text-transform:uppercase; letter-spacing:.03em; color:#1E2421; background:color-mix(in srgb, var(--c) 16%, #F6F3EC); }
@@ -280,7 +283,9 @@ var CARDS = {"bud": {"id": "bud", "b": "harris", "pid": "P004", "name": "Leonard
   function $(id) { return document.getElementById(id); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function links(t) { return esc(t).replace(/\[\[(P\d+)\|([^\]]+)\]\]/g, function (m, pid, nm) { return '<a href="wheel.html?person=' + pid + '">' + nm + '</a>'; }); }
-  function gold(k) { return k === 'gibson'; }
+  // Dark lettering on a light branch colour, where white would fall below 4.5:1 (13 Dec 2026: works for every archive's colours)
+  function gold(k) { var h = BR[k][1].slice(1), L = [0, 2, 4].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 1.05 / (0.2126 * L[0] + 0.7152 * L[1] + 0.0722 * L[2] + 0.05) < 4.5; }
 
   // ---- drawn stand-ins: plain line drawings, honest about being drawings ----
   var ART = {
@@ -291,7 +296,18 @@ var CARDS = {"bud": {"id": "bud", "b": "harris", "pid": "P004", "name": "Leonard
     mountain: '<path d="M14 182 82 62l26 40 18-24 60 104z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M68 86l14 10 12-8" fill="none" stroke="C" stroke-width="4" stroke-linejoin="round"/><path d="M142 34v20" stroke="#8A6A3B" stroke-width="4"/><rect x="132" y="54" width="20" height="26" rx="4" fill="#F2D27A" stroke="#8A6A3B" stroke-width="4"/><circle cx="60" cy="30" r="3" fill="C"/><circle cx="170" cy="22" r="2.5" fill="C"/><circle cx="30" cy="48" r="2" fill="C"/>',
     truck: '<path d="M24 140V92h88v48z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M112 108h30l20 20v12h-50z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M126 112h14l10 12h-24z" fill="#F4EFE3" stroke="C" stroke-width="3"/><circle cx="52" cy="146" r="14" fill="#fff" stroke="#8A6A3B" stroke-width="6"/><circle cx="140" cy="146" r="14" fill="#fff" stroke="#8A6A3B" stroke-width="6"/><path d="M20 182h160" stroke="C" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
     spoon: '<ellipse cx="82" cy="62" rx="20" ry="28" fill="#fff" stroke="#8A6A3B" stroke-width="6"/><path d="M82 90v86" stroke="#8A6A3B" stroke-width="8" stroke-linecap="round"/><path d="M132 50v50" stroke="C" stroke-width="4"/><ellipse cx="124" cy="102" rx="10" ry="7" fill="C"/><path d="M132 50l22 8v44" fill="none" stroke="C" stroke-width="4"/><ellipse cx="146" cy="104" rx="10" ry="7" fill="C"/><path d="M30 182h140" stroke="C" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
-    fork: '<path d="M88 30v70c0 18 24 18 24 0V30" fill="none" stroke="#8A8172" stroke-width="7" stroke-linecap="round"/><path d="M100 116v66" stroke="#8A8172" stroke-width="8" stroke-linecap="round"/><path d="M140 52v46" stroke="C" stroke-width="4"/><ellipse cx="132" cy="100" rx="10" ry="7" fill="C"/><path d="M140 52l20 6" stroke="C" stroke-width="4"/><path d="M52 72v40" stroke="C" stroke-width="4"/><ellipse cx="44" cy="114" rx="10" ry="7" fill="C"/>'
+    fork: '<path d="M88 30v70c0 18 24 18 24 0V30" fill="none" stroke="#8A8172" stroke-width="7" stroke-linecap="round"/><path d="M100 116v66" stroke="#8A8172" stroke-width="8" stroke-linecap="round"/><path d="M140 52v46" stroke="C" stroke-width="4"/><ellipse cx="132" cy="100" rx="10" ry="7" fill="C"/><path d="M140 52l20 6" stroke="C" stroke-width="4"/><path d="M52 72v40" stroke="C" stroke-width="4"/><ellipse cx="44" cy="114" rx="10" ry="7" fill="C"/>',
+    ship: '<path d="M30 132h140l-18 34H48z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M76 132V40M126 132V50" stroke="#8A6A3B" stroke-width="5"/><path d="M80 46c26 10 30 44 0 74zM130 56c22 10 24 38 0 64z" fill="#fff" stroke="C" stroke-width="4" stroke-linejoin="round"/><path d="M16 182c20-10 34 10 56 0s34 10 56 0 34 10 56 0" fill="none" stroke="C" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    notes: '<path d="M70 150V60l80-18v90" fill="none" stroke="C" stroke-width="6" stroke-linejoin="round"/><path d="M70 74l80-18" stroke="C" stroke-width="10"/><ellipse cx="56" cy="152" rx="18" ry="13" fill="C"/><ellipse cx="136" cy="134" rx="18" ry="13" fill="C"/><path d="M30 182h140" stroke="#8A6A3B" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    barn: '<path d="M36 176V94l26-34h76l26 34v82z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M78 176v-56h44v56M78 120l44 56M122 120l-44 56" fill="none" stroke="C" stroke-width="4"/><rect x="90" y="76" width="20" height="18" fill="#F4EFE3" stroke="#8A6A3B" stroke-width="3"/><path d="M20 182h160" stroke="#8A6A3B" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    mules: '<path d="M64 168V106a36 36 0 0 1 72 0v62" fill="none" stroke="#8A6A3B" stroke-width="16" stroke-linecap="round"/><circle cx="64" cy="140" r="3.5" fill="#F4EFE3"/><circle cx="136" cy="140" r="3.5" fill="#F4EFE3"/><circle cx="72" cy="100" r="3.5" fill="#F4EFE3"/><circle cx="128" cy="100" r="3.5" fill="#F4EFE3"/><path d="M30 186h140" stroke="C" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    pan: '<path d="M38 96h92l-8 58H46z" fill="#fff" stroke="#8A8172" stroke-width="5" stroke-linejoin="round"/><path d="M130 108h34" stroke="#8A8172" stroke-width="8" stroke-linecap="round"/><path d="M48 112h72" stroke="#8A8172" stroke-width="2" opacity=".6"/><path d="M118 34 76 64" stroke="#8A6A3B" stroke-width="7" stroke-linecap="round"/><rect x="104" y="20" width="34" height="16" rx="3" transform="rotate(-35 121 28)" fill="C"/><path d="M24 182h152" stroke="C" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    paper: '<path d="M38 40h112v128H50a12 12 0 0 1-12-12z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M150 64h14v92a12 12 0 0 1-12 12" fill="none" stroke="C" stroke-width="5"/><path d="M52 60h84" stroke="C" stroke-width="8"/><path d="M52 82h36M52 94h36M52 106h36M52 118h36M98 82h38M98 94h38M98 106h38M52 138h84M52 150h84" stroke="#8A8172" stroke-width="3"/>',
+    mailbox: '<path d="M100 120v62" stroke="#8A6A3B" stroke-width="10" stroke-linecap="round"/><path d="M44 124V82a30 30 0 0 1 30-30h52a30 30 0 0 1 30 30v42z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M74 52a30 30 0 0 1 30 30v42" fill="none" stroke="C" stroke-width="4"/><path d="M146 92V56h22v14h-22" fill="C" stroke="C" stroke-width="3"/><path d="M40 184h120" stroke="C" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    church: '<path d="M60 176V98l40-30 40 30v78z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M84 76V46l16-16 16 16v30" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M100 10v22M92 18h16" stroke="#8A6A3B" stroke-width="4" stroke-linecap="round"/><path d="M90 176v-30a10 10 0 0 1 20 0v30" fill="#F4EFE3" stroke="C" stroke-width="4"/><path d="M24 182h152" stroke="#8A6A3B" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    wheat: '<path d="M100 182V64M100 150 72 70M100 150l28-80" stroke="#8A6A3B" stroke-width="4" stroke-linecap="round" fill="none"/><g fill="#F2D27A" stroke="C" stroke-width="3"><ellipse cx="100" cy="50" rx="7" ry="13"/><ellipse cx="100" cy="76" rx="7" ry="13"/><ellipse cx="70" cy="56" rx="7" ry="13" transform="rotate(-20 70 56)"/><ellipse cx="78" cy="82" rx="7" ry="13" transform="rotate(-20 78 82)"/><ellipse cx="130" cy="56" rx="7" ry="13" transform="rotate(20 130 56)"/><ellipse cx="122" cy="82" rx="7" ry="13" transform="rotate(20 122 82)"/></g><path d="M80 150h40" stroke="C" stroke-width="6" stroke-linecap="round"/>',
+    house: '<path d="M40 176V102l60-50 60 50v74z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><path d="M128 74V44h16v42" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><rect x="88" y="134" width="24" height="42" fill="#F4EFE3" stroke="#8A6A3B" stroke-width="4"/><rect x="56" y="114" width="22" height="20" fill="#F4EFE3" stroke="C" stroke-width="3"/><rect x="122" y="114" width="22" height="20" fill="#F4EFE3" stroke="C" stroke-width="3"/><path d="M20 182h160" stroke="#8A6A3B" stroke-width="4" stroke-linecap="round" opacity=".5"/>',
+    ztag: '<path d="M46 60h86l30 40-30 40H46z" fill="#fff" stroke="C" stroke-width="5" stroke-linejoin="round"/><circle cx="140" cy="100" r="6" fill="#F4EFE3" stroke="C" stroke-width="3"/><path d="M68 78h44l-44 44h44" fill="none" stroke="#8A6A3B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M146 100c14 0 20 18 10 34" fill="none" stroke="#8A8172" stroke-width="3"/>'
   };
   function art(key, c) { return '<svg viewBox="0 0 200 200" style="background:#F4EFE3" role="img" aria-label="A drawing, not a photo"><rect width="200" height="200" fill="#F4EFE3"/>' + (ART[key] || '').replace(/"C"/g, '"' + c + '"') + '</svg>'; }
   function emblem(d) {
@@ -351,7 +367,7 @@ var CARDS = {"bud": {"id": "bud", "b": "harris", "pid": "P004", "name": "Leonard
     else { var c = CARDS[id]; rows = c.stats; title = c.pid ? '<a href="wheel.html?person=' + c.pid + '">' + esc(c.name) + '</a>' : esc(c.name); yrs = esc(c.years); story = '<p class="story">' + links(c.back) + '</p>'; src = c.src; }
     return '<div class="face front">' + front(id, true) + '</div>' +
       '<div class="face back"><div class="cb' + g + '" style="--c:' + d.c + '"><div class="hdr"><span class="cd-n">' + n + '</span><h3>' + title + '<span class="cd-y">' + yrs + '</span></h3></div>' +
-      '<div class="scroll"><table><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' + story + '<p class="src">' + esc(src) + '</p></div></div></div>';
+      '<div class="scroll" tabindex="0" role="region" aria-label="Facts and story"><table><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' + story + '<p class="src">' + esc(src) + '</p></div></div></div>';
   }
   function show() {
     var list = state.list, id = list[state.i], d = deckOf(id), big = $('cd-big');
@@ -410,7 +426,7 @@ var CARDS = {"bud": {"id": "bud", "b": "harris", "pid": "P004", "name": "Leonard
     if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'Tab') {   // keep the keyboard inside the opened card
-      var f = Array.prototype.filter.call($('cd-open').querySelectorAll('button, a[href]'), function (x) { return !x.closest('[inert]'); });
+      var f = Array.prototype.filter.call($('cd-open').querySelectorAll('button, a[href], [tabindex="0"]'), function (x) { return !x.closest('[inert]'); });
       var a = f[0], z = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
