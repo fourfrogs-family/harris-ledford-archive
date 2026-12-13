@@ -55,7 +55,7 @@ def main():
             if above_andrew(e['ahn']) and HARRIS_DOUBT not in e['notes']:
                 e['notes'] = (e['notes'] + ' ' + HARRIS_DOUBT).strip()
             for k in ('notes', 'proofNote', 'source'):
-                if e.get(k): e[k] = visitor(e[k])
+                if e.get(k): e[k] = visitor(e[k], field=k)
             if str(e['ahn']) not in A: added += 1
             A[str(e['ahn'])] = e
         for k, q in places.items():
