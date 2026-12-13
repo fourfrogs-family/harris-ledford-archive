@@ -1,0 +1,304 @@
+{
+ "_about": "Historic migration maps (Halley 13 Dec 2026 06:45Z picked all six offered). Moves copied from Clint's master sheet's Migrations tab (Move ID = sheet row; coordinates, years from the sheet). Every move here is from John Carl Harris's family tree (Unproven, tree only), so all are dashed; research overrides the tree where they differ. line = what visitors read: short, plain, reads on its own. pids = people on the Wheel (checked: died, not private).",
+ "keySolid": "A move shown by records",
+ "keyDashed": "From a family tree, not yet proven by records",
+ "fine": "Each line joins the place a family left to the place they went; it shows the move, not the road they took. Press play to see every move in turn.",
+ "landing": "How the family moved, on five maps: Across the ocean; Up the road and home again; Out to Kansas and Washington, and back; The Stensons go west; and Down the Great Wagon Road. And Graveyards: where they rest.",
+ "maps": [
+  {
+   "slug": "kansas-palouse",
+   "title": "Out to Kansas and Washington, and back",
+   "sub": "New Jersey to Ohio, a Kansas homestead, the Palouse, and home to Ohio, 1823 to 1905",
+   "kicker": "Ohio to Kansas, Washington and back",
+   "blurb": "Four generations of Harrises: to Ohio, out to a homestead on the Neosho, on to the wheat country of the Palouse, and back to Ohio.",
+   "history": "After the Civil War, more than a million people moved to Kansas, drawn by free and cheap land from the Homestead Act and the railroads. In the 1870s, farm families began growing wheat in the rolling Palouse country of eastern Washington. Railroads arrived in the mid-1880s, and wheat became the main crop.",
+   "moves": [
+    {
+     "id": "M05",
+     "group": "harris",
+     "who": "Andrew Harris",
+     "pids": [
+      "P670"
+     ],
+     "from": "Stow Creek, New Jersey",
+     "flat": 39.456,
+     "flon": -75.355,
+     "to": "Reily, Butler County, Ohio",
+     "tlat": 39.438,
+     "tlon": -84.754,
+     "y0": 1823,
+     "y1": 1823,
+     "dashed": true,
+     "line": "Andrew Harris left Cumberland County, New Jersey, for Butler County, Ohio. He married there in December 1823, the month his son Leonard was born at Reily."
+    },
+    {
+     "id": "M06",
+     "group": "harris",
+     "who": "Leonard & Deborah Harris",
+     "pids": [
+      "P030",
+      "P031"
+     ],
+     "from": "Reily, Ohio",
+     "flat": 39.438,
+     "flon": -84.754,
+     "to": "College Hill, Hamilton County, Ohio",
+     "tlat": 39.202,
+     "tlon": -84.547,
+     "y0": 1852,
+     "y1": 1852,
+     "dashed": true,
+     "line": "Leonard and Deborah Harris moved to Hamilton County, Ohio, where their son Winfield Scott Harris was born in 1852."
+    },
+    {
+     "id": "M07",
+     "group": "harris",
+     "who": "Winfield Scott Harris & Lizzie Stenson",
+     "pids": [
+      "P016",
+      "P017"
+     ],
+     "from": "College Hill, Ohio",
+     "flat": 39.202,
+     "flon": -84.547,
+     "to": "Dunlap, Morris County, Kansas",
+     "tlat": 38.576,
+     "tlon": -96.366,
+     "y0": 1878,
+     "y1": 1878,
+     "dashed": true,
+     "line": "Family notes say Winfield Scott Harris and his brother Oscar took up a homestead on the Neosho River in Kansas on 7 March 1878."
+    },
+    {
+     "id": "M08",
+     "group": "harris",
+     "who": "Winfield & Lizzie Harris",
+     "pids": [
+      "P016",
+      "P017",
+      "P008"
+     ],
+     "from": "Dunlap, Kansas",
+     "flat": 38.576,
+     "flon": -96.366,
+     "to": "Rosalia, Whitman County, Washington",
+     "tlat": 47.236,
+     "tlon": -117.372,
+     "y0": 1886,
+     "y1": 1886,
+     "dashed": true,
+     "line": "Family notes say Winfield and Lizzie Harris left Kansas for the Palouse in Washington when their son Leonard was three. The 1887 territorial census probably shows them there."
+    },
+    {
+     "id": "M09",
+     "group": "harris",
+     "who": "Leonard Stenson Harris",
+     "pids": [
+      "P008"
+     ],
+     "from": "Rosalia, Washington",
+     "flat": 47.236,
+     "flon": -117.372,
+     "to": "College Hill, Ohio",
+     "tlat": 39.202,
+     "tlon": -84.547,
+     "y0": 1905,
+     "y1": 1905,
+     "dashed": true,
+     "line": "Leonard Stenson Harris came back to Ohio. His 1905 marriage licence gives his home as College Hill, and he married Rose Stockman that April."
+    }
+   ]
+  },
+  {
+   "slug": "stensons",
+   "title": "The Stensons go west",
+   "sub": "Nottingham to Niagara Falls, Illinois and Washington, 1850 to 1910",
+   "kicker": "England to Illinois and Washington",
+   "blurb": "The Stensons, from Nottingham to Niagara Falls, then to a farm township in northern Illinois, and on to the far Northwest.",
+   "history": "In the mid-1800s, many families heading west travelled by the Erie Canal and the Great Lakes. Northern Illinois filled quickly with farms in the second half of the 1800s, settled by newcomers from England, Ireland, Germany and other states. After the Northern Pacific Railroad was finished in 1883, trains could carry settlers all the way to the Pacific Northwest.",
+   "moves": [
+    {
+     "id": "M11",
+     "group": "harris",
+     "who": "John Stenson and family",
+     "pids": [
+      "P047"
+     ],
+     "from": "Nottingham, England",
+     "flat": 52.967,
+     "flon": -1.15,
+     "to": "Niagara Falls, New York",
+     "tlat": 43.1,
+     "tlon": -79.017,
+     "y0": 1850,
+     "y1": 1850,
+     "dashed": true,
+     "line": "John Stenson's family left Nottingham, England. He died at Niagara Falls, New York, on 2 September 1850."
+    },
+    {
+     "id": "M12",
+     "group": "harris",
+     "who": "John William & Charlotte Stenson",
+     "pids": [
+      "P032",
+      "P033"
+     ],
+     "from": "Niagara Falls, New York",
+     "flat": 43.1,
+     "flon": -79.017,
+     "to": "Milan Township, DeKalb County, Illinois",
+     "tlat": 41.845,
+     "tlon": -88.877,
+     "y0": 1864,
+     "y1": 1864,
+     "dashed": true,
+     "line": "John William and Charlotte Stenson moved on to Milan Township, DeKalb County, Illinois, where their daughter Lizzie was born in 1864."
+    },
+    {
+     "id": "M13",
+     "group": "harris",
+     "who": "John William Stenson",
+     "pids": [
+      "P032"
+     ],
+     "from": "Milan Township, Illinois",
+     "flat": 41.845,
+     "flon": -88.877,
+     "to": "Fairfield, Washington",
+     "tlat": 47.385,
+     "tlon": -117.175,
+     "y0": 1890,
+     "y1": 1910,
+     "dashed": true,
+     "line": "John William Stenson went west too. He died at Fairfield, Washington, on Christmas Eve 1910."
+    }
+   ]
+  },
+  {
+   "slug": "wagon-road",
+   "title": "Down the Great Wagon Road",
+   "sub": "Ulster, Virginia and North Carolina to Tennessee and Kentucky, 1741 to 1850",
+   "kicker": "Virginia and the Carolinas to Kentucky",
+   "blurb": "McConnells, Brewers, Lunsfords, Davidsons and Burnses, moving south and west through the back country into the Kentucky mountains.",
+   "history": "In the 1700s, settlers moved south from Pennsylvania and Virginia along the Great Wagon Road into the back country of Virginia and the Carolinas. Later generations crossed the mountains into Tennessee and Kentucky, many by the Wilderness Road through the Cumberland Gap.",
+   "moves": [
+    {
+     "id": "M29",
+     "group": "ledford",
+     "who": "John & Mary McConnell",
+     "pids": [
+      "P104",
+      "P105",
+      "P097"
+     ],
+     "from": "Ulster, Ireland",
+     "flat": 54.6,
+     "flon": -6.7,
+     "to": "Scott County, Virginia",
+     "tlat": 36.72,
+     "tlon": -82.6,
+     "y0": 1741,
+     "y1": 1741,
+     "dashed": true,
+     "line": "John and Mary McConnell came from Ulster (their home town isn't known, so the pin marks the region) to the Virginia back country. Their daughter Mary Catherine was born in Virginia in 1741."
+    },
+    {
+     "id": "M23",
+     "group": "lunsford",
+     "who": "Lanier & Ambrose Brewer",
+     "pids": [
+      "P085",
+      "P073",
+      "P051"
+     ],
+     "from": "Surry County, Virginia",
+     "flat": 37.12,
+     "flon": -76.89,
+     "to": "Moore County, North Carolina",
+     "tlat": 35.31,
+     "tlon": -79.49,
+     "y0": 1787,
+     "y1": 1787,
+     "dashed": true,
+     "line": "The Brewers moved from Surry County, Virginia, to Moore County, North Carolina, where Prettyman Brewer was born in 1787."
+    },
+    {
+     "id": "M24",
+     "group": "lunsford",
+     "who": "Prettyman Brewer",
+     "pids": [
+      "P051",
+      "P038"
+     ],
+     "from": "Moore County, North Carolina",
+     "flat": 35.31,
+     "flon": -79.49,
+     "to": "Hawkins County, Tennessee",
+     "tlat": 36.44,
+     "tlon": -82.95,
+     "y0": 1822,
+     "y1": 1822,
+     "dashed": true,
+     "line": "Prettyman Brewer crossed the mountains into Tennessee. His son Howell was born there in 1822."
+    },
+    {
+     "id": "M17",
+     "group": "lunsford",
+     "who": "Ephraim & Sarah Lunsford",
+     "pids": [
+      "P049",
+      "P050",
+      "P036"
+     ],
+     "from": "Wilkes County, North Carolina",
+     "flat": 36.21,
+     "flon": -81.17,
+     "to": "Clay County, Kentucky",
+     "tlat": 37.16,
+     "tlon": -83.71,
+     "y0": 1829,
+     "y1": 1829,
+     "dashed": true,
+     "line": "Ephraim and Sarah Lunsford left Wilkes County, North Carolina, for Clay County, Kentucky, where their son John was born in 1829."
+    },
+    {
+     "id": "M30",
+     "group": "ledford",
+     "who": "The Davidsons and Burnses",
+     "pids": [
+      "P059",
+      "P043"
+     ],
+     "from": "Scott County, Virginia",
+     "flat": 36.72,
+     "flon": -82.6,
+     "to": "Trixie, Clay County, Kentucky",
+     "tlat": 37.335,
+     "tlon": -83.67,
+     "y0": 1838,
+     "y1": 1838,
+     "dashed": true,
+     "line": "The Davidsons and Burnses moved from southwest Virginia into Clay County, Kentucky, where Sarah Davidson was born in 1838."
+    },
+    {
+     "id": "M25",
+     "group": "lunsford",
+     "who": "Howell & Polly Brewer",
+     "pids": [
+      "P038"
+     ],
+     "from": "Hawkins County, Tennessee",
+     "flat": 36.44,
+     "flon": -82.95,
+     "to": "Owsley County, Kentucky",
+     "tlat": 37.41,
+     "tlon": -83.69,
+     "y0": 1850,
+     "y1": 1850,
+     "dashed": true,
+     "line": "Howell and Polly Brewer were in Owsley County, Kentucky, by 1850."
+    }
+   ]
+  }
+ ]
+}

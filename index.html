@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="/assets/feedback/ff-feedback.js" defer></script>
 <title>Harris &amp; Ledford Family Archive</title>
 <meta name="robots" content="noindex" />
 <meta property="og:type" content="website" />
@@ -222,10 +223,11 @@ header.top .lede { font-size: 1rem; }
 }
 </style>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
+<script src="/assets/engine/v1.5.0/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
-<link rel="stylesheet" href="brand.css?v=20261212fam2" />
-<script src="brand.js?v=20261212fam2" defer></script>
-<script src="/assets/engine/v1.0.0/ff-footer.js" data-variant="archive" defer></script>
+<link rel="stylesheet" href="brand.css?v=20261213hdr" />
+<script src="brand.js?v=20261213hdr" defer></script>
+<script src="/assets/engine/v1.5.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="home-tidy-css">
   .disc-fact { display:block !important; padding:20px 24px !important; }
   .disc-fact[hidden] { display:none !important; }
@@ -308,6 +310,17 @@ header.top .lede { font-size: 1rem; }
   .proof-foot .proof-note { padding: 8px 14px !important; margin-top: 8px !important; margin-bottom: 16px !important; font-size: 15px !important; }
   .proof-foot .proof-note svg.seal { width: 26px !important; height: 28px !important; }
 </style>
+<style id="myst-home-css">
+/* Family Mysteries entry (12 Dec 2026): one compact row under Discoveries. */
+#myst { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0 0 28px; padding: 16px 20px; border: 1px solid var(--hair); border-radius: 16px; background: var(--paper, #fff); text-align: left; }
+#myst h2 { margin: 0; font: 700 1.35rem/1.2 "Playfair Display", Georgia, serif; }
+#myst h2 span { font: 600 15px Inter, system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+#myst p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+#myst .myst-go { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: 600 15px Inter, system-ui, sans-serif; text-decoration: none; }
+#myst .myst-go:hover, #myst .myst-go:focus-visible { background: var(--ink); color: #fff; outline: none; }
+@media (max-width: 760px) { #myst { padding: 16px; } #myst .myst-go { flex: 1 1 100%; justify-content: center; } }
+</style>
+<script src="/assets/engine/v1.5.0/place-names.js"></script>
 </head>
 <body>
 <div class="sitebar">
@@ -388,15 +401,21 @@ header.top .lede { font-size: 1rem; }
       </a>
     </div>
 
+    <section id="myst" aria-labelledby="myst-h">
+      <div><h2 id="myst-h">Family Mysteries <span>Open questions</span></h2>
+      <p>Four questions the records haven't settled yet, with each clue laid out, and who to ask for the missing records.</p></div>
+      <a class="myst-go" href="mysteries.html">See the open questions</a>
+    </section>
+
   </main>
 
 
     <section id="whats-new" aria-labelledby="wn-h">
     <h2 id="wn-h">What's new</h2>
-    <div class="wn-log">
+    <div class="wn-log ffs-whole">
       <h3>2 December 2026</h3>
       <ul>
-        <li>Every ancestor in John Harris's family tree on Ancestry can now be reached, back to 1425, with five ocean crossings on the <a href="storymap.html?branch=all">StoryMap</a>. Anything that rests on John Harris's family tree on Ancestry alone says so.</li>
+        <li>Every ancestor in John Carl Harris's family tree on Ancestry can now be reached, back to 1425, with five ocean crossings on the <a href="storymap.html?branch=all">StoryMap</a>. Anything that rests on John Carl Harris's family tree on Ancestry alone says so.</li>
         <li>52 census pages, draft cards, marriage, birth and death records and city directories added.</li>
         <li>Family photographs, gravestones, papers and family stories from the family's Ancestry tree. Each one names who first shared it.</li>
       </ul>
@@ -409,6 +428,7 @@ header.top .lede { font-size: 1rem; }
       </div>
     </div>
   </section>
+  <div data-ffs-picker></div>
   <div class="proof-foot" style="margin:28px 0 0"><p class="proof-note"><svg class="seal" viewBox="0 0 34 34" aria-hidden="true" style="height:38px"><path transform="rotate(0 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(30 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(60 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(90 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(120 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(150 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(180 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(210 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(240 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(270 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(300 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(330 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><circle cx="17" cy="17" r="8.5" fill="#351f38"/><path d="M13.4 17.2l2.5 2.5 4.8-5" fill="none" stroke="#f1e7cf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Links between generations are unproven until records are checked. Each person's page says what's still open. Living relatives appear by name only, with their permission.</span></p></div>
 </div>
 

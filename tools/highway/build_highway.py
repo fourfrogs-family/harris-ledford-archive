@@ -46,7 +46,7 @@ TRIPS = [
        # How he went isn't recorded, nor the way: one dotted line, a plain marker, no Berea (Council 10 Dec, Desk 11 Dec 2026)
        legs=[dict(mode='mark', guess=True, path=['SAND_LICK', 'HAMILTON_OH'])]),
   dict(id='lunsford-1912', when='May 1912, a few days after the wedding', short='1912', b=['lunsford'], who=['P010', 'P011'], title='Everything came out red',
-       line='The same account says that a few days after their May 1912 wedding they rode a wagon to Berea in the rain and missed the train. '
+       line="A family-written account of Lucy's life says that a few days after their May 1912 wedding" ' they rode a wagon to Berea in the rain and missed the train. '
             "Lucy's secondhand red suit ran, and by Hamilton all their clothes were red.",
        src="a family-written account of Lucy's life",
        # The account gives the wagon and the train, not the way: both legs dotted. Berea is the only change.
@@ -67,11 +67,6 @@ TRIPS = [
             'over-the-road truck driver, and later lived in Morgan Township, Butler County, Ohio.',
        src="Carl's obituary",
        legs=[dict(mode='mark', guess=True, path=['MANCHESTER_KY', 'MORGAN_TWP_OH'])]),
-  dict(id='home-big-creek', when='2009 and 2011', short='2011', b=['ledford', 'gibson'], who=['P006', 'P007'], title='The Ledford Family Cemetery',
-       line='Mildred died in January 2009. Carl died in November 2011, at Hospice of Hamilton. They share a headstone, '
-            'and his obituary gives the burial as the Ledford Family Cemetery.',
-       src="their headstone and Carl's obituary",
-       legs=[dict(mode='mark', path=['LEDFORD_CEM'])]),
 ]
 
 def grab(page, name):
@@ -79,6 +74,16 @@ def grab(page, name):
     assert m, 'no ' + name + ' in the Wheel page'
     obj, _ = json.JSONDecoder().raw_decode(page[m.end():])
     return obj
+
+# Burials are not migrations (Halley, 12 Dec 2026, 10:04 pm PT: the cemetery should not be on the highway; Migrations hold
+# era-specific moves only). Kept here for the planned Family graveyards map; not drawn on the highway.
+GRAVEYARDS = [
+  dict(id='home-big-creek', when='2009 and 2011', short='2011', b=['ledford', 'gibson'], who=['P006', 'P007'], title='The Ledford Family Cemetery',
+       line='Mildred died in January 2009. Carl died in November 2011, at Hospice of Hamilton. They share a headstone, '
+            'and his obituary gives the burial as the Ledford Family Cemetery.',
+       src="their headstone and Carl's obituary",
+       legs=[dict(mode='mark', path=['LEDFORD_CEM'])]),
+]
 
 def main():
     w = open(sys.argv[1], encoding='utf-8').read()

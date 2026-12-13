@@ -365,14 +365,15 @@ def load_crossings(path, anc, people_ids):
 # is a "Topic" column on the Family Lore tab of the Master Sheet, carried through the StoryMap like everything else;
 # when that column exists, read it from the StoryMap and delete this table. A story not listed gets "Not sorted yet".
 STORY_TOPICS = {
-    # The site chat's sort of Clint's 15 stories into the model's topics (6 Dec 2026); the owner can move any.
-    'War and soldiers': ['Silas and the militia'],
-    'Home and land': ['Deborah buys the home place', 'A homestead on the Neosho', 'A trade between brothers',
-                      'A cabin and a promised dance', 'The last man off Summer Street'],
-    'Children': ['Hoe-cakes at seven', 'Twelve and already working'],
-    'On the move': ['The stagecoach in the rain', '"There goes my husband"', 'Hauling fish'],
-    'Weddings': ['Everything came out red'],
-    'In the records': ['The jailer of McKee', 'Black Snake John', 'Lucy at one hundred'],
+    # The site chat's sort of Clint's stories into the model's topics (6 Dec 2026; 13 Dec additions); the owner can move any.
+    'War and soldiers': ['Silas and the militia', 'The draft club'],
+    'Home and land': ['Deborah buys the home place', 'A homestead on the Neosho', 'A trade between brothers', 'A cabin and a promised dance', 'The last man off Summer Street', "A small farm in Cincinnati's 11th Ward", 'He came for the sale and stayed', 'A grasshopper picnic', 'Three generations under one roof', 'Thirteen children'],
+    'Children': ['Hoe-cakes at seven', 'Twelve and already working', 'Washing the banana leaves', 'The college bargain', 'Singing with the sopranos'],
+    'On the move': ['The stagecoach in the rain', '"There goes my husband"', 'Hauling fish', 'Forty days on the Elizabeth Bentley', 'Every kind of boat to Canton', 'A farm on Hangman Creek', 'Neighbours on Gordon Avenue', "Grandma Trumbull's drugstore"],
+    'Weddings': ['Everything came out red', 'A licence in Lewistown'],
+    'In the records': ['The jailer of McKee', 'Black Snake John', 'Lucy at one hundred', 'He saw Queen Victoria', 'Bud at Ivorydale', 'Seven generations', 'Building the nursing outpost'],
+    'Goodbyes': ['The father who never arrived', 'Eleven days', 'Up the road for work'],
+    'Work and play': ['He kept his word', 'The barbed-wire chance', 'His first ride in an auto', 'The pitcher and the runaway horses', 'Checkers till milking time', 'Over the road, and coon hunting'],
 }
 
 TOPIC_OF = {t: k for k, v in STORY_TOPICS.items() for t in v}
@@ -380,22 +381,71 @@ TOPIC_OF = {t: k for k, v in STORY_TOPICS.items() for t in v}
 # "Surprise me" on the Bookshelf draws only from these, the most surprising or moving stories (draft picks by the
 # Discoveries chat, 3 Dec 2026, for the owner to edit). Picked for drama, oddity, humour, mystery or a turn of fate,
 # and mostly ones with a picture. Each becomes st: 1 on its story. If a branch has fewer than 3, Surprise me uses all of it.
-STORY_STARS = [   # Surprise me draws from these: every story on this shelf (15), since the shelf is small
-    'Silas and the militia', 'Deborah buys the home place', 'A homestead on the Neosho', 'A trade between brothers',
-    'A cabin and a promised dance', 'Hoe-cakes at seven', 'The stagecoach in the rain', 'The jailer of McKee',
-    'Twelve and already working', 'Black Snake John', '"There goes my husband"', 'Everything came out red',
-    'The last man off Summer Street', 'Hauling fish', 'Lucy at one hundred',
+STORY_STARS = [   # Surprise me draws from these (15 Dec 2026 shelf: the first 15 plus 15 new picks)
+    'Silas and the militia',
+    'Deborah buys the home place',
+    'A homestead on the Neosho',
+    'A trade between brothers',
+    'A cabin and a promised dance',
+    'Hoe-cakes at seven',
+    'The stagecoach in the rain',
+    'The jailer of McKee',
+    'Twelve and already working',
+    'Black Snake John',
+    '"There goes my husband"',
+    'Everything came out red',
+    'The last man off Summer Street',
+    'Hauling fish',
+    'Lucy at one hundred',
+    'Forty days on the Elizabeth Bentley',
+    'The barbed-wire chance',
+    'A grasshopper picnic',
+    'The draft club',
+    'The pitcher and the runaway horses',
+    'Washing the banana leaves',
+    'He came for the sale and stayed',
+    "Grandma Trumbull's drugstore",
+    'Checkers till milking time',
+    'Seven generations',
+    'His first ride in an auto',
+    'Neighbours on Gordon Avenue',
+    'Thirteen children',
+    'Three generations under one roof',
+    'The father who never arrived',
 ]
 
 
 
 # A fun fact drawn from a family story: (number, the words after it, word above the number, is it a year).
 # Each one says only what the story itself says. The page adds a link to the book.
-STORY_FACTS = {   # from the Bookshelf stories, in their own words (Numbers audit, founder go 7 Dec 2026)
-    'Lucy at one hundred': (135, 'guests from eight states came to Lucy\'s 100th birthday party in Hamilton, and she got 91 cards.', '', False),
+STORY_FACTS = {   # from the Bookshelf stories, in their own words (Numbers audit 7 Dec 2026; 13 Dec additions)
+    'Lucy at one hundred': (135, "guests from eight states came to Lucy's 100th birthday party in Hamilton, and she got 91 cards.", '', False),
     'Hauling fish': (37, 'years of hauling live fish: Bud Harris kept at it from 1939 to 1976.', '', False),
     'Hoe-cakes at seven': (7, 'years old, Lucy Brewer made hoe-cakes on the fire for the family while her parents were out gathering corn.', '', False),
-    'Everything came out red': (1, 'suitcase and one secondhand red suit: by Hamilton, all of Lucy and Johnny\'s clothes were red.', '', False),
+    'Everything came out red': (1, "suitcase and one secondhand red suit: by Hamilton, all of Lucy and Johnny's clothes were red.", '', False),
+    'Forty days on the Elizabeth Bentley': (12, 'cents of flour, baked over the fire, kept John William Stenson going when his food went mouldy at sea in 1848.', '', False),
+    'Every kind of boat to Canton': (25, "cents bought John William Stenson's ticket up the Hudson in 1848, the first leg of a trip by steamer, canal, train, stagecoach and wagon.", '', False),
+    'The barbed-wire chance': (83, 'acres: the farm John William Stenson was afraid to trade for a partnership in the new barbed-wire business. Both partners grew rich.', '', False),
+    'A grasshopper picnic': (3000, 'dollars in cash went with John William Stenson to Kansas in 1876. The grasshoppers ate the rest.', 'about', False),
+    'A farm on Hangman Creek': (2675, 'dollars for 160 acres on Hangman Creek, near Spokane, in 1889.', '', False),
+    'His first ride in an auto': (54, 'years after he first saw Chicago, John William Stenson took his first ride in an automobile there.', '', False),
+    'Seven generations': (7, 'generations of his own family: John William Stenson said he had seen and known every one.', '', False),
+    'The draft club': (2500, 'dollars, pooled by about fifty neighbours near DeKalb in case any of them were drafted in the Civil War.', '', False),
+    'He came for the sale and stayed': (3750, "dollars bought the home place at the sheriff's sale of 28 May 1904. Leonard Stenson Harris never went back to Washington.", '', False),
+    "A small farm in Cincinnati's 11th Ward": (150, "bushels of corn, seven pigs and one horse on Leonard B. Harris's three acres in Cincinnati, 1850.", '', False),
+    'The pitcher and the runaway horses': (1914, 'Maxwell: Deacon Harris had one of the first cars around Dunlap, Kansas.', 'a', True),
+    'Thirteen children': (13, 'children for Tommy and Bertha Ledford: eight sons and five daughters.', '', False),
+    'Three generations under one roof': (54, "was Dave Gibson's age when his daughter Mildred was born.", '', False),
+    'Neighbours on Gordon Avenue': (20, 'house numbers apart on Gordon Avenue in 1918: Thomas Ledford at No. 126, John Lunsford at No. 106.', '', False),
+    'Washing the banana leaves': (7, 'grades of school for Bud Harris: he went home at Christmas in the seventh grade and never went back.', '', False),
+}
+
+
+# Facts for the wider counter only (more than 4 digits, or money with cents). discoveries.html shows them only when
+# its FACT_WIDE switch is on (Halley's 13 Dec pitch; Council asked). Same shape as STORY_FACTS; one per story.
+STORY_FACTS_WIDE = {
+    'His first ride in an auto': (2000000, 'people in Chicago when John William Stenson came back in 1902. When he first passed through, in 1848, it had about 30,000.', 'over', False),
+    'Every kind of boat to Canton': (30000, 'people in Chicago in 1848, when John William Stenson crossed Lake Michigan on his way to Canton.', 'about', False),
 }
 
 
@@ -458,6 +508,9 @@ def load_stories(path):
         z['tp'] = TOPIC_OF.get(z['t'], 'Not sorted yet')
         if z['t'] in STORY_STARS:
             z['st'] = 1
+        if z['t'] in STORY_FACTS_WIDE:
+            n, words, pre, year = STORY_FACTS_WIDE[z['t']]
+            z['fact2'] = {'n': n, 't': words, 'pre': pre}
         if z['t'] in STORY_FACTS:
             n, words, pre, year = STORY_FACTS[z['t']]
             z['fact'] = {'n': n, 't': words}
@@ -803,6 +856,15 @@ def main():
         f.write('window.DISCOVERY_PEOPLE=' + body + ';\n')
         f.write('window.DISCOVERY_CROSSINGS=' + json.dumps(crossings, ensure_ascii=False, separators=(',', ':')) + ';\n')
         f.write('window.DISCOVERY_LAND=' + json.dumps(land, separators=(',', ':')) + ';\n')
+        # "Back then" history notes for stories (tools/stories/story_context.json, Research Desk-checked; story_people.py)
+        _ctx_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stories', 'story_context.json')
+        if os.path.exists(_ctx_path):
+            _ctx = json.load(open(_ctx_path, encoding='utf-8')).get('stories', {})
+            for _s in stories:
+                _c = _ctx.get(_s.get('t'))
+                if _c and _c.get('ctx'):
+                    _s['ctx'] = _c['ctx']
+                    _s['src'] = _c.get('src', [])
         f.write('window.DISCOVERY_STORIES=' + json.dumps(stories, ensure_ascii=False, separators=(',', ':')) + ';\n')
         f.write('window.DISCOVERY_MOVES=' + json.dumps(moves, ensure_ascii=False, separators=(',', ':')) + ';\n')
         f.write('window.DISCOVERY_SUBWAY=' + json.dumps(subway, ensure_ascii=False, separators=(',', ':')) + ';\n')

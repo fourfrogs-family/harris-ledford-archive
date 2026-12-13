@@ -4,3 +4,5 @@ exclude:
   - mysteries-trial.html
   - wheel-trial-marriages.html
   - wheel-trial-mysteries.html
+  # Build tools and their inputs (13 Dec 2026, 06 F-56c): kept in the repository, not served.
+  - tools/
