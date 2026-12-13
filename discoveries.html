@@ -86,6 +86,8 @@
   /* Phones: number on the left, words on the right, so the card stays short and the chart shows without scrolling. */
   @media (max-width:640px){ .factcard { grid-template-columns:auto minmax(0,1fr); padding:12px 14px; gap:8px 14px; } .factcard .num { min-width:0; text-align:left; } .factcard .say { grid-column:1 / -1; } .slot { font-size:42px; } .factcard p { font-size:15px; margin-top:4px; min-height:7.25em; } .factcard .btn { grid-column:1 / -1; min-height:36px; } }
   @media (prefers-reduced-motion: reduce) { .slot .strip { transition:none !important; } }
+  /* wider counter (FACT_WIDE): 6 or 7 reels shrink so the row still fits a 320 px phone */
+  .slot.wide { font-size:52px; } @media (max-width:640px){ .slot.wide { font-size:30px; } .slot.wide .reel { margin:0 1px; border-radius:6px; } }
   /* Subway map */
   main#view-subway { max-width:none; padding-top:14px; }
   .sub-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px; max-width:1240px; margin:0 auto; }
@@ -2184,6 +2186,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
     // from the family stories: only what the story says, with a way to the book
     var tales = []; (window.DISCOVERY_STORIES || []).forEach(function (x, k) {
       if (x.fact && has(x.b)) tales.push({ n: x.fact.n, pre: x.fact.pre || '', year: !!x.fact.year, t: esc(x.fact.t) + ' <a href="discoveries.html?view=stories&amp;book=' + k + '" data-book="' + k + '">Read the story</a>.' });
+      if (x.fact2 && has(x.b)) tales.push({ n: x.fact2.n, pre: x.fact2.pre || '', year: false, t: esc(x.fact2.t) + ' <a href="discoveries.html?view=stories&amp;book=' + k + '" data-book="' + k + '">Read the story</a>.' });   /* wider counter only: factFits() drops it when FACT_WIDE is off */
     });
     // in uniform
     var wars = {}, cards = []; P.forEach(function (p) { (p.mil || []).forEach(function (m) { if (m[1]) (wars[m[0]] = wars[m[0]] || []).push(p); else if (cards.indexOf(p) < 0) cards.push(p); }); });
@@ -2219,9 +2222,16 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   }
   /* Every number gets as many reels as the longest number in the list (1 shows as 0001), so the counter and the
      text beside it never change size from one fact to the next. Leading zeros are dimmed so the real number reads first. */
-  function factDigits() { var w = 1; factList.forEach(function (f) { w = Math.max(w, String(f.n).replace(/\D/g, '').length); }); return w; }
+  /* Wider counter (Halley's pitch, 13 Dec 2026; Council asked for a view, not yet decided). Off: the reel holds at most
+     4 digits and any longer fact is left out, as before. On: up to 7 digits, and money with cents (153.33) rolls too.
+     ONE switch: set FACT_WIDE to true here, or try it on any page with ?counter=wide (and ?counter=narrow to compare). */
+  var FACT_WIDE = false;
+  (function () { var m = /[?&]counter=(wide|narrow)\b/.exec(location.search); if (m) FACT_WIDE = m[1] === 'wide'; })();
+  function factLen(f) { return String(f.n).replace(/\D/g, '').length; }
+  function factFits(f) { return f.year || factLen(f) <= (FACT_WIDE ? 7 : 4) && (FACT_WIDE || f.n % 1 === 0); }
+  function factDigits() { var w = 1; factList.forEach(function (f) { w = Math.max(w, factLen(f)); }); return w; }
   function reels(n, plainYear) {
-    var txt = plainYear || n < 10000 ? String(n) : fmt(n), h = '', W = factDigits()   /* no comma under 10,000, so every number is just its reels */, digits = txt.replace(/\D/g, '').length, pad = '';
+    var txt = plainYear ? String(n) : n % 1 ? fmt(Math.floor(n)) + '.' + n.toFixed(2).split('.')[1] : n < 10000 ? String(n) : fmt(n), h = '', W = factDigits()   /* no comma under 10,000, so every number is just its reels */, digits = txt.replace(/\D/g, '').length, pad = '';
     for (var z = digits; z < W; z++) pad += '0';
     (pad + txt).split('').forEach(function (ch, k) {
       if (!/\d/.test(ch)) { h += '<span class="sep">' + ch + '</span>'; return; }
@@ -2229,7 +2239,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
       var strip = ''; for (var r = 0; r < 3; r++) for (var d = 0; d < 10; d++) strip += '<i>' + d + '</i>';
       h += '<span class="reel"><span class="strip" data-to="' + (20 + +ch) + '" style="transition-duration:' + (900 + k * 260) + 'ms;transform:translateY(-' + Math.floor(Math.random() * 10) + 'em)">' + strip + '</span></span>';
     });
-    return '<span class="slot" role="img" aria-label="' + txt + '">' + h + '</span>';
+    return '<span class="slot' + (W > 5 ? ' wide' : '') + '" role="img" aria-label="' + txt + '">' + h + '</span>';
   }
   /* The eyebrow counts down how many facts are left. After the last one the number rolls to zero and says so;
      the next press starts again. The list is shuffled each time the page opens. */
@@ -2685,7 +2695,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   }
 
   function renderFact() {   // the fun-fact card on the Discoveries front page
-    if (state.factFor !== state.branch || !factList.length) { factList = (function (all) { return shuffled(all.filter(function (f) { return !f.fin; })).concat(all.filter(function (f) { return f.fin; })); })(facts(pick()));   /* the 3, 2, 1, 0 ending stays last (Numbers audit, 7 Dec 2026) */ state.fact = 0; state.factFor = state.branch; } showFact();   // one shuffle per open (and per branch), so coming back to this page mid-visit never repeats a fact
+    if (state.factFor !== state.branch || !factList.length) { factList = (function (all) { return shuffled(all.filter(function (f) { return !f.fin; })).concat(all.filter(function (f) { return f.fin; })); })(facts(pick()).filter(factFits));   /* the 3, 2, 1, 0 ending stays last (Numbers audit, 7 Dec 2026) */ state.fact = 0; state.factFor = state.branch; } showFact();   // one shuffle per open (and per branch), so coming back to this page mid-visit never repeats a fact
   }
   // Age and Miles are drawn at their real width, so they are drawn again when the window changes size
   var numResize = null; window.addEventListener('resize', function () { clearTimeout(numResize); numResize = setTimeout(function () {
