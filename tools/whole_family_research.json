@@ -1,0 +1,134 @@
+{
+  "note": "Where records research disagrees with John Carl Harris's Ancestry tree. Halley, 13 Dec 2026: our research wins on the site; the tree's version stays visible, marked for John Carl to review. Source of each item: 'Harris Family Tree: changes from the records' (https://claude.ai/artifact/CL9AANnwsiwoL8RUHwFyB8). People are named as in the GEDCOM (name + birth year) so no Ancestry ids are published.",
+  "fixlist": "https://claude.ai/artifact/CL9AANnwsiwoL8RUHwFyB8",
+  "merge": [
+    {
+      "keep": [
+        "Allie Gibson",
+        1933
+      ],
+      "drop": [
+        "Allie Gibson",
+        null
+      ],
+      "note": "The tree has Allie twice. Shown here once."
+    },
+    {
+      "keep": [
+        "Jim Gibson",
+        1922
+      ],
+      "drop": [
+        "Jim Gibson",
+        null
+      ],
+      "note": "The tree has Jim twice. Shown here once."
+    },
+    {
+      "keep": [
+        "Lawton Gibson",
+        1919
+      ],
+      "drop": [
+        "Lawton Gibson",
+        null
+      ],
+      "note": "The tree has Lawton twice. Shown here once."
+    }
+  ],
+  "notes": [
+    {
+      "who": [
+        "Andrew Harris",
+        1765,
+        "fams"
+      ],
+      "note": "John Carl Harris's tree has Leonard B.'s father as an Andrew Harris born in 1765, son of Silas Harris. Jones Harris's 1845 will points to a younger Andrew, born about 1796, son of Jones. The Andrew born in 1765 is shown separately, as Jones's brother."
+    },
+    {
+      "who": [
+        "Winnie Stinson",
+        null
+      ],
+      "note": "Probably the same baby as Charlotte Stenson, born 14 January 1870 (the 1870 census calls her Minnie)."
+    },
+    {
+      "who": [
+        "Charlotte Stenson",
+        1870
+      ],
+      "note": "Probably the same baby as \"Winnie Stinson\", who is also in the tree."
+    },
+    {
+      "who": [
+        "Henry Herman Stockmann",
+        1865
+      ],
+      "note": "His 1938 death certificate names his father as Herman Stockmann and doesn't name his mother. The Hermann born in 1851 was 14 when Henry was born, so he can't be his father."
+    },
+    {
+      "who": [
+        "Hermann Diedrich Heinrich Stockmann",
+        null
+      ],
+      "note": "His 1929 death certificate gives his birth as 5 April 1851 in Osnabrück (the tree says 1818) and his death as 5 March 1929 (the tree says 8 March)."
+    }
+  ],
+  "unlink": [
+    {
+      "child": [
+        "Sarah D. Harris",
+        1856
+      ],
+      "parent": [
+        "Mary Skillman",
+        null
+      ],
+      "note": "The tree also lists her as Mary Skillman's daughter. Records show she is Deborah Jennings's daughter: Mary Skillman was born in 1841."
+    },
+    {
+      "child": [
+        "Mary Janet Harris",
+        1859
+      ],
+      "parent": [
+        "Mary Skillman",
+        null
+      ],
+      "note": "The tree also lists her as Mary Skillman's daughter. Records show she is Deborah Jennings's daughter: Deborah died 11 days after the birth."
+    },
+    {
+      "child": [
+        "Mollie (Monk) Gibson",
+        1904
+      ],
+      "parent": [
+        "Sally Davidson West",
+        null
+      ],
+      "note": "The tree gives Sally West as her mother. The 1910 census shows she is the daughter of David Gibson's first wife, Pallie (Polly). Sally was born in 1898."
+    },
+    {
+      "child": [
+        "Robert Gibson",
+        1909
+      ],
+      "parent": [
+        "Sally Davidson West",
+        null
+      ],
+      "note": "The tree gives Sally West as his mother. The 1910 census shows he is the son of David Gibson's first wife, Pallie (Polly)."
+    },
+    {
+      "child": [
+        "George Brewer",
+        1670
+      ],
+      "parent": [
+        "Elizabeth Rice",
+        null
+      ],
+      "note": "The tree gives Elizabeth Rice as his mother, but that Elizabeth Rice married a different John Brewer, in Massachusetts. George was born in Virginia, and his mother is unknown."
+    }
+  ]
+}
