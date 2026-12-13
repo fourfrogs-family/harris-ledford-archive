@@ -808,6 +808,12 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <style id="dseg-fit">@media (max-width:899px){#disc-sub{min-width:0;max-width:100%}#disc-sub .dseg{max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:thin;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}</style>
 <script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.0.0/family-lines.js"></script>
 <style id="fl-host-css">#fl-host{display:flex;padding:8px 16px;border-bottom:1px solid var(--hair,#e4dccf)}#fl-host>#ff-lines{flex:1 1 0;min-width:0}</style>
+<style id="mig-switch-css">/* Migrations holds Across the ocean and Up the road and home again (founder, 13 Dec 2026) */
+.mig-switch{display:inline-flex;gap:4px;margin:8px 0 0;padding:4px;border:1px solid #E2DDD3;border-radius:999px;background:#F2EEE6}
+.mig-switch a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font:600 15px/1.2 Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:none}
+.mig-switch a[aria-current="page"]{background:#2a1a2c;color:#fff}
+.mig-switch a:focus-visible{outline:3px solid #2a1a2c;outline-offset:2px}
+</style>
 </head>
 <body>
 <!-- The same header as every other page: branch pills, the five-tab section switch, Home at the top left.
@@ -824,10 +830,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
 </header>
 <div class="bar" id="disc-sub"><span class="dseg" id="switch" role="group" aria-label="Discoveries pages">
-  <a href="across.html" class="site-tab is-current" aria-current="page">Across the ocean</a>
+  <a href="across.html" class="site-tab is-current" aria-current="page">Migrations</a>
   <a href="discoveries.html?view=stories" class="site-tab">Bookshelf</a>
   <a href="discoveries.html?view=numbers" class="site-tab">Numbers</a>
-  <a href="highway.html" class="site-tab">Up the road and home again</a>
 </span></div>
 <script>
   /* On a phone Discoveries' own pages come straight after the five tabs, before the branch pills (owner, 3 Dec 2026, C4):
@@ -856,7 +861,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <g id="v-w20"><g transform="translate(-2.72 -6.69) scale(0.453)"><g stroke="#351f38" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><g fill="#351f38"><path d="M 6 39 L 55 39 L 59 36 L 55 49 L 9 49 Z" /><rect x="15" y="33" width="34" height="6" /><rect x="19" y="29" width="26" height="4" /><rect x="25" y="18" width="5" height="11" /><rect x="35" y="18" width="5" height="11" /></g></g><g fill="#f1e7cf"><path d="M 6 39 L 55 39 L 59 36 L 55 49 L 9 49 Z" /><rect x="15" y="33" width="34" height="6" /><rect x="19" y="29" width="26" height="4" /><rect x="25" y="18" width="5" height="11" /><rect x="35" y="18" width="5" height="11" /></g></g></g>   <!-- Gem Design W20-1900s-1930s-ocean-liner -->
 </defs></svg>
 <main class="jmap" id="jmap">
-  <div class="jhead"><a class="jback" href="discoveries.html">&lsaquo; Back</a><h1>Across the ocean</h1><p>Every ocean crossing we know of, 1634 to 1865</p></div>
+  <div class="jhead"><a class="jback" href="discoveries.html">&lsaquo; Back</a><h1>Across the ocean</h1><p>Every ocean crossing we know of, 1634 to 1865</p><nav class="mig-switch" aria-label="Migrations"><a href="across.html" aria-current="page">Across the ocean</a><a href="highway.html">Up the road and home again</a></nav></div>
   <div class="j-stage">
     <div class="j-mapbox">
       <p id="year" aria-hidden="true" hidden></p>

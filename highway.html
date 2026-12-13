@@ -103,6 +103,12 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   /* Controls that fill a clipped frame: the ring sits just inside the edge. */
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
+<style id="mig-switch-css">/* Migrations holds Across the ocean and Up the road and home again (founder, 13 Dec 2026) */
+.mig-switch{display:inline-flex;gap:4px;margin:8px 0 0;padding:4px;border:1px solid #E2DDD3;border-radius:999px;background:#F2EEE6}
+.mig-switch a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;font:600 15px/1.2 Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:none}
+.mig-switch a[aria-current="page"]{background:#2a1a2c;color:#fff}
+.mig-switch a:focus-visible{outline:3px solid #2a1a2c;outline-offset:2px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -130,7 +136,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
 </header>
 <main class="jmap" id="jmap">
-  <div class="jhead"><a class="jback" href="discoveries.html">&lsaquo; Back</a><h1>Up the road and home again</h1><p>Kentucky hills to Ohio mill towns, 1900 to 2011</p><nav class="j-views" aria-label="How to show the trips"><a href="highway.html" data-view="map" aria-current="page">Map</a><a href="highway.html?view=line" data-view="line">Line diagram</a></nav></div>
+  <div class="jhead"><a class="jback" href="discoveries.html">&lsaquo; Back</a><h1>Up the road and home again</h1><p>Kentucky hills to Ohio mill towns, 1900 to 2011</p><nav class="mig-switch" aria-label="Migrations"><a href="across.html">Across the ocean</a><a href="highway.html" aria-current="page">Up the road and home again</a></nav><nav class="j-views" aria-label="How to show the trips"><a href="highway.html" data-view="map" aria-current="page">Map</a><a href="highway.html?view=line" data-view="line">Line diagram</a></nav></div>
   <div class="j-stage">
     <div class="j-mapbox">
       <p id="year" aria-hidden="true" hidden></p>
