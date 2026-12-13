@@ -1,7 +1,8 @@
 /* Everyone in the family tree (family.html). Reads window.FF_WHOLE_FAMILY (whole-family-data.js, built by
    tools/whole_family_gedcom.py) and the archive's branch colours from window.FF_LINES_DATA, so the same file
    serves any archive. Halley, 13 Dec 2026: show the whole family from the tree, unconfirmed people marked
-   "Family tree", never dropped; where research disagrees, research wins and the tree's version is kept for review. */
+   "Family tree", never dropped. Where research disagrees with the tree the research is shown; the tree's version goes on a
+   private keeper list, never on this page (Halley, 13 Dec: review bookkeeping is for the account holder, not visitors). */
 (function () {
   'use strict';
   var D = window.FF_WHOLE_FAMILY; if (!D) return;
@@ -13,10 +14,9 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function surname(p) { var w = p.n.replace(/\([^)]*\)|"[^"]*"/g, ' ').trim().split(/\s+/); var l = w[w.length - 1] || ''; return /^(sr|jr|i+|reverend|knight)\.?$/i.test(l) && w.length > 1 ? w[w.length - 2] : l; }
   var CONF = { records: ['records', 'Checked against records'], probable: ['probable', 'Probable'], guess: ['probable', 'Best guess'],
-               tree: ['tree', 'Family tree, not yet confirmed'], sheet: ['', 'From the family’s research'] };
-  var state = { q: '', br: 'all', review: false };
+               tree: ['tree', 'Family tree'], sheet: ['', 'From the family’s research'] };
+  var state = { q: '', br: 'all' };
   var main = document.getElementById('wf');
-  var nReview = P.filter(function (p) { return p.cf; }).length;
 
   function link(id) {
     var p = byId[id]; if (!p) return '';
@@ -28,21 +28,17 @@
     var b = BR[p.br] || OTHER, c = CONF[p.c] || CONF.tree, tags = '';
     if (p.ahn) tags += '<span class="tag line">Direct line</span>';
     tags += '<span class="tag ' + c[0] + '">' + esc(c[1]) + '</span>';
-    if (p.cf) tags += '<span class="tag review">For John Carl to review</span>';
     var f = '';
     if (p.lv) f += '<dt>Living</dt><dd>Dates and places are not shown for living people.</dd>';
     if (p.b) f += '<dt>Born</dt><dd>' + place(p.b) + '</dd>';
     if (p.d) f += '<dt>Died</dt><dd>' + place(p.d) + '</dd>';
     if (p.bu) f += '<dt>Buried</dt><dd>' + esc(p.bu) + '</dd>';
-    if (p.tn) f += '<dt>Tree note</dt><dd>' + esc(p.tn) + '</dd>';
+    if (p.tn) f += '<dt>Note</dt><dd>' + esc(p.tn) + '</dd>';
     if (p.p.length) f += '<dt>Parents</dt><dd>' + list(p.p) + '</dd>';
     if (p.sp.length) f += '<dt>Married</dt><dd>' + p.sp.map(function (s) { return link(s.i) + (s.m ? ' <span class="muted">(' + esc(s.m) + ')</span>' : ''); }).join('; ') + '</dd>';
     if (p.k.length || p.hl) f += '<dt>Children</dt><dd>' + list(p.k) + (p.hl ? (p.k.length ? '. ' : '') + p.hl + ' living ' + (p.hl === 1 ? 'relative is' : 'relatives are') + ' not shown' : '') + '</dd>';
-    var src = p.c === 'tree'
-      ? 'Source: ' + esc(M.tree) + (p.sc ? ' (' + p.sc + ' record ' + (p.sc === 1 ? 'citation' : 'citations') + ' attached there, not yet checked by us)' : ', no records attached') + '.'
-      : 'Source: the family’s own research, shown on the Family Wheel' + (p.c === 'records' ? ', checked against records' : '') + '.';
-    var cf = p.cf ? '<div class="cf"><b>John Carl’s tree says something different</b>' + p.cf.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
-      '<p>What’s shown here follows the research. It is on <a href="' + esc(M.fixlist) + '" target="_blank" rel="noopener">John Carl’s list of changes from the records</a> for him to look at.</p></div>' : '';
+    var src = p.c === 'tree' ? 'From ' + esc(M.tree) + '.' : 'From the family’s research, also on the Family Wheel.';
+    var cf = '';
     var acts = p.a ? '<div class="acts"><a href="wheel.html?person=' + encodeURIComponent(p.a) + '">See ' + esc(p.lv ? 'them' : p.n.split(' ')[0]) + ' on the Family Wheel</a></div>' : '';
     return '<details id="' + p.id + '" style="--c:' + b.color + '"><summary><span class="nm">' + esc(p.n) + (p.y ? '<small>' + esc(p.y) + '</small>' : '') + '</span>' +
       '<span class="tags">' + tags + '</span><span class="rel">' + esc(p.r) + '</span></summary>' +
@@ -54,7 +50,6 @@
   function render() {
     var q = state.q.trim().toLowerCase();
     var show = P.filter(function (p) {
-      if (state.review && !p.cf) return false;
       if (state.br !== 'all' && (p.br || 'other') !== state.br) return false;
       return !q || q.split(/\s+/).every(function (w) { return p._h.indexOf(w) >= 0; });
     });
@@ -72,7 +67,7 @@
   function go(id, scroll) {
     var p = byId[id]; if (!p) return;
     var el = document.getElementById(id);
-    if (!el) { state.q = ''; state.br = 'all'; state.review = false; sync(); render(); el = document.getElementById(id); }
+    if (!el) { state.q = ''; state.br = 'all'; sync(); render(); el = document.getElementById(id); }
     if (!el) return;
     el.open = true; el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1600);
     if (scroll !== false) el.scrollIntoView({ block: 'start' });
@@ -81,7 +76,6 @@
   function sync() {
     document.getElementById('wf-q').value = state.q;
     [].forEach.call(document.querySelectorAll('[data-br]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-br') === state.br)); });
-    var r = document.getElementById('wf-review'); if (r) r.setAttribute('aria-pressed', String(state.review));
   }
 
   var pills = '<button type="button" class="fb" data-br="all" aria-pressed="true">Everyone</button>' + ORDER.map(function (k) {
@@ -90,18 +84,15 @@
   main.innerHTML =
     '<h1>Everyone in the family tree</h1>' +
     '<p class="lede"><b>' + P.length + ' people</b> from ' + esc(M.tree) + ' (exported ' + esc(M.export) + '), going back ' + M.deepest + ' generations, together with the family’s own research. ' +
-    'Most have not been checked against records yet: they are marked <span class="tag tree" style="vertical-align:1px">Family tree, not yet confirmed</span>. ' +
-    'Where the research found something different, the research is shown and the tree’s version is kept beside it. ' +
+    'People marked <span class="tag tree" style="vertical-align:1px">Family tree</span> have not been checked against records yet. ' +
     M.living + ' people who are or may still be living are not shown.</p>' +
     '<div class="tools"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a4250" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>' +
     '<input id="wf-q" type="search" placeholder="Search a name, place or year" autocomplete="off" aria-label="Search a name, place or year"></label></div>' +
-    '<div class="tools" role="group" aria-label="Family line">' + pills +
-    (nReview ? '<button type="button" class="fb" id="wf-review" aria-pressed="false">For John Carl to review (' + nReview + ')</button>' : '') + '</div>' +
+    '<div class="tools" role="group" aria-label="Family line">' + pills + '</div>' +
     '<p class="count" id="wf-count" aria-live="polite"></p><div id="wf-list"></div>';
 
   document.getElementById('wf-q').addEventListener('input', function (e) { state.q = e.target.value; render(); });
   [].forEach.call(document.querySelectorAll('[data-br]'), function (b) { b.addEventListener('click', function () { state.br = b.getAttribute('data-br'); sync(); render(); }); });
-  var rv = document.getElementById('wf-review'); if (rv) rv.addEventListener('click', function () { state.review = !state.review; sync(); render(); });
   document.getElementById('wf-list').addEventListener('click', function (e) {
     var a = e.target.closest('a[data-go]'); if (!a) return;
     e.preventDefault(); history.replaceState(null, '', '#' + a.getAttribute('data-go')); go(a.getAttribute('data-go'));

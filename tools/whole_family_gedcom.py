@@ -31,6 +31,7 @@ if not GED: sys.exit('give --ged <path to the GEDCOM>')
 WHEEL = arg('--wheel', 'wheel.html')
 RES = arg('--research', 'tools/whole_family_research.json')
 OUT = arg('--out', 'whole-family-data.js')
+REVIEW_OUT = arg('--review-out')     # PRIVATE keeper list of where the tree and the research differ (project files only)
 SHEET_LIVING = arg('--sheet-living')   # PRIVATE list of names the Master Sheet marks Living = Yes/Unknown (project files only)
 if not SHEET_LIVING: sys.exit('give --sheet-living <private sheet list>: the sheet\'s own living or unknown calls are always honoured')
 LIVING_FROM = 1916   # born this year or later, with no death recorded -> treated as living (110-year rule)
@@ -171,7 +172,7 @@ for a, g in sorted(match.items()):
     if set(new) != set(tp):
         wrong = [p for p in tp if p not in new]; right = [p for p in new if p not in tp]
         if a > 3 and wrong and right:
-            notes[g].append("John Carl's tree gives %s as %s %s. The family's research (on the Family Wheel) has %s." % (
+            notes[g].append("John Carl Harris's tree gives %s as %s %s. The records point to %s." % (
                 nm_list(wrong), pron(g), 'parents' if len(wrong) > 1 else 'father' if sex(wrong[0]) == 'M' else 'mother', nm_list(right)))
         for p in tp:
             if p not in new and g in kids[p]: kids[p].remove(g)
@@ -295,7 +296,7 @@ def branch(i):
 # ---------- output ----------
 def hid(i): return 'h' + hashlib.sha1(('harris-ged:' + i).encode()).hexdigest()[:7]
 CONF = {'Proven': 'records', 'Probable': 'probable', 'Educated Guess': 'guess', 'Working Theory': 'tree'}
-out = []
+out = []; review = []
 for i in PEOPLE:
     if i in LIV and i not in NAMED_LIVING and i != ROOT: continue
     a = ahn_of.get(i); w = W.get(a) if a else None
@@ -334,7 +335,7 @@ for i in PEOPLE:
     if i == ROOT: rec['n'] = 'Clint & siblings'
     br = branch(i)
     if br: rec['br'] = br
-    if notes.get(i): rec['cf'] = notes[i]
+    if notes.get(i): review.append((rec['n'], rec.get('y', ''), rec['r'], notes[i]))   # keeper-only: never on the visitor page
     out.append(rec)
 
 # sanity: nobody living (other than the named-only Wheel slots) leaks
@@ -352,6 +353,14 @@ js = ('/* Everyone in the family tree. Built by tools/whole_family_gedcom.py fro
       '   (export 2 Dec 2026) and the Family Wheel (research wins where they differ). Living people are left out. */\n'
       'window.FF_WHOLE_FAMILY = ' + json.dumps({'meta': meta, 'people': out}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 open(OUT, 'w', encoding='utf-8').write(js)
+if REVIEW_OUT:
+    md = ['# For John Carl Harris to review: where his Ancestry tree and the research differ', '',
+          'PRIVATE keeper list (Halley, 13 Dec 2026: review bookkeeping is for the account holder, not visitors). The visitor page',
+          'shows the researched version only. Built by tools/whole_family_gedcom.py; fuller sources: ' + RS['fixlist'], '']
+    for n, y, r, ns in sorted(review):
+        md.append('- **%s** %s (%s)' % (n, y, r)); md += ['  - ' + x for x in ns]
+    open(REVIEW_OUT, 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+    print('review list', len(review), '->', REVIEW_OUT)
 print('people in tree %d, merged %d, living left out %d, shown %d (named-only %d), wheel ancestors %d' % (
     len(I), len(alias), meta['living'], len(out), len(NAMED_LIVING) + 1, len(match)))
 print('by confidence', collections.Counter(r['c'] for r in out))
