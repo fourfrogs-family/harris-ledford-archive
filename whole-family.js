@@ -23,7 +23,7 @@
     return '<a href="#' + p.id + '" data-go="' + p.id + '">' + esc(p.n) + '</a>' + (p.y ? ' <span class="muted">' + esc(p.y) + '</span>' : '');
   }
   function list(ids) { return ids.map(link).join(', '); }
-  function place(a) { return a ? [a[0], a[1]].filter(Boolean).map(esc).join(', ') : ''; }
+  function place(a) { return a ? [a[0], a[1] && window.FFPlace ? FFPlace.full(a[1]) : a[1]].filter(Boolean).map(esc).join(', ') : ''; }
   function row(p) {
     var b = BR[p.br] || OTHER, c = CONF[p.c] || CONF.tree, tags = '';
     if (p.ahn) tags += '<span class="tag line">Direct line</span>';
@@ -32,10 +32,10 @@
     if (p.lv) f += '<dt>Living</dt><dd>Dates and places are not shown for living people.</dd>';
     if (p.b) f += '<dt>Born</dt><dd>' + place(p.b) + '</dd>';
     if (p.d) f += '<dt>Died</dt><dd>' + place(p.d) + '</dd>';
-    if (p.bu) f += '<dt>Buried</dt><dd>' + esc(p.bu) + '</dd>';
+    if (p.bu) f += '<dt>Buried</dt><dd>' + esc(window.FFPlace ? FFPlace.full(p.bu) : p.bu) + '</dd>';
     if (p.tn) f += '<dt>Note</dt><dd>' + esc(p.tn) + '</dd>';
     if (p.p.length) f += '<dt>Parents</dt><dd>' + list(p.p) + '</dd>';
-    if (p.sp.length) f += '<dt>Married</dt><dd>' + p.sp.map(function (s) { return link(s.i) + (s.m ? ' <span class="muted">(' + esc(s.m) + ')</span>' : ''); }).join('; ') + '</dd>';
+    if (p.sp.length) f += '<dt>Married</dt><dd>' + p.sp.map(function (s) { return link(s.i) + (s.m ? ' <span class="muted">(' + esc(window.FFPlace ? FFPlace.full(s.m) : s.m) + ')</span>' : ''); }).join('; ') + '</dd>';
     if (p.k.length || p.hl) f += '<dt>Children</dt><dd>' + list(p.k) + (p.hl ? (p.k.length ? '. ' : '') + p.hl + ' living ' + (p.hl === 1 ? 'relative is' : 'relatives are') + ' not shown' : '') + '</dd>';
     var src = p.c === 'tree' ? 'From ' + esc(M.tree) + '.' : 'From the family’s research, also on the Family Wheel.';
     var cf = '';
