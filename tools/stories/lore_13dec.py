@@ -14,7 +14,9 @@ import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lore_13dec_data import NEW, TOPICS, STARS, FACTS   # noqa: E402
 
-CLEARED = set()   # titles Halley has cleared to show despite an 'Ask the family' note
+CLEARED = {   # titles Halley has cleared to show despite an 'Ask the family' note (13 Dec 2026, 9:16 pm PT: "OK on clint's stories")
+    'Singing with the sopranos', 'Checkers till milking time', 'Over the road, and coon hunting', 'Up the road for work',
+}
 KEY = 'const FAMILY_LORE = '
 SITE_KEYS = ('year', 'title', 'place', 'b', 'lk', 'f', 'desc', 'll', 'pid', 'who')
 
