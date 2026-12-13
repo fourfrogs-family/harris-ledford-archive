@@ -11,6 +11,7 @@ import json, math, os, re, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
+import cards_text  # noqa: E402
 from cards_text import CARDS, BRANCH_CARDS, ADD_STORY  # noqa: E402
 
 wheel_path, out = sys.argv[1:3]
@@ -30,8 +31,7 @@ a = s.index('/*STORY-PEOPLE-START*/') + len('/*STORY-PEOPLE-START*/')
 SP = json.loads(s[a:s.index('/*STORY-PEOPLE-END*/')])
 site = json.load(open(os.path.join(root, 'site.json'), encoding='utf-8'))
 
-BR = {'harris': ('Harris', '#B5532A'), 'lunsford': ('Lunsford', '#2A7F86'),
-      'ledford': ('Ledford', '#6B4E9B'), 'gibson': ('Gibson', '#C29A2B')}
+BR = cards_text.BRANCHES   # each archive's own branch keys, labels and colours (13 Dec 2026: one builder for all three archives)
 
 
 def living(p):
@@ -62,7 +62,7 @@ WIDE = {'Ohio', 'Kentucky', 'New York', 'Germany', 'Tennessee', 'Pennsylvania', 
 def farthest(pid):
     """Farthest any recorded place in the person's life lies from where they were born. A place known only
     to its state or country is skipped, so the number is not stretched by a map centre."""
-    life = [x for x in people[pid]['life'] if x[2] in P and P[x[2]]['n'] not in WIDE]
+    life = [x for x in people[pid]['life'] if x[2] in P and P[x[2]]['n'] not in WIDE and ',' in P[x[2]]['n']]   # a one-part name is a state or country
     if len(life) < 2:
         return None
     d, code = max((miles(life[0][2], x[2]), x[2]) for x in life)
@@ -78,7 +78,7 @@ for c in CARDS:
     for lp, _ in LINK.findall(c['back']):
         assert lp in people, 'card %s links %s, who is living, private or not on the Wheel' % (c['id'], lp)
     if c.get('photo'):
-        assert os.path.exists(os.path.join(root, 'images', c['photo'])), 'missing photo ' + c['photo']
+        assert os.path.exists(os.path.join(root, site['img_dir'].replace('./', '', 1), c['photo'])), 'missing photo ' + c['photo']
     assert c.get('photo') or c.get('art'), 'card %s has neither a photo nor a drawing' % c['id']
     stats = list(c['stats'])
     if pid:
@@ -115,7 +115,7 @@ for k, (label, colour) in BR.items():
     decks.append({'k': k, 'label': label, 'c': colour, 'line': site['branches'][label], 'fun': BRANCH_CARDS[k]['fun'],
                   'stats': stats, 'oldest': oldest['pid'], 'cards': [c['id'] for c in cards], 'add': ADD_STORY.get(k)})
 
-data = 'var CARD_DECKS = ' + json.dumps(decks, ensure_ascii=False) + ';\nvar CARDS = ' + \
+data = 'var BR = ' + json.dumps({k: list(v) for k, v in BR.items()}, ensure_ascii=False) + ';\nvar CARD_DECKS = ' + json.dumps(decks, ensure_ascii=False) + ';\nvar CARDS = ' + \
        json.dumps({c['id']: c for c in out_cards}, ensure_ascii=False) + ';'
 page = open(out, encoding='utf-8').read()
 a, b = page.index('/*CARDS-START*/') + len('/*CARDS-START*/'), page.index('/*CARDS-END*/')

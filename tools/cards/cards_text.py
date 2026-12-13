@@ -10,6 +10,9 @@ images/, or None for a drawn stand-in), art (stand-in drawing key), fun (front l
 stats (label, value) and src (one short source line). Stats "Farthest from home" is worked out by build_cards.py.
 """
 
+BRANCHES = {'harris': ('Harris', '#B5532A'), 'lunsford': ('Lunsford', '#2A7F86'),
+            'ledford': ('Ledford', '#6B4E9B'), 'gibson': ('Gibson', '#C29A2B')}
+
 BRANCH_CARDS = {
     'harris': {'fun': 'From the New Jersey shore to Bud\u2019s fishing lakes in Ohio.'},   # no tree-only ancestor named as fact
     'lunsford': {'fun': 'From the North Carolina Sandhills to the paper mills of Hamilton.'},
