@@ -271,6 +271,205 @@
      "t": "Ann Jennings"
     }
    ]
+  },
+  {
+   "id": "photo-3xni7thehr",
+   "auto": "photo",
+   "short": "Who is in this photo: Rose (Stockman) Harris and Bud Harris",
+   "b": "harris",
+   "q": "Who else is in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-3xni7thehr.jpg",
+    "alt": "Rose (Stockman) Harris and Bud Harris"
+   },
+   "records": [
+    {
+     "b": "Rose (Stockman) Harris and Bud Harris",
+     "t": "The others are not named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Leonard Burt \"Bud\" Harris (1913–1998), Rose Elizabeth Stockman (1884–1954)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Leonard and Rose. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P004",
+     "t": "Leonard Burt \"Bud\" Harris on the family tree"
+    },
+    {
+     "href": "wheel.html?person=P009",
+     "t": "Rose Elizabeth Stockman on the family tree"
+    },
+    {
+     "href": "share.html?kind=memory&person=P004",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "photo-4i5zbr8jt9",
+   "auto": "photo",
+   "short": "Who is in this photo: Group portrait filed under Hermann Stockmann",
+   "b": "harris",
+   "q": "Who else is in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-4i5zbr8jt9.jpg",
+    "alt": "Group portrait filed under Hermann Stockmann"
+   },
+   "records": [
+    {
+     "b": "Group portrait filed under Hermann Stockmann",
+     "t": "The men are not named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Hermann Diedrich Heinrich Stockmann (1818–1929)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Hermann. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P034",
+     "t": "Hermann Diedrich Heinrich Stockmann on the family tree"
+    },
+    {
+     "href": "share.html?kind=memory&person=P034",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "photo-q47nqmf4yz",
+   "auto": "photo",
+   "short": "Who is in this photo: Leonard Stenson Harris with an unnamed companion",
+   "b": "harris",
+   "q": "Who else is in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-q47nqmf4yz.jpg",
+    "alt": "Leonard Stenson Harris with an unnamed companion"
+   },
+   "records": [
+    {
+     "b": "Leonard Stenson Harris with an unnamed companion",
+     "t": "The people in it are not all named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Leonard Stenson Harris (1883–1965)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Leonard. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P008",
+     "t": "Leonard Stenson Harris on the family tree"
+    },
+    {
+     "href": "share.html?kind=memory&person=P008",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "photo-xqvgtjt3g5",
+   "auto": "photo",
+   "short": "Who is in this photo: Leonard Stenson Harris with a large group",
+   "b": "harris",
+   "q": "Who else is in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-xqvgtjt3g5.jpg",
+    "alt": "Leonard Stenson Harris with a large group"
+   },
+   "records": [
+    {
+     "b": "Leonard Stenson Harris with a large group",
+     "t": "He is at the far left. The others are not named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Leonard Stenson Harris (1883–1965)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Leonard. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P008",
+     "t": "Leonard Stenson Harris on the family tree"
+    },
+    {
+     "href": "share.html?kind=memory&person=P008",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "photo-2ww9wgy2d4",
+   "auto": "photo",
+   "short": "Who is in this photo: Ledford family group",
+   "b": "ledford",
+   "q": "Who are the people in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-2ww9wgy2d4.jpg",
+    "alt": "Ledford family group"
+   },
+   "records": [
+    {
+     "b": "Ledford family group",
+     "t": "Filed under Taylor Ledford in John Carl Harris's family tree on Ancestry. The people are not named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Taylor Ledford (1882–1933)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Taylor. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor Ledford on the family tree"
+    },
+    {
+     "href": "share.html?kind=memory&person=P024",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
   }
  ],
  "asks": [
