@@ -296,9 +296,12 @@ def branch(i):
 # ---------- output ----------
 def hid(i): return 'h' + hashlib.sha1(('harris-ged:' + i).encode()).hexdigest()[:7]
 CONF = {'Proven': 'records', 'Probable': 'probable', 'Educated Guess': 'guess', 'Working Theory': 'tree'}
+INLAW_LIVING = "Related by marriage, through a living relative's family"
+HELD = set() if '--include-living-inlaws' in ARGS else {i for i in PEOPLE if i not in LIV and not REL.get(i) and via_marriage(i) == INLAW_LIVING}
 out = []; review = []
 for i in PEOPLE:
     if i in LIV and i not in NAMED_LIVING and i != ROOT: continue
+    if i in HELD: continue   # a living relative's in-law ancestry: held until Halley and Clint say it is theirs to publish
     a = ahn_of.get(i); w = W.get(a) if a else None
     rec = {'id': hid(i), 'n': w['name'] if w else name(i), 'sx': sex(i)}
     if i == ROOT or i in NAMED_LIVING:
@@ -318,9 +321,9 @@ for i in PEOPLE:
         if bu: rec['bu'] = bu
         by, dy = yr(b[0]), yr(d[0])
         rec['y'] = ('%s–%s' % (by or '?', dy or '?')) if (by or dy) else ''
-    rec['p'] = [hid(p) for p in par[i] if p not in LIV or p in NAMED_LIVING or p == ROOT]
-    rec['sp'] = [{'i': hid(s['i']), 'm': s['m']} for s in sps[i] if s['i'] not in LIV or s['i'] in NAMED_LIVING]
-    rec['k'] = [hid(k) for k in kids[i] if k not in LIV or k in NAMED_LIVING or k == ROOT]
+    rec['p'] = [hid(p) for p in par[i] if (p not in LIV or p in NAMED_LIVING or p == ROOT) and p not in HELD]
+    rec['sp'] = [{'i': hid(s['i']), 'm': '' if (i in LIV or s['i'] in LIV) else s['m']} for s in sps[i] if (s['i'] not in LIV or s['i'] in NAMED_LIVING) and s['i'] not in HELD]   # no marriage date/place when either is living (06 F-56a)
+    rec['k'] = [hid(k) for k in kids[i] if (k not in LIV or k in NAMED_LIVING or k == ROOT) and k not in HELD]
     hidden = sum(1 for k in kids[i] if k in LIV and k not in NAMED_LIVING and k != ROOT) + sum(1 for s in sps[i] if s['i'] in LIV and s['i'] not in NAMED_LIVING)
     if hidden: rec['hl'] = hidden
     if i == ROOT: rec['k'] = []; rec.pop('hl', None); rec['sp'] = []
@@ -348,7 +351,7 @@ for r in out:
 out.sort(key=lambda r: (r.get('ahn') or 10**9, r['n']))
 meta = {'built': '%s' % os.environ.get('BUILD_DATE', ''), 'tree': "John Carl Harris's family tree on Ancestry",
         'export': '2 December 2026', 'inTree': len(I), 'shown': len(out), 'living': len(LIV) - 1 - len(NAMED_LIVING),
-        'merged': len(alias), 'fixlist': RS['fixlist'], 'deepest': max(len(bin(a)) - 2 for a in W)}
+        'merged': len(alias), 'held': len(HELD), 'deepest': max(len(bin(a)) - 2 for a in W)}
 js = ('/* Everyone in the family tree. Built by tools/whole_family_gedcom.py from John Carl Harris\'s Ancestry tree\n'
       '   (export 2 Dec 2026) and the Family Wheel (research wins where they differ). Living people are left out. */\n'
       'window.FF_WHOLE_FAMILY = ' + json.dumps({'meta': meta, 'people': out}, ensure_ascii=False, separators=(',', ':')) + ';\n')
@@ -363,5 +366,6 @@ if REVIEW_OUT:
     print('review list', len(review), '->', REVIEW_OUT)
 print('people in tree %d, merged %d, living left out %d, shown %d (named-only %d), wheel ancestors %d' % (
     len(I), len(alias), meta['living'], len(out), len(NAMED_LIVING) + 1, len(match)))
+print('held (living relative\'s in-law family)', len(HELD))
 print('by confidence', collections.Counter(r['c'] for r in out))
 print('not linked', sum(1 for r in out if r['r'].startswith('In the tree')))
