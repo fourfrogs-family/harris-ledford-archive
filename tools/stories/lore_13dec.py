@@ -14,6 +14,7 @@ import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lore_13dec_data import NEW, TOPICS, STARS, FACTS   # noqa: E402
 
+CLEARED = set()   # titles Halley has cleared to show despite an 'Ask the family' note
 KEY = 'const FAMILY_LORE = '
 SITE_KEYS = ('year', 'title', 'place', 'b', 'lk', 'f', 'desc', 'll', 'pid', 'who')
 
@@ -67,10 +68,14 @@ def update_builder():
 def main():
     t = open('storymap.html', encoding='utf-8').read()
     L, a, b = grab(t, KEY)
+    # Share gate (06 F-63a): a card whose share note says "Ask the family before publishing" stays off the site
+    # until Halley clears it (add its title to CLEARED). It is taken out again if an earlier run put it in.
+    held = {c['title'] for c in NEW if 'Ask the family' in (c.get('share') or '') and c['title'] not in CLEARED}
+    L = [x for x in L if x['title'] not in held]
     have = {x['title'] for x in L}
     added = 0
     for c in NEW:
-        if c['title'] in have:
+        if c['title'] in have or c['title'] in held:
             continue
         x = {k: c.get(k, '') for k in SITE_KEYS}
         if not x['pid']:
@@ -79,7 +84,7 @@ def main():
         added += 1
     t = t[:a] + json.dumps(L, ensure_ascii=False) + t[b:]
     open('storymap.html', 'w', encoding='utf-8').write(t)
-    print('storymap.html: %d stories (%d added)' % (len(L), added))
+    print('storymap.html: %d stories (%d added, %d held back: %s)' % (len(L), added, len(held), ', '.join(sorted(held))))
     sp, st = {}, {}
     for x in L:
         for p in x['who']:
