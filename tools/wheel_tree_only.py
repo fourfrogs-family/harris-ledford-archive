@@ -17,6 +17,8 @@ The data file is extracted from the Harris Master Sheet (People, Events, Places)
 Living people: none (all are born before 1850; asserted). Safe to run again. Added 4 Dec 2026 by the Harris storytelling chat.
 """
 import sys, re, json, glob, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from visitor_text import visitor   # viewers get the short, plain version (Halley 12 Dec 2026); full wording stays in the data file
 
 DATA = 'tools/tree_only_ancestors.json'
 if '--data' in sys.argv: DATA = sys.argv[sys.argv.index('--data') + 1]
@@ -52,6 +54,8 @@ def main():
             e = dict(p['entry'])
             if above_andrew(e['ahn']) and HARRIS_DOUBT not in e['notes']:
                 e['notes'] = (e['notes'] + ' ' + HARRIS_DOUBT).strip()
+            for k in ('notes', 'proofNote', 'source'):
+                if e.get(k): e[k] = visitor(e[k])
             if str(e['ahn']) not in A: added += 1
             A[str(e['ahn'])] = e
         for k, q in places.items():
