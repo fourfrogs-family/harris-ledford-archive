@@ -1,0 +1,103 @@
+{
+ "pages": [
+  "wheel.html"
+ ],
+ "picks": {
+  "P008": {
+   "src": "img-73xhu9tain.jpg",
+   "box": [
+    0.12,
+    0,
+    0.75,
+    0.38
+   ],
+   "alt": "Leonard Stenson Harris",
+   "note": "Clint disliked the age-3 photo (13 Dec). Best adult solo picture, head and shoulders crop.",
+   "crop": "img-qy5j0121tj.jpg"
+  },
+  "P009": {
+   "src": "img-k6b6gt5nde.jpg",
+   "alt": "Rose Elizabeth Stockman",
+   "note": "Only solo photos are childhood ones. Adult photo img-3xni7thehr (with Bud) has 4 adults: Clint to say which is Rose, then crop."
+  },
+  "P010": {
+   "src": "img-9zjim5bvf4.jpg",
+   "box": [
+    0.52,
+    0.12,
+    1,
+    0.62
+   ],
+   "alt": "John W. Lunsford",
+   "note": "Crop from couple portrait (John right).",
+   "crop": "img-8ind77kdxr.jpg"
+  },
+  "P011": {
+   "src": "img-9zjim5bvf4.jpg",
+   "box": [
+    0,
+    0.12,
+    0.52,
+    0.62
+   ],
+   "alt": "Lucy Ellen Brewer",
+   "note": "Crop from couple portrait (Lucy left).",
+   "crop": "img-gco85kx9lh.jpg"
+  },
+  "P043": {
+   "src": "img-4dkvj5ha38.jpg",
+   "box": [
+    0.43,
+    0.2,
+    0.62,
+    0.62
+   ],
+   "alt": "Sarah Davidson",
+   "note": "Crop from family photo; caption names her as the grandmother (the only woman).",
+   "crop": "img-mdptu5awr8.jpg"
+  }
+ },
+ "groups": [
+  "img-rzgik5rimn.jpg",
+  "img-3xni7thehr.jpg"
+ ],
+ "context": [
+  {
+   "f": "img-ec06eqq6wi.jpg",
+   "t": "Main Street, Hamilton, Ohio, the morning after the flood of 25 March 1913.",
+   "credit": "Columbus Metropolitan Library, via Wikimedia Commons (no known restrictions)",
+   "source": "https://commons.wikimedia.org/wiki/File:Main_Street_from_A_Street_looking_west,_flood_at_Hamilton,_Ohio,_March_25,_1913_-_DPLA_-_72c9989a86dbb3c1e24d58e77d81f19d_(page_1).jpg",
+   "places": [
+    "HAMILTON_OH"
+   ],
+   "from": 1913,
+   "to": 1913,
+   "note": "Pre-picked 13 Dec (pre-flood-f.jpg), licence per clint-prepicked/README.md"
+  },
+  {
+   "f": "img-ttedq1oy5s.jpg",
+   "t": "A freight wagon hauling sacked wheat into Rosalia, Washington, about 1900.",
+   "credit": "Via DPLA and Wikimedia Commons (public domain)",
+   "source": "https://commons.wikimedia.org/wiki/File:William_P._Harthill_and_freight_wagon,_Rosalia,_Washington,_circa_1900_-_DPLA_-_6512bf84eac21d1f0ae2539e26f600c1.jpg",
+   "places": [
+    "ROSALIA_WA"
+   ],
+   "from": 1900,
+   "to": 1900,
+   "note": "Pre-picked 13 Dec (pre-rosalia-f.jpg), licence per clint-prepicked/README.md"
+  },
+  {
+   "f": "img-l5iffwinfh.jpg",
+   "t": "Spokane Falls, Washington, in 1882.",
+   "credit": "British Library, via Wikimedia Commons (public domain)",
+   "source": "https://commons.wikimedia.org/wiki/File:(1882)_SPOKANE_FALLS,_WASHINGTON_TERRITORY.jpg",
+   "places": [
+    "SPOKANE",
+    "SPOKANE_CO"
+   ],
+   "from": 1882,
+   "to": 1882,
+   "note": "Pre-picked 13 Dec (pre-spokane-f.jpg), licence per clint-prepicked/README.md"
+  }
+ ]
+}
