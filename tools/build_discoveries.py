@@ -190,7 +190,6 @@ SHIPS = {
     'M21': ('1600', False, 'Probably a small merchant ship out of London, the kind that carried settlers to the Virginia colony.'),
     'M29': ('sail', False, 'Probably a sailing ship from an Ulster port, the way thousands of Scots-Irish families came in the 1700s.'),
     'M11': ('sail', False, 'Probably a sailing packet out of Liverpool, still the usual way across around 1850.'),
-    'M14': ('steam', False, 'Probably a steamer from Bremen or Hamburg, as steam took over the German emigrant trade in the 1860s.'),
 }
 
 
