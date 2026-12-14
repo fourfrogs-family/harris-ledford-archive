@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/assets/engine/v1.2.1/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script>
+<script src="/assets/engine/v1.5.1/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script>
 <script>/* Crossings is now its own page, Across the ocean (8 Dec 2026). Old links still land there. */
 (function () { var q = new URLSearchParams(location.search); if (q.get('view') !== 'crossings') return; var p = [];
   if (q.get('branch')) p.push('branch=' + encodeURIComponent(q.get('branch'))); if (q.get('boat')) p.push('j=' + encodeURIComponent(q.get('boat')));
@@ -188,6 +188,7 @@
   .chip { min-height:40px; padding:0 14px; border:1px solid var(--hair); border-radius:999px; background:#fff; font:600 13px Inter,sans-serif; color:var(--ink); cursor:pointer; white-space:nowrap; }
   .chip:hover { border-color:var(--ink); }
   .chip.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+  a.chip { display:inline-flex; align-items:center; text-decoration:none; }   /* the Family trading cards link sits in the chart row */
   .chartnav { display:flex; justify-content:space-between; gap:10px; margin:-14px 0 26px; }
   .chartnav .btn { margin-top:0; }
   .panel { border:1px solid var(--hair); border-radius:16px; background:#fff; padding:16px 18px; }
@@ -971,9 +972,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=20261212fam2" />
-<script src="brand.js?v=20261212fam2" defer></script>
-<script src="/assets/engine/v1.2.1/ff-footer.js" data-variant="archive" defer></script>
+<link rel="stylesheet" href="brand.css?v=20261214c" />
+<script src="brand.js?v=20261214c" defer></script>
+<script src="/assets/engine/v1.5.1/ff-footer.js" data-variant="archive" defer></script>
 <style id="hdr-one-row">
   /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
   @media (min-width: 1152px) and (max-width: 1279px) {
@@ -1025,7 +1026,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
 <style id="dseg-fit">@media (max-width:899px){#disc-sub{min-width:0;max-width:100%}#disc-sub .dseg{max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:thin;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}}</style>
-<script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.2.1/family-lines.js"></script>
+<script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.5.1/family-lines.js"></script>
 <style id="fl-host-css">#fl-host{display:flex;padding:8px 16px;border-bottom:1px solid var(--hair,#e4dccf)}#fl-host>#ff-lines{flex:1 1 0;min-width:0}</style>
 <style id="numbers-fix-13dec">
 /* 06 Numbers QA, 13 Dec 2026: same in all three archives */
@@ -1059,6 +1060,7 @@ main#view-numbers .mi-tw td { padding:7px 10px; border-top:1px solid var(--hair)
 main#view-numbers .mi-tw .n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
 main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; border-radius:999px; margin-right:7px; }
 </style>
+<script src="/assets/engine/v1.5.1/place-names.js"></script>
 </head>
 <body>
 <!-- The same header as every other page: branch pills, the five-tab section switch, Home at the top left.
@@ -1329,7 +1331,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
         <div class="keyrow" id="x-keyrow" role="group" aria-label="Kinds of ship"></div>
         <div class="keycard" id="x-keycard" hidden></div>
       </div>
-      <p class="xfine">Four branches, four lanes, and a boat for every family that crossed. Each branch has its own lane, drawn for the race and not the real route; each story has its own map. Every crossing here comes from a family tree and no ship is named in a record, so each ship is our best guess for its time.</p>
+      <p class="xfine">Four branches, four lanes, and a boat for every family that crossed. Each branch has its own lane, drawn for the race and not the real route; each story has its own map. Each ship is the usual kind for its time.</p>
     </div>
     <div id="x-side">
       <div id="x-head">
@@ -1348,7 +1350,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   <div class="foot">
     <p><b>How to read this page.</b> Every figure comes from the dates on that person's page on the Wheel; tap a name to see the records behind it.</p>
     <p>&ldquo;About&rdquo; means the records give an estimated year, not an exact date. &ldquo;5 or 6&rdquo; means a record gives only the year, so the age could be either.</p>
-    <p>A yellow note such as &ldquo;Place in our tree: probable&rdquo; means that one of the links between that person and today's family is probable or unproven, not yet proven by a record.</p>
+    <p></p>
     <p id="num-missing"></p>
   </div>
 </main>
@@ -1380,7 +1382,8 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
 <script src="calendar-data.js"></script>
 <script src="discoveries-data.js?v=c75341b2"></script>
 <script src="papers-data.js?v=20261213f"></script>
-<script src="album-records-data.js?v=e668ad4e"></script>
+<script src="album-records-data.js?v=449f9b04"></script>
+<script>if (window.FFPlace) FFPlace.tidyData();</script>
 <script>
 (function () {
   'use strict';
@@ -2578,14 +2581,18 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   /* One chart at a time, chosen from a row of names, so the page does not have to be scrolled. */
   /* "Who was alive when" and "Names" were cut on 3 Dec (owner): the Wheel's "Could have met" and "Name river" tell the same. */
   var CHARTS = [['age', 'At your age', function (P) { return ageSection(P); }],
-    ['cards', 'Branch trading cards', function () { return tradingCards(); }], ['miles', 'Miles travelled', function () { return milesSection(); }],
+    ['miles', 'Miles travelled', function () { return milesSection(); }],
     ['river', 'Name river', function (P) { return nameRiver(P); }],
     ['seasons', 'Birthdays and weddings', function () { return seasons(); }], ['countries', 'Countries', function (P) { return countryBar(P); }]];
+  /* Family trading cards (the binder, cards.html) replace the Branch trading cards chart (Halley, 13 Dec 2026).
+     It opens as a chip in the chart row, second as before; an old ?chart=cards link goes to the binder. */
+  var CARDS_PAGE = 'cards.html', CARDS_LINK = '<a class="chip" href="' + CARDS_PAGE + '">Family trading cards</a>';
   function showChart(keepPlace) {
+    if (state.chart === 'cards') { location.replace(CARDS_PAGE); return; }
     toggleAlive(false); if (typeof toggleMiles === 'function') toggleMiles(false);
     var P = pick(), i = 0; CHARTS.forEach(function (c, k) { if (c[0] === state.chart) i = k; });
     state.chart = CHARTS[i][0];
-    document.getElementById('num-chooser').innerHTML = CHARTS.map(function (c) { return '<button type="button" class="chip' + (c[0] === state.chart ? ' on' : '') + '" data-chart="' + c[0] + '" aria-pressed="' + (c[0] === state.chart) + '">' + c[1] + '</button>'; }).join('');
+    document.getElementById('num-chooser').innerHTML = CHARTS.map(function (c) { return '<button type="button" class="chip' + (c[0] === state.chart ? ' on' : '') + '" data-chart="' + c[0] + '" aria-pressed="' + (c[0] === state.chart) + '">' + c[1] + '</button>'; }).join('').replace(/(<\/button>)/, '$1' + CARDS_LINK);
     var html = CHARTS[i][2](P) || '<section class="rec"><h2>' + CHARTS[i][1] + '</h2><div class="empty">Not enough dated ancestors' + selIn() + ' to draw this yet.</div></section>';
     var prev = CHARTS[(i + CHARTS.length - 1) % CHARTS.length], next = CHARTS[(i + 1) % CHARTS.length];
     document.getElementById('num-body').innerHTML = html;
@@ -3027,7 +3034,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
     var P = pick();
     showChart(false);
     var noB = P.length - P.filter(function (p) { return p.b; }).length;
-    document.getElementById('num-missing').innerHTML = '<b>What is not counted.</b> Living people are left out' + (noB ? ', and ' + noB + ' of these ' + P.length + ' ancestors have no birth year yet, so they cannot appear in charts that need one.' : '.');   // no '0 of these' (06 N-11)
+    document.getElementById('num-missing').innerHTML = (noB ? noB + ' of these ' + P.length + ' ancestors have no birth year yet, so they are not in charts that need one.' : '');   // no '0 of these' (06 N-11)
   }
 
   /* ---- Newspapers (Halley, 7 Dec 2026): one clipping at a time, oldest first, in the branches that are on ---- */
