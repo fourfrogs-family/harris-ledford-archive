@@ -66,7 +66,7 @@ NEW = [
   desc="When Bud Harris registered for the draft on 16 October 1940, aged 27, he was working for Procter & Gamble at Ivorydale, the soap works north of Cincinnati where Ivory soap was made.",
   src="World War II draft registration card, Hamilton County, Ohio, 16 October 1940 (on the site).", share="Public (U.S. draft record)", told="16 October 1940", prec="day"),
  dict(year=1900, title="Singing with the sopranos", place="Sand Lick, Kentucky", b="lunsford", lk="Brewer", ll=[37.474,-84.041], pid="WANETA_KY", who=["P022","P011"],
-  desc="Joseph Brewer was an ordained Baptist minister who also taught singing schools. He kept the pitch with a tuning fork, and he often took his daughter Lucy along to sing with the sopranos while he taught the tenor and bass parts. (As told by Lucy to Mary Jane Brewer Jones, 1999.)",
+  desc="Joseph Brewer was an ordained Baptist minister who also taught singing schools. He kept the pitch with a tuning fork, and he often took his daughter Lucy along to sing with the sopranos while he taught the tenor and bass parts.",
   src=MJ, share=PREVIEW + " Ask the family before publishing.", told="Lucy's girlhood", prec="about"),
  dict(year=1950, title="Checkers till milking time", place="Sand Lick, Kentucky", b="lunsford", lk="Lunsford", ll=[37.474,-84.041], pid="WANETA_KY", who=["P010","P011"],
   desc="A niece remembered that when Aunt Lucy and Uncle Johnnie Lunsford came down from Ohio, Johnnie and her father, Sam Brewer, would sit up all night playing checkers. At dawn they stopped only to milk and feed the cows, horses, hogs and chickens.",
