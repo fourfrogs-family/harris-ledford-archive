@@ -1,0 +1,16 @@
+{
+  "family": "The Harris · Lunsford · Ledford · Gibson family",
+  "kicker": "Family archive",
+  "layout": "equal",
+  "keep_intro": false,
+  "extras_link": "/pricing/",
+  "review_line": "A keeper looks at everything before it goes on the site.",
+  "feature": [
+    {"kind": "story", "story": "Forty days on the Elizabeth Bentley", "wheel": ["John William Stenson", "P032"]}
+  ],
+  "recent": [
+    {"date": "2 Dec 2026", "title": "The whole family from John Carl Harris's tree", "sub": "Back to 1425, on the Family Wheel", "href": "wheel.html", "icon": "person"},
+    {"date": "2 Dec 2026", "title": "Census pages, draft cards and city directories", "sub": "In Finds", "href": "discoveries.html", "icon": "doc"}
+  ],
+  "question": {"text": "Who was Lizzie Stenson's mother?", "href": "mysteries.html"}
+}
