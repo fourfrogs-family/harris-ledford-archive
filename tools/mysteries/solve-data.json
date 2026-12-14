@@ -518,7 +518,7 @@
    "short": "T.G. Ledford's death date",
    "b": "ledford",
    "q": "Did T.G. Ledford die on 23 or 24 August 1999?",
-   "tree": "Proven by records",
+   "tree": "Working theory",
    "sure": "Two records disagree",
    "records": [
     {
@@ -588,19 +588,19 @@
    "short": "Bertha Ledford's birthday",
    "b": "ledford",
    "q": "Was Bertha Ledford born on 3 or 5 July 1903?",
-   "tree": "Proven by records",
+   "tree": "Probable",
    "sure": "Two records disagree",
    "records": [
     {
      "b": "Her gravestone",
-     "t": "Ledford Cemetery on Big Creek: JULY 3, 1903.",
+     "t": "Ledford Cemetery, Clay County: JULY 3. 1903.",
      "img": [
       {
        "f": "./images/img-vmui9i4ffy.jpg",
        "t": "Bertha Ledford's gravestone",
        "k": "Gravestone",
        "kd": "",
-       "c": "Ledford Cemetery on Big Creek, Clay County, Kentucky. It reads JULY 3, 1903 and MAR. 29, 1976.",
+       "c": "Ledford Cemetery, Clay County, Kentucky. It reads JULY 3. 1903 and MAR. 29. 1976.",
        "sx": "Photo saved to John Carl Harris's family tree on Ancestry.",
        "pp": [
         [
@@ -686,10 +686,11 @@
      "t": "Names Taylor Ledford as his nearest relative."
     }
    ],
-   "suggests": "His father was Taylor, so \"Jr.\" may be a family name for him, or he was named for an older Thomas in the family.",
+   "suggests": "The records point to Taylor as his father, so \"Jr.\" may be a family name for him, or he was named for an older Thomas in the family.",
    "missing": "A record that shows why he was called Junior.",
    "where": [
-    "His 1922 marriage record, from the Clay County clerk in Manchester, Kentucky.",
+    "His Kentucky death certificate, 1998, from the Kentucky Office of Vital Statistics. It names his father.",
+    "His 1922 marriage record. The county isn't known yet: the minister who married them worked in Clay, Leslie and Perry counties.",
     "His Social Security application, which asks for both parents' names."
    ],
    "clue": {
