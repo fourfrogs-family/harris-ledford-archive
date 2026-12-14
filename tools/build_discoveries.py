@@ -419,7 +419,7 @@ STORY_STARS = [   # Surprise me draws from these (15 Dec 2026 shelf: the first 1
 # A fun fact drawn from a family story: (number, the words after it, word above the number, is it a year).
 # Each one says only what the story itself says. The page adds a link to the book.
 STORY_FACTS = {   # from the Bookshelf stories, in their own words (Numbers audit 7 Dec 2026; 13 Dec additions)
-    'Lucy at one hundred': (135, "guests from eight states came to Lucy's 100th birthday party in Hamilton, and she got 91 cards.", '', False),
+    'Lucy at one hundred': (100, "was Lucy Brewer Lunsford's age on 1 April 1991. Two days before, 135 guests from eight states came to her party in Hamilton.", '', False),
     'Hauling fish': (37, 'years of hauling live fish: Bud Harris kept at it from 1939 to 1976.', '', False),
     'Hoe-cakes at seven': (7, 'years old, Lucy Brewer made hoe-cakes on the fire for the family while her parents were out gathering corn.', '', False),
     'Everything came out red': (1, "suitcase and one secondhand red suit: by Hamilton, all of Lucy and Johnny's clothes were red.", '', False),
