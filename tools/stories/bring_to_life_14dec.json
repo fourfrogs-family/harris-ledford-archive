@@ -1,0 +1,31 @@
+{
+ "note": "Operation Bring Our Ancestors to Life, Part B (14 Dec 2026). Fuller text and fun facts for stories from evidence already filed. Text ships only after a Research Desk verdict (project file research-org/bring-to-life-14dec/part-b-desk-verdicts.md). Edit here and rerun tools/stories/bring_to_life_14dec.py. The voice pass entry (voice_13dec.json \"new\") and the sheet's Family Lore column F carry the same text.",
+ "stories": [
+  {
+   "year": 1991,
+   "title": "Lucy at one hundred",
+   "place": "Hamilton, Ohio",
+   "b": "lunsford",
+   "lk": "Lunsford",
+   "ll": [
+    39.383,
+    -84.561
+   ],
+   "pid": "HAMILTON_OH",
+   "who": [
+    "P011"
+   ],
+   "wheel": [
+    "P011"
+   ],
+   "topic": "In the records",
+   "desc": "Lucy Brewer Lunsford, born in a log cabin on Sand Lick in 1891, turned 100 on 1 April 1991. The party came two days early, on Saturday 30 March, in the Activity Center at Westover Retirement Community in Hamilton, where she lived in the nursing wing. She was asleep when the family arrived. A daughter from North Carolina woke her by announcing that her favorite daughter was here. Lucy opened her eyes and said she didn't say that. Her son-in-law said the daughter was his favorite, anyway. \"She's supposed to be,\" said Lucy. A great-grandson she shared with her closest friend, just home from the war in Saudi Arabia, brought the friend over from a care home in Butler County, and Lucy hugged her: \"Oh, Alberta, I have wanted to see you for so long.\" When her pastor told her he had brought flowers while she was asleep, she set him straight: \"Just because my eyes are closed, doesn't mean that I am asleep.\" There were 135 guests from eight states, and she got 91 cards. Her secret for a long life: \"Work hard. Pray a lot, and try to do the Lord's will.\" She lived to 101.",
+   "fact": [
+    100,
+    "was Lucy Brewer Lunsford's age on 1 April 1991. Two days before, 135 guests from eight states came to her party in Hamilton.",
+    "",
+    false
+   ]
+  }
+ ]
+}
