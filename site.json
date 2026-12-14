@@ -2,10 +2,10 @@
   "site": "harris-ledford-archive",
   "img_dir": "./images/",
   "branches": {
-    "Harris": "Grandpa Bud • Harris • Stenson • Stockmann",
-    "Lunsford": "Grandma Margaret • Lunsford • Brewer • Johnson",
-    "Ledford": "Papa Carl • Ledford • Burns • Davidson",
-    "Gibson": "Granny Mildred • Gibson • West"
+    "Harris": "Harris • Stenson • Stockmann",
+    "Lunsford": "Lunsford • Brewer • Johnson",
+    "Ledford": "Ledford • Burns • Davidson",
+    "Gibson": "Gibson • West"
   },
   "site_name": "Harris &amp; Ledford",
   "git_branches": [
