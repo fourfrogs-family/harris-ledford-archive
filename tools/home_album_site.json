@@ -44,7 +44,7 @@
         ]
       },
       "map": {
-        "href": "storymap.html?branch=harris",
+        "href": "storymap.html?branch=harris&line=Stenson&stop=12",
         "label": "Follow his journey"
       },
       "wheel": [
@@ -129,7 +129,11 @@
         "William",
         "P020"
       ],
-      "story": "The jailer of McKee"
+      "story": "The jailer of McKee",
+      "map": {
+        "href": "storymap.html?branch=lunsford&line=Lunsford&stop=20",
+        "label": "Jackson County on the map"
+      }
     },
     {
       "id": "nursing-outpost",
@@ -161,7 +165,11 @@
         "Taylor",
         "P024"
       ],
-      "story": "Building the nursing outpost"
+      "story": "Building the nursing outpost",
+      "map": {
+        "href": "storymap.html?branch=ledford&line=Ledford&stop=29",
+        "label": "Clay County on the map"
+      }
     }
   ],
   "recent": [
@@ -175,8 +183,8 @@
     {
       "date": "2 Dec 2026",
       "title": "Census pages, draft cards and city directories",
-      "sub": "In Finds",
-      "href": "discoveries.html",
+      "sub": "In Records",
+      "href": "discoveries.html?view=records",
       "icon": "doc"
     }
   ],
