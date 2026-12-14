@@ -11,9 +11,10 @@ The GEDCOM itself is NEVER committed here (it names living people). The private 
 project files: operations/private/harris-gedcom/.
 
 Privacy (fail closed):
-  - Living = no death recorded and born 1916 or later, or no dates at all and none can be estimated from
-    relatives. Living people are left out of the data file entirely; their relatives only get a count
-    ("2 living relatives are not shown").
+  - Living = no death asserted and born 1916 or later (a death entry that holds only notes or sources is
+    not evidence of death; it needs Y, a date, a place, an age or a cause), or no dates at all and none can be estimated from
+    relatives. Living people are left out of the data file entirely, and no count of hidden people is
+    published, overall or per person (a count on a named person reveals the relationship it protects).
   - The home generation ("Clint & siblings") and Clint's parents appear only as the Wheel shows them
     (names, no dates or places).
   - Only names, years, dates and places of birth/death/burial, marriages and family links are copied.
@@ -189,10 +190,21 @@ def byear(i):
     a = ahn_of.get(i)
     if a and W[a].get('birthDate'): return yr(W[a]['birthDate'])
     return yr((ev(i, 'BIRT') or {}).get('d'))
+NOT_A_DEATH = re.compile(r'^\W*(living|alive|unknown|unk|not known|none|n/?a|\?+)?\W*$', re.I)
+def death_asserted(d):
+    # A DEAT structure is evidence of death only when it asserts the event: payload Y, a real date, a place,
+    # an age or a cause. One that holds only notes or source citations is research about the question
+    # ("looked, found nothing"), which GEDCOM allows without claiming the death happened (Council 13 Dec).
+    if (d['val'] or '').strip().upper() == 'Y': return True
+    for k in d['kids']:
+        v = (k['val'] or '').strip()
+        if k['tag'] in ('DATE', 'PLAC', 'AGE', 'CAUS') and v and not NOT_A_DEATH.match(v): return True
+    return False
 def dead(i):
     a = ahn_of.get(i)
-    if a and (W[a].get('deathDate') or '').strip(): return True
-    return bool(first(I[i], 'DEAT'))
+    if a: dd = (W[a].get('deathDate') or '').strip()
+    if a and dd and not NOT_A_DEATH.match(dd): return True
+    return any(death_asserted(d) for d in all_(I[i], 'DEAT'))
 est = {i: byear(i) for i in PEOPLE}
 for _ in range(8):   # estimate missing birth years from relatives
     for i in PEOPLE:
@@ -252,7 +264,7 @@ def via_marriage(i):
         if s['i'] in REL and s['i'] not in LIV:
             return '%s of %s (%s)' % (word(i, 'Husband', 'Wife', 'Spouse'), name_of(s['i']), REL[s['i']])
     for s in sps[i]:
-        if s['i'] in REL: return '%s of a living relative' % word(i, 'Husband', 'Wife', 'Spouse')
+        if s['i'] in REL: return 'Related by marriage'   # never say the hidden spouse is a living relative (Council 13 Dec)
     for k in kids[i]:
         for s in sps[k]:
             if s['i'] in REL and s['i'] not in LIV:
@@ -324,9 +336,9 @@ for i in PEOPLE:
     rec['p'] = [hid(p) for p in par[i] if (p not in LIV or p in NAMED_LIVING or p == ROOT) and p not in HELD]
     rec['sp'] = [{'i': hid(s['i']), 'm': '' if (i in LIV or s['i'] in LIV) else s['m']} for s in sps[i] if (s['i'] not in LIV or s['i'] in NAMED_LIVING) and s['i'] not in HELD]   # no marriage date/place when either is living (06 F-56a)
     rec['k'] = [hid(k) for k in kids[i] if (k not in LIV or k in NAMED_LIVING or k == ROOT) and k not in HELD]
-    hidden = sum(1 for k in kids[i] if k in LIV and k not in NAMED_LIVING and k != ROOT) + sum(1 for s in sps[i] if s['i'] in LIV and s['i'] not in NAMED_LIVING)
-    if hidden: rec['hl'] = hidden
-    if i == ROOT: rec['k'] = []; rec.pop('hl', None); rec['sp'] = []
+    # No count of hidden children or spouses: "1 living relative not shown" on a named person reveals the very
+    # person and relationship being protected (Council 13 Dec). The page lists only the people it shows.
+    if i == ROOT: rec['k'] = []; rec['sp'] = []
     if a:
         rec['a'] = w.get('pid') or ''; rec['ahn'] = a
         rec['c'] = CONF.get(w.get('uncertainty'), 'sheet')
@@ -350,10 +362,10 @@ for r in out:
     assert all(s['i'] in ids for s in r['sp'])
 out.sort(key=lambda r: (r.get('ahn') or 10**9, r['n']))
 meta = {'built': '%s' % os.environ.get('BUILD_DATE', ''), 'tree': "John Carl Harris's family tree on Ancestry",
-        'export': '2 December 2026', 'inTree': len(I), 'shown': len(out), 'living': len(LIV) - 1 - len(NAMED_LIVING),
-        'merged': len(alias), 'held': len(HELD), 'deepest': max(len(bin(a)) - 2 for a in W)}
+        'export': '2 December 2026', 'shown': len(out), 'deepest': max(len(bin(a)) - 2 for a in W)}
+# tree size, living and held counts stay in this console report only: published, they say how many people are hidden
 js = ('/* Everyone in the family tree. Built by tools/whole_family_gedcom.py from John Carl Harris\'s Ancestry tree\n'
-      '   (export 2 Dec 2026) and the Family Wheel (research wins where they differ). Living people are left out. */\n'
+      '   (export 2 Dec 2026) and the Family Wheel (research wins where they differ). */\n'
       'window.FF_WHOLE_FAMILY = ' + json.dumps({'meta': meta, 'people': out}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 open(OUT, 'w', encoding='utf-8').write(js)
 if REVIEW_OUT:
@@ -365,7 +377,7 @@ if REVIEW_OUT:
     open(REVIEW_OUT, 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     print('review list', len(review), '->', REVIEW_OUT)
 print('people in tree %d, merged %d, living left out %d, shown %d (named-only %d), wheel ancestors %d' % (
-    len(I), len(alias), meta['living'], len(out), len(NAMED_LIVING) + 1, len(match)))
+    len(I), len(alias), len(LIV) - 1 - len(NAMED_LIVING), len(out), len(NAMED_LIVING) + 1, len(match)))
 print('held (living relative\'s in-law family)', len(HELD))
 print('by confidence', collections.Counter(r['c'] for r in out))
 print('not linked', sum(1 for r in out if r['r'].startswith('In the tree')))
