@@ -790,7 +790,6 @@
   },
   {
    "id": "photo-4i5zbr8jt9",
-   "auto": "photo",
    "short": "Who is in this photo: Group portrait filed under Hermann Stockmann",
    "b": "harris",
    "q": "Who else is in this photo?",
@@ -804,13 +803,9 @@
     {
      "b": "Group portrait filed under Hermann Stockmann",
      "t": "The men are not named."
-    },
-    {
-     "b": "Filed with",
-     "t": "Hermann Diedrich Heinrich Stockmann (1818–1929)."
     }
    ],
-   "suggests": "The people in it are probably family or close friends of Hermann. That is only a guess until someone knows a face.",
+   "suggests": "It was filed under a Hermann Stockmann in John Carl Harris's family tree on Ancestry, so the men are probably Stockmann relatives or friends.",
    "missing": "Names for the people who are not named.",
    "where": [
     "Relatives who have a copy of this photo, or who remember it.",
@@ -818,11 +813,7 @@
    ],
    "links": [
     {
-     "href": "wheel.html?person=P034",
-     "t": "Hermann Diedrich Heinrich Stockmann on the Family Wheel"
-    },
-    {
-     "href": "share.html?kind=memory&person=P034",
+     "href": "share.html?kind=memory",
      "t": "Know who is in it? Share a memory"
     }
    ]
