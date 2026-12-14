@@ -122,8 +122,8 @@ CARDS = [
          back='When her parents came in from gathering corn, seven-year-old Lucy had hoe-cakes ready on the fire, and she said '
               'she’d been cooking ever since. At seventeen, walking with her sister to a singing school, she saw '
               '[[P010|Johnny Lunsford]] and made up her mind about him. In 1991 she turned 100 in Hamilton, with 135 guests '
-              'from nine states.',
-         stats=[('Born', 'A log cabin on Sand Lick'), ('Voice', 'Soprano'), ('At her 100th', '135 guests, 9 states')],
+              'from eight states.',
+         stats=[('Born', 'A log cabin on Sand Lick'), ('Voice', 'Soprano'), ('At her 100th', '135 guests, 8 states')],
          src='From the StoryMap and Lucy’s own story.'),
     dict(id='joseph', role='Preacher', branch='lunsford', pid='P022', name='Joseph Brewer',
          photo=None, art='fork',
