@@ -141,7 +141,8 @@
    ],
    "help": {
     "ask": "Do you know of a record of John's own that names his parents? A family Bible, his death certificate, or something he told the family.",
-    "fields": []
+    "fields": [],
+    "need": "A record of John's own"
    }
   },
   {
@@ -272,7 +273,8 @@
       "k": "name",
       "label": "Her mother's name, if you know it"
      }
-    ]
+    ],
+    "need": "Her mother's name"
    }
   },
   {
@@ -352,7 +354,8 @@
       "k": "name",
       "label": "Names you've heard for his parents, if any"
      }
-    ]
+    ],
+    "need": "His parents' names"
    }
   },
   {
@@ -506,7 +509,8 @@
       "k": "name",
       "label": "His mother's name, if you know it"
      }
-    ]
+    ],
+    "need": "His mother's name"
    }
   },
   {
