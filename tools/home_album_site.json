@@ -1,0 +1,184 @@
+{
+  "family": "The Harris, Lunsford, Ledford & Gibson family",
+  "kicker": "The living family album",
+  "keep_intro": false,
+  "cover": true,
+  "review_line": "A keeper looks at everything before it goes on the site.",
+  "_clearing": "No picture in this archive is cleared for Home yet, so every spread is a typed record (the record-only album). A picture shows only once it has a cleared {by, date}.",
+  "spreads": [
+    {
+      "id": "elizabeth-bentley",
+      "theme": "A journey",
+      "year": "1848",
+      "b": "harris",
+      "icon": "ship",
+      "title": "Forty days on the Elizabeth Bentley",
+      "text": "In March 1848 John William Stenson, 19 and alone, sailed from Liverpool on a ship making her first voyage. Late in March a storm raged for fourteen hours. A few days later he wrote a poem about it.",
+      "record": {
+        "title": "The crossing",
+        "fields": [
+          [
+            "Ship",
+            "Elizabeth Bentley, on her first voyage"
+          ],
+          [
+            "From",
+            "Liverpool"
+          ],
+          [
+            "Sailed",
+            "March 1848"
+          ],
+          [
+            "Passenger",
+            "John William Stenson, 19, alone"
+          ],
+          [
+            "Aboard",
+            "About four hundred people"
+          ],
+          [
+            "At sea",
+            "About forty days"
+          ]
+        ]
+      },
+      "map": {
+        "href": "storymap.html?branch=harris",
+        "label": "Follow his journey"
+      },
+      "wheel": [
+        "John William",
+        "P032"
+      ],
+      "story": "Forty days on the Elizabeth Bentley"
+    },
+    {
+      "id": "grandma-trumbull",
+      "theme": "A family question",
+      "year": "1903",
+      "b": "harris",
+      "icon": "person",
+      "title": "Grandma Trumbull's drugstore",
+      "text": "After Winfield died in 1898, Lizzie Stenson Harris moved to Portland, married Albert Trumbull, called Bert, and ran a drugstore with him. The family called her Grandma Trumbull.",
+      "question": "Who was Lizzie Stenson's mother?",
+      "ask": {
+        "label": "Help solve it",
+        "href": "mysteries.html?open=stenson-mother&from=home"
+      },
+      "record": {
+        "title": "Married in Portland",
+        "fields": [
+          [
+            "Bride",
+            "Lizzie Stenson Harris"
+          ],
+          [
+            "Groom",
+            "Albert “Bert” Trumbull"
+          ],
+          [
+            "Date",
+            "21 July 1903"
+          ],
+          [
+            "Place",
+            "Portland, Oregon"
+          ]
+        ]
+      },
+      "wheel": [
+        "Lizzie",
+        "P017"
+      ],
+      "story": "Grandma Trumbull's drugstore"
+    },
+    {
+      "id": "jailer-of-mckee",
+      "theme": "The Lunsford side",
+      "year": "1901",
+      "b": "lunsford",
+      "title": "The jailer of McKee",
+      "text": "Lucy Brewer Lunsford's story says her father-in-law was the jailer at McKee, in Jackson County, Kentucky. He was re-elected on a Saturday and died the following Tuesday, of a ruptured appendix. He was 49.",
+      "record": {
+        "title": "From Lucy's story",
+        "fields": [
+          [
+            "Who",
+            "William Buckner Lunsford"
+          ],
+          [
+            "Office",
+            "Jailer, Jackson County"
+          ],
+          [
+            "Where",
+            "McKee, Kentucky"
+          ],
+          [
+            "Re-elected",
+            "On a Saturday"
+          ],
+          [
+            "Died",
+            "The next Tuesday, at 49"
+          ]
+        ]
+      },
+      "wheel": [
+        "William",
+        "P020"
+      ],
+      "story": "The jailer of McKee"
+    },
+    {
+      "id": "nursing-outpost",
+      "theme": "The Ledford side",
+      "year": "1929",
+      "b": "ledford",
+      "icon": "person",
+      "title": "Building the nursing outpost",
+      "text": "A family photo shows Taylor G. Ledford at the Frontier Nursing Service outpost on Red Bird, and its caption says he helped build it. The nurses rode on horseback to families all over these mountains.",
+      "question": "Which Taylor was it, the father born in 1882 or his son T. G.?",
+      "record": {
+        "title": "From the photo's caption",
+        "fields": [
+          [
+            "Who",
+            "Taylor G. Ledford"
+          ],
+          [
+            "What",
+            "Helped build the nursing outpost"
+          ],
+          [
+            "Where",
+            "Red Bird, Clay County, Kentucky"
+          ]
+        ]
+      },
+      "wheel": [
+        "Taylor",
+        "P024"
+      ],
+      "story": "Building the nursing outpost"
+    }
+  ],
+  "recent": [
+    {
+      "date": "2 Dec 2026",
+      "title": "The whole family from John Carl Harris's tree",
+      "sub": "Back to 1425, on the Family Wheel",
+      "href": "wheel.html",
+      "icon": "person"
+    },
+    {
+      "date": "2 Dec 2026",
+      "title": "Census pages, draft cards and city directories",
+      "sub": "In Finds",
+      "href": "discoveries.html",
+      "icon": "doc"
+    }
+  ],
+  "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it."
+}
