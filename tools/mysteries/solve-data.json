@@ -4,7 +4,7 @@
  "description": "Family Mysteries: open questions the Harris, Lunsford, Ledford and Gibson families are still working on.",
  "intro": "Each question keeps what the records say apart from what they only suggest. Nothing here is settled until a record settles it. Know something that could help? <a href=\"share.html?kind=memory\">Share a memory</a> or <a href=\"share.html?kind=fix\">send a correction</a>.",
  "askIntro": "The offices that hold the records these questions need, with the cost and the words to send. You send it yourself; this page never sends anything for you.",
- "foot": "Your answers to the clues stay on this page. They aren't saved and change nothing on the family tree.",
+ "foot": "What you send goes to the people who look after this archive. Nothing in the archive changes until one of them has checked it.",
  "questions": [
   {
    "id": "lunsford-parents",
@@ -15,15 +15,83 @@
    "records": [
     {
      "b": "A sister's marriage record, 1923",
-     "t": "Names her parents as William Lunsford and Susan Dixon."
+     "t": "Names her parents as William Lunsford and Susan Dixon.",
+     "img": [
+      {
+       "f": "./images/img-web8bsv475.jpg",
+       "t": "Marriage record of Bettie Lakes, daughter of William and Susan Lunsford",
+       "k": "Marriage record",
+       "kd": "1923",
+       "c": "Warren County, Ohio. Bettie Lakes names her father as Wm B. Lunsford and her mother as Susan Dixon.",
+       "sx": "Warren County, Ohio, Probate Court marriage records, 1923; image from Ancestry.",
+       "pp": [
+        [
+         "William Buckner Lunsford",
+         "P020"
+        ],
+        [
+         "Susan Dixon",
+         "P021"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Another sister's birth entry",
-     "t": "Names the same parents."
+     "t": "Names the same parents.",
+     "img": [
+      {
+       "f": "./images/img-nj2ezc32dz.jpg",
+       "t": "Birth register: Sarah Lunsford",
+       "k": "Birth record",
+       "kd": "1876",
+       "c": "Jackson County, Kentucky. Sarah Lunsford, born in December 1876, daughter of William Lunsford and Susan Dixon.",
+       "sx": "Jackson County, Kentucky, register of births. Kentucky Department for Libraries and Archives; image from Ancestry.",
+       "pp": [
+        [
+         "William Buckner Lunsford",
+         "P020"
+        ],
+        [
+         "Susan Dixon",
+         "P021"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Hamilton, Ohio, 1925",
-     "t": "Susan, widow of William, lived on the same street as John."
+     "t": "Susan, widow of William, lived on the same street as John.",
+     "img": [
+      {
+       "f": "./images/img-s8sf2izb2q.jpg",
+       "t": "Hamilton city directory, 1925: the Lunsfords on Gordon Avenue",
+       "k": "City directory",
+       "kd": "1925",
+       "c": "Hamilton, Ohio. Susan Lunsford, widow of Wm., lives at 2 Gordon Avenue. John Lunsford, a foreman, lives at 106 Gordon Avenue with his wife Lucy.",
+       "sx": "Hamilton, Ohio, city directory, 1925, page 377; image from Ancestry.",
+       "pp": [
+        [
+         "Susan Dixon",
+         "P021"
+        ],
+        [
+         "William Buckner Lunsford",
+         "P020"
+        ],
+        [
+         "John W. Lunsford",
+         "P010"
+        ],
+        [
+         "Lucy Ellen Brewer",
+         "P011"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "suggests": "William and Susan are probably John's parents too. It fits, but no record of John's own names them.",
@@ -60,7 +128,7 @@
    "links": [
     {
      "href": "wheel.html?person=P010",
-     "t": "John on the family tree"
+     "t": "John on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P020",
@@ -70,7 +138,12 @@
      "href": "wheel.html?person=P021",
      "t": "Susan Dixon"
     }
-   ]
+   ],
+   "help": {
+    "ask": "Do you know of a record of John's own that names his parents? A family Bible, his death certificate, or something he told the family.",
+    "fields": [],
+    "need": "A record of John's own"
+   }
   },
   {
    "id": "stenson-mother",
@@ -81,11 +154,67 @@
    "records": [
     {
      "b": "1870 census",
-     "t": "Lists Lizzie, aged 6, in John Stenson's household."
+     "t": "Lists Lizzie, aged 6, in John Stenson's household.",
+     "img": [
+      {
+       "f": "./images/img-yey7ac7ytm.jpg",
+       "t": "1870 census: John Stenson household",
+       "k": "Census",
+       "kd": "1870",
+       "c": "The name is written Stinson. John, 42, a farmer born in England, with seven children born in Illinois; Lizzie is 6. No wife is listed.",
+       "sx": "1870 U.S. census, household of John Stinson, dwelling 112, family 114. National Archives; image from Ancestry.",
+       "pp": [
+        [
+         "John William Stenson",
+         "P032"
+        ],
+        [
+         "Sarah D. Lizzie Stenson",
+         "P017"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Her son Leonard's marriage licence, 1905",
-     "t": "Gives her maiden name as Stenson."
+     "t": "Gives her maiden name as Stenson.",
+     "img": [
+      {
+       "f": "./images/img-jicmghcgr6.jpg",
+       "t": "Marriage licence: Leonard S. Harris and Rose Stockman",
+       "k": "Marriage record",
+       "kd": "1905",
+       "c": "Licence No. 103, Hamilton County, Ohio. Leonard S. Harris, 22, of College Hill, born in Kansas, son of W. S. Harris and Lizzie Stenson. Rose Stockman, 20, a stenographer, daughter of Hy Stockman and Lizzie Fryer. They were married on 26 April 1905 by John H. Walker.",
+       "sx": "Hamilton County, Ohio, Probate Court marriage records, licence No. 103, 1905; image from Ancestry.",
+       "pp": [
+        [
+         "Leonard Stenson Harris",
+         "P008"
+        ],
+        [
+         "Rose Elizabeth Stockman",
+         "P009"
+        ],
+        [
+         "Winfield Scott Harris",
+         "P016"
+        ],
+        [
+         "Sarah D. Lizzie Stenson",
+         "P017"
+        ],
+        [
+         "Henry Herman Stockmann",
+         "P018"
+        ],
+        [
+         "Elizabeth Freier",
+         "P019"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Family tree",
@@ -126,7 +255,7 @@
    "links": [
     {
      "href": "wheel.html?person=P017",
-     "t": "Lizzie on the family tree"
+     "t": "Lizzie on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P032",
@@ -136,7 +265,17 @@
      "href": "wheel.html?person=P033",
      "t": "Charlotte Flora Pierce"
     }
-   ]
+   ],
+   "help": {
+    "ask": "Do you know who Lizzie's mother was, or where a record of it might be?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Her mother's name, if you know it"
+     }
+    ],
+    "need": "Her mother's name"
+   }
   },
   {
    "id": "stockmann-parents",
@@ -193,7 +332,7 @@
    "links": [
     {
      "href": "wheel.html?person=P018",
-     "t": "Henry on the family tree"
+     "t": "Henry on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P034",
@@ -207,7 +346,17 @@
      "href": "wheel.html?person=P019",
      "t": "Elizabeth Freier"
     }
-   ]
+   ],
+   "help": {
+    "ask": "Do you know who Henry's parents were, or of a record from his own life that names them?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Names you've heard for his parents, if any"
+     }
+    ],
+    "need": "His parents' names"
+   }
   },
   {
    "id": "leonard-mother",
@@ -218,15 +367,97 @@
    "records": [
     {
      "b": "Will of Jones Harris, Franklin County, Indiana, 1845",
-     "t": "Leaves a share to \"Andrew Harris's heirs, Leonard P. Harris, Mary Smith and younger sister\"."
+     "t": "Leaves a share to \"Andrew Harris's heirs, Leonard P. Harris, Mary Smith and younger sister\".",
+     "img": [
+      {
+       "f": "./images/img-vhyfwragka.jpg",
+       "t": "Will of Jones Harris, page 1",
+       "k": "Will",
+       "kd": "1845",
+       "c": "Jones Harris writes his will in Franklin County, Indiana, leaving one dollar each to the heirs of his sons William and Silas and to his son Lewis.",
+       "sx": "FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Leonard B. Harris",
+         "P030"
+        ],
+        [
+         "Jones Harris",
+         "P671"
+        ]
+       ]
+      },
+      {
+       "f": "./images/img-6bb3v5wthr.jpg",
+       "t": "Will of Jones Harris, page 2",
+       "k": "Will",
+       "kd": "1845",
+       "c": "His estate is shared among Joshua Harris, Margaret Meeker and Andrew Harris's heirs, \"Leonard P. Harris, Mary Smith and younger sister name not known\".",
+       "sx": "FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Leonard B. Harris",
+         "P030"
+        ],
+        [
+         "Jones Harris",
+         "P671"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Leonard's death register and burial card, Cincinnati, 1900",
-     "t": "Give his parents as \"Andrew & Susan Harris\"."
+     "t": "Give his parents as \"Andrew & Susan Harris\".",
+     "img": [
+      {
+       "f": "./images/img-aj9sqh4suz.jpg",
+       "t": "Burial record of Leonard B. Harris, Spring Grove Cemetery",
+       "k": "Burial record",
+       "kd": "1900",
+       "c": "Gives his parents as Andrew and Susan Harris.",
+       "sx": "",
+       "pp": [
+        [
+         "Leonard B. Harris",
+         "P030"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Marriage, Butler County, Ohio, 20 December 1823",
-     "t": "Andrew Harris married Ann Jennings. Leonard was born that same month."
+     "t": "Andrew Harris married Ann Jennings. Leonard was born that same month.",
+     "img": [
+      {
+       "f": "./images/img-37ds4riq5v.jpg",
+       "t": "Marriage record: Andrew Harris and Ann Jennings",
+       "k": "Marriage record",
+       "kd": "1823",
+       "c": "Butler County, Ohio. Andrew Harris and Ann Jennings were married on 20 December 1823 by Daniel Trembly, justice of the peace.",
+       "sx": "Butler County, Ohio, marriage records, 1823; image from Ancestry.",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Ann Jennings",
+         "P045"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "suggests": "Andrew is his father. His mother was probably Susan, as his death record says, not Ann Jennings, as the family tree has it.",
@@ -260,7 +491,7 @@
    "links": [
     {
      "href": "wheel.html?person=P030",
-     "t": "Leonard on the family tree"
+     "t": "Leonard on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P670",
@@ -270,7 +501,17 @@
      "href": "wheel.html?person=P045",
      "t": "Ann Jennings"
     }
-   ]
+   ],
+   "help": {
+    "ask": "Do you know who Leonard's mother was, or of an early record that names her?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "His mother's name, if you know it"
+     }
+    ],
+    "need": "His mother's name"
+   }
   },
   {
    "id": "photo-3xni7thehr",
@@ -303,11 +544,11 @@
    "links": [
     {
      "href": "wheel.html?person=P004",
-     "t": "Leonard Burt \"Bud\" Harris on the family tree"
+     "t": "Leonard Burt \"Bud\" Harris on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P009",
-     "t": "Rose Elizabeth Stockman on the family tree"
+     "t": "Rose Elizabeth Stockman on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P004",
@@ -346,7 +587,7 @@
    "links": [
     {
      "href": "wheel.html?person=P034",
-     "t": "Hermann Diedrich Heinrich Stockmann on the family tree"
+     "t": "Hermann Diedrich Heinrich Stockmann on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P034",
@@ -385,7 +626,7 @@
    "links": [
     {
      "href": "wheel.html?person=P008",
-     "t": "Leonard Stenson Harris on the family tree"
+     "t": "Leonard Stenson Harris on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P008",
@@ -424,7 +665,7 @@
    "links": [
     {
      "href": "wheel.html?person=P008",
-     "t": "Leonard Stenson Harris on the family tree"
+     "t": "Leonard Stenson Harris on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P008",
@@ -463,7 +704,7 @@
    "links": [
     {
      "href": "wheel.html?person=P024",
-     "t": "Taylor Ledford on the family tree"
+     "t": "Taylor Ledford on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P024",
@@ -478,7 +719,7 @@
    "short": "Ohio History Connection",
    "who": "Ohio History Connection, Archives & Library",
    "kind": "email",
-   "costShort": "Ask them",
+   "costShort": "Cost not listed",
    "cost": "Not listed. Ask them when you write.",
    "holds": "Ohio death certificates from 1908 to 1970. Those from 1954 to 1970, like John's from 1965, can be seen only on the computers in their Reading Room in Columbus. They can't be ordered online.",
    "why": "Ohio death certificates of that time ask for the person's father and mother.",
@@ -501,7 +742,7 @@
    "short": "Ohio History Connection",
    "who": "Ohio History Connection, death certificate order form",
    "kind": "form",
-   "costShort": "Price shown at checkout",
+   "costShort": "Price at checkout",
    "cost": "Shown in their online store when you check out.",
    "holds": "Ohio death certificates from 20 December 1908 to 1953, including Cincinnati in 1938.",
    "why": "Ohio death certificates of that time ask for the person's father and mother.",
@@ -551,7 +792,7 @@
    "short": "Hamilton County marriage records",
    "who": "Hamilton County Probate Court, Cincinnati",
    "kind": "search",
-   "costShort": "Search online",
+   "costShort": "Cost not listed",
    "cost": "Search the court's online archive. Their page doesn't give a cost.",
    "holds": "Hamilton County marriage licences from 1808 to 1973, with older wills, estates, births and deaths.",
    "why": "Henry married Elizabeth Freier in Cincinnati in 1891. A marriage record can give the couple's parents' names.",
@@ -585,7 +826,7 @@
    "short": "San Bernardino County",
    "who": "San Bernardino County Assessor-Recorder-County Clerk",
    "kind": "post",
-   "costShort": "$29.50 by post",
+   "costShort": "$29.50",
    "cost": "$26 a copy, plus a $3.50 fee for mail orders.",
    "time": "Ordering online takes 2 to 3 weeks; they don't give a time for post.",
    "holds": "Death certificates for deaths in San Bernardino County, which includes Colton. Their page doesn't say which years they keep, so if they write back that they don't have 1941, the California Department of Public Health is the next place to ask.",

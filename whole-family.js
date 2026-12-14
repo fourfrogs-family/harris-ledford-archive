@@ -29,14 +29,13 @@
     if (p.ahn) tags += '<span class="tag line">Direct line</span>';
     tags += '<span class="tag ' + c[0] + '">' + esc(c[1]) + '</span>';
     var f = '';
-    if (p.lv) f += '<dt>Living</dt><dd>Dates and places are not shown for living people.</dd>';
     if (p.b) f += '<dt>Born</dt><dd>' + place(p.b) + '</dd>';
     if (p.d) f += '<dt>Died</dt><dd>' + place(p.d) + '</dd>';
     if (p.bu) f += '<dt>Buried</dt><dd>' + esc(window.FFPlace ? FFPlace.full(p.bu) : p.bu) + '</dd>';
     if (p.tn) f += '<dt>Note</dt><dd>' + esc(p.tn) + '</dd>';
     if (p.p.length) f += '<dt>Parents</dt><dd>' + list(p.p) + '</dd>';
     if (p.sp.length) f += '<dt>Married</dt><dd>' + p.sp.map(function (s) { return link(s.i) + (s.m ? ' <span class="muted">(' + esc(window.FFPlace ? FFPlace.full(s.m) : s.m) + ')</span>' : ''); }).join('; ') + '</dd>';
-    if (p.k.length || p.hl) f += '<dt>Children</dt><dd>' + list(p.k) + (p.hl ? (p.k.length ? '. ' : '') + p.hl + ' living ' + (p.hl === 1 ? 'relative is' : 'relatives are') + ' not shown' : '') + '</dd>';
+    if (p.k.length) f += '<dt>Children</dt><dd>' + list(p.k) + '</dd>';   // no hidden-people counts (Council 13 Dec)
     var src = p.c === 'tree' ? 'From ' + esc(M.tree) + '.' : 'From the family’s research, also on the Family Wheel.';
     var cf = '';
     var acts = p.a ? '<div class="acts"><a href="wheel.html?person=' + encodeURIComponent(p.a) + '">See ' + esc(p.lv ? 'them' : p.n.split(' ')[0]) + ' on the Family Wheel</a></div>' : '';
@@ -84,8 +83,7 @@
   main.innerHTML =
     '<h1>Everyone in the family tree</h1>' +
     '<p class="lede"><b>' + P.length + ' people</b> from ' + esc(M.tree) + ' (exported ' + esc(M.export) + '), going back ' + M.deepest + ' generations, together with the family’s own research. ' +
-    'People marked <span class="tag tree" style="vertical-align:1px">Family tree</span> have not been checked against records yet. ' +
-    M.living + ' people who are or may still be living are not shown.</p>' +
+    'People marked <span class="tag tree" style="vertical-align:1px">Family tree</span> have not been checked against records yet.</p>' +
     '<div class="tools"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a4250" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>' +
     '<input id="wf-q" type="search" placeholder="Search a name, place or year" autocomplete="off" aria-label="Search a name, place or year"></label></div>' +
     '<div class="tools" role="group" aria-label="Family line">' + pills + '</div>' +
