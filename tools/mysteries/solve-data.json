@@ -286,33 +286,53 @@
    "records": [
     {
      "b": "Family tree",
-     "t": "Names his parents as Hermann and Louise Stockmann, married in Cincinnati on 2 June 1881."
+     "t": "Names his parents as Hermann and Louise Stockmann, who married in Cincinnati on 2 June 1881, sixteen years after Henry was born."
     },
     {
-     "b": "Henry's birth",
-     "t": "21 August 1865, Independence, Kentucky: sixteen years before that marriage."
+     "b": "Henry's death certificate, 1938",
+     "t": "Names his father as Herman Stockmann and leaves his mother's name blank."
     },
     {
-     "b": "Family tree",
-     "t": "Gives Hermann's life as 1818 to 1929 and Louise's as 1840 to 1946, which would make them 111 and 106."
+     "b": "Herman Stockmann's death certificate, 1929",
+     "t": "Gives his birth as 5 April 1851, so he was 14 when Henry was born."
+    },
+    {
+     "b": "The Cincinnati Enquirer, 6 March 1929",
+     "t": "Reports that Herman Stockmann, 77, was killed by a car. It names his widow Louisa and his children Ella, Clara and Fred, but not Henry.",
+     "img": [
+      {
+       "f": "./images/img-2q5faxg7xf.jpg",
+       "t": "Herman Stockmann killed by a car, 1929",
+       "k": "Newspaper",
+       "kd": "1929",
+       "c": "Herman Stockmann, 77, a retired cabinet maker, was hit by a car on Vine Street and died soon after. His widow Louisa and three children, Ella, Clara and Fred, survived him. Henry, who lived until 1938, isn't named.",
+       "sx": "The Cincinnati Enquirer, 6 March 1929, p. 1 (via Newspapers.com).",
+       "pp": [
+        [
+         "Henry Herman Stockmann",
+         "P018"
+        ]
+       ]
+      }
+     ]
     }
    ],
-   "suggests": "The dates don't fit well. The tree may have joined two different Stockmann couples into one, and Henry's parents may be another couple.",
-   "missing": "A record from Henry's own life that names his parents.",
+   "suggests": "Henry's father was a Herman Stockmann, but probably not the one who died in 1929. The family tree seems to have joined two Stockmann families into one.",
+   "missing": "His mother's name, and which Herman Stockmann was his father.",
    "where": [
-    "His death certificate, Cincinnati, 14 December 1938. Ohio death certificates of that time ask for both parents.",
-    "His marriage to Elizabeth Freier, Cincinnati, 1891. Hamilton County's old marriage records can be searched online."
+    "His marriage to Elizabeth Freier, Cincinnati, 1891. Hamilton County's old marriage records can be searched online and may name his parents.",
+    "The 1870 census of Kenton County, Kentucky, where he was born, for a Stockmann household with a boy Henry about 5."
    ],
    "clue": {
-    "legend": "Henry was born in 1865. Hermann and Louise married in 1881. What does that tell us?",
+    "legend": "Henry was born in 1865. The Herman Stockmann who died in 1929 was born in 1851. Could he be Henry's father?",
     "opts": [
      {
       "k": "n",
-      "t": "They must be his parents"
+      "t": "Yes"
      },
      {
       "k": "y",
-      "t": "Something doesn't fit"
+      "t": "No, he was only 14"
      },
      {
       "k": "u",
@@ -320,9 +340,9 @@
      }
     ],
     "say": {
-     "y": "Right. With the other dates, it looks as if two couples were joined into one. Henry's death certificate should say who his parents were.",
-     "n": "Not necessarily: the dates don't fit well, and the tree has Hermann living to 111. Henry's death certificate should say who his parents were.",
-     "u": "The dates don't fit well, so the tree's answer is only a working theory. Henry's death certificate should name his parents."
+     "y": "Right. He was only 14, and the 1929 newspaper report doesn't list Henry among his children. Henry's father was probably an older Herman Stockmann.",
+     "n": "Probably not: he was only 14 when Henry was born, and Henry isn't among the children named when he died in 1929.",
+     "u": "He was only 14 when Henry was born, and Henry isn't among his children in the 1929 report, so he's probably not the father."
     }
    },
    "asks": [
@@ -333,14 +353,6 @@
     {
      "href": "wheel.html?person=P018",
      "t": "Henry on the Family Wheel"
-    },
-    {
-     "href": "wheel.html?person=P034",
-     "t": "Hermann Stockmann"
-    },
-    {
-     "href": "wheel.html?person=P035",
-     "t": "Louise Stockmann"
     },
     {
      "href": "wheel.html?person=P019",
@@ -356,7 +368,8 @@
      }
     ],
     "need": "His parents' names"
-   }
+   },
+   "sure": "Two records disagree"
   },
   {
    "id": "leonard-mother",
@@ -734,6 +747,419 @@
      }
     ],
     "need": "Why he was called Junior"
+   }
+  },
+  {
+   "id": "taylor-outpost-photo",
+   "short": "Which Taylor is at the nursing outpost",
+   "b": "ledford",
+   "q": "Is the Taylor G. Ledford in the nursing outpost photo the grandfather or the grandson?",
+   "tree": "Probable",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "Family photo, 1927 or 1929",
+     "t": "Labelled \"Taylor G. Ledford\", at the Frontier Nursing Service outpost on Red Bird, which the caption says he helped build.",
+     "img": [
+      {
+       "f": "./images/img-43yh9yxwk2.jpg",
+       "t": "Taylor G. Ledford",
+       "k": "Portrait",
+       "kd": "1927/1929",
+       "c": "At the Frontier Nursing Service outpost on Red Bird in Clay County, which he helped build.",
+       "sx": "Shared on Ancestry by member ledforcd, 2011; saved to John Carl Harris's family tree.",
+       "pp": [
+        [
+         "Taylor Ledford",
+         "P024"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Two men with the name",
+     "t": "Taylor G. Ledford lived from 1882 to 1933. His grandson Taylor G. (T.G.) Ledford was born in 1932."
+    }
+   ],
+   "suggests": "If the photo's date is right, it's the grandfather. His grandson wasn't born until 1932.",
+   "missing": "Who dated the photo, and when the outpost was built.",
+   "where": [
+    "The Frontier Nursing Service records at the University of Kentucky Special Collections, which may date the Red Bird outpost and name the men who built it.",
+    "The family member who first shared the photo."
+   ],
+   "clue": {
+    "legend": "The photo is dated 1927 or 1929. Which Taylor could it show?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "The grandfather, born 1882"
+     },
+     {
+      "k": "n",
+      "t": "The grandson, born 1932"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The grandson wasn't born yet, so if the date is right it's the grandfather.",
+     "n": "The grandson was born in 1932, after the photo's date.",
+     "u": "If the date is right, it's the grandfather. The grandson was born in 1932."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you know who is in this photo, or when it was taken?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you know"
+     }
+    ],
+    "need": "Who dated the photo"
+   }
+  },
+  {
+   "id": "daniel-witness",
+   "short": "The Daniel Ledford at Taylor's wedding",
+   "b": "ledford",
+   "q": "Was the Daniel Ledford at Taylor's 1898 wedding his father?",
+   "tree": "Working theory",
+   "sure": "Not found yet",
+   "records": [
+    {
+     "b": "Taylor and Armilda's marriage, 1898",
+     "t": "Taylor was 15. The witnesses were Faris Roberts and a Daniel Ledford. It doesn't say how Daniel was related."
+    },
+    {
+     "b": "Taylor's second marriage, 1912",
+     "t": "Names his father as Daniel Ledford."
+    },
+    {
+     "b": "1920 census",
+     "t": "A Daniel Ledford, 68, lived two doors from Taylor at Big Creek."
+    }
+   ],
+   "suggests": "Taylor's father was a Daniel Ledford. The witness in 1898 and the Daniel next door in 1920 may be the same man, but no record says so yet.",
+   "missing": "A record that ties the Daniel Ledford next door to Taylor, and the name of Taylor's mother.",
+   "where": [
+    "Clay County, Kentucky, marriage bonds and consents for 1898. A 15-year-old usually needed a parent's consent, and it may be on file.",
+    "The 1900 and 1910 censuses of Big Creek, for Daniel B. Ledford's household.",
+    "Taylor's 1933 Kentucky death certificate, which may name his parents."
+   ],
+   "clue": {
+    "legend": "Which record names Taylor's father?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "His 1912 marriage"
+     },
+     {
+      "k": "n",
+      "t": "His 1898 marriage"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The 1912 record names his father as Daniel Ledford. In 1898 a Daniel Ledford was only a witness.",
+     "n": "The 1898 record names Daniel only as a witness. The 1912 record names him as Taylor's father.",
+     "u": "The 1912 record names Taylor's father as Daniel Ledford. The 1898 record has a Daniel Ledford as a witness."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you know who Taylor's parents were?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Names you've heard"
+     }
+    ],
+    "need": "His parents' names"
+   }
+  },
+  {
+   "id": "taylor-divorce",
+   "short": "When Taylor and Armilda divorced",
+   "b": "ledford",
+   "q": "When and where did Taylor and Armilda divorce?",
+   "tree": "Proven by records",
+   "sure": "Not found yet",
+   "records": [
+    {
+     "b": "1910 census, May",
+     "t": "Armilda heads the house at Big Creek with their six children. Taylor isn't there, and she is still listed as married."
+    },
+    {
+     "b": "Taylor's second marriage, January 1912",
+     "t": "He told the clerk it was his second marriage and that he was divorced."
+    }
+   ],
+   "suggests": "They divorced between May 1910 and January 1912, probably in Clay County.",
+   "missing": "The divorce record itself.",
+   "where": [
+    "Clay County Circuit Court, Manchester, Kentucky: civil cases for 1910 to 1911.",
+    "The Kentucky Department for Libraries and Archives, which holds older circuit court records."
+   ],
+   "clue": {
+    "legend": "When did Taylor say he was divorced?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "At his January 1912 wedding"
+     },
+     {
+      "k": "n",
+      "t": "In the 1910 census"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. He told the clerk in January 1912. The divorce came before that.",
+     "n": "In the 1910 census Armilda was still listed as married. He said he was divorced in January 1912.",
+     "u": "He told the clerk at his January 1912 wedding that he was divorced."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Did the family ever talk about Taylor and Armilda's divorce?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you heard"
+     }
+    ],
+    "need": "The court record"
+   }
+  },
+  {
+   "id": "which-andrew",
+   "short": "Which Andrew Harris",
+   "b": "harris",
+   "q": "Was our Andrew Harris the son of Jones Harris, or the Andrew born in 1765?",
+   "tree": "Probable",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Family tree",
+     "t": "Has an Andrew Harris born in 1765 in New Jersey."
+    },
+    {
+     "b": "1820 census, Reily Township, Ohio",
+     "t": "Counts Andrew Harris as a man aged 16 to 26."
+    },
+    {
+     "b": "Jones Harris's will, 1845",
+     "t": "Leaves a share to \"Andrew Harris's heirs, Leonard P. Harris, Mary Smith and younger sister name not known\", alongside his own children."
+    }
+   ],
+   "suggests": "Our Andrew was probably Jones Harris's son, born about 1794 to 1804. The will doesn't say \"my son\", but his children share alongside Jones's own. The Andrew born in 1765 was probably another man.",
+   "missing": "A record that calls Andrew Jones's son, and the name of Andrew's younger daughter.",
+   "where": [
+    "Franklin County, Indiana, probate records for Jones Harris's estate, which may name the heirs in full.",
+    "Butler County, Ohio, deed books, for land Andrew's children sold after his death."
+   ],
+   "clue": {
+    "legend": "In 1820 Andrew was aged 16 to 26. Could he be the Andrew born in 1765?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "No, that Andrew would have been 55"
+     },
+     {
+      "k": "n",
+      "t": "Yes"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The Andrew born in 1765 would have been 55 in 1820, so he isn't our Andrew.",
+     "n": "The Andrew born in 1765 would have been 55 in 1820, much older than 16 to 26.",
+     "u": "The 1820 census makes our Andrew 16 to 26. The Andrew born in 1765 would have been 55."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P670",
+     "t": "Andrew on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P030",
+     "t": "His son Leonard B."
+    }
+   ],
+   "help": {
+    "ask": "Do you know the name of Andrew Harris's younger daughter?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Her name"
+     }
+    ],
+    "need": "The estate papers"
+   }
+  },
+  {
+   "id": "trumbull-marriage",
+   "short": "When Lizzie married Albert Trumbull",
+   "b": "harris",
+   "q": "When and where did Lizzie marry Albert Trumbull?",
+   "tree": "Proven by records",
+   "sure": "Not found yet",
+   "records": [
+    {
+     "b": "1900 census, Washington",
+     "t": "Lizzie, a widow since 1898, is farming with her teenage son and a boarder, Albert Trumbull."
+    },
+    {
+     "b": "Portland city directory, 1903",
+     "t": "Still lists her as Sarah D. L. Harris, widow of Winfield S."
+    },
+    {
+     "b": "1920 census, Cincinnati",
+     "t": "Lists her as Sarah Trumber, 55, widowed, living with her son Leonard's family. The family called her Grandma Trumbull."
+    }
+   ],
+   "suggests": "She married Albert Trumbull between 1903 and 1920. By 1920 she was listed as widowed.",
+   "missing": "Their marriage record.",
+   "where": [
+    "Oregon and Washington marriage records after 1903. The Washington State Digital Archives are free to search.",
+    "Ohio marriage records, since she was in Cincinnati by 1920."
+   ],
+   "clue": {
+    "legend": "In 1903 Portland's directory still calls her Sarah Harris. When did she marry Albert?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "Between 1903 and 1920"
+     },
+     {
+      "k": "n",
+      "t": "Before 1900"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. She was still Mrs. Harris in 1903 and a widowed Mrs. Trumber by 1920.",
+     "n": "In 1900 he was only a boarder, and in 1903 she was still Mrs. Harris.",
+     "u": "She was still Mrs. Harris in 1903, and by 1920 she was a widowed Mrs. Trumber, so they married in between."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P017",
+     "t": "Lizzie on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you know when Lizzie married Albert Trumbull?",
+    "fields": [
+     {
+      "k": "date",
+      "label": "Year or place"
+     }
+    ],
+    "need": "Their marriage record"
+   }
+  },
+  {
+   "id": "harris-knight",
+   "short": "A knight in the Harris family?",
+   "b": "harris",
+   "q": "Was there a knight in the Harris family?",
+   "tree": "Working theory",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Family tree",
+     "t": "Names two knights far back on the Harris line: Sir John Harris of Hatherop, Gloucestershire, born in 1513, and Sir William Harris of Prittlewell, Essex, who died in 1480."
+    },
+    {
+     "b": "A study of the Hatherop Harrises, 1934",
+     "t": "Calls John Harris of Hatherop, born by 1513, a yeoman: a farmer who held his own land, not a knight. It gives his will in 1553."
+    },
+    {
+     "b": "The Essex Harrises",
+     "t": "Were a different family. Their knight, Sir William Harris of Creeksea, was knighted in 1603. Nothing ties him to Hatherop."
+    }
+   ],
+   "suggests": "Probably not. The Hatherop Harrises were farmers, and the step from the New Jersey Harrises back to Connecticut isn't proven yet.",
+   "missing": "A record linking Samuel Harris of New Jersey to the Connecticut Harrises.",
+   "where": [
+    "Cumberland County, New Jersey, records for Samuel Harris (Cohansey church, Fairfield Township).",
+    "The 1934 study, The Ancestry of Bethia Harris, by Walter Goodwin Davis, free on the Internet Archive."
+   ],
+   "clue": {
+    "legend": "What does the 1934 study call John Harris of Hatherop?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "A yeoman, a farmer"
+     },
+     {
+      "k": "n",
+      "t": "A knight"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The study calls him a yeoman. No record gives him a knighthood.",
+     "n": "The study calls him a yeoman, a farmer who held his own land.",
+     "u": "The study calls him a yeoman. No record found gives him a knighthood."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P123",
+     "t": "John Harris of Hatherop on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P670",
+     "t": "Andrew Harris"
+    }
+   ],
+   "help": {
+    "ask": "Has the family heard a story about a knight on the Harris side? Where did it come from?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you heard"
+     }
+    ],
+    "need": "Where the story came from"
    }
   },
   {
