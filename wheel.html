@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://fourfrogs.family/harris-ledford-archive/wheel.html" />
   <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="vendor/tailwind-wheel.css" />
-<script src="/assets/engine/v1.6.0/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script>
+<script src="/assets/engine/v1.6.1/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script>
 <script src="vendor/d3.v7.min.js"></script>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <script src="vendor/leaflet/leaflet.js"></script>
@@ -248,7 +248,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <link rel="stylesheet" href="brand.css?v=20261214c" />
 <script src="brand.js?v=20261214c" defer></script>
-<script src="/assets/engine/v1.6.0/ff-footer.js" data-variant="archive" defer></script>
+<script src="/assets/engine/v1.6.1/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
   @media (min-width:900px) and (max-width:1151px) {
@@ -327,8 +327,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     #chart-container { padding-bottom: 112px; }
   }
 </style>
-<script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.6.0/family-lines.js"></script>
-<script src="/assets/engine/v1.6.0/place-names.js"></script>
+<script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.6.1/family-lines.js"></script>
+<script src="/assets/engine/v1.6.1/place-names.js"></script>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-parchment text-ink">
 
@@ -761,6 +761,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
         o.textContent = v === WHEEL_DEEPEST ? `All ${v} generations` : `${v} Generations`; g.appendChild(o);
       } }
     function shownGen() {
+      if (state.depthPickedFor !== state.rootAhn) { try { const d = JSON.parse(sessionStorage.getItem('ff-wheel-depth') || 'null'); if (d && d.root === state.rootAhn && d.gen >= 3) { state.maxGen = d.gen; state.depthPickedFor = d.root; } } catch (e) {} }   // map-repairs-14dec M04: back in the same visit
       if (state.depthPickedFor === state.rootAhn) return state.maxGen;
       // a re-centred fan stops one ring past the last recorded generation (never fewer than three rings)
       if (state.rootAhn > 1) return Math.min(state.maxGen, Math.max(3, knownDepthAbove(state.rootAhn) + 2));
@@ -2061,7 +2062,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       if (state.multiFilter.size >= 2) {
         const many = [...state.multiFilter].map(k => k.toLowerCase());
         const ls = document.querySelectorAll('nav.site-nav a.site-tab');
-        if (ls[0]) ls[0].href = 'storymap.html?branch=' + many[0];
+        if (ls[0]) ls[0].href = 'storymap.html?branches=' + many.join(',');   // map-repairs-14dec M03
         if (ls[1]) ls[1].href = 'storymap.html?view=timeline&branches=' + many.join(',');
         return;
       }
@@ -2686,6 +2687,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       document.getElementById('gen-select').addEventListener('change', (e) => {
         state.maxGen = parseInt(e.target.value, 10);
         state.depthPickedFor = state.rootAhn;
+        try { sessionStorage.setItem('ff-wheel-depth', JSON.stringify({ root: state.rootAhn, gen: state.maxGen })); } catch (e) {}   // map-repairs-14dec M04
         renderLegend();
         renderChart();
       });
@@ -3581,7 +3583,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   if (document.readyState === 'complete') setTimeout(start, 300); else window.addEventListener('load', () => setTimeout(start, 300));
 })();
 </script>
-<script src="/assets/engine/v1.6.0/tree-list.js"></script>
-<script src="/assets/engine/v1.6.0/add-relative.js" defer data-endpoint="https://script.google.com/macros/s/AKfycbyNHWEpyJo4uTma5qiEX73rzs57hfN4sF36xq845Oe-Zk1_Hr9r6rUKRQZNYBvu7tFb9g/exec" data-email="ribbit@fourfrogs.family"></script>
+<script src="/assets/engine/v1.6.1/tree-list.js"></script>
+<script src="/assets/engine/v1.6.1/add-relative.js" defer data-endpoint="https://script.google.com/macros/s/AKfycbyNHWEpyJo4uTma5qiEX73rzs57hfN4sF36xq845Oe-Zk1_Hr9r6rUKRQZNYBvu7tFb9g/exec" data-email="ribbit@fourfrogs.family"></script>
 </body>
 </html>
