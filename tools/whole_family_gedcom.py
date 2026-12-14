@@ -310,6 +310,17 @@ def hid(i): return 'h' + hashlib.sha1(('harris-ged:' + i).encode()).hexdigest()[
 CONF = {'Proven': 'records', 'Probable': 'probable', 'Educated Guess': 'guess', 'Working Theory': 'tree'}
 INLAW_LIVING = "Related by marriage, through a living relative's family"
 HELD = set() if '--include-living-inlaws' in ARGS else {i for i in PEOPLE if i not in LIV and not REL.get(i) and via_marriage(i) == INLAW_LIVING}
+# A deceased person whose parent is hidden as living is held too: their card (name, dates, "Clint's 3rd cousin") would
+# reveal that living parent and the family's loss (Council 13 Dec; coordinator go 14 Dec). Also anyone whose parent is
+# held for this reason. Release is the keeper's call: --release <private list of ids>, never by default.
+HIDDEN_PARENT = set()
+while True:
+    more = {i for i in PEOPLE if i not in LIV and i not in HIDDEN_PARENT and i != ROOT and i not in NAMED_LIVING
+            and any((p in LIV and p not in NAMED_LIVING and p != ROOT) or p in HIDDEN_PARENT for p in par[i])}
+    if not more: break
+    HIDDEN_PARENT |= more
+RELEASE = set(json.load(open(arg('--release'), encoding='utf-8'))) if arg('--release') else set()
+HELD |= HIDDEN_PARENT - RELEASE
 out = []; review = []
 for i in PEOPLE:
     if i in LIV and i not in NAMED_LIVING and i != ROOT: continue
@@ -378,6 +389,8 @@ if REVIEW_OUT:
     print('review list', len(review), '->', REVIEW_OUT)
 print('people in tree %d, merged %d, living left out %d, shown %d (named-only %d), wheel ancestors %d' % (
     len(I), len(alias), len(LIV) - 1 - len(NAMED_LIVING), len(out), len(NAMED_LIVING) + 1, len(match)))
-print('held (living relative\'s in-law family)', len(HELD))
+print('held (living relative\'s in-law family, or a hidden living parent)', len(HELD), '- of them for a hidden living parent:', len(HIDDEN_PARENT - RELEASE))
+if arg('--held-out'):   # PRIVATE: who is held for a hidden living parent, so the keeper can release them later
+    open(arg('--held-out'), 'w', encoding='utf-8').write('\n'.join('%s\t%s\t%s' % (i, name(i), byear(i) or '') for i in sorted(HIDDEN_PARENT - RELEASE)) + '\n')
 print('by confidence', collections.Counter(r['c'] for r in out))
 print('not linked', sum(1 for r in out if r['r'].startswith('In the tree')))
