@@ -3,8 +3,8 @@
  "demo": false,
  "description": "Family Mysteries: open questions the Harris, Lunsford, Ledford and Gibson families are still working on.",
  "intro": "Each question keeps what the records say apart from what they only suggest. Nothing here is settled until a record settles it. Know something that could help? <a href=\"share.html?kind=memory\">Share a memory</a> or <a href=\"share.html?kind=fix\">send a correction</a>.",
- "askIntro": "The offices that hold the records these questions need, with the cost and the words to send. You send it yourself; this page never sends anything for you.",
- "foot": "What you send goes to the people who look after this archive. Nothing on the family tree changes until one of them has checked it.",
+ "askIntro": "The offices that hold the records these questions need, with the cost and the words to send. You contact them yourself, and they reply to you.",
+ "foot": "What you send goes to the people who look after this archive. Nothing in the archive changes until one of them has checked it.",
  "questions": [
   {
    "id": "lunsford-parents",
@@ -128,7 +128,7 @@
    "links": [
     {
      "href": "wheel.html?person=P010",
-     "t": "John on the family tree"
+     "t": "John on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P020",
@@ -255,7 +255,7 @@
    "links": [
     {
      "href": "wheel.html?person=P017",
-     "t": "Lizzie on the family tree"
+     "t": "Lizzie on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P032",
@@ -332,7 +332,7 @@
    "links": [
     {
      "href": "wheel.html?person=P018",
-     "t": "Henry on the family tree"
+     "t": "Henry on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P034",
@@ -491,7 +491,7 @@
    "links": [
     {
      "href": "wheel.html?person=P030",
-     "t": "Leonard on the family tree"
+     "t": "Leonard on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P670",
@@ -544,11 +544,11 @@
    "links": [
     {
      "href": "wheel.html?person=P004",
-     "t": "Leonard Burt \"Bud\" Harris on the family tree"
+     "t": "Leonard Burt \"Bud\" Harris on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P009",
-     "t": "Rose Elizabeth Stockman on the family tree"
+     "t": "Rose Elizabeth Stockman on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P004",
@@ -587,7 +587,7 @@
    "links": [
     {
      "href": "wheel.html?person=P034",
-     "t": "Hermann Diedrich Heinrich Stockmann on the family tree"
+     "t": "Hermann Diedrich Heinrich Stockmann on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P034",
@@ -626,7 +626,7 @@
    "links": [
     {
      "href": "wheel.html?person=P008",
-     "t": "Leonard Stenson Harris on the family tree"
+     "t": "Leonard Stenson Harris on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P008",
@@ -665,7 +665,7 @@
    "links": [
     {
      "href": "wheel.html?person=P008",
-     "t": "Leonard Stenson Harris on the family tree"
+     "t": "Leonard Stenson Harris on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P008",
@@ -704,7 +704,7 @@
    "links": [
     {
      "href": "wheel.html?person=P024",
-     "t": "Taylor Ledford on the family tree"
+     "t": "Taylor Ledford on the Family Wheel"
     },
     {
      "href": "share.html?kind=memory&person=P024",
