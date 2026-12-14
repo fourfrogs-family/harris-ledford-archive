@@ -10,7 +10,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script src="/assets/feedback/ff-feedback.js" defer></script>
-<title>Discoveries: Harris &amp; Ledford Family Archive</title>
+<title>Finds: Harris &amp; Ledford Family Archive</title>
 <meta name="robots" content="noindex" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Harris &amp; Ledford Family Archive" />
@@ -1080,7 +1080,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   </script>
   
 <main id="view-cards">
-  <h1 class="sronly">Discoveries</h1>
+  <h1 class="sronly">Finds</h1>
   <!-- Fun facts live here and on the home page only (owner's decision); the Numbers page is charts alone. -->
   <div class="factcard" id="num-fact" hidden></div>
   <div class="cards">
@@ -1107,7 +1107,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
         <rect x="156" y="52" width="34" height="50" rx="5" fill="#C29A2B" opacity=".7"/>
         <text x="208" y="70" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="40" fill="#2a1a2c">No. 1</text>
       </svg>
-      <span class="eyebrow">Family records</span>
+      <span class="eyebrow">Family statistics</span>
       <h2>Graphs and charts</h2>
       <p>Charts to play with: what they were doing at your age, the four branches as trading cards, miles travelled, names, birthdays and weddings, and countries.</p>
       <span class="go">Open Graphs and charts &rarr;</span>
@@ -3121,7 +3121,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
     Array.prototype.forEach.call(document.querySelectorAll('#switch .site-tab'), function (a) { var on = a.getAttribute('data-view') === state.view; a.classList.toggle('is-current', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     renderPills();
     if (!VIEWS[state.view]) renderFact();
-    document.title = inside ? VIEWS[state.view][0] + ': Family Discoveries' : 'Family Discoveries';
+    document.title = inside ? VIEWS[state.view][0] + ': Finds' : 'Finds';
     if (inside) {
       VIEWS[state.view][1]();
     }
