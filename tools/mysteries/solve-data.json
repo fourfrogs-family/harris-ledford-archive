@@ -845,14 +845,15 @@
     },
     {
      "b": "1920 census",
-     "t": "A Daniel B. Ledford, born about 1851, lived two doors from Taylor at Big Creek."
+     "t": "A Daniel Ledford, 68, lived two doors from Taylor at Big Creek."
     }
    ],
-   "suggests": "Taylor's father was a Daniel Ledford. The witness in 1898 and the Daniel B. next door in 1920 may be the same man, but no record says so yet.",
-   "missing": "A record that ties Daniel B. Ledford to Taylor, and the name of Taylor's mother.",
+   "suggests": "Taylor's father was a Daniel Ledford. The witness in 1898 and the Daniel next door in 1920 may be the same man, but no record says so yet.",
+   "missing": "A record that ties the Daniel Ledford next door to Taylor, and the name of Taylor's mother.",
    "where": [
     "Clay County, Kentucky, marriage bonds and consents for 1898. A 15-year-old usually needed a parent's consent, and it may be on file.",
-    "The 1900 and 1910 censuses of Big Creek, for Daniel B. Ledford's household."
+    "The 1900 and 1910 censuses of Big Creek, for Daniel B. Ledford's household.",
+    "Taylor's 1933 Kentucky death certificate, which may name his parents."
    ],
    "clue": {
     "legend": "Which record names Taylor's father?",
@@ -902,15 +903,15 @@
    "sure": "Not found yet",
    "records": [
     {
-     "b": "1910 census",
-     "t": "Armilda is keeping house at Big Creek with their six children. Taylor isn't in the house."
+     "b": "1910 census, May",
+     "t": "Armilda heads the house at Big Creek with their six children. Taylor isn't there, and she is still listed as married."
     },
     {
      "b": "Taylor's second marriage, January 1912",
      "t": "He told the clerk it was his second marriage and that he was divorced."
     }
    ],
-   "suggests": "They divorced before January 1912, probably in Clay County.",
+   "suggests": "They divorced between May 1910 and January 1912, probably in Clay County.",
    "missing": "The divorce record itself.",
    "where": [
     "Clay County Circuit Court, Manchester, Kentucky: civil cases for 1910 to 1911.",
@@ -934,7 +935,7 @@
     ],
     "say": {
      "y": "Right. He told the clerk in January 1912. The divorce came before that.",
-     "n": "The 1910 census only shows he wasn't living in the house. He said he was divorced in January 1912.",
+     "n": "In the 1910 census Armilda was still listed as married. He said he was divorced in January 1912.",
      "u": "He told the clerk at his January 1912 wedding that he was divorced."
     }
    },
@@ -1038,26 +1039,30 @@
      "t": "Lizzie, a widow since 1898, is farming with her teenage son and a boarder, Albert Trumbull."
     },
     {
-     "b": "1920 census",
-     "t": "She is \"Grandma Trumbull\", living with her son Leonard's family in Ohio."
+     "b": "Portland city directory, 1903",
+     "t": "Still lists her as Sarah D. L. Harris, widow of Winfield S."
+    },
+    {
+     "b": "1920 census, Cincinnati",
+     "t": "Lists her as Sarah Trumber, 55, widowed, living with her son Leonard's family. The family called her Grandma Trumbull."
     }
    ],
-   "suggests": "She married Albert Trumbull some time between 1900 and 1920.",
+   "suggests": "She married Albert Trumbull between 1903 and 1920, and he had died by 1920.",
    "missing": "Their marriage record.",
    "where": [
-    "The Washington State Digital Archives: county marriage records, free to search.",
-    "Oregon and Ohio marriage records, since Lizzie lived in Portland by 1903 and later in Ohio."
+    "Oregon and Washington marriage records after 1903. The Washington State Digital Archives are free to search.",
+    "Ohio marriage records, since she was in Cincinnati by 1920."
    ],
    "clue": {
-    "legend": "Who was Albert Trumbull in 1900?",
+    "legend": "In 1903 Portland's directory still calls her Sarah Harris. When did she marry Albert?",
     "opts": [
      {
       "k": "y",
-      "t": "A boarder in Lizzie's house"
+      "t": "Between 1903 and 1920"
      },
      {
       "k": "n",
-      "t": "Her husband"
+      "t": "Before 1900"
      },
      {
       "k": "u",
@@ -1065,9 +1070,9 @@
      }
     ],
     "say": {
-     "y": "Right. In 1900 he was a boarder. They married later.",
-     "n": "Not yet. In 1900 he was a boarder in her house.",
-     "u": "In 1900 he was a boarder in her house. They married later."
+     "y": "Right. She was still Mrs. Harris in 1903 and a widowed Mrs. Trumber by 1920.",
+     "n": "In 1900 he was only a boarder, and in 1903 she was still Mrs. Harris.",
+     "u": "She was still Mrs. Harris in 1903, and by 1920 she was a widowed Mrs. Trumber, so they married in between."
     }
    },
    "links": [
