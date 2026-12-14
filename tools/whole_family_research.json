@@ -71,7 +71,7 @@
         "Hermann Diedrich Heinrich Stockmann",
         null
       ],
-      "note": "His 1929 death certificate gives his birth as 5 April 1851 in Osnabrück (the tree says 1818) and his death as 5 March 1929 (the tree says 8 March)."
+      "note": "His 1929 death certificate gives his birth as 5 April 1851 in Osnabrück (the tree says 1818) and his death as 5 March 1929 (the tree says 8 March). The Cincinnati Enquirer of 6 March 1929 reports that he was hit by a car on Vine Street the night before and died soon after, aged 77, survived by his widow Louisa and children Ella, Clara and Fred."
     }
   ],
   "unlink": [
@@ -129,6 +129,28 @@
         null
       ],
       "note": "The tree gives Elizabeth Rice as his mother, but that Elizabeth Rice married a different John Brewer, in Massachusetts. George was born in Virginia, and his mother is unknown."
+    },
+    {
+      "child": [
+        "Henry Herman Stockmann",
+        1865
+      ],
+      "parent": [
+        "Hermann Diedrich Heinrich Stockmann",
+        null
+      ],
+      "note": "The tree gives Hermann and Louise Stockmann as his parents. His 1938 death certificate names his father as Herman Stockmann and gives no mother. The Herman Stockmann who died in 1929 was born in 1851, so he was 14 when Henry was born, and the 1929 newspaper report of his death lists his widow Louisa and children Ella, Clara and Fred, but not Henry. Henry's parents are unknown for now (Halley, 14 Dec 2026)."
+    },
+    {
+      "child": [
+        "Henry Herman Stockmann",
+        1865
+      ],
+      "parent": [
+        "Louise Stockmann",
+        1840
+      ],
+      "note": "The tree gives Louise Stockmann as his mother. She was the wife of the Herman Stockmann born in 1851; her son Edwin's death record names her as Louise Kottmann. She married Herman in 1881, sixteen years after Henry was born, and Henry's death certificate gives no mother."
     }
   ],
   "facts": [
