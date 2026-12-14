@@ -123,6 +123,11 @@ for f, fr in F.items():
         cc = A(c['val'])
         for p in ps: add(par[cc], p); add(kids[p], cc)
 for n in RS['notes']: notes[find(n['who'], n['who'][2] if len(n['who']) > 2 else None)].append(n['note'])
+# A dated fact where the records beat the tree (e.g. an obituary that names the weekday). The tree's version
+# goes on the keeper's review list; where the papers disagree, the family mystery shows both (Halley, 14 Dec 2026).
+FACTS = {}
+for f in RS.get('facts', []):
+    i = find(f['who'], f['who'][2] if len(f['who']) > 2 else None); FACTS[i] = f; notes[i].append(f['note'])
 
 # ---------- the Wheel (research) ----------
 WT = open(WHEEL, encoding='utf-8').read()
@@ -337,6 +342,10 @@ for i in PEOPLE:
             be, de, ue = ev(i, 'BIRT') or {}, ev(i, 'DEAT') or {}, ev(i, 'BURI') or {}
             bd, bn = tidy_date(be.get('d')); dd, dn = tidy_date(de.get('d'))
             b = [bd, tidy_place(be.get('p'))]; d = [dd, tidy_place(de.get('p'))]; bu = tidy_place(ue.get('p'))
+            f = FACTS.get(i)
+            if f:
+                if f.get('b'): b = [f['b'][0] or b[0], f['b'][1] or b[1]]
+                if f.get('d'): d = [f['d'][0] or d[0], f['d'][1] or d[1]]
             tn = '; '.join(x for x in (bn, dn) if x and not re.fullmatch(r'[\d ./-]+', x))
             if tn: rec['tn'] = tn
         if any(b): rec['b'] = b

@@ -514,6 +514,229 @@
    }
   },
   {
+   "id": "tg-death-date",
+   "short": "T.G. Ledford's death date",
+   "b": "ledford",
+   "q": "Did T.G. Ledford die on 23 or 24 August 1999?",
+   "tree": "Working theory",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "His obituary, 1999",
+     "t": "The Manchester Enterprise, 2 September 1999, says he died on Tuesday, 24 August 1999. That date was a Tuesday."
+    },
+    {
+     "b": "Family tree",
+     "t": "Gives 23 August 1999, from the Social Security death index."
+    }
+   ],
+   "suggests": "We show 24 August, because the obituary's date and weekday agree. An index date can be a day off.",
+   "missing": "His Ohio death certificate, which gives the day he died.",
+   "where": [
+    "The Ohio Department of Health, Office of Vital Statistics, which keeps Ohio death certificates from 1999.",
+    "The health department in Hamilton, Ohio, where he lived."
+   ],
+   "clue": {
+    "legend": "The obituary says he died on a Tuesday. Which date was a Tuesday?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "24 August 1999"
+     },
+     {
+      "k": "n",
+      "t": "23 August 1999"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. 24 August 1999 was a Tuesday, so the obituary agrees with itself. His death certificate would settle it.",
+     "n": "Look again: 23 August 1999 was a Monday. The obituary's Tuesday is the 24th.",
+     "u": "24 August 1999 was a Tuesday, so the obituary agrees with itself. The index says the 23rd."
+    }
+   },
+   "links": [
+    {
+     "href": "family.html",
+     "t": "T.G. in Everyone in the family tree"
+    },
+    {
+     "href": "wheel.html?person=P012",
+     "t": "His father Tommy on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P013",
+     "t": "His mother Bertha on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you have his death certificate, a funeral card or another paper with the date?",
+    "fields": [
+     {
+      "k": "date",
+      "label": "The date on your paper"
+     }
+    ],
+    "need": "A paper from 1999 with the date"
+   }
+  },
+  {
+   "id": "bertha-birthday",
+   "short": "Bertha Ledford's birthday",
+   "b": "ledford",
+   "q": "Was Bertha Ledford born on 3 or 5 July 1903?",
+   "tree": "Probable",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Her gravestone",
+     "t": "Ledford Cemetery, Clay County: JULY 3. 1903.",
+     "img": [
+      {
+       "f": "./images/img-vmui9i4ffy.jpg",
+       "t": "Bertha Ledford's gravestone",
+       "k": "Gravestone",
+       "kd": "",
+       "c": "Ledford Cemetery, Clay County, Kentucky. It reads JULY 3. 1903 and MAR. 29. 1976.",
+       "sx": "Photo saved to John Carl Harris's family tree on Ancestry.",
+       "pp": [
+        [
+         "Bertha Burns",
+         "P013"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Family tree and Find a Grave",
+     "t": "Both give 5 July 1903."
+    }
+   ],
+   "suggests": "The family chose the words on her stone, but neither date comes from a record made when she was born.",
+   "missing": "A record from her own lifetime that gives her birthday.",
+   "where": [
+    "Her Social Security application. The Social Security Administration sends copies for people who have died.",
+    "Her Kentucky death certificate, 1976, from the Kentucky Office of Vital Statistics."
+   ],
+   "clue": {
+    "legend": "What does her gravestone say?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "3 July 1903"
+     },
+     {
+      "k": "n",
+      "t": "5 July 1903"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The stone says 3 July. The family tree says 5 July. A record from her lifetime would settle it.",
+     "n": "Look again: the stone says JULY 3. The 5th comes from the family tree.",
+     "u": "The stone says 3 July and the family tree says 5 July."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P013",
+     "t": "Bertha on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P012",
+     "t": "Her husband Tommy"
+    }
+   ],
+   "help": {
+    "ask": "Do you know Bertha's birthday from the family, a Bible or another paper?",
+    "fields": [
+     {
+      "k": "date",
+      "label": "Her birthday as you know it"
+     }
+    ],
+    "need": "Her birthday from her lifetime"
+   }
+  },
+  {
+   "id": "tommy-junior",
+   "short": "Tommy Ledford, \"Junior\"",
+   "b": "ledford",
+   "q": "Why was Tommy Ledford called \"Thomas Ledford Jr.\"?",
+   "tree": "Probable",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "His children's tribute, 1999",
+     "t": "The Manchester Enterprise, 19 August 1999, a year after he died, calls him Thomas Ledford Jr."
+    },
+    {
+     "b": "Census, 1920",
+     "t": "Lists Tommy as a son in Taylor Ledford's household."
+    },
+    {
+     "b": "Draft card, 1918",
+     "t": "Names Taylor Ledford as his nearest relative."
+    }
+   ],
+   "suggests": "The records point to Taylor as his father, so \"Jr.\" may be a family name for him, or he was named for an older Thomas in the family.",
+   "missing": "A record that shows why he was called Junior.",
+   "where": [
+    "His Kentucky death certificate, 1998, from the Kentucky Office of Vital Statistics. It names his father.",
+    "His 1922 marriage record. The county isn't known yet: the minister who married them worked in Clay, Leslie and Perry counties.",
+    "His Social Security application, which asks for both parents' names."
+   ],
+   "clue": {
+    "legend": "Who was Tommy's father in the 1920 census?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "Taylor Ledford"
+     },
+     {
+      "k": "n",
+      "t": "Thomas Ledford"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The census and his draft card both point to Taylor. So where did \"Jr.\" come from?",
+     "n": "Look again: the 1920 census lists him in Taylor Ledford's household.",
+     "u": "The 1920 census and his 1918 draft card both point to Taylor Ledford."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P012",
+     "t": "Tommy on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P024",
+     "t": "His father Taylor"
+    }
+   ],
+   "help": {
+    "ask": "Did the family call him Junior, or do you know why?",
+    "fields": [
+     {
+      "k": "why",
+      "label": "What you've heard"
+     }
+    ],
+    "need": "Why he was called Junior"
+   }
+  },
+  {
    "id": "photo-3xni7thehr",
    "auto": "photo",
    "short": "Who is in this photo: Rose (Stockman) Harris and Bud Harris",
