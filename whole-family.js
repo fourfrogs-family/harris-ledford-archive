@@ -13,7 +13,7 @@
   var OTHER = { name: 'Married in, and other links', color: '#B8B0A0' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function surname(p) { var w = p.n.replace(/\([^)]*\)|"[^"]*"/g, ' ').trim().split(/\s+/); var l = w[w.length - 1] || ''; return /^(sr|jr|i+|reverend|knight)\.?$/i.test(l) && w.length > 1 ? w[w.length - 2] : l; }
-  var CONF = { records: ['records', 'Checked against records'], probable: ['probable', 'Probable'], guess: ['probable', 'Best guess'],
+  var CONF = { records: ['records', 'Checked against records'], probable: ['probable', 'Probable'], guess: ['probable', 'Probable'],
                tree: ['tree', 'Family tree'], sheet: ['', 'From the family’s research'] };
   var state = { q: '', br: 'all' };
   var main = document.getElementById('wf');

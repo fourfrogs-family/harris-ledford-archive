@@ -337,8 +337,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 </style>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
-<link rel="stylesheet" href="brand.css?v=20261213acct" />
-<script src="brand.js?v=20261213acct" defer></script>
+<link rel="stylesheet" href="brand.css?v=20261214c" />
+<script src="brand.js?v=20261214c" defer></script>
 <script src="/assets/engine/v1.5.1/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
@@ -627,7 +627,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
 #tl-key-pop .sw-lore{background:#EEF5F3;border:1px solid #9CC1BA}
 #tl-key-pop .sw-doc{background:#fff;border:1px solid rgba(42,26,44,.5);border-left-width:4px}
 #tl-key-pop .sw-loc{width:auto;height:auto;font:600 12px Inter,system-ui,sans-serif;color:#2a1a2c;margin-top:1px}
-@media (max-width:700px){#tl-key-w{margin-left:8px}}
+@media (max-width:700px){#tl-key-w{margin-left:8px}#tl-key-pop{position:fixed;left:8px;right:8px;top:auto;bottom:64px;width:auto;max-width:none;max-height:65vh}}   /* a phone: a sheet above the site bar, never under it (06 L-tk-a); the script moves it to <body> there */
 </style>
 <script src="/assets/engine/v1.5.1/place-names.js"></script>
 </head>
@@ -923,9 +923,9 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           <div id="tl-key-pop" role="dialog" aria-labelledby="tl-key-h" hidden>
             <h2><span id="tl-key-h">What the Timeline shows</span><button type="button" id="tl-key-close">Close</button></h2>
             <ul>
-              <li><span class="sw sw-dash" aria-hidden="true"></span><span><b>Dashed edge:</b> the move rests on a family tree or a best guess, not on a record.</span></li>
+              <li><span class="sw sw-dash" aria-hidden="true"></span><span><b>Dashed edge:</b> from a family tree.</span></li>
               <li><span class="sw sw-hist" aria-hidden="true"></span><span><b>Historical context:</b> what was happening in the world at the time.</span></li>
-              <li><span class="sw sw-lore" aria-hidden="true"></span><span><b>Family lore:</b> a story handed down in the family, not proven by a record.</span></li>
+              <li><span class="sw sw-lore" aria-hidden="true"></span><span><b>Family lore:</b> a story handed down in the family.</span></li>
               <li><span class="sw sw-doc" aria-hidden="true"></span><span><b>Photos &amp; documents:</b> a photo or record you can open.</span></li>
               <li><span class="sw sw-loc" aria-hidden="true">Map &rarr;</span><span><b>Locate on Map:</b> shows the place on the map.</span></li>
             </ul>
@@ -1005,7 +1005,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     "years": "1425–today",
     "subtitle": "Harris • Stenson • Stockmann",
     "headline": "From the Jersey shore, Nottingham and Germany to a Butler County dairy farm",
-    "summary": "Grandpa Bud's side. The Harrises went from south Jersey to Ohio, out to a Kansas homestead and the wheat country of Washington, and back to Hamilton. Along the way they married a Nottingham family that had farmed in Illinois and a German family from Cincinnati. The Harris name goes further back, to a Cotswold village and a crossing to Massachusetts by 1634; those early stops are drawn but not yet proven.",
+    "summary": "The family of Leonard Burt \"Bud\" Harris (1913 to 1998). The Harrises went from south Jersey to Ohio, out to a Kansas homestead and the wheat country of Washington, and back to Hamilton. Along the way they married a Nottingham family that had farmed in Illinois and a German family from Cincinnati. The Harris name goes further back, to a Cotswold village and a crossing to Massachusetts by 1634.",
     "people": 22,
     "lineFilters": [
       {
@@ -1075,7 +1075,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     "years": "1500–2005",
     "subtitle": "Lunsford • Brewer • Johnson",
     "headline": "From the Carolina hills to Sand Lick, Kentucky, and north to Hamilton",
-    "summary": "Grandma Margaret's side. Two families from North Carolina, the Lunsfords and the Brewers, reached the same Kentucky hollow by different roads. John Lunsford and Lucy Brewer married there and brought the family to Hamilton by 1923. The Brewers go back to London and tidewater Virginia by 1635; those early stops are drawn but not yet proven.",
+    "summary": "The family of Margaret Eva Lunsford (1923 to 2005). Two families from North Carolina, the Lunsfords and the Brewers, reached the same Kentucky hollow by different roads. John Lunsford and Lucy Brewer married there and brought the family to Hamilton by 1923. The Brewers go back to London and tidewater Virginia by 1635.",
     "people": 21,
     "lineFilters": [
       {
@@ -1129,7 +1129,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     "years": "1721–2011",
     "subtitle": "Ledford • Burns • Davidson",
     "headline": "Clay County, Kentucky, for a century, then the road north",
-    "summary": "Papa Carl's side. The Ledfords, Burnses and Davidsons were Clay County people from before the Civil War. Carl and Mildred brought the family to Hamilton in the early 1960s. One Davidson grandmother's family goes back to the north of Ireland; that stop is drawn but not yet proven.",
+    "summary": "The family of Carl Ledford (1934 to 2011). The Ledfords, Burnses and Davidsons were Clay County people from before the Civil War. Carl and Mildred brought the family to Hamilton in the early 1960s. One Davidson line goes back to the north of Ireland.",
     "people": 13,
     "lineFilters": [
       {
@@ -1177,7 +1177,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     "years": "1848–2009",
     "subtitle": "Gibson • West",
     "headline": "From Bear Branch in Leslie County to Butler County, Ohio",
-    "summary": "Granny Mildred's side. The Gibsons lived in the Leslie County hills for at least three generations. It is the shortest branch and the one with the most still to find.",
+    "summary": "The family of Mildred Gibson (1936 to 2009). The Gibsons lived in the Leslie County hills for at least three generations. It is the shortest branch and the one with the most still to find.",
     "people": 5,
     "lineFilters": [
       {
@@ -1211,6 +1211,29 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     ]
   }
 };
+
+    /* ERA-PEOPLE-13DEC */
+    // Names on the Map of moves and Timeline link to their Family tree cards. tools/era_people_13dec.js writes this list.
+    const ERA_PEOPLE = {"harris|1425|1513|51.551|0.707":{"John Arthur Harris":"P129","John Harris":"P137"},"harris|1513|1634|51.742|-1.775":{"William Harris":"P113"},"harris|1657|1700|41.562|-72.651":{"Daniel Harris":"P098","Mary Weld":"P099"},"harris|1733|1823|39.456|-75.355":{"Leonard B. Harris":"P030","Andrew Harris":"P670","Silas Harris":"P061"},"harris|1823|1852|39.438|-84.754":{"Leonard B. Harris":"P030","Deborah Jennings":"P031"},"harris|1852|1878|39.202|-84.547":{"Winfield Scott Harris":"P016"},"harris|1878|1886|38.576|-96.366":{"Leonard Stenson Harris":"P008"},"harris|1905|1946|39.202|-84.547":{"Leonard Stenson Harris":"P008"},"harris|1776|1850|52.967|-1.15":{"John William Stenson":"P032"},"harris|1850|1864|43.1|-79.017":{"John Stenson":"P047"},"harris|1864|1890|41.845|-88.877":{"John William Stenson":"P032"},"harris|1900|1910|47.385|-117.175":{"John William Stenson":"P032"},"harris|1865|1881|38.951|-84.55":{"Henry Herman Stockmann":"P018"},"harris|1881|1949|39.1|-84.5125":{"Leonard Stenson Harris":"P008","Elizabeth Freier":"P019"},"lunsford|1829|1852|37.16|-83.71":{"Easter Henson":"P037"},"lunsford|1852|1923|37.474|-84.041":{"John W. Lunsford":"P010","Joseph Brewer":"P022"},"lunsford|1923|2005|39.383|-84.561":{"Margaret Eva Lunsford":"P005"},"lunsford|1716|1787|37.12|-76.89":{"Lanier Brewer":"P085"},"lunsford|1787|1822|35.31|-79.49":{"Prettyman Brewer":"P051"},"lunsford|1850|1889|37.41|-83.69":{"Joseph Brewer":"P022"},"ledford|1882|1966|37.166|-83.582":{"Taylor Ledford":"P024","Bertha Burns":"P013"},"ledford|1741|1838|36.72|-82.6":{"Rachel Allen":"P060"},"ledford|1830|1903|37.335|-83.67":{"Perry Arthur Burns":"P042","Malvory Brewer":"P027","Sarah Davidson":"P043"},"gibson|1848|1956|37.164|-83.549":{"Mildred Gibson":"P007","David Gibson":"P014"},"gibson|1956|1966|37.166|-83.582":{"Carl Ledford":"P006"}};
+    function ffEscText(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function ffLinkPeople(html, era) {
+      const m = era && ERA_PEOPLE[[era.branch, era.s, era.e, era.lat, era.lng].join('|')];
+      if (!m || !html) return html || '';
+      let out = String(html);
+      Object.keys(m).forEach((name) => {
+        // the first time each name appears, outside any tag or existing link
+        const parts = out.split(/(<a\b[\s\S]*?<\/a>|<[^>]+>)/);
+        for (let i = 0; i < parts.length; i += 2) {
+          const at = parts[i].indexOf(name);
+          if (at < 0) continue;
+          parts[i] = parts[i].slice(0, at) + '<a class="ff-person" href="wheel.html?person=' + m[name] + '" onclick="event.stopPropagation()">' + name + '</a>' + parts[i].slice(at + name.length);
+          break;
+        }
+        out = parts.join('');
+      });
+      return out;
+    }
+    /* /ERA-PEOPLE-13DEC */
 
     const ALL_ERAS = [
       {"branch": "harris", "era": "1425–1513", "loc": "Prittlewell, Essex, England", "anc": "John Harris; Sir William Harris; John Arthur Harris", "lines": "Harris", "s": 1425, "e": 1513, "lat": 51.551, "lng": 0.707, "bridge": "At its furthest reach the Harris name goes back to an Essex parish by the Thames mouth.", "hook": "A John Harris lived at Prittlewell, near Rochford, before 1425, with his son Sir William Harris, a knight, and a grandson John Arthur Harris, born there in 1475.", "theory": "This stop comes from John Carl Harris's family tree on Ancestry. A line that climbs to knights in the 1400s is the kind most often copied from one family tree to another. Treat it as a lead for a genealogist."},
@@ -2242,7 +2265,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           <div class="text-[10px] font-bold uppercase tracking-wider mb-0.5 pr-5" style="color:${branchColor};">${era.era} &bull; ${era.lines}</div>
           <h3 class="font-serif text-base font-bold text-ink leading-snug mb-1.5">${era.loc}</h3>
           ${photoBlock}
-          <p class="text-xs text-ink italic mb-2 pl-2.5" style="border-left: 2px solid ${branchColor};">${era.hook}</p>
+          <p class="text-xs text-ink italic mb-2 pl-2.5" style="border-left: 2px solid ${branchColor};">${ffLinkPeople(era.hook, era)}</p>
           ${moreBlock}
 
         </div>
@@ -2315,7 +2338,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
         };
 
         const yrStr = arc.yL === arc.yA ? `${arc.yL}` : `${arc.yL}–${arc.yA}`;
-        const statusLabel = !isSolid ? (arc.statusLabel || 'Probable / Theory') : '';
+        const statusLabel = '';   // PLAIN-13DEC: the dashed edge shows it
         const popupHtml = `
           <div class="p-3.5">
             <div class="text-[10px] font-bold uppercase tracking-wider mb-0.5 pr-5" style="color:${arcColor};">${yrStr} &bull; ${statusLabel || 'Migration'} &bull; ${arc.shared ? arc.shared.join(' + ') : arc.lines}</div>
@@ -2500,7 +2523,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           const bridgeEl = document.createElement('div');
           bridgeEl.className = 'era-bridge pl-3.5 py-1 border-l-2 border-hairline text-xs italic font-serif text-inkMuted leading-relaxed';
           bridgeEl.dataset.idx = localIdx;
-          bridgeEl.textContent = era.bridge;
+          bridgeEl.innerHTML = ffLinkPeople(ffEscText(era.bridge), era);
           cardsContainer.appendChild(bridgeEl);
         }
 
@@ -2515,11 +2538,11 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
             <span class="text-[11px] font-medium text-inkMuted truncate">${era.lines}</span>
           </div>
           <h3 class="font-serif text-base font-bold text-ink group-hover:text-branch transition-colors mb-1.5">${era.loc}</h3>
-          <p class="text-xs text-ink/90 leading-relaxed mb-2.5">${era.hook}</p>
+          <p class="text-xs text-ink/90 leading-relaxed mb-2.5">${ffLinkPeople(era.hook, era)}</p>
           ${era.theory ? `
             <div class="text-[11px] text-amber-950 bg-[#FDF6E9] border border-[#B47B2B]/35 rounded-lg p-2.5 mb-2.5 leading-relaxed">
               <span class="font-bold uppercase tracking-wider text-[10px] text-[#8C5A2B] block mb-0.5">Hypothesis / Educated Guess</span>
-              ${era.theory}
+              ${ffLinkPeople(era.theory, era)}
             </div>
           ` : ''}
           <div id="era-photos-${era.gIdx}" class="hidden mt-2.5 flex flex-wrap gap-1.5"></div>
@@ -3795,7 +3818,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       const items = [];
       ALL_ERAS.forEach((e, g) => {
         if (!branches.includes(e.branch) || !tlInLine(e.branch, e.lines)) return;
-        items.push({ year: e.s, title: e.loc, place: e.era, category: tag(e.branch, e.lines), kl: 'Lived here', rest: tlRest(e.era, e.s), desc: e.hook, lat: e.lat, lng: e.lng, isHist: false, docs: eraDocs[g] || [], b: e.branch, col: BRANCH_META[e.branch].color, kind: 'e', idx: g });
+        items.push({ year: e.s, title: e.loc, place: e.era, category: tag(e.branch, e.lines), kl: 'Lived here', rest: tlRest(e.era, e.s), desc: e.hook, descHtml: ffLinkPeople(e.hook, e), lat: e.lat, lng: e.lng, isHist: false, docs: eraDocs[g] || [], b: e.branch, col: BRANCH_META[e.branch].color, kind: 'e', idx: g });
       });
       if (state.tlShowDocs) {
         // The stand-out documents get a block of their own, at their year.
@@ -3824,7 +3847,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           year: m.yL,
           title: `${m.who}: ${m.from} → ${m.to}`,
           place: m.yL === m.yA ? `${m.yL}` : `${m.yL}–${m.yA}`,
-          category: tag(m.branch, isUncertain ? `${statusText} • ${m.lines}` : `Migration (${m.lines})`),
+          category: tag(m.branch, `Migration (${m.lines})`),
           kl: 'Moved', rest: m.yA && m.yA !== m.yL ? 'arrived ' + m.yA : '', dashed: isUncertain,   // T1, T2
           desc: m.storyNote || `Moved from ${m.from} to ${m.to}.`,
           lat: m.tLat,
@@ -3903,7 +3926,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
               <div>
                 <div class="text-sm font-serif font-bold text-ink">${it.title}</div>
                 ${(it.kl || it.rest) ? `<div class="text-[11px] text-inkMuted mb-1">${[it.kl, it.rest].filter(Boolean).join(' &bull; ')}</div>` : ''}
-                <p class="text-xs text-ink/90 leading-relaxed">${it.desc}</p>
+                <p class="text-xs text-ink/90 leading-relaxed">${it.descHtml || it.desc}</p>
                 ${it.isDoc ? `<button type="button" onclick="openDocs([${it.docList.join(',')}], ${it.docPos})" class="mt-1.5 flex items-center gap-2 text-[11px] font-semibold text-ink hover:underline"><img src="${escAttr(it.doc.u)}" alt="" loading="lazy" class="w-10 h-10 rounded object-cover border border-hairline" />View document &rarr;</button>` : docStripHtml(it.docs)}
               </div>
             </div>
@@ -3928,7 +3951,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
                   ${docHeroHtml(it)}
                   <h3 class="font-serif text-base font-bold text-ink mt-1">${it.title}</h3>
                   ${it.rest ? `<div class="text-[11px] font-medium text-inkMuted mb-2">${it.rest}</div>` : ''}
-                  <p class="text-xs text-ink/90 leading-relaxed">${it.desc}</p>
+                  <p class="text-xs text-ink/90 leading-relaxed">${it.descHtml || it.desc}</p>
                   <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
                     ${it.kind ? `<a href="${tlHref(it.kind, it.idx)}" onclick="return tlGo('${it.kind}', ${it.idx}, event)" class="text-xs font-semibold text-branch hover:underline">Locate on Map &rarr;</a>` : ''}
                     ${it.isDoc ? `<button type="button" onclick="openDocs([${it.docList.join(',')}], ${it.docPos})" class="text-xs font-semibold text-branch hover:underline">View full size &rarr;</button>` : ''}
@@ -4959,7 +4982,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
 
     // ---- Written for this family. Another family's site gets its own summary and its own waves. ----
     // The years, places and reasons come from the branch stories on this page and from the Crossings page.
-    const OV_SUMMARY = "Between 1634 and 1865, in five crossings, the family left England, the north of Ireland and Germany for North America. Three are early colonial crossings that rest on John Carl Harris's family tree on Ancestry alone and are not yet proven: the Harrises to Massachusetts by 1634, the Brewers to Virginia by 1635 and the McConnells from Ulster before 1741. Two are more recent: the Stensons left Nottingham and were at Niagara Falls by 1850, and the Stockmanns left Germany and were in Kentucky by 1865. From the coast the families moved inland by different roads, through New Jersey, the Carolinas, Tennessee and the Kentucky mountains, and all four branches ended up in and around Hamilton, Ohio.";
+    const OV_SUMMARY = "Between 1634 and 1865, in five crossings, the family left England, the north of Ireland and Germany for North America. Three are early colonial crossings that come from John Carl Harris's family tree on Ancestry: the Harrises to Massachusetts by 1634, the Brewers to Virginia by 1635 and the McConnells from Ulster before 1741. Two are more recent: the Stensons left Nottingham and were at Niagara Falls by 1850, and the Stockmanns left Germany and were in Kentucky by 1865. From the coast the families moved inland by different roads, through New Jersey, the Carolinas, Tennessee and the Kentucky mountains, and all four branches ended up in and around Hamilton, Ohio.";
     const OV_LINE = "Five crossings, 1634 to 1865; all four branches ended up around Hamilton, Ohio.";  // W5: the one line the panel shows; OV_SUMMARY sits behind the (i)
     const OV_WAVES = [
       { y0: 1626, y1: 1634, b: 'harris', who: 'Harris', from: 'Gloucestershire, England', to: 'Massachusetts', a: [51.742, -1.775], z: [42.392, -71.033] },
@@ -5835,13 +5858,14 @@ window.addEventListener('load', () => setTimeout(() => {
 </script>
 <script id="tl-key-js">/* TLKEY-13DEC: open/close the Timeline key (Esc, Close, or a click outside) */
 (function(){var b=document.getElementById('tl-key-btn'),p=document.getElementById('tl-key-pop'),c=document.getElementById('tl-key-close');if(!b||!p)return;
-function fit(){p.style.left='';p.style.right='';p.style.width='';p.style.maxHeight='';var r=p.getBoundingClientRect(),z=r.width/p.offsetWidth||1;
+function fit(){p.style.left='';p.style.right='';p.style.width='';p.style.maxHeight='';if(matchMedia('(max-width:700px)').matches)return;var r=p.getBoundingClientRect(),z=r.width/p.offsetWidth||1;
 p.style.width=Math.min(340,(innerWidth-16)/z)+'px';r=p.getBoundingClientRect();
 p.style.maxHeight=Math.max(160,(innerHeight-r.top-64)/z)+'px';if(r.left<8){var w=document.getElementById('tl-key-w').getBoundingClientRect();p.style.right='auto';p.style.left=((Math.max(8,Math.min(w.left,innerWidth-8-r.width))-w.left)/z)+'px'}}
-function set(o,f){p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){fit();c.focus()}else if(f){b.focus()}}
+function home(){var w=document.getElementById('tl-key-w'),narrow=matchMedia('(max-width:700px)').matches;if(narrow&&p.parentElement!==document.body)document.body.appendChild(p);else if(!narrow&&p.parentElement!==w)w.appendChild(p)}
+function set(o,f){if(o)home();p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){fit();c.focus()}else if(f){b.focus()}}
 b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden)});c.addEventListener('click',function(){set(false,true)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)set(false,true)});
-document.addEventListener('click',function(e){if(!p.hidden&&!document.getElementById('tl-key-w').contains(e.target))set(false)});})();
+document.addEventListener('click',function(e){if(!p.hidden&&!document.getElementById('tl-key-w').contains(e.target)&&!p.contains(e.target))set(false)});})();
 </script>
 </body>
 </html>

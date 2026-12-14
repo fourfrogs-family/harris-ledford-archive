@@ -1,7 +1,7 @@
 {
  "_about": "Historic migration maps (Halley 13 Dec 2026 06:45Z picked all six offered). Moves copied from Clint's master sheet's Migrations tab (Move ID = sheet row; coordinates, years from the sheet). Every move here is from John Carl Harris's family tree (Unproven, tree only), so all are dashed; research overrides the tree where they differ. line = what visitors read: short, plain, reads on its own. pids = people on the Wheel (checked: died, not private).",
  "keySolid": "A move shown by records",
- "keyDashed": "From a family tree, not yet proven by records",
+ "keyDashed": "From a family tree",
  "fine": "Each line joins the place a family left to the place they went; it shows the move, not the road they took. Press play to see every move in turn.",
  "landing": "How the family moved, on five maps: Across the ocean; Up the road and home again; Out to Kansas and Washington, and back; The Stensons go west; and Down the Great Wagon Road. And Graveyards: where they rest.",
  "maps": [

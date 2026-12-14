@@ -30,7 +30,7 @@ CARDS = [
               'banana plants in the glass house and scrubbing the pool tiles. Later he built two fishing lakes and hauled '
               'live fish to stock them.',
          stats=[('Known as', 'Bud'), ('Odd job', 'Banana-leaf washer'), ('Hauled fish', '37 years, 1939 to 1976')],
-         src='From John Harris’s family notes and the StoryMap.'),
+         src='From John Carl Harris’s family notes and the StoryMap.'),
     dict(id='leonard-s', role='Farm saver', branch='harris', pid='P008', name='Leonard Stenson Harris',
          photo='img-udg8d55aci.jpg', photo_year='1930',
          fun='Came east for a sheriff’s sale, bought the farm, and never went back.',
@@ -39,7 +39,7 @@ CARDS = [
               'State and bought it for $3,750. He stayed in Ohio for good. His father [[P016|Winfield]] had kept the land in '
               'the line once already.',
          stats=[('Big day', '28 May 1904, 3 pm'), ('Price', '$3,750'), ('Lived in', 'Kansas, Washington, Ohio')],
-         src='From a 1904 lawyer’s letter in John Harris’s family notes.'),
+         src='From a 1904 lawyer’s letter in John Carl Harris’s family notes.'),
     dict(id='deacon', role='Pitcher', branch='harris', pid=None, name='Silas Fremont “Deacon” Harris', years='Dunlap, Kansas',
          photo=None, art='pitcher',
          fun='Signed by a big-league scout. Then the horses bolted.',
@@ -48,7 +48,7 @@ CARDS = [
               'square-dance caller, farmed 240 acres in Chase County, and drove one of the first cars around: a 1914 Maxwell. '
               'He was a son of [[P016|Winfield Scott Harris]].',
          stats=[('Known as', 'Deacon'), ('Position', 'Pitcher'), ('Ride', '1914 Maxwell'), ('Farm', '240 acres, Chase County')],
-         src='From John Harris’s family notes.'),
+         src='From John Carl Harris’s family notes.'),
     dict(id='winfield', role='Homesteader', branch='harris', pid='P016', name='Winfield Scott Harris',
          photo='img-u3my3p4vke.jpg', photo_year='about 1882',
          fun='Swapped half a Kansas homestead for a quarter of a Cincinnati farm.',
@@ -73,7 +73,7 @@ CARDS = [
               'Harris and Stenson lines meet. Left on her own in 1898 and never fond of farm life, she moved to Portland, '
               'Oregon, and ran a drugstore, then a grocery in San Bernardino, California, and bought her own house in Colton.',
          stats=[('Born', 'Milan Township, Illinois'), ('Shops', 'A drugstore and a grocery'), ('Own house', 'Colton, California')],
-         src='From John Harris’s family notes.'),
+         src='From John Carl Harris’s family notes.'),
     dict(id='deborah', role='Landowner', branch='harris', pid='P031', name='Deborah (Jennings) Harris',
          photo='img-ig9q8gp7gx.jpg', photo_year='about 1852',
          fun='Her name is on the 1853 deed to the home place.',
@@ -98,7 +98,7 @@ CARDS = [
               'couldn’t stand it and went back to her mother’s, but he kept paying. She graduated and taught school, '
               'one of the first in the family to finish college.',
          stats=[('College', 'University of Cincinnati'), ('Job', 'Schoolteacher')],
-         src='From John Harris’s family notes.'),
+         src='From John Carl Harris’s family notes.'),
     # ---------------- Lunsford ----------------
     dict(id='prettyman', role='Pioneer', branch='lunsford', pid='P051', name='Prettyman Brewer',
          photo=None, art='pine',
@@ -168,7 +168,7 @@ CARDS = [
     # ---------------- Gibson ----------------
     dict(id='dave', role='Leslie County', branch='gibson', pid='P014', name='Dave Gibson',
          photo='img-bijrixbrzs.jpg', photo_year='about 1911',
-         fun='Granny Mildred’s father, from the Kentucky hills.',
+         fun='Mildred Gibson’s father, from the Kentucky hills.',
          back='David Gibson was born in Kentucky in 1881 and married in Leslie County in 1916. He was still living in Leslie '
               'County in 1950, and his daughter [[P007|Mildred]] grew up there before she married Carl Ledford.',
          stats=[('Known as', 'Dave'), ('Home', 'Leslie County, Kentucky'), ('Married', '1916')],
