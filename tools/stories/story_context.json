@@ -1,0 +1,203 @@
+{
+ "note": "Back then history notes, keyed by Bookshelf story title. Research Desk verified 13 Dec 2026 (project file lore-harvest-13dec/story-back-then-desk-verdicts.md). Applied by tools/stories/story_people.py.",
+ "stories": {
+  "Silas and the militia": {
+   "ctx": "On 2 July 1776, two days before the Declaration of Independence, New Jersey adopted its first state constitution. It let all inhabitants who met age, property and residency rules vote, and some women and free Black residents did, until a law of 1807 limited voting to \"free, white, male citizens\".",
+   "src": [
+    [
+     "Library of Congress: New Jersey women gain, then lose, the vote",
+     "https://www.loc.gov/exhibitions/women-fight-for-the-vote/about-this-exhibition/seneca-falls-and-building-a-movement-1776-1890/early-feminist-inspirations/new-jersey-women-gain-then-lose-the-vote/"
+    ]
+   ]
+  },
+  "Forty days on the Elizabeth Bentley": {
+   "ctx": "Ships that arrived with sickness aboard were unloaded at the Quarantine on Staten Island. Neighbours who feared the fevers it held burned it to the ground in September 1858.",
+   "src": [
+    [
+     "Wikipedia: Staten Island Quarantine War",
+     "https://en.wikipedia.org/wiki/Staten_Island_Quarantine_War"
+    ]
+   ]
+  },
+  "The father who never arrived": {
+   "ctx": "Fevers killed many emigrants on the way over or soon after landing. Typhus spread so easily on crowded ships that people called it \"ship fever\".",
+   "src": [
+    [
+     "Wikipedia: Epidemic typhus",
+     "https://en.wikipedia.org/wiki/Epidemic_typhus"
+    ]
+   ]
+  },
+  "Deborah buys the home place": {
+   "ctx": "Under the old law of coverture, a married woman's property was usually her husband's to control. Ohio gave wives limited rights over their own property and wages only in 1861, eight years after this deed was made out in Deborah's name, and full control in 1887.",
+   "src": [
+    [
+     "Case Western Reserve University: Women's property rights",
+     "https://scalar.case.edu/19th-at-100/womens-property-rights"
+    ]
+   ]
+  },
+  "The draft club": {
+   "ctx": "Under the federal draft law of March 1863, a drafted man could hire a substitute or pay $300 to be let off. That led to the bitter saying \"rich man's war, poor man's fight\".",
+   "src": [
+    [
+     "Wikipedia: Enrollment Act",
+     "https://en.wikipedia.org/wiki/Enrollment_Act"
+    ]
+   ]
+  },
+  "The barbed-wire chance": {
+   "ctx": "Joseph Glidden's patent for barbed wire was granted on 24 November 1874. Within a generation, barbed wire had fenced off much of the open range in the West.",
+   "src": [
+    [
+     "Wikipedia: Joseph Glidden",
+     "https://en.wikipedia.org/wiki/Joseph_Glidden"
+    ]
+   ]
+  },
+  "A grasshopper picnic": {
+   "ctx": "The grasshoppers were Rocky Mountain locusts. Great swarms between 1873 and 1877 stripped farms across the Great Plains, and then the species vanished: the last specimens were collected in 1902 and 1904.",
+   "src": [
+    [
+     "Wikipedia: Rocky Mountain locust",
+     "https://en.wikipedia.org/wiki/Rocky_Mountain_locust"
+    ]
+   ]
+  },
+  "A homestead on the Neosho": {
+   "ctx": "The Homestead Act of 1862 offered 160 acres of public land to any adult citizen, or anyone who had declared they meant to become one, who lived on it and farmed it for five years and paid a $10 filing fee.",
+   "src": [
+    [
+     "National Archives: Homestead Act (1862)",
+     "https://www.archives.gov/milestone-documents/homestead-act"
+    ]
+   ]
+  },
+  "A trade between brothers": {
+   "ctx": "Railroads brought settlers pouring into the rolling Palouse hills of eastern Washington, and by 1890 nearly all of the Palouse had been turned to wheat farming. Washington became a state in 1889.",
+   "src": [
+    [
+     "Wikipedia: Palouse",
+     "https://en.wikipedia.org/wiki/Palouse"
+    ]
+   ]
+  },
+  "A cabin and a promised dance": {
+   "ctx": "In the mountains, neighbours often came together to raise a house or barn in a day or two, and the work was usually repaid with a big meal and sometimes music.",
+   "src": [
+    [
+     "Wikipedia: Barn raising",
+     "https://en.wikipedia.org/wiki/Barn_raising"
+    ]
+   ]
+  },
+  "Hoe-cakes at seven": {
+   "ctx": "A hoe-cake is a simple flat cake of cornmeal, water and salt. The name is often said to come from baking it on the blade of a hoe over an open fire.",
+   "src": [
+    [
+     "Wikipedia: Johnnycake",
+     "https://en.wikipedia.org/wiki/Johnnycake"
+    ]
+   ]
+  },
+  "The jailer of McKee": {
+   "ctx": "Appendicitis had only been given its name in 1886, and operating for it was still new. Far from a hospital, a burst appendix was often fatal.",
+   "src": [
+    [
+     "Wikipedia: Appendicitis",
+     "https://en.wikipedia.org/wiki/Appendicitis"
+    ]
+   ]
+  },
+  "His first ride in an auto": {
+   "ctx": "In 1900 there were only about 8,000 cars registered in the whole United States. By 1910 there were nearly half a million.",
+   "src": [
+    [
+     "Federal Highway Administration: Motor vehicle registrations, 1900 to 1995",
+     "https://www.fhwa.dot.gov/ohim/summary95/mv200.pdf"
+    ]
+   ]
+  },
+  "Grandma Trumbull's drugstore": {
+   "ctx": "Two years after Lizzie and Bert married, Portland held the Lewis and Clark Centennial Exposition, a world's fair. About 1.6 million paying visitors (2.5 million in all) came in 1905.",
+   "src": [
+    [
+     "Wikipedia: Lewis and Clark Centennial Exposition",
+     "https://en.wikipedia.org/wiki/Lewis_and_Clark_Centennial_Exposition"
+    ]
+   ]
+  },
+  "Seven generations": {
+   "ctx": "At the start of the 1900s an American baby could expect to live about 47 years. Living long enough to know seven generations of one's own family was rare.",
+   "src": [
+    [
+     "CDC: Life expectancy in the U.S., 1900 to 2018",
+     "https://cdc.gov/nchs/blog/posts/2020/11/life-expectancy-in-the-u-s-1900-2018.html"
+    ]
+   ]
+  },
+  "The pitcher and the runaway horses": {
+   "ctx": "For a time Maxwell was one of America's three biggest carmakers. Walter Chrysler took control in 1921, and in 1925 the company became the Chrysler Corporation.",
+   "src": [
+    [
+     "Wikipedia: Maxwell Motor Company",
+     "https://en.wikipedia.org/wiki/Maxwell_Motor_Company"
+    ]
+   ]
+  },
+  "\"There goes my husband\"": {
+   "ctx": "Singing schools taught \"shape-note\" singing. Each note of the scale has its own shape, so a whole room could learn to sing in parts without reading ordinary music.",
+   "src": [
+    [
+     "Wikipedia: Shape note",
+     "https://en.wikipedia.org/wiki/Shape_note"
+    ]
+   ]
+  },
+  "Everything came out red": {
+   "ctx": "So many families came north from eastern Kentucky to work in Hamilton's factories and paper mills that the town later got the nickname \"Hamiltucky\".",
+   "src": [
+    [
+     "Journal-News (Hamilton): Appalachian culture in Hamilton",
+     "https://www.journal-news.com/news/tucks-founder-helped-residents-embrace-appalachian-culture/jNgBeMBJiA3FzmrglmqZKN"
+    ]
+   ]
+  },
+  "The last man off Summer Street": {
+   "ctx": "The Great Flood of 1913 killed about 360 people in the Miami Valley. Afterwards the Miami Conservancy District built five dry dams and miles of levees, finished in 1922, to protect Dayton, Hamilton and the other river towns.",
+   "src": [
+    [
+     "Miami Conservancy District: History",
+     "https://www.mcdwater.org/about-mcd/the-history-of-mcd"
+    ]
+   ]
+  },
+  "Neighbours on Gordon Avenue": {
+   "ctx": "On 12 September 1918 every man aged 18 to 45 had to register for the draft. It was the third registration of the First World War, and the war ended two months later.",
+   "src": [
+    [
+     "National Archives: World War I draft registration cards",
+     "https://www.archives.gov/research/military/ww1/draft-registration"
+    ]
+   ]
+  },
+  "Three generations under one roof": {
+   "ctx": "Census returns stay closed for 72 years to protect privacy. The 1950 census pages that show this household were opened to the public on 1 April 2022.",
+   "src": [
+    [
+     "National Archives: 1950 Census",
+     "https://www.archives.gov/research/census/1950"
+    ]
+   ]
+  },
+  "Lucy at one hundred": {
+   "ctx": "The 1990 census counted about 37,000 Americans aged 100 or over (the Census Bureau says this was probably an overcount). Lucy joined them a year later.",
+   "src": [
+    [
+     "U.S. Census Bureau: Centenarians in the United States (1999)",
+     "https://www.census.gov/library/publications/1999/demo/p23-199rv.html"
+    ]
+   ]
+  }
+ }
+}

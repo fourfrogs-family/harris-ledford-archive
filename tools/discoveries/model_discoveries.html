@@ -832,7 +832,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <div class="bar" id="disc-sub"><span class="dseg" id="switch" role="group" aria-label="Discoveries pages">
   <a href="discoveries.html?view=crossings" data-view="crossings" class="site-tab">Crossings</a>
   <a href="discoveries.html?view=stories" data-view="stories" class="site-tab">Bookshelf</a>
-  <a href="discoveries.html?view=numbers" data-view="numbers" class="site-tab">Numbers</a>
+  <a href="discoveries.html?view=numbers" data-view="numbers" class="site-tab">Graphs and charts</a>
   <a href="discoveries.html?view=subway" data-view="subway" class="site-tab">Subway map</a>
 </span></div>
 <script>
@@ -860,9 +860,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <text x="208" y="70" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="40" fill="#1E2421">No. 1</text>
       </svg>
       <span class="eyebrow">Family records</span>
-      <h2>By the numbers</h2>
+      <h2>Graphs and charts</h2>
       <p>Charts to play with: who was alive in any year, what they were doing at your age, the four branches as trading cards, names, birthdays and countries.</p>
-      <span class="go">Open By the numbers &rarr;</span>
+      <span class="go">Open Graphs and charts &rarr;</span>
     </a>
     <a class="card" href="discoveries.html?view=stories" data-view="stories">
       <svg viewBox="0 0 300 110" aria-hidden="true">
@@ -959,7 +959,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 </main>
 
 <main id="view-numbers" hidden>
-  <h1 class="sronly">By the numbers</h1>
+  <h1 class="sronly">Graphs and charts</h1>
   <div class="chooserrow"><button type="button" class="charrow" id="num-prev" aria-label="Previous chart">&lsaquo;</button><div class="chooser" id="num-chooser" role="group" aria-label="Choose a chart"></div><button type="button" class="charrow" id="num-next" aria-label="Next chart">&rsaquo;</button></div>
   <div id="num-body"></div>
   <div class="foot">
@@ -2503,7 +2503,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   }
 
   /* ---- pills, views, history ---- */
-  var VIEWS = { numbers: ['By the numbers', renderNumbers], stories: ['Bookshelf', renderStories], crossings: ['Crossings', renderCrossings], subway: ['Subway map', renderSubway] };
+  var VIEWS = { numbers: ['Graphs and charts', renderNumbers], stories: ['Bookshelf', renderStories], crossings: ['Crossings', renderCrossings], subway: ['Subway map', renderSubway] };
   // LIVE-HIDE: pages still being tried out on staging are left off the live copy at fourfrogs.family (owner, 3 December 2026).
   // Remove a page's name from this list when it is ready to show there. Any other address (a local test copy) shows everything. Since 5 Dec 2026 there is no separate staging site.
   (function () {
