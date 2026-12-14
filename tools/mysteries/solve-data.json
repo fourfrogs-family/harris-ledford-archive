@@ -1093,6 +1093,76 @@
    }
   },
   {
+   "id": "harris-knight",
+   "short": "A knight in the Harris family?",
+   "b": "harris",
+   "q": "Was there a knight in the Harris family?",
+   "tree": "Working theory",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Family tree",
+     "t": "Names two knights far back on the Harris line: Sir John Harris of Hatherop, Gloucestershire, born in 1513, and Sir William Harris of Prittlewell, Essex, who died in 1480."
+    },
+    {
+     "b": "A study of the Hatherop Harrises, 1934",
+     "t": "Calls John Harris of Hatherop, born by 1513, a yeoman: a farmer who held his own land, not a knight. It gives his will in 1553."
+    },
+    {
+     "b": "The Essex Harrises",
+     "t": "Were a different family. Their knight, Sir William Harris of Creeksea, was knighted in 1603. Nothing ties him to Hatherop."
+    }
+   ],
+   "suggests": "Probably not. The Hatherop Harrises were farmers, and the step from the New Jersey Harrises back to Connecticut isn't proven yet.",
+   "missing": "A record linking Samuel Harris of New Jersey to the Connecticut Harrises.",
+   "where": [
+    "Cumberland County, New Jersey, records for Samuel Harris (Cohansey church, Fairfield Township).",
+    "The 1934 study, The Ancestry of Bethia Harris, by Walter Goodwin Davis, free on the Internet Archive."
+   ],
+   "clue": {
+    "legend": "What does the 1934 study call John Harris of Hatherop?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "A yeoman, a farmer"
+     },
+     {
+      "k": "n",
+      "t": "A knight"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The study calls him a yeoman. No record gives him a knighthood.",
+     "n": "The study calls him a yeoman, a farmer who held his own land.",
+     "u": "The study calls him a yeoman. No record found gives him a knighthood."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P123",
+     "t": "John Harris of Hatherop on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P670",
+     "t": "Andrew Harris"
+    }
+   ],
+   "help": {
+    "ask": "Has the family heard a story about a knight on the Harris side? Where did it come from?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you heard"
+     }
+    ],
+    "need": "Where the story came from"
+   }
+  },
+  {
    "id": "photo-3xni7thehr",
    "auto": "photo",
    "short": "Who is in this photo: Rose (Stockman) Harris and Bud Harris",
