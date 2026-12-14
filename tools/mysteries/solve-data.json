@@ -286,33 +286,49 @@
    "records": [
     {
      "b": "Family tree",
-     "t": "Names his parents as Hermann and Louise Stockmann, married in Cincinnati on 2 June 1881."
+     "t": "Names his parents as Hermann and Louise Stockmann, who married in Cincinnati on 2 June 1881, sixteen years after Henry was born."
     },
     {
-     "b": "Henry's birth",
-     "t": "21 August 1865, Independence, Kentucky: sixteen years before that marriage."
+     "b": "Henry's death certificate, 1938",
+     "t": "Names his father as Herman Stockmann and leaves his mother's name blank."
     },
     {
-     "b": "Family tree",
-     "t": "Gives Hermann's life as 1818 to 1929 and Louise's as 1840 to 1946, which would make them 111 and 106."
+     "b": "Herman Stockmann's death, 1929",
+     "t": "His death certificate gives his birth as 5 April 1851, so he was 14 when Henry was born.",
+     "img": [
+      {
+       "f": "./images/img-2q5faxg7xf.jpg",
+       "t": "Herman Stockmann killed by a car, 1929",
+       "k": "Newspaper",
+       "kd": "1929",
+       "c": "Herman Stockmann, 77, a retired cabinet maker, was hit by a car on Vine Street and died soon after. His widow Louisa and three children, Ella, Clara and Fred, survived him. Henry, who lived until 1938, isn't named.",
+       "sx": "The Cincinnati Enquirer, 6 March 1929, p. 1 (via Newspapers.com).",
+       "pp": [
+        [
+         "Henry Herman Stockmann",
+         "P018"
+        ]
+       ]
+      }
+     ]
     }
    ],
-   "suggests": "The dates don't fit well. The tree may have joined two different Stockmann couples into one, and Henry's parents may be another couple.",
-   "missing": "A record from Henry's own life that names his parents.",
+   "suggests": "Henry's father was a Herman Stockmann, but probably not the one who died in 1929. The family tree seems to have joined two Stockmann families into one.",
+   "missing": "His mother's name, and which Herman Stockmann was his father.",
    "where": [
-    "His death certificate, Cincinnati, 14 December 1938. Ohio death certificates of that time ask for both parents.",
-    "His marriage to Elizabeth Freier, Cincinnati, 1891. Hamilton County's old marriage records can be searched online."
+    "His marriage to Elizabeth Freier, Cincinnati, 1891. Hamilton County's old marriage records can be searched online and may name his parents.",
+    "The 1870 census of Kenton County, Kentucky, where he was born, for a Stockmann household with a boy Henry about 5."
    ],
    "clue": {
-    "legend": "Henry was born in 1865. Hermann and Louise married in 1881. What does that tell us?",
+    "legend": "Henry was born in 1865. The Herman Stockmann who died in 1929 was born in 1851. Could he be Henry's father?",
     "opts": [
      {
       "k": "n",
-      "t": "They must be his parents"
+      "t": "Yes"
      },
      {
       "k": "y",
-      "t": "Something doesn't fit"
+      "t": "No, he was only 14"
      },
      {
       "k": "u",
@@ -320,9 +336,9 @@
      }
     ],
     "say": {
-     "y": "Right. With the other dates, it looks as if two couples were joined into one. Henry's death certificate should say who his parents were.",
-     "n": "Not necessarily: the dates don't fit well, and the tree has Hermann living to 111. Henry's death certificate should say who his parents were.",
-     "u": "The dates don't fit well, so the tree's answer is only a working theory. Henry's death certificate should name his parents."
+     "y": "Right. He was only 14, and the 1929 newspaper report doesn't list Henry among his children. Henry's father was probably an older Herman Stockmann.",
+     "n": "Probably not: he was only 14 when Henry was born, and Henry isn't among the children named when he died in 1929.",
+     "u": "He was only 14 when Henry was born, and Henry isn't among his children in the 1929 report, so he's probably not the father."
     }
    },
    "asks": [
@@ -333,14 +349,6 @@
     {
      "href": "wheel.html?person=P018",
      "t": "Henry on the Family Wheel"
-    },
-    {
-     "href": "wheel.html?person=P034",
-     "t": "Hermann Stockmann"
-    },
-    {
-     "href": "wheel.html?person=P035",
-     "t": "Louise Stockmann"
     },
     {
      "href": "wheel.html?person=P019",
@@ -356,7 +364,8 @@
      }
     ],
     "need": "His parents' names"
-   }
+   },
+   "sure": "Two records disagree"
   },
   {
    "id": "leonard-mother",
