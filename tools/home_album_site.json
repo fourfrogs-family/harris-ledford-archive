@@ -4,7 +4,7 @@
   "keep_intro": false,
   "cover": true,
   "review_line": "A keeper looks at everything before it goes on the site.",
-  "_clearing": "No picture in this archive is cleared for Home yet, so every spread is a typed record (the record-only album). A picture shows only once it has a cleared {by, date}.",
+  "_clearing": "A picture shows only once it has a cleared {by, date}. FQC-012 (15 Dec 2026): the Red Bird photo of Taylor G. Ledford is the first picture; it was already public on the Family Wheel and in Photographs. Every other spread is a typed record.",
   "spreads": [
     {
       "id": "elizabeth-bentley",
@@ -169,6 +169,38 @@
       "map": {
         "href": "storymap.html?branch=ledford&line=Ledford&stop=29",
         "label": "Clay County on the map"
+      },
+      "look": "discoveries.html?photo=img-43yh9yxwk2.jpg",
+      "pics": [
+        {
+          "img": "images/img-43yh9yxwk2.jpg",
+          "size": "big",
+          "hand": "Red Bird, Clay County",
+          "alt": "Taylor G. Ledford in a hat, jacket and tall laced boots, standing beside a log building.",
+          "cleared": {
+            "by": "Claude (album thread), within delegation; named on Halley's merge card",
+            "date": "2026-12-15",
+            "basis": "Already public on the Family Wheel and in Photographs. One person, long deceased; no one living is in it."
+          }
+        }
+      ],
+      "text_nopic": "The family's records say Taylor G. Ledford helped build the Frontier Nursing Service outpost on Red Bird. The nurses rode on horseback to families all over these mountains.",
+      "record_nopic": {
+        "title": "From the family's records",
+        "fields": [
+          [
+            "Who",
+            "Taylor G. Ledford"
+          ],
+          [
+            "What",
+            "Helped build the nursing outpost"
+          ],
+          [
+            "Where",
+            "Red Bird, Clay County, Kentucky"
+          ]
+        ]
       }
     }
   ],
