@@ -1166,7 +1166,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
 </style>
 <script src="/assets/engine/v1.7.3/place-names.js"></script>
 <style id="finds-cards-14dec">.cards{gap:16px!important}.card{padding:18px!important}.card svg{height:80px!important;margin-bottom:10px!important}.card h2{margin:4px 0 6px!important;font-size:22px!important}.card p{flex:0 0 auto!important;margin:0 0 10px!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.card .go{margin-top:auto}@media (min-width:1200px){html:not(.ff-big) .cards{grid-template-columns:repeat(5,1fr)!important;width:min(1232px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}}html body #disc-sub > #ff-lines{order:-1!important;margin-left:0!important}</style><!-- /finds-cards-14dec -->
-<!-- PICTURE-FRAMES-14DEC --><script src="picture-frames-data.js?v=3add37f2"></script><script src="ff-pictures.js?v=27f8b274"></script><!-- /PICTURE-FRAMES-14DEC -->
+<!-- PICTURE-FRAMES-14DEC --><script src="picture-frames-data.js?v=90266527"></script><script src="ff-pictures.js?v=27f8b274"></script><!-- /PICTURE-FRAMES-14DEC -->
 <style id="finds-room-14dec">
 /* Finds as a family discovery room (Council Finds review, 14 Dec 2026). tools/finds_room_14dec.py */
 #view-cards { max-width:1180px; margin:0 auto; padding:12px 24px 40px; }
@@ -1656,8 +1656,8 @@ html.ff-big #viewer.np .zoom-box { zoom: .8; }   /* Bigger text zooms the page; 
 
 <script src="calendar-data.js?v=1c19a51f"></script>
 <script src="discoveries-data.js?v=f0e5cc41"></script><script src="charts-14dec.js?v=78076663"></script>
-<script src="papers-data.js?v=4b1592ee"></script>
-<script src="papers-text.js?v=f77c82ba"></script>
+<script src="papers-data.js?v=53cee2d4"></script>
+<script src="papers-text.js?v=10509503"></script>
 <script src="album-records-data.js?v=0ff4eb9c"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
 <script>
@@ -3611,7 +3611,7 @@ html.ff-big #viewer.np .zoom-box { zoom: .8; }   /* Bigger text zooms the page; 
   var PD_BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   var pd = { pg: 0, dec: '', pages: [], keep: null, hl: false, at: null };
   function pdBase(f) { f = String(f || ''); return f.slice(f.lastIndexOf('/') + 1); }
-  function pdHeld(x) { return !!x.img && ((x.y || 0) >= 1964 || (PD_TX.held || []).indexOf(pdBase(x.img)) >= 0); }   // in copyright: the story in brief, never the scan
+  function pdHeld(x) { return !!x.held || (!!x.img && ((x.y || 0) >= 1964 || (PD_TX.held || []).indexOf(pdBase(x.img)) >= 0)); }   // in copyright: the story in brief, never the scan
   function pdScan(x) { return !!x.img && !pdHeld(x); }
   function pdPaper(x) {
     if (x.mast) return 'The ' + x.mast;
@@ -3904,7 +3904,7 @@ html.ff-big #viewer.np .zoom-box { zoom: .8; }   /* Bigger text zooms the page; 
   /* <!-- FINDS-ROOM-14DEC --> */
   /* ---- Finds as a family discovery room (Council Finds review, 14 Dec 2026; tools/finds_room_14dec.py) ----
      discover an item -> examine it -> follow its connections. No counts, no countdown. */
-  var FR_CFG = {"hold": [], "thumbs": {"./images/img-4dk2ew30dh.jpg": "images/thumbs/img-4dk2ew30dh.jpg", "./images/img-bwvg8sbjt2.jpg": "images/thumbs/img-bwvg8sbjt2.jpg", "./images/img-eg1o75m57p.png": "images/thumbs/img-eg1o75m57p.jpg", "./images/img-fk84icbzmc.jpg": "images/thumbs/img-fk84icbzmc.jpg", "./images/img-iyx4j4rkye.jpg": "images/thumbs/img-iyx4j4rkye.jpg"}};
+  var FR_CFG = {"hold": [], "thumbs": {"./images/img-4dk2ew30dh.jpg": "images/thumbs/img-4dk2ew30dh.jpg", "./images/img-eg1o75m57p.png": "images/thumbs/img-eg1o75m57p.jpg", "./images/img-fk84icbzmc.jpg": "images/thumbs/img-fk84icbzmc.jpg"}};
   var fr = { q: '', shown: 0, list: [], feat: null, sur: [], si: -1, back: null };
   var FR_PAGE = 12;
   function frHeld(f) { return !!f && FR_CFG.hold.indexOf(String(f).replace(/^.*\//, '')) >= 0; }
