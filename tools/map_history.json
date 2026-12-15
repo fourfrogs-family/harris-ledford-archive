@@ -1,0 +1,15 @@
+{
+ "about": "History notes for the Map of moves History switch (tools/map_explore_15dec.js). Words come from the Harris master sheet's History tab (Event + How it touched the family), shortened for visitors. Each is pinned on its region by hand (ll = a point inside the region named, or the town the note is about); a note whose region is too wide to pin (United States, Appalachia to the Midwest) is left out. Research Desk checks the pins.",
+ "items": [
+  {"y0": 1774, "y1": 1783, "title": "Greenwich tea burning and the Revolution in south Jersey", "region": "Greenwich, New Jersey", "ll": [39.39, -75.34], "branches": ["harris"], "text": "John Carl Harris's family tree on Ancestry says Silas Harris served in the Cumberland County militia in 1776."},
+  {"y0": 1775, "y1": 1800, "title": "Settlement through the Cumberland Gap", "region": "Cumberland Gap", "ll": [36.6, -83.67], "branches": ["lunsford"], "text": "After the Revolution the Lunsford, Collins, Burns and Davidson families moved from North Carolina and Virginia into Kentucky."},
+  {"y0": 1803, "y1": 1830, "title": "Ohio statehood and the canal era", "region": "Reily, Ohio", "ll": [39.44, -84.75], "branches": ["harris"], "text": "Andrew Harris settled at Reily, Butler County, by 1823."},
+  {"y0": 1811, "y1": 1831, "title": "Luddite machine breaking and the Reform riots", "region": "Nottingham, England", "ll": [52.95, -1.15], "branches": ["harris"], "text": "The Stensons were in Nottingham; John William Stenson was born there in 1828."},
+  {"y0": 1858, "title": "Jackson County, Kentucky, is formed", "region": "McKee, Kentucky", "ll": [37.43, -84.0], "branches": ["lunsford"], "text": "Jackson County was formed from Clay, Estill, Owsley and neighbouring counties, so Lunsford and Brewer records move from one county name to another without the family moving."},
+  {"y0": 1861, "y1": 1865, "title": "Civil War", "region": "Cincinnati, Ohio", "ll": [39.1, -84.51], "branches": ["harris"], "text": "Winfield Scott Harris was a boy near Cincinnati; the Kentucky hill counties were mostly Unionist."},
+  {"y0": 1862, "y1": 1890, "title": "The Homestead Act and the railroads", "region": "Morris County, Kansas", "ll": [38.68, -96.65], "branches": ["harris"], "text": "Winfield Scott Harris was in Morris County, Kansas, by 1883."},
+  {"y0": 1889, "y1": 1900, "title": "Washington statehood and the Palouse wheat boom", "region": "Rosalia, Washington", "ll": [47.24, -117.37], "branches": ["harris"], "text": "Harris and Stenson families were at Rosalia and Fairfield."},
+  {"y0": 1913, "title": "The Great Flood of March 1913", "region": "Hamilton, Ohio", "ll": [39.4, -84.56], "branches": ["harris"], "text": "Leonard Stenson Harris and Rose Harris were in Butler County; their son Bud was born that April at North College Hill."},
+  {"y0": 1925, "title": "Frontier Nursing Service founded at Hyden", "region": "Hyden, Kentucky", "ll": [37.16, -83.37], "branches": ["gibson"], "text": "The Gibsons were in Leslie County; Mildred Gibson was born at Bear Branch in 1936."}
+ ]
+}
