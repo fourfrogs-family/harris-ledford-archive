@@ -7,6 +7,271 @@
  "foot": "What you send goes to the people who look after this archive. Nothing in the archive changes until one of them has checked it.",
  "questions": [
   {
+   "id": "brewer-tuning-fork",
+   "short": "Joseph Brewer's tuning fork",
+   "b": "lunsford",
+   "q": "Does anyone still have Joseph Brewer's tuning fork?",
+   "tree": "Family story",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "A family account, 1999",
+     "t": "Remembers Joseph Brewer teaching singing schools, keeping the pitch with a tuning fork."
+    }
+   ],
+   "suggests": "The tuning fork may have been kept by one of his children.",
+   "missing": "Whether the tuning fork survives, and who has it.",
+   "where": [
+    "Family members: drawers, music boxes, keepsake tins.",
+    "Old photos of Joseph or his singing classes."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P022",
+     "t": "Joseph on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you have Joseph's tuning fork, or remember seeing it?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory or a photo"
+   }
+  },
+  {
+   "id": "harris-fish-truck",
+   "short": "The fish truck",
+   "b": "harris",
+   "q": "Who owned the fish truck, and where were the fish taken?",
+   "tree": "A photo",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "A family photo, September 1963",
+     "t": "Bud and Margaret Harris and family with a fish truck."
+    }
+   ],
+   "suggests": "It was probably a family outing or someone's work.",
+   "missing": "Whose truck it was, where it was, and where the fish went.",
+   "where": [
+    "Family memory: who drove fish, and where.",
+    "Other photos from the same roll."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P004",
+     "t": "Bud on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P005",
+     "t": "Margaret"
+    }
+   ],
+   "help": {
+    "ask": "Do you remember the fish truck, whose it was, or where it went?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory"
+   }
+  },
+  {
+   "id": "brewer-house-dance",
+   "short": "The dance after the house-raising",
+   "b": "lunsford",
+   "q": "Did Joseph Brewer's helpers ever get their dance?",
+   "tree": "Family story",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "A family account, 1999",
+     "t": "Soon after Lucy was born in 1891, the family moved just across the hill near Sand Lick, Kentucky. Several men helped Joseph build a new home, and he promised them a dance when the house was done. His children later thought that was unusual for such a religious man."
+    }
+   ],
+   "suggests": "He promised a dance. The account doesn't say whether it happened.",
+   "missing": "Whether the dance happened, and who played.",
+   "where": [
+    "Family memory: stories about the new house.",
+    "Church or neighbourhood stories from Sand Lick."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P022",
+     "t": "Joseph on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P011",
+     "t": "Lucy"
+    }
+   ],
+   "help": {
+    "ask": "Did anyone hear whether the dance really happened?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory"
+   },
+   "clue": {
+    "legend": "What did Joseph promise the men who helped build his house?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "A dance"
+     },
+     {
+      "k": "n",
+      "t": "A dinner"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. A dance, which surprised his children, since he was so religious.",
+     "n": "It was a dance, which surprised his children.",
+     "u": "A dance. His children thought that was unusual for him."
+    }
+   }
+  },
+  {
+   "id": "lucy-hundred",
+   "short": "Lucy turns one hundred",
+   "b": "lunsford",
+   "q": "What do you remember about Lucy's hundredth birthday?",
+   "tree": "Proven by records",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "A thank-you note, 1991",
+     "t": "Written after Lucy's hundredth birthday on Monday, 1 April 1991, thanking the family and friends who came and sent cards. It repeats her own reason for her long life."
+    },
+    {
+     "b": "A birthday portrait",
+     "t": "Lucy on her hundredth birthday."
+    }
+   ],
+   "suggests": "It was a big family gathering.",
+   "missing": "Who came, what was served, and whether a guest book or photos survive.",
+   "where": [
+    "Family members: photos, cards or a guest book from April 1991."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P011",
+     "t": "Lucy on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Were you there, or do you have photos or cards from Lucy's 100th?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory or a photo"
+   }
+  },
+  {
+   "id": "stockmann-wagon-shop",
+   "short": "Henry's wagon shop",
+   "b": "harris",
+   "q": "What did Henry Stockmann make in his wagon shop?",
+   "tree": "Family story",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "Family research",
+     "t": "Henry Stockmann (1865–1938) worked as a blacksmith and wagon maker."
+    }
+   ],
+   "suggests": "He would have made and mended wagons, wheels and farm tools.",
+   "missing": "What he made, where the shop stood, and whether anything he made survives.",
+   "where": [
+    "Family memory: tools, ironwork or photos of the shop.",
+    "City directories for his shop's address."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P018",
+     "t": "Henry on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you have anything Henry made, or a photo of his shop?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory or a photo"
+   }
+  },
+  {
+   "id": "harris-kansas-washington",
+   "short": "From Kansas to Washington",
+   "b": "harris",
+   "q": "Which towns did Scott and Lizzie Harris call home?",
+   "tree": "Proven by records",
+   "sure": "Several records",
+   "records": [
+    {
+     "b": "Family records",
+     "t": "Scott and Lizzie's son Leonard was born at Dunlap, Kansas, in 1883, near where Lizzie's parents farmed."
+    },
+    {
+     "b": "Washington Territory census, 1887",
+     "t": "The family was in Spokane County."
+    },
+    {
+     "b": "Portland city directory, 1903",
+     "t": "After Scott died in 1898, Lizzie and Leonard were in Portland."
+    }
+   ],
+   "suggests": "They moved west in the 1880s, as many Kansas families did.",
+   "missing": "Where they lived between Kansas and Spokane, and why they went to Portland.",
+   "where": [
+    "Family letters or Bibles.",
+    "Spokane County land and tax records."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P016",
+     "t": "Scott on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P017",
+     "t": "Lizzie"
+    },
+    {
+     "href": "wheel.html?person=P008",
+     "t": "Leonard"
+    }
+   ],
+   "help": {
+    "ask": "Did anyone hear stories about the move west?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory"
+   }
+  },
+  {
    "id": "lunsford-parents",
    "short": "John Lunsford's parents",
    "b": "lunsford",

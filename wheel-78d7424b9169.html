@@ -248,8 +248,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 </style>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
-<link rel="stylesheet" href="brand.css?v=d606e54b" />
-<script src="brand.js?v=d10eec28" defer></script>
+<link rel="stylesheet" href="brand.css?v=3808e8c2" />
+<script src="brand.js?v=18650d77" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
@@ -329,7 +329,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     #chart-container { padding-bottom: 112px; }
   }
 </style>
-<script src="family-lines-data.js?v=336d6786"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=71d929f4"></script><script src="/assets/engine/explore/v1.1.4/explore.js"></script><script src="/assets/engine/explore/v1.1.4/nav-shell.js" defer></script><!-- /EXPLORE-NAV-14DEC -->
+<script src="family-lines-data.js?v=336d6786"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=71d929f4"></script><script src="/assets/engine/explore/v1.1.5/explore.js"></script><script src="/assets/engine/explore/v1.1.5/nav-shell.js" defer></script><!-- /EXPLORE-NAV-14DEC -->
 <script src="/assets/engine/v1.8.0/place-names.js"></script>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-parchment text-ink">
@@ -942,7 +942,13 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     // SECRET-SHARE (tools/secret_share.py): invitee-only items for this page only
     if (window.FF_EXTRA) { const X = window.FF_EXTRA; Object.assign(SRC, X.src);
       Object.values(ANCESTORS).forEach((a) => { const add = !a.private && X.by[a.pid]; if (add) a.src = (a.src || []).concat(add);
-        const nt = !a.private && X.notes && X.notes[a.pid]; if (nt) a.notes = (a.notes ? a.notes + ' ' : '') + nt.join(' '); }); }
+        const nt = !a.private && X.notes && X.notes[a.pid]; if (nt) a.notes = (a.notes ? a.notes + ' ' : '') + nt.join(' '); });
+      // Mysteries pictures for invitees: kept for this tab only (sessionStorage), so the public Mysteries page
+      // can show them to someone who came through this link. Nothing is stored for later visitors on the device.
+      if (X.myst) try { const o = {}; Object.keys(X.myst).forEach((q) => { const ev = X.myst[q].filter((k) => X.src[k]).map((k) => { const s = X.src[k];
+          return { f: X.dir + encodeURIComponent(s.f), t: s.hh || s.title || '', c: s.caption || '', k: s.type || '', kd: s.year || '', sx: s.citation || '', pp: s.pp || [] }; });
+          if (ev.length) o[q] = ev; });
+        sessionStorage.setItem('ff-invite-myst:' + location.pathname.replace(/[^/]*$/, ''), JSON.stringify(o)); } catch (e) {} }
     // Source images: the copy on the site (GitHub) when there is one. The few without one stay in
     // Google Drive, where a preview needs a signed-in Google account with access.
     Object.values(SRC).forEach(s => {
@@ -2506,7 +2512,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
               <span class="font-semibold text-ink">Research Note (${escapeHtml(p.uncertainty)}):</span> ${ffNoteHtml(window.FFPlace ? FFPlace.prose(p.proofNote) : p.proofNote)}
             </div>
           ` : ''}
-          <!-- FF-MYST-SOLVE -->${({P004:1,P008:2,P009:1,P010:1,P012:3,P013:2,P017:2,P018:1,P019:1,P020:1,P021:1,P024:5,P030:2,P032:1,P033:1,P045:1,P123:1,P670:3})[p.pid] ? `<a class="ff-myst-link" href="mysteries.html?person=${p.pid}&amp;from=${p.pid}" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:.3em"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>${({P004:1,P008:2,P009:1,P010:1,P012:3,P013:2,P017:2,P018:1,P019:1,P020:1,P021:1,P024:5,P030:2,P032:1,P033:1,P045:1,P123:1,P670:3})[p.pid] > 1 ? `Solve ${({P004:1,P008:2,P009:1,P010:1,P012:3,P013:2,P017:2,P018:1,P019:1,P020:1,P021:1,P024:5,P030:2,P032:1,P033:1,P045:1,P123:1,P670:3})[p.pid]} mysteries` : `Solve a mystery`}</a>` : ''}
+          <!-- FF-MYST-SOLVE -->${({P004:2,P005:1,P008:3,P009:1,P010:1,P011:2,P012:3,P013:2,P016:1,P017:3,P018:2,P019:1,P020:1,P021:1,P022:2,P024:5,P030:2,P032:1,P033:1,P045:1,P123:1,P670:3})[p.pid] ? `<a class="ff-myst-link" href="mysteries.html?person=${p.pid}&amp;from=${p.pid}" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:.3em"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>${({P004:2,P005:1,P008:3,P009:1,P010:1,P011:2,P012:3,P013:2,P016:1,P017:3,P018:2,P019:1,P020:1,P021:1,P022:2,P024:5,P030:2,P032:1,P033:1,P045:1,P123:1,P670:3})[p.pid] > 1 ? `Solve ${({P004:2,P005:1,P008:3,P009:1,P010:1,P011:2,P012:3,P013:2,P016:1,P017:3,P018:2,P019:1,P020:1,P021:1,P022:2,P024:5,P030:2,P032:1,P033:1,P045:1,P123:1,P670:3})[p.pid]} mysteries` : `Solve a mystery`}</a>` : ''}
 
           <!-- Archival GitHub Images -->
           ${imagesHtml}
