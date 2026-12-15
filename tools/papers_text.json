@@ -1,0 +1,37 @@
+{
+ "_about": "Transcripts of the family's own newspaper clippings for Finds > Newspapers. Typed from the clipping by computer (tesseract) and tidied by hand on 15 Dec 2026; [?] marks a word that could not be read for sure. Clippings published 1964 or later are never transcribed (copyright). bx (name boxes for the Highlight button) are added by tools/papers_ocr_15dec.py.",
+ "texts": {},
+ "incopyright": {
+  "img-iyx4j4rkye.jpg": "The feature says Lucy married in 1912 and was about to turn 100, so it was printed around 1990, not 1926."
+ },
+ "boxes": {
+  "img-eg1o75m57p.png": [
+   [
+    0.25,
+    0.3158,
+    0.1294,
+    0.1974
+   ]
+  ],
+  "img-4dk2ew30dh.jpg": [
+   [
+    0.1102,
+    0.1962,
+    0.2513,
+    0.0521
+   ],
+   [
+    0.6586,
+    0.6198,
+    0.1613,
+    0.0556
+   ],
+   [
+    0.1909,
+    0.9062,
+    0.2218,
+    0.0642
+   ]
+  ]
+ }
+}
