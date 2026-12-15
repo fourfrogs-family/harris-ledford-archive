@@ -1,0 +1,44 @@
+{
+  "_about": "Which date stands when one person's one-time event has rows with different dates (tools/calendar_dupes_15dec.py). Key: '<person id(s)> <event>'. pick = [year, month, day] of the row whose words are kept; set = fields changed on it. The other dates stay on the row as variants ('v'). d: 0 = month only: off every day box, On this day and Later this month.",
+  "P031 Death": {
+    "pick": [
+      1859,
+      12,
+      24
+    ],
+    "set": {
+      "d": 0,
+      "pl": "Hamilton County, Ohio",
+      "q": "Only the month is known (1860 death record)"
+    },
+    "why": "C8 Research Desk, 15 Dec 2026 (research-desk/verification-fqc017-deborah-1859-15dec.md): one death, P031; the 1860 U.S. mortality schedule, Mill Creek Township, Hamilton County, gives December only. 24 Dec comes from trees and a Find a Grave index, 21 Dec from another tree. Both days kept as variants and out of highlights.",
+    "v": [
+      "24 December 1859, Cincinnati, Ohio (family trees and a Find a Grave index)",
+      "21 December 1859 (a family tree)"
+    ]
+  },
+  "P046 Death": {
+    "pick": [
+      1829,
+      2,
+      16
+    ],
+    "why": "Sarah Harris was born in 1794; the Family Wheel has 1829. 1929 is a typing slip in a family tree."
+  },
+  "P054 Birth": {
+    "pick": [
+      1807,
+      3,
+      23
+    ],
+    "why": "The row with family records and the Family Wheel give 1807; 1806 is from a family tree only."
+  },
+  "P054 Death": {
+    "pick": [
+      1885,
+      10,
+      22
+    ],
+    "why": "The row with family records and the Family Wheel give 22 October 1885; 10 October is from a family tree only."
+  }
+}
