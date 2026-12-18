@@ -1578,7 +1578,7 @@ function prepare({facts,stories,branches,people,spText,esc,lines,places}){
    for(const f of [x.fact,x.fact2,...(Array.isArray(x.facts)?x.facts:[])])if(f?.t)add(f,x,k);
  });
  if(!lines.length){
-  const newspaperFinds=[{"b": "ledford", "i": 81, "n": 58, "t": "names filled the May jury list in 1968. At the bottom of the first column was a familiar name from Goose Rock."}, {"b": "ledford", "i": 85, "n": 36, "t": "was the lot number in a Manchester notice that tells us where to find a map of the Squire Marcum subdivision."},{"b": "ledford", "i": 79, "n": 34, "t": "votes separated the top two candidates in the 1957 District 4 primary. The Enterprise printed their totals but left Bige Davidson’s tally a mystery."}, {"b": "ledford", "i": 51, "n": 12, "t": "surviving children made the front page together when the Enterprise printed John A. Davidson’s funeral notice in 1949."}, {"b": "ledford", "i": 56, "n": 21, "t": "days after a funeral report used two surnames for Rachel, a remembrance explained how she came by both."}, {"b": "ledford", "i": 60, "n": 27, "t": "years at National Metal were part of Estill Sizemore’s working life. His obituary also recalls his Army service."}, {"b": "ledford", "i": 61, "n": 7, "t": "days separated the two Peabody columns that followed Chloe Ledford to Ohio and back."}, {"b": "ledford", "i": 64, "n": 5, "t": "days separated two deed filings on the same newspaper page, each naming a different Chloe."}, {"b": "ledford", "i": 67, "n": 4, "t": "ministers preached at Sallie Marcum’s funeral. A local writer remembered a crowd of friends and plenty of flowers."}, {"b": "ledford", "i": 68, "n": 60, "t": "years at Big Creek Holiness Church earned the Rev. Squire Marcum just two lines at the end of his obituary."}, {"b": "harris", "i": 41, "n": 5, "t": "Tuesdays in a row, Cincinnati readers saw the same sheriff’s sale notice naming John H. Wachendorf."}, {"b": "harris", "i": 48, "n": 4, "t": "lots near the old Riley School went to the school board. The newspaper named Sarah Trumbull among the sellers."}, {"b": "harris", "i": 71, "n": 3, "t": "initials help connect Sarah D. L. Harris to a Portland marriage license column from 1903."}, {"b": "lunsford", "i": 4, "n": 2, "t": "times a week, Lucy Lunsford sang soprano at Westover. Her daughter remembered how much of each hymn Lucy knew by heart."}];
+  const newspaperFinds=[{"b": "ledford", "i": 102, "n": 15, "t": "years after Taylor Ledford appeared on a list of deaths, his name turned up in the same paper again."}, {"b": "ledford", "i": 94, "n": 235, "t": "people had to sign up before construction could begin on the Manchester–Goose Rock water project."}, {"b": "ledford", "i": 96, "n": 29, "t": "years passed before all four Moberly siblings gathered again, this time at Levi Jackson State Park."},{"b": "ledford", "i": 81, "n": 58, "t": "names filled the May jury list in 1968. At the bottom of the first column was a familiar name from Goose Rock."}, {"b": "ledford", "i": 85, "n": 36, "t": "was the lot number in a Manchester notice that tells us where to find a map of the Squire Marcum subdivision."},{"b": "ledford", "i": 79, "n": 34, "t": "votes separated the top two candidates in the 1957 District 4 primary. The Enterprise printed their totals but left Bige Davidson’s tally a mystery."}, {"b": "ledford", "i": 51, "n": 12, "t": "surviving children made the front page together when the Enterprise printed John A. Davidson’s funeral notice in 1949."}, {"b": "ledford", "i": 56, "n": 21, "t": "days after a funeral report used two surnames for Rachel, a remembrance explained how she came by both."}, {"b": "ledford", "i": 60, "n": 27, "t": "years at National Metal were part of Estill Sizemore’s working life. His obituary also recalls his Army service."}, {"b": "ledford", "i": 61, "n": 7, "t": "days separated the two Peabody columns that followed Chloe Ledford to Ohio and back."}, {"b": "ledford", "i": 64, "n": 5, "t": "days separated two deed filings on the same newspaper page, each naming a different Chloe."}, {"b": "ledford", "i": 67, "n": 4, "t": "ministers preached at Sallie Marcum’s funeral. A local writer remembered a crowd of friends and plenty of flowers."}, {"b": "ledford", "i": 68, "n": 60, "t": "years at Big Creek Holiness Church earned the Rev. Squire Marcum just two lines at the end of his obituary."}, {"b": "harris", "i": 41, "n": 5, "t": "Tuesdays in a row, Cincinnati readers saw the same sheriff’s sale notice naming John H. Wachendorf."}, {"b": "harris", "i": 48, "n": 4, "t": "lots near the old Riley School went to the school board. The newspaper named Sarah Trumbull among the sellers."}, {"b": "harris", "i": 71, "n": 3, "t": "initials help connect Sarah D. L. Harris to a Portland marriage license column from 1903."}, {"b": "lunsford", "i": 4, "n": 2, "t": "times a week, Lucy Lunsford sang soprano at Westover. Her daughter remembered how much of each hymn Lucy knew by heart."}];
   for(const f of newspaperFinds){
    const item=window.DISCOVERY_PAPERS?.[f.i];
    if(!branches.includes(f.b)||!item?.bs?.includes(f.b)) continue;
@@ -1911,8 +1911,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 </div>
 
 <script src="calendar-data.js?v=b670de9d"></script>
-<script src="discoveries-data.js?v=ce61fb5c"></script><script src="charts-14dec.js?v=78076663"></script>
-<script src="papers-data.js?v=17e18739b07d"></script>
+<script src="discoveries-data.js?v=2ab73d5f"></script><script src="charts-14dec.js?v=78076663"></script>
+<script src="papers-data.js?v=e2b959d22ef1"></script>
 <script src="papers-text.js?v=1beb771a147d"></script>
 <script src="album-records-data.js?v=3be653ed"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
@@ -2159,7 +2159,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     shelf.list = (window.DISCOVERY_STORIES || []).filter(function (x) { return has(x.b); });
     shelf.open = -1;
     var wantBook = state.book; state.book = null;
-    var S = shelf.list;
+    var S = shelf.list.slice().sort(function(a,b){return a.y-b.y;});
     var ys = S.map(function (x) { return x.y; });
     document.getElementById('st-count').textContent = state.draft ? shelfCount(S.length) : S.length + (S.length === 1 ? ' family story' : ' family stories') + selIn();
     // Sort the shelf: the same books grouped another way, each group behind a divider card. The data is already oldest first.
@@ -3128,7 +3128,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     var gens = P.reduce(function (m, p) { return Math.max(m, p.g || 0); }, 0); if (gens) add(gens, 'generations deep: that is how far back the Wheel goes' + selIn() + '.');
     var wb = P.filter(function (p) { return p.b && p.b.q !== 'a' && p.b.q !== 'b'; }).sort(function (a, b) { return a.b.y - b.b.y; })[0];
     if (wb) add(wb.b.y, 'is the earliest birth year on the Wheel: ' + linkEnd(wb), wb.b.q === 'c' ? 'about' : '', true);
-    var St = (window.DISCOVERY_STORIES || []).filter(function (x) { return has(x.b); });
+    var St = (window.DISCOVERY_STORIES || []).filter(function (x) { return has(x.b); }).sort(function(a,b){return a.y-b.y;});
     if (St.length) add(St.length, 'family stories on the <a href="discoveries.html?view=stories" data-view="stories">Bookshelf</a>. The oldest is from ' + St[0].y + '.');
     var old = L.filter(function (x) { return x.p.u !== 'unproven' && x.p.b.m && x.p.b.d && x.p.d && x.p.d.m && x.p.d.d; }).sort(function (a, b) { return b.a - a.a; })[0];
     if (old) add(old.a, 'birthdays for ' + link(old.p) + ', the longest life on the Wheel with both dates known.', old.p.b.q === 'c' || old.p.d.q === 'c' ? 'about' : '');
@@ -3877,7 +3877,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   var PD_KIND = { news: 'Family news', wed: 'Wedding', obit: 'Obituary' };
   var pdSecBase = ppSec; ppSec = function (x) { return pdSecBase(x && x.head0 ? Object.assign({}, x, {head:x.head0}) : x); };   // sections follow the clipping's own headline
   var PD_BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-  var pd = { pg: 0, dec: '', pages: [], keep: null, hl: false, at: null, all: false, has: {} };
+  var pd = { pg: 0, dec: '', pages: [], keep: null, hl: false, at: null, all: true, has: {} };
   function pdBase(f) { f = String(f || ''); return f.slice(f.lastIndexOf('/') + 1); }
   function pdHeld(x) { return !!x.summaryOnly || !!x.held || (!!x.img && ((x.y || 0) >= 1964 || (PD_TX.held || []).indexOf(pdBase(x.img)) >= 0)); }   // in copyright: the story in brief, never the scan
   function pdScan(x) { return !!x.img && !pdHeld(x); }
@@ -3936,7 +3936,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     ['news', 'wed', 'obit'].forEach(function (s) { for (var i = 0; i < by[s].length; i += per) pages.push({ sec: s, items: by[s].slice(i, i + per), n: i / per + 1, of: Math.ceil(by[s].length / per), from: i + 1, tot: by[s].length }); });
     if (pd.all) {   // Halley 15 Dec: an "All" filter, every article in date order
       var A = L.slice().sort(function (p, q) { return (p.y || 9999) - (q.y || 9999); }); pages = [];
-      for (var j = 0; j < A.length; j += per) pages.push({ sec: 'all', items: A.slice(j, j + per), from: j + 1, tot: A.length });
+      order = A;
+      if (A.length) pages.push({sec:'all', items:A, from:1, tot:A.length});
     }
     pd.pages = pages; pd.order = order; pd.cnt = { front: pages.length && !pd.all ? pages[0].items.length : Math.min(L.length, pdFrontN() + 1), news: by.news.length, wed: by.wed.length, obit: by.obit.length, all: L.length };
     pd.has = { front: !!L.length, news: !!by.news.length, wed: !!by.wed.length, obit: !!by.obit.length, all: !!L.length };
@@ -3956,6 +3957,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     pdBuild();
     var P = pd.pages, cols = document.getElementById('pd-cols');
     pd.pg = Math.min(Math.max(0, pd.pg), Math.max(0, P.length - 1));
+    ['pd-prev','pd-next'].forEach(function(id){ document.getElementById(id).style.visibility = pd.all ? 'hidden' : ''; });
     var pg = P[pd.pg], all = ppListAll(), ys = all.map(function (z) { return z.y; }).filter(Boolean).sort(function (a, b) { return a - b; });
     document.getElementById('pd-earl').textContent = all.length ? all.length + (all.length === 1 ? ' article' : ' articles') + (ys.length ? ', ' + ys[0] + (ys[ys.length - 1] !== ys[0] ? ' to ' + ys[ys.length - 1] : '') : '') : '\u00a0';
     document.getElementById('pd-date').textContent = ys.length ? ys[0] + (ys[ys.length - 1] !== ys[0] ? ' to ' + ys[ys.length - 1] : '') : '\u00a0';
@@ -3969,7 +3971,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     document.getElementById('pd-sec').textContent = secName || '\u00a0';
     document.getElementById('pd-pg').textContent = pg ? 'Page ' + (pd.pg + 1) : '\u00a0';
     if (!pg) { cols.innerHTML = '<p class="pd-none">' + (all.length ? 'No stories from these years. Try All years.' : 'No clippings for this family yet.') + '</p>'; return; }
-    var cells = pg.items.map(function (x, i) { return pdSlot(x, pg.sec === 'front' && i === 0); }), want = pg.sec === 'front' ? pdFrontN() + 1 : pdPer();
+    var cells = pg.items.map(function (x, i) { return pdSlot(x, pg.sec === 'front' && i === 0); }), want = pd.all ? cells.length : pg.sec === 'front' ? pdFrontN() + 1 : pdPer();
     for (var k = cells.length; k < want; k++) cells.push('<span class="pd-st empty" role="presentation"></span>');   // an empty slot keeps its place
     cols.innerHTML = cells.join('');
     cols.querySelectorAll('.pd-st.empty').forEach(function (e) { e.style.minHeight = (cols.querySelector('.pd-st:not(.lead):not(.empty)') || { offsetHeight: 0 }).offsetHeight + 'px'; });
