@@ -1570,6 +1570,14 @@ function prepare({facts,stories,branches,people,spText,esc,lines,places}){
    if(!branches.includes(x.b)||lines.length&&!(x.who||[]).some(id=>ids.has(id)))return;
    for(const f of [x.fact,x.fact2,...(Array.isArray(x.facts)?x.facts:[])])if(f?.t)add(f,x,k);
  });
+ if(!lines.length){
+  const newspaperFinds=[{"b": "ledford", "i": 51, "n": 12, "t": "surviving children made the front page together when the Enterprise printed John A. Davidson’s funeral notice in 1949."}, {"b": "ledford", "i": 56, "n": 21, "t": "days after a funeral report used two surnames for Rachel, a remembrance explained how she came by both."}, {"b": "ledford", "i": 60, "n": 27, "t": "years at National Metal were part of Estill Sizemore’s working life. His obituary also recalls his Army service."}, {"b": "ledford", "i": 61, "n": 7, "t": "days separated the two Peabody columns that followed Chloe Ledford to Ohio and back."}, {"b": "ledford", "i": 64, "n": 5, "t": "days separated two deed filings on the same newspaper page, each naming a different Chloe."}, {"b": "ledford", "i": 67, "n": 4, "t": "ministers preached at Sallie Marcum’s funeral. A local writer remembered a crowd of friends and plenty of flowers."}, {"b": "ledford", "i": 68, "n": 60, "t": "years at Big Creek Holiness Church earned the Rev. Squire Marcum just two lines at the end of his obituary."}, {"b": "harris", "i": 41, "n": 5, "t": "Tuesdays in a row, Cincinnati readers saw the same sheriff’s sale notice naming John H. Wachendorf."}, {"b": "harris", "i": 48, "n": 4, "t": "lots near the old Riley School went to the school board. The newspaper named Sarah Trumbull among the sellers."}, {"b": "harris", "i": 71, "n": 3, "t": "initials help connect Sarah D. L. Harris to a Portland marriage license column from 1903."}, {"b": "lunsford", "i": 4, "n": 2, "t": "times a week, Lucy Lunsford sang soprano at Westover. Her daughter remembered how much of each hymn Lucy knew by heart."}];
+  for(const f of newspaperFinds){
+   const item=window.DISCOVERY_PAPERS?.[f.i];
+   if(!branches.includes(f.b)||!item?.bs?.includes(f.b)) continue;
+   add({n:f.n,intrigue:15,t:f.t+' <a href="discoveries.html?view=papers&amp;branch='+f.b+'&amp;paper='+f.i+'">Read the story</a>'});
+  }
+ }
  for(const f of facts){
   if(/data-book=|fabulous (Halley|Sam)|miles as the crow flies|colour the wheel|ancestors lived in/i.test(f.t)||f.t.length>560)continue;
   if(lines.length&&!/letters in the longest|birthdays for|ancestors on the Wheel|earliest birth year|women named|men named|generations deep/.test(f.t))continue;
@@ -1913,7 +1921,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 
 <script src="calendar-data.js?v=b670de9d"></script>
 <script src="discoveries-data.js?v=ce61fb5c"></script><script src="charts-14dec.js?v=78076663"></script>
-<script src="papers-data.js?v=ef42e7c9b8a5"></script>
+<script src="papers-data.js?v=81c7cec66632"></script>
 <script src="papers-text.js?v=1beb771a147d"></script>
 <script src="album-records-data.js?v=3be653ed"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
@@ -3986,7 +3994,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     var sec = ppSec(x), paper = pdPaper(x), held = pdHeld(x), d = {
       np: true, x: x, k: PD_KIND[sec], kd: [x.y ? String(x.y) : 'Undated', paper].filter(Boolean).join(' • '), t: x.head,
       f: pdScan(x) ? x.img : PD_BLANK, c: pdScan(x) ? (x.cap || '') : '', tx: pdTx(x), sx: x.cite || (x.mast ? 'The ' + x.mast + ', ' + x.date : ''), pp: pdWho(x),
-      sourceUrl: ["https://www.seidata.com/~ripleynews/2005/05-12_ojobituaries.html", "https://www.legacy.com/us/obituaries/hamilton/name/jim-gibson-obituary?id=27590314"].indexOf(x.sourceUrl) >= 0 || /^https:\/\/cdnc\.ucr\.edu\/\?a=d&d=SBS\d{8}\.1\.\d+$/.test(x.sourceUrl || '') || x.sourceUrl === 'https://newspapers.library.in.gov/?a=d&d=IA18470219.1.3' || /^https:\/\/www\.newspapers\.com\/image\/[0-9]+\/$/.test(x.sourceUrl || '') ? x.sourceUrl : '',
+      sourceUrl: x.sourceUrl === 'https://oregonnews.uoregon.edu/lccn/sn83025138/1903-07-22/ed-1/seq-12/' || ["https://www.seidata.com/~ripleynews/2005/05-12_ojobituaries.html", "https://www.legacy.com/us/obituaries/hamilton/name/jim-gibson-obituary?id=27590314"].indexOf(x.sourceUrl) >= 0 || /^https:\/\/cdnc\.ucr\.edu\/\?a=d&d=SBS\d{8}\.1\.\d+$/.test(x.sourceUrl || '') || x.sourceUrl === 'https://newspapers.library.in.gov/?a=d&d=IA18470219.1.3' || /^https:\/\/www\.newspapers\.com\/image\/[0-9]+\/$/.test(x.sourceUrl || '') ? x.sourceUrl : '',
       bx: pdScan(x) ? (PD_TX.boxes[pdBase(x.img)] || []) : [], names: pdNames(x), art: ''
     };
     if (!pdScan(x)) {
