@@ -1300,7 +1300,7 @@ html.ff-big .fr-grid { grid-template-columns:repeat(auto-fill, minmax(200px, 1fr
 .pd-cols { display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-flow: row dense; margin: 0 0 0 -1px; overflow: hidden; }
 .pd-st { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 10px 12px 12px; border: 0; border-left: 1px solid #8f877a; border-bottom: 1px solid #8f877a;
   border-radius: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
-.pd-st.empty { cursor: default; }
+.pd-st .pd-pic:empty {display:none} .pd-st .pd-pic:empty + .pd-t {height:auto;display:block;column-count:1;text-align:left;flex:1;overflow:visible} .pd-st.empty { cursor: default; }
 .pd-st:not(.empty):hover .pd-h { text-decoration: underline; text-underline-offset: .18em; }
 .pd-st:focus-visible { outline: 3px solid #351f38; outline-offset: -3px; }
 .pd-k { display: block; height: 1.3em; overflow: hidden; font: 700 10px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b5a3a; white-space: nowrap; text-overflow: ellipsis; }
@@ -1911,8 +1911,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 </div>
 
 <script src="calendar-data.js?v=b670de9d"></script>
-<script src="discoveries-data.js?v=2ab73d5f"></script><script src="charts-14dec.js?v=78076663"></script>
-<script src="papers-data.js?v=e2b959d22ef1"></script>
+<script src="discoveries-data.js?v=1dd0ec670912"></script><script src="charts-14dec.js?v=78076663"></script>
+<script src="papers-data.js?v=52e2d9b55f91"></script>
 <script src="papers-text.js?v=1beb771a147d"></script>
 <script src="album-records-data.js?v=3be653ed"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
@@ -3944,7 +3944,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   }
   function pdPic(x) {
     if (pdScan(x)) { var th = (typeof frThumb === 'function' && frThumb(x.img)) || x.img; return '<img data-ffpic src="' + esc(th) + '" alt="" loading="lazy" decoding="async">'; }
-    return '<span class="pd-mini"><small>' + esc(pdPaper(x) || 'Newspaper') + '</small><b>' + esc(x.head) + '</b>' + (x.deck ? '<i>' + esc(x.deck) + '</i>' : '') + (!x.img && x.body ? '<span class="bd">' + esc(x.body.join(' ')) + '</span>' : '') + '</span>';
+    return '';
   }
   var PD_PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   function pdSlot(x, lead) {
