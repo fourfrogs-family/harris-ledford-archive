@@ -2510,7 +2510,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   }
   /* ---- Document viewer ---- */
   var viewer = { list: [], pos: 0, open: null, back: null, c: '' };
-  function fileSrc(f) { return encodeURI(f).replace(/#/g, '%23').replace(/\?/g, '%3F'); }
+  function fileSrc(f) { if (/^gazette-[0-9]+[.]jpg[?]r=878fd14$/.test(f)) return f; return encodeURI(f).replace(/#/g, '%23').replace(/\?/g, '%3F'); }
   function txHtml(tx) {
     var h = '<h4>' + esc(tx.k) + '</h4>';
     if (tx.r) h += '<dl>' + tx.r.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
