@@ -1994,7 +1994,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/gazette-taylor-ledford-iowa-1922.jpg",
     "head":"Which Taylor Ledford went to Iowa?",
     "cap":"On one page of the Laurel County Sun, a family had already sold its farm at Liberty and moved to Iowa. The next column said the Ledfords would leave on Tuesday. In July the paper reported a return from Iowa and then a move to Corbin. The columns name Taylor Ledford, but they never establish that he was the Taylor in the Big Creek family.",
     "date":"1922-02-14",
@@ -2007,7 +2007,6 @@ window.DISCOVERY_PAPERS = [
       "Iowa",
       "Corbin"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -2170,7 +2169,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/gazette-versailles-visit-1919.jpg",
     "head":"A Sunday visit and a return trip",
     "cap":"In September 1919 the Versailles column reported that Mr. and Mrs. Taylor Ledford of Lexington spent Sunday with the Bullocks. Three weeks later the column reported a visit in the other direction. Mrs. Bullock and three children had visited the Ledfords near Lexington. In 1931 Pine Top welcomed a Taylor Ledford family back from near Lexington. Was it the same couple?",
     "date":"1919-09-18",
@@ -2182,7 +2181,6 @@ window.DISCOVERY_PAPERS = [
       "Lexington",
       "Pine Top"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -2191,7 +2189,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/gazette-pittsburg-carrs-1920.jpg",
     "head":"Whose parents were the Carrs?",
     "cap":"A Sunday visit made the paper in 1920. Two couples, the Boyd Taylors and the Taylor Ledfords, had visited Mr. and Mrs. John Carr. The columnist called the hosts “their parents” without saying which visitors were their children. A Laurel County fair board list puts Taylor Ledford alongside two Carrs in 1913. It leaves the same puzzle open.",
     "date":"1920-09-16",
@@ -2203,7 +2201,6 @@ window.DISCOVERY_PAPERS = [
       "Laurel County",
       "county fair"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -2430,7 +2427,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/gazette-asher-memoriam-1925.jpg",
     "head":"Six children or seven? A week changed the count",
     "cap":"The Laurel County Sun reported that Mrs. W. L. Asher left seven children and had lost three in infancy. A memorial a week later named her parents, Wm. T. and Martha Ledford, and counted ten births and four earlier deaths. That leaves six surviving children. Both accounts are worth keeping until another record explains the difference.",
     "date":"1925-09-30",
@@ -2442,7 +2439,6 @@ window.DISCOVERY_PAPERS = [
       "conflicting accounts",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {
