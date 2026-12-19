@@ -307,5 +307,7 @@
   "head:Obituary of Leonard Stenson Harris": "Leonard Stenson Harris, dairyman of College Hill",
   "head:Story of a Songbird: newspaper feature on Lucy Lunsford": "Story of a Songbird"
  },
- "_about_heads": "Display headlines (Halley 15 Dec 2026 11:56 am PT: no \"Newspaper item\"/\"Obituary of\", no repeated years, gripping like \"Ella's quiet wedding\"). Key = image file or \"head:<original headline>\". Facts come only from the item's own caption; quotes are the clipping's own words."
+ "_about_heads": "Display headlines (Halley 15 Dec 2026 11:56 am PT: no \"Newspaper item\"/\"Obituary of\", no repeated years, gripping like \"Ella's quiet wedding\"). Key = image file or \"head:<original headline>\". Facts come only from the item's own caption; quotes are the clipping's own words.",
+  "_about_secs": "Keeper-chosen section for a story (Halley 19 Dec: Cooking and Travel sections). Key = file name or \"head:<original headline>\"; value = news, wed, obit, cook or travel. Wins over the headline rule and any section in papers-data.js.",
+  "secs": {"head:A round trip in two Thursdays": "travel", "head:An Indiana visit and a garden to start": "travel", "head:A visit to London in a single sentence": "travel", "head:A Sunday visit and a return trip": "travel", "head:Whose parents were the Carrs?": "travel", "head:Together again after 29 years": "travel", "head:A weekend guest at Everett’s house": "travel", "gazette-1090511737.jpg": "travel", "gazette-392741947.jpg": "travel"}
 }
