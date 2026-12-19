@@ -226,6 +226,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       <p class="note" id="wait" role="status" hidden></p>
       <div class="actions">
         <button type="submit" class="btn go" id="send">Add the date (practice)</button>
+        <a class="btn" id="cancel" href="calendar.html" hidden>Cancel</a>
         <span class="small practice-only">Nothing is sent from this page.</span>
       </div>
     </form>
@@ -444,6 +445,21 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     $('back').href = backHref; $('back-t').textContent = t;
     $('done-back').href = backHref; $('done-back').textContent = t;
   }
+  // Keep the original Calendar day separate from any date edited in the form.
+  var qs = new URLSearchParams(location.search);
+  var qm = Number(qs.get('month')), qd = Number(qs.get('day'));
+  var DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var validMonth = Number.isInteger(qm) && qm >= 1 && qm <= 12;
+  var validDay = validMonth && Number.isInteger(qd) && qd >= 1 && qd <= DAYS[qm - 1];
+  if (qs.get('from') === 'calendar-day' && validDay) {
+    var returnUrl = new URL(backHref.startsWith('calendar.html') ? backHref : 'calendar.html', location.href);
+    returnUrl.searchParams.set('d', qm + '-' + qd);
+    returnUrl.searchParams.delete('view');
+    backHref = 'calendar.html' + returnUrl.search + '#calendar-add-date';
+    backName = 'the Calendar';
+    $('cancel').href = backHref;
+    $('cancel').hidden = false;
+  }
   syncBack();
   // ---- Places already on the site, under "Where?"
   var PLACES = /*PLACES-START*/[["ASHE_CO","Ashe County, North Carolina"],["BEAR_BRANCH_KY","Bear Branch, Leslie County, Kentucky"],["BIG_CREEK_KY","Big Creek, Clay County, Kentucky"],["BRISTOL_ENG","Bristol"],["BRUTUS_KY","Brutus, Clay County, Kentucky"],["BUTLER_CO_OH","Butler County, Ohio"],["CINCINNATI","Cincinnati, Ohio"],["CLAY_CO_KY","Clay County, Kentucky"],["COLLEGE_HILL_OH","College Hill, Hamilton County, Ohio"],["CUMBERLAND_CO_NJ","Cumberland County, New Jersey"],["DEKALB_CO_IL","DeKalb County, Illinois"],["DUNLAP_KS","Dunlap, Morris County, Kansas"],["ENFIELD_IL","Enfield, Illinois"],["ESTILL_CO","Estill County, Kentucky"],["FAIRFIELD_OH","Fairfield, Butler County, Ohio"],["FAIRFIELD_CT","Fairfield, Connecticut"],["FAIRFIELD_WA","Fairfield, Spokane County, Washington"],["FLOYD_CO_KY","Floyd County, Kentucky"],["GERMANY","Germany"],["GOOSE_ROCK_KY","Goose Rock, Clay County, Kentucky"],["HAMILTON_CO_OH","Hamilton County, Ohio"],["HAMILTON_OH","Hamilton, Butler County, Ohio"],["HAWKINS_CO_TN","Hawkins County, Tennessee"],["HOPEWELL_CUMB","Hopewell, Cumberland County, New Jersey"],["HOPEWELL_MERCER","Hopewell, Mercer County, New Jersey"],["HYDEN_KY","Hyden, Leslie County, Kentucky"],["ILLINOIS","Illinois"],["INDEPENDENCE_KY","Independence, Kenton County, Kentucky"],["IRVINE_KY","Irvine, Estill County, Kentucky"],["JACKSON_CO_KY","Jackson County, Kentucky"],["KAVANAUGH_KY","Kavanaugh, Jackson County, Kentucky"],["KENTUCKY","Kentucky"],["LEE_CO_KY","Lee County, Kentucky"],["LESLIE_CO","Leslie County, Kentucky"],["LEWISTOWN_IL","Lewistown, Illinois"],["MADISON_CO_KY","Madison County, Kentucky"],["MANCHESTER_KY","Manchester, Clay County, Kentucky"],["MCKEE_KY","McKee, Jackson County, Kentucky"],["MILAN_DEKALB_IL","Milan Township, DeKalb County, Illinois"],["MILL_CREEK_TWP","Mill Creek Township, Hamilton County, Ohio"],["MOORE_CO_NC","Moore County, North Carolina"],["MORGAN_TWP_OH","Morgan Township, Butler County, Ohio"],["NEW_JERSEY","New Jersey"],["NEW_YORK","New York"],["NIAGARA_FALLS_NY","Niagara Falls, New York"],["NORTH_CAROLINA","North Carolina"],["NORTH_COLLEGE_HILL","North College Hill, Hamilton County, Ohio"],["NOTTINGHAM","Nottingham"],["OHIO","Ohio"],["OWSLEY_CO","Owsley County, Kentucky"],["PEABODY_KY","Peabody, Clay County, Kentucky"],["PENNSYLVANIA","Pennsylvania"],["POND_CREEK_KY","Pond Creek, Jackson County, Kentucky"],["PORTLAND_OR","Portland, Oregon"],["REILY_OH","Reily, Butler County, Ohio"],["ROSALIA_WA","Rosalia, Whitman County, Washington"],["SALEM_CO_NJ","Salem County, New Jersey"],["SAN_BERNARDINO","San Bernardino, California"],["SCOTT_CO_VA","Scott County, Virginia"],["SPOKANE_CO","Spokane County, Washington"],["SPOKANE","Spokane, Washington"],["ST_CLAIR_TWP_OH","St. Clair Township, Butler County, Ohio"],["ST_FRANCOIS_CO","St. Francois County, Missouri"],["STOW_CREEK_NJ","Stow Creek, Cumberland County, New Jersey"],["STURGEON_KY","Sturgeon, Jackson County, Kentucky"],["SYCAMORE_TWP","Sycamore Township, Hamilton County, Ohio"],["TENNESSEE","Tennessee"],["TRIXIE_KY","Trixie, Clay County, Kentucky"],["VERMONT_IL","Vermont, Illinois"],["WANETA_KY","Waneta (Sand Lick), Jackson County, Kentucky"],["WILKES_CO_NC","Wilkes County, North Carolina"],["WINTON_PLACE","Winton Place, Hamilton County, Ohio"]]/*PLACES-END*/;
@@ -483,14 +499,11 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   $('living').addEventListener('change', syncPrivacy);
 
   // Arriving from a Calendar day: add-date.html?month=5&day=3 fills them in.
-  try {
-    var qs = new URLSearchParams(location.search), qm = +qs.get('month'), qd = +qs.get('day');
-    if (qm >= 1 && qm <= 12) { $('month').value = String(qm); if (qd >= 1 && qd <= 31) $('day').value = String(qd); }
-  } catch (e) {}
+  if (validMonth) $('month').value = String(qm);
+  if (validDay) $('day').value = String(qd);
 
   // ---- Checking and the practice "add"
   var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   var ERR_Q = { who: 'q-who', event: 'q-event', when: 'q-when', name: 'q-me' };
   var FOCUS = { who: 'who', event: null, when: 'year' };
   function showErr(k, msg) { var e = $(k + '-err'); e.textContent = msg; e.hidden = false; $(ERR_Q[k]).classList.add('has-err'); }
