@@ -998,7 +998,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "harris"
     ],
-    "img":"",
+    "img":"./images/gazette-jones-harris-notice-1847.jpg",
     "head":"A year to present a claim",
     "cap":"An administrator’s notice in the Indiana American gave people with claims against Jones Harris’s estate one year to present them with proof. John Shultz signed the notice, which placed Jones in Franklin County, Indiana, and referred to a will.",
     "date":"1847-02-19",
@@ -1014,8 +1014,7 @@ window.DISCOVERY_PAPERS = [
       "probate",
       "Franklin County"
     ],
-    "section":"news",
-    "summaryOnly":true
+    "section":"news"
   },
   {
     "id":"page-1317296768",
@@ -1211,7 +1210,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "harris"
     ],
-    "img":"",
+    "img":"./images/gazette-ames-trumbull-deed-1912.jpg",
     "head":"The Ames and Trumbull names in the deed column",
     "cap":"A June 1912 deed listing names Sarah Harris Trumbull and describes part of Lot 6 in Block 36. In March 1913 and April 1918 the Sun paired the shorter name Sarah H. Trumbull with the Ames surname seen in the first listing. The April entry again describes part of Lot 6 in Block 36.",
     "date":"1912-06-12",
@@ -1222,7 +1221,6 @@ window.DISCOVERY_PAPERS = [
       "deeds",
       "San Bernardino"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1231,7 +1229,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "harris"
     ],
-    "img":"",
+    "img":"./images/gazette-land-title-petition-1918.jpg",
     "head":"Seventeen parcels in one petition",
     "cap":"In January 1918, the San Bernardino Sun printed a petition to register land titles. Sarah Harris Trumbull was one of several applicants. The notice lists seventeen parcels in all, without spelling out which ones belonged to Sarah.",
     "date":"1918-01-12",
@@ -1242,7 +1240,6 @@ window.DISCOVERY_PAPERS = [
       "land titles",
       "San Bernardino"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1251,7 +1248,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "harris"
     ],
-    "img":"",
+    "img":"./images/gazette-torrens-decree-1918.jpg",
     "head":"Sarah’s name in a court report",
     "cap":"In a short item on land titles, the Sun named Sarah Harris Trumbull of San Bernardino among the people covered by a new Superior Court decree. The report mentions the Torrens system of registering land but gives no case number to connect the decree to a particular petition.",
     "date":"1918-05-05",
@@ -1262,7 +1259,6 @@ window.DISCOVERY_PAPERS = [
       "land titles",
       "San Bernardino"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1796,7 +1792,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "harris"
     ],
-    "img":"",
+    "img":"./images/gazette-trumbull-harris-license-1903.jpg",
     "head":"Sarah’s three initials in the Portland paper",
     "cap":"In the marriage license list just above the building permits, the Morning Oregonian paired A. L. Trumbull with Sarah D. L. Harris. Those three initials match the names Sarah D. Lizzie in the family tree. The column records a license and leaves the wedding date open.",
     "date":"1903-07-22",
@@ -1813,7 +1809,6 @@ window.DISCOVERY_PAPERS = [
       "marriage licenses",
       "names"
     ],
-    "summaryOnly":true,
     "section":"wed"
   },
   {
