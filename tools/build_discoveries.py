@@ -418,7 +418,7 @@ STORY_STARS = [   # Surprise me draws from these (15 Dec 2026 shelf: the first 1
 # A fun fact drawn from a family story: (number, the words after it, word above the number, is it a year).
 # Each one says only what the story itself says. The page adds a link to the book.
 STORY_FACTS = {   # from the Bookshelf stories, in their own words (Numbers audit 7 Dec 2026; 13 Dec additions)
-    'Lucy at one hundred': (100, "was Lucy Brewer Lunsford's age on 1 April 1991. Two days before, 135 guests from eight states came to her party in Hamilton.", '', False),
+    'Lucy at one hundred': (100, "years old on 1 April 1991: Lucy Brewer Lunsford's birthday. Two days before, 135 guests from eight states came to her party in Hamilton.", '', False),
     'Hauling fish': (37, 'years of hauling live fish: Bud Harris kept at it from 1939 to 1976.', '', False),
     'Hoe-cakes at seven': (7, 'years old, Lucy Brewer made hoe-cakes on the fire for the family while her parents were out gathering corn.', '', False),
     'Everything came out red': (1, "suitcase and one secondhand red suit: by Hamilton, all of Lucy and Johnny's clothes were red.", '', False),
@@ -429,12 +429,12 @@ STORY_FACTS = {   # from the Bookshelf stories, in their own words (Numbers audi
     'A farm on Hangman Creek': (2675, 'dollars for 160 acres on Hangman Creek, near Spokane, in 1889.', '', False),
     'His first ride in an auto': (54, 'years after he first saw Chicago, John William Stenson took his first ride in an automobile there.', '', False),
     'Seven generations': (7, 'generations of his own family: John William Stenson said he had seen and known every one.', '', False),
-    'The draft club': (2500, 'dollars, pooled by about fifty neighbours near DeKalb in case any of them were drafted in the Civil War.', '', False),
+    'The draft club': (2500, 'dollars was the amount about fifty neighbours near DeKalb pooled in case any of them were drafted during the Civil War.', '', False),
     'He came for the sale and stayed': (3750, "dollars bought the home place at the sheriff's sale of 28 May 1904. Leonard Stenson Harris never went back to Washington.", '', False),
     "A small farm in Cincinnati's 11th Ward": (150, "bushels of corn, seven pigs and one horse on Leonard B. Harris's three acres in Cincinnati, 1850.", '', False),
     'The pitcher and the runaway horses': (1914, 'Maxwell: Deacon Harris had one of the first cars around Dunlap, Kansas.', 'a', True),
     'Thirteen children': (13, 'children for Tommy and Bertha Ledford: eight sons and five daughters.', '', False),
-    'Three generations under one roof': (54, "was Dave Gibson's age when his daughter Mildred was born.", '', False),
+    'Three generations under one roof': (54, "years old: Dave Gibson's age when his daughter Mildred was born.", '', False),
     'Neighbours on Gordon Avenue': (20, 'house numbers apart on Gordon Avenue in 1918: Thomas Ledford at No. 126, John Lunsford at No. 106.', '', False),
     'Washing the banana leaves': (7, 'grades of school for Bud Harris: he went home at Christmas in the seventh grade and never went back.', '', False),
 }
