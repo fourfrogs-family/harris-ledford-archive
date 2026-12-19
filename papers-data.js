@@ -2123,7 +2123,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"",
     "head":"The Ball Park Cafe in a surveyor’s description",
-    "cap":"After a series of compass bearings and distances, a 1983 property notice names a landmark local readers might have recognized immediately. It was the Ball Park Cafe. The restaurant building stood on the tract described in the Squire Marcum subdivision along Richmond Road. A second notice in 1984 points to the same survey by Ace Hensley, dated August 25, 1962, in Deed Book 120, page 271.",
+    "cap":"After a series of compass bearings and distances, a 1983 property notice names a landmark: the Ball Park Cafe. The restaurant building stood on the tract described in the Squire Marcum subdivision along Richmond Road. A second notice in 1984 points to the same survey by Ace Hensley, dated August 25, 1962, in Deed Book 120, page 271.",
     "date":"1983-06-16",
     "cite":"Source: The Manchester Enterprise, 1983-06-16, p. 22. Also The Manchester Enterprise, 1984-08-09, p. 18.",
     "sourceUrl":"https://www.newspapers.com/image/1317240933/",
