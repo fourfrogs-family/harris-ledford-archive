@@ -1,0 +1,559 @@
+{
+ "note": "Story name links (tools/stories/story_people.py; sitewide QC 19 Dec 2026). aliases: other ways a Wheel person is written. links: proper nouns with no Wheel card. person/event -> Timeline search for the words; place -> map search with the search words (always qualified with the state or country, never a bare name). plain: left as text, with the reason. Rerun story_people.py --page after editing, then name_link_check.js.",
+ "aliases": {
+  "P014": [
+   "Dave Gibson"
+  ]
+ },
+ "links": [
+  {
+   "text": "Queen Victoria",
+   "kind": "person"
+  },
+  {
+   "text": "Prince Albert",
+   "kind": "person"
+  },
+  {
+   "text": "Duke of Rutland",
+   "kind": "person"
+  },
+  {
+   "text": "Squire Capps",
+   "kind": "person",
+   "search": "Capps"
+  },
+  {
+   "text": "John L. Scott",
+   "kind": "person"
+  },
+  {
+   "text": "John Jessup",
+   "kind": "person"
+  },
+  {
+   "text": "William Snodgrass",
+   "kind": "person"
+  },
+  {
+   "text": "Samuel Ayres",
+   "kind": "person"
+  },
+  {
+   "text": "William Browne",
+   "kind": "person"
+  },
+  {
+   "text": "Isaac Ellwood",
+   "kind": "person"
+  },
+  {
+   "text": "Joseph Glidden",
+   "kind": "person"
+  },
+  {
+   "text": "Frank Campbell",
+   "kind": "person"
+  },
+  {
+   "text": "Edith Harris",
+   "kind": "person"
+  },
+  {
+   "text": "John Carl Harris",
+   "kind": "person"
+  },
+  {
+   "text": "Albert Trumbull",
+   "kind": "person"
+  },
+  {
+   "text": "Grandma Trumbull",
+   "kind": "person",
+   "search": "Trumbull"
+  },
+  {
+   "text": "Eliza Sexton",
+   "kind": "person"
+  },
+  {
+   "text": "Black Snake John Brewer",
+   "kind": "person",
+   "search": "Black Snake John"
+  },
+  {
+   "text": "Oscar Harris",
+   "kind": "person"
+  },
+  {
+   "text": "Deacon Harris",
+   "kind": "person",
+   "search": "Harris"
+  },
+  {
+   "text": "Johnny Lunsford",
+   "kind": "person"
+  },
+  {
+   "text": "Johnnie Lunsford",
+   "kind": "person"
+  },
+  {
+   "text": "Alexander Thompson",
+   "kind": "person"
+  },
+  {
+   "text": "T. G. Ledford",
+   "kind": "person",
+   "search": "Ledford"
+  },
+  {
+   "text": "Tommy Ledford",
+   "kind": "person"
+  },
+  {
+   "text": "Virgil St. Clair",
+   "kind": "person"
+  },
+  {
+   "text": "Sam Brewer",
+   "kind": "person"
+  },
+  {
+   "text": "Arlie Ledford",
+   "kind": "person"
+  },
+  {
+   "text": "Rev. Thomas James",
+   "kind": "person",
+   "search": "Thomas James"
+  },
+  {
+   "text": "George Brewer",
+   "kind": "person"
+  },
+  {
+   "text": "Uncle John Sandlin",
+   "kind": "person",
+   "search": "John Sandlin"
+  },
+  {
+   "text": "Samuel Coley",
+   "kind": "person"
+  },
+  {
+   "text": "Ann Prudden",
+   "kind": "person"
+  },
+  {
+   "text": "Daniel Harris",
+   "kind": "person"
+  },
+  {
+   "text": "Mary Weld Harris",
+   "kind": "person"
+  },
+  {
+   "text": "Al Stenson",
+   "kind": "person"
+  },
+  {
+   "text": "John McConnell",
+   "kind": "person"
+  },
+  {
+   "text": "Alfred Stenson",
+   "kind": "person"
+  },
+  {
+   "text": "Civil War",
+   "kind": "event"
+  },
+  {
+   "text": "Illinois Infantry",
+   "kind": "event"
+  },
+  {
+   "text": "Great Flood",
+   "kind": "event",
+   "search": "flood"
+  },
+  {
+   "text": "Santa Fe Railroad",
+   "kind": "event"
+  },
+  {
+   "text": "Frontier Nursing Service",
+   "kind": "event"
+  },
+  {
+   "text": "Honorable Order of Kentucky Colonels",
+   "kind": "event",
+   "search": "Kentucky Colonel"
+  },
+  {
+   "text": "Butler County Coon Hunters Association",
+   "kind": "event",
+   "search": "coon"
+  },
+  {
+   "text": "Cumberland County",
+   "kind": "place",
+   "search": "Cumberland County, New Jersey"
+  },
+  {
+   "text": "Belvoir Castle",
+   "kind": "place",
+   "search": "Belvoir Castle, Leicestershire, England"
+  },
+  {
+   "text": "Hudson River",
+   "kind": "place",
+   "search": "Hudson River, New York"
+  },
+  {
+   "text": "Erie Canal",
+   "kind": "place",
+   "search": "Erie Canal, New York"
+  },
+  {
+   "text": "Lake Erie",
+   "kind": "place",
+   "search": "Lake Erie"
+  },
+  {
+   "text": "Lake Michigan",
+   "kind": "place",
+   "search": "Lake Michigan"
+  },
+  {
+   "text": "Staten Island",
+   "kind": "place",
+   "search": "Staten Island, New York"
+  },
+  {
+   "text": "Mill Creek Township",
+   "kind": "place",
+   "search": "Mill Creek Township, Hamilton County, Ohio"
+  },
+  {
+   "text": "Niagara Falls",
+   "kind": "place",
+   "search": "Niagara Falls, New York"
+  },
+  {
+   "text": "North Bend Road",
+   "kind": "place",
+   "search": "North Bend Road, College Hill, Cincinnati, Ohio"
+  },
+  {
+   "text": "Main Street",
+   "kind": "place",
+   "search": "Main Street, DeKalb, Illinois"
+  },
+  {
+   "text": "Washington Territory",
+   "kind": "place",
+   "search": "Washington, United States"
+  },
+  {
+   "text": "Washington State",
+   "kind": "place",
+   "search": "Washington, United States"
+  },
+  {
+   "text": "Neosho River",
+   "kind": "place",
+   "search": "Neosho River, Kansas"
+  },
+  {
+   "text": "Sand Lick",
+   "kind": "place",
+   "search": "Sand Lick, Kentucky"
+  },
+  {
+   "text": "Hangman Creek",
+   "kind": "place",
+   "search": "Hangman Creek, Spokane, Washington"
+  },
+  {
+   "text": "Jackson County",
+   "kind": "place",
+   "search": "Jackson County, Kentucky"
+  },
+  {
+   "text": "Washington Park",
+   "kind": "place",
+   "search": "Washington Park, Chicago, Illinois"
+  },
+  {
+   "text": "Spokane County",
+   "kind": "place",
+   "search": "Spokane County, Washington"
+  },
+  {
+   "text": "San Bernardino",
+   "kind": "place",
+   "search": "San Bernardino, California"
+  },
+  {
+   "text": "Peach Orchard Mountain",
+   "kind": "place",
+   "search": "Rockcastle County, Kentucky"
+  },
+  {
+   "text": "Jacobs Creek",
+   "kind": "place",
+   "search": "Chase County, Kansas"
+  },
+  {
+   "text": "Chase County",
+   "kind": "place",
+   "search": "Chase County, Kansas"
+  },
+  {
+   "text": "Summer Street",
+   "kind": "place",
+   "search": "Hamilton, Ohio"
+  },
+  {
+   "text": "Gordon Avenue",
+   "kind": "place",
+   "search": "Gordon Avenue, Hamilton, Ohio"
+  },
+  {
+   "text": "Clay County",
+   "kind": "place",
+   "search": "Clay County, Kentucky"
+  },
+  {
+   "text": "College Hill",
+   "kind": "place",
+   "search": "College Hill, Cincinnati, Ohio"
+  },
+  {
+   "text": "Red Bird",
+   "kind": "place",
+   "search": "Red Bird, Clay County, Kentucky"
+  },
+  {
+   "text": "Big Creek",
+   "kind": "place",
+   "search": "Big Creek, Clay County, Kentucky"
+  },
+  {
+   "text": "Sunburg Lake",
+   "kind": "place",
+   "search": "Hamilton, Ohio"
+  },
+  {
+   "text": "Lake Nina",
+   "kind": "place",
+   "search": "Hamilton, Ohio"
+  },
+  {
+   "text": "Tanglewood Lake",
+   "kind": "place",
+   "search": "Hamilton, Ohio"
+  },
+  {
+   "text": "Hamilton-Cleves Road",
+   "kind": "place",
+   "search": "Hamilton-Cleves Road, Ohio"
+  },
+  {
+   "text": "Oak Harbor",
+   "kind": "place",
+   "search": "Oak Harbor, Ohio"
+  },
+  {
+   "text": "Leslie County",
+   "kind": "place",
+   "search": "Leslie County, Kentucky"
+  },
+  {
+   "text": "Elk Creek",
+   "kind": "place",
+   "search": "Clay County, Kentucky"
+  },
+  {
+   "text": "Westover Retirement Community",
+   "kind": "place",
+   "search": "Westover Retirement Community, Hamilton, Ohio"
+  },
+  {
+   "text": "North Carolina",
+   "kind": "place",
+   "search": "North Carolina, United States"
+  },
+  {
+   "text": "Saudi Arabia",
+   "kind": "place",
+   "search": "Saudi Arabia"
+  },
+  {
+   "text": "Butler County",
+   "kind": "place",
+   "search": "Butler County, Ohio"
+  },
+  {
+   "text": "Whitman County",
+   "kind": "place",
+   "search": "Whitman County, Washington"
+  },
+  {
+   "text": "Riverside Cemetery",
+   "kind": "place",
+   "search": "Riverside Cemetery, Middletown, Connecticut"
+  },
+  {
+   "text": "Burns-Davidson Cemetery",
+   "kind": "place",
+   "search": "Brutus, Kentucky"
+  },
+  {
+   "text": "Greenwood Cemetery",
+   "kind": "place",
+   "search": "Greenwood Cemetery, Canton, Illinois"
+  },
+  {
+   "text": "University of Cincinnati",
+   "kind": "place",
+   "search": "University of Cincinnati, Cincinnati, Ohio"
+  }
+ ],
+ "plain": [
+  {
+   "text": "William IV",
+   "why": "regnal name in a list of monarchs"
+  },
+  {
+   "text": "Edward VII",
+   "why": "regnal name in a list of monarchs"
+  },
+  {
+   "text": "Elizabeth Bentley",
+   "why": "ship name, already in the crossing record"
+  },
+  {
+   "text": "Soldier Dead",
+   "why": "title of a printed list"
+  },
+  {
+   "text": "Coors Dairy",
+   "why": "employer named in passing"
+  },
+  {
+   "text": "Activity Center",
+   "why": "generic"
+  },
+  {
+   "text": "Kentucky Colonel",
+   "why": "linked through the Honorable Order of Kentucky Colonels"
+  },
+  {
+   "text": "First Settlers",
+   "why": "plaque title"
+  },
+  {
+   "text": "Centre Patriots",
+   "why": "memorial title"
+  },
+  {
+   "text": "Janet Rogler",
+   "why": "modern informant, may be living"
+  },
+  {
+   "text": "Hanna Couch",
+   "why": "named in a 1950s notice, may be living"
+  },
+  {
+   "text": "Arch Davidson",
+   "why": "named in a 1963 notice, may be living"
+  },
+  {
+   "text": "Martha Wombles",
+   "why": "named in a 1963 notice, may be living"
+  },
+  {
+   "text": "Edith Gray",
+   "why": "named in a 1963 notice, may be living"
+  },
+  {
+   "text": "Woodrow Davidson",
+   "why": "named in a 1963 notice, may be living"
+  },
+  {
+   "text": "Rosie Davidson",
+   "why": "named in a 1963 notice, may be living"
+  },
+  {
+   "text": "Sallie Gibson of Hyden",
+   "why": "named in a 1963 notice; the story asks who she is"
+  },
+  {
+   "text": "Sally of Big Creek",
+   "why": "the story asks who she is"
+  },
+  {
+   "text": "Are Sallie of Hyden",
+   "why": "sentence start"
+  },
+  {
+   "text": "W. Stenson",
+   "why": "initial only in the source"
+  },
+  {
+   "text": "G. Ledford",
+   "why": "linked as T. G. Ledford"
+  },
+  {
+   "text": "T. G",
+   "why": "linked as T. G. Ledford"
+  },
+  {
+   "text": "Virgil St. Clair of Oak Harbor",
+   "why": "linked as Virgil St. Clair and Oak Harbor"
+  },
+  {
+   "text": "Glidden. John",
+   "why": "sentence break"
+  },
+  {
+   "text": "Ohio. Back",
+   "why": "sentence break"
+  },
+  {
+   "text": "University of Cincinnati. John Carl Harris",
+   "why": "sentence break; John Carl Harris linked"
+  },
+  {
+   "text": "North Bend Road. Nobody",
+   "why": "sentence break"
+  },
+  {
+   "text": "Isaac. John Carl Harris",
+   "why": "sentence break"
+  },
+  {
+   "text": "Johnny Lunsford. Lucy",
+   "why": "sentence break"
+  },
+  {
+   "text": "Summer Street. Back",
+   "why": "sentence break"
+  },
+  {
+   "text": "Hamilton-Cleves Road. Fish",
+   "why": "sentence break"
+  },
+  {
+   "text": "Thomas Harris. James",
+   "why": "sentence break"
+  },
+  {
+   "text": "Rosalia. Look",
+   "why": "sentence break"
+  }
+ ]
+}
