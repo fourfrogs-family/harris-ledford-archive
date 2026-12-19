@@ -1617,6 +1617,123 @@
      "t": "Know who is in it? Share a memory"
     }
    ]
+  },
+  {
+   "id": "alfred-stenson-company",
+   "short": "Company K or H",
+   "b": "harris",
+   "q": "Did Alfred Stenson serve in Company K or Company H of the 17th Illinois Infantry?",
+   "tree": "Proven by records",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Headstone card, Greenwood Cemetery, Canton",
+     "t": "Puts him in Company K of the 17th Illinois Infantry."
+    },
+    {
+     "b": "Two military indexes",
+     "t": "Put him in Company H of the same regiment."
+    }
+   ],
+   "suggests": "He served in the 17th Illinois Infantry. Which company is not settled.",
+   "where": [
+    "His muster roll or service record for the 17th Illinois.",
+    "His pension file, application 125358."
+   ],
+   "links": [
+    {
+     "href": "discoveries.html?view=stories&book=57",
+     "t": "Read the story"
+    }
+   ],
+   "help": {
+    "ask": "Does anyone have Alfred Stenson's discharge papers or pension letters?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you know"
+     }
+    ],
+    "need": "His muster roll"
+   }
+  },
+  {
+   "id": "sallie-sally-gibson",
+   "short": "Sallie of Hyden, Sally of Big Creek",
+   "b": "gibson",
+   "q": "Are Sallie Gibson of Hyden and Sally Gibson of Big Creek the same woman?",
+   "tree": "Working theory",
+   "sure": "Two records",
+   "records": [
+    {
+     "b": "Arch Davidson's funeral notice, Manchester Enterprise, 1963",
+     "t": "Names Sallie Gibson of Hyden as a daughter."
+    },
+    {
+     "b": "Martha Wombles's obituary, Manchester Enterprise, 1969",
+     "t": "Lists Sally Gibson of Big Creek among her siblings. Edith Gray and Woodrow Davidson appear in both notices."
+    }
+   ],
+   "suggests": "The shared names, Edith Gray and Woodrow Davidson, suggest one family, but the papers don't say she is one woman.",
+   "where": [
+    "Sallie Gibson's own death record or obituary.",
+    "Rosie Davidson's 1962 notice."
+   ],
+   "links": [
+    {
+     "href": "discoveries.html?view=papers&branch=gibson",
+     "t": "The notices in the Gazette"
+    }
+   ],
+   "help": {
+    "ask": "Did the family know a Sallie or Sally Gibson who lived at Hyden and at Big Creek?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A record that names her both ways"
+   }
+  },
+  {
+   "id": "taylor-ledford-death-notice",
+   "short": "Taylor in a list of deaths",
+   "b": "ledford",
+   "q": "Which Taylor Ledford is on the 1933 list of deaths?",
+   "tree": "Proven by records",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "The Sentinel-Echo, 8 April 1948, page 4",
+     "t": "Looking back fifteen years, it reprints the 30 March 1933 issue, where Taylor Ledford appears on a short list of deaths."
+    }
+   ],
+   "suggests": "The list could mean our Taylor Ledford (1882–1933) or another Taylor of the same name.",
+   "where": [
+    "The Sentinel-Echo of 30 March 1933.",
+    "Kentucky death certificates for 1933."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor on the Family Wheel"
+    },
+    {
+     "href": "discoveries.html?view=papers&branch=ledford&paper=102",
+     "t": "The 1948 page"
+    }
+   ],
+   "help": {
+    "ask": "Does the family know when and where Taylor Ledford died in 1933?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you know"
+     }
+    ],
+    "need": "The 1933 notice"
+   }
   }
  ],
  "asks": [
