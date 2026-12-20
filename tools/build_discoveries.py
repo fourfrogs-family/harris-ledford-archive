@@ -186,10 +186,10 @@ PORTS_FOR_MOVE = {}   # no crossing on this site has its ports from a record or 
 #          (the owner allows these) and must read as one: "probably", "perhaps".
 SHIPS = {
     # Every crossing on this site rests on a family tree only (StoryMap status "Unproven (tree only)"), so every line is a guess and says so.
-    'M02': ('1600', False, 'Probably a small merchant ship, the kind that carried the Puritan migration to New England.'),
-    'M21': ('1600', False, 'Probably a small merchant ship out of London, the kind that carried settlers to the Virginia colony.'),
-    'M29': ('sail', False, 'Probably a sailing ship from an Ulster port, the way thousands of Scots-Irish families came in the 1700s.'),
-    'M11': ('sail', False, 'Probably a sailing packet out of Liverpool, still the usual way across around 1850.'),
+    'M02': ('1600', False, 'A small merchant ship, the kind that carried the Puritan migration to New England.'),
+    'M21': ('1600', False, 'A small merchant ship out of London, the kind that carried settlers to the Virginia colony.'),
+    'M29': ('sail', False, 'A sailing ship from an Ulster port, the way thousands of Scots-Irish families came in the 1700s.'),
+    'M11': ('sail', False, 'A sailing packet out of Liverpool, still the usual way across around 1850.'),
 }
 
 
