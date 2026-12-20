@@ -2481,7 +2481,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "harris"
     ],
-    "img":"gazette-566174002.jpg",
+    "img":"",
     "head":"A son’s journey east to bring his father home",
     "cap":"Al Stenson went east to bring his father home, hoping the change would help his health. The Fairfield correspondent reported that the funeral took place at Al’s house “yesterday.” The column was dated December 27, placing the funeral on December 26.",
     "date":"1910-12-28",
@@ -2497,6 +2497,7 @@ window.DISCOVERY_PAPERS = [
       "The Spokesman-Review",
       "obit"
     ],
+    "summaryOnly":true,
     "section":"obit"
   },
   {
