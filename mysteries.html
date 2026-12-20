@@ -73,6 +73,173 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 @media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
 </style>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
+<script id="branch-share-sides">
+/* A couple's two sides shared together (Halley, 19 Dec 2026: "when i'm in the hiam-berg view only, wunder and hiam
+   would appear under different lines instead of grouped under hiam"): on this page each side splits into its two
+   grandparent lines, so the children's four grandparents are four families of their own (Hiam, Wunder, Berg, Zbytovsky).
+   Runs before explore.js reads the families. Nothing runs without such a share link. Same people and ids. */
+(function () {
+  // runs the moment explore-people-data.js sets FF_PEOPLE (this script sits before the EXPLORE-NAV blocks, which
+  // explore_nav_14dec.py owns and rewrites), so the split is done before explore.js reads the families
+  // (on pages without the Family lines comment it sits before branch-share.js, so the share is read only then)
+  if (!window.FF_PEOPLE) { let v; Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, get: () => v,
+    set: (x) => { Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, writable: true, value: x }); try { split(); } catch (e) {} } }); return; }
+  split();
+  function split() {
+  if (!window.FFShare || !FFShare.on || FFShare.keys.length !== 2) return;
+  if (!window.FF_LINES_DATA || !Array.isArray(FF_LINES_DATA.branches)) return;
+  const COLOURS = {"harris": "#B5532A", "lunsford": "#2A7F86", "ledford": "#6B4E9B", "gibson": "#C29A2B"};   // the archive's branch colours, in its order
+  const P = window.FF_PEOPLE || [], A = {}; P.forEach((p) => { if (p && p.id && p.a) A[p.id] = +p.a; });
+  const B = FF_LINES_DATA.branches, root = {};
+  B.forEach((b) => P.forEach((p) => { if (p.b === b.key && p.a && (!root[b.key] || p.a < root[b.key])) root[b.key] = +p.a; }));
+  const r = FFShare.keys.map((k) => root[k]).sort((x, y) => x - y);
+  if (r.length !== 2 || !r[0] || r[1] !== r[0] + 1 || r[0] % 2) return;
+  const home = r[0] / 2, top = (a) => { while (a > 4 * home + 3) a = Math.floor(a / 2); return a; };
+  const spare = Object.keys(COLOURS).filter((k) => FFShare.keys.indexOf(k) < 0).map((k) => COLOURS[k]);
+  const lines = {}, out = [], moved = {}, sub = {};
+  P.forEach((p) => { if (p.a && +p.a >= 4 * home) { const g = top(+p.a); if (g <= 4 * home + 3) (sub[g] = sub[g] || []).push(p); } });
+  const last = (n) => String(n || '').replace(/\s*\(.*?\)|,.*$/g, '').trim().split(/\s+/).filter((w) => !/^(jr|sr|ii|iii|iv)\.?$/i.test(w)).pop() || '';
+  [2 * home, 2 * home + 1].forEach((sideA, j) => {
+    const b = B.find((x) => root[x.key] === sideA); if (!b) return;
+    const by = {};   // grandparent slot -> its lines, each cut to that grandparent's people
+    (b.lines || []).forEach((l) => {
+      const as = (l.pids || []).map((i) => A[i]).filter((a) => a && a >= 4 * home); if (!as.length) return;
+      const g = top(Math.min.apply(null, as));
+      const pids = (l.pids || []).filter((i) => !A[i] || A[i] < 4 * home || top(A[i]) === g);
+      (by[g] = by[g] || []).push(Object.assign({}, l, { pids: pids }));
+    });
+    [2 * sideA, 2 * sideA + 1].forEach((g, i) => {
+      const who = (sub[g] || []).find((p) => +p.a === g);
+      let ls = by[g] || [];
+      const name = i === 0 ? b.name : (ls[0] ? (ls[0].label || ls[0].key) : last(who && who.n));
+      if (!name) return;
+      const key = i === 0 ? b.key : name.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+      const color = i === 0 ? b.color : (spare[j] || b.color);
+      if (!ls.length) ls = [{ key: name.replace(/[^A-Za-z]/g, '') || 'Line', label: name, color: color, text: '#FFFFFF', pids: (sub[g] || []).map((p) => p.id) }];
+      lines[g] = { key: key, name: name, color: color, surnames: ls.map((l) => l.label).join(' • ') };
+      out.push({ key: key, name: name, color: color, lines: ls });
+      if (i) (sub[g] || []).forEach((p) => { moved[p.id] = key; });
+    });
+  });
+  if (out.length !== 4) return;
+  B.length = 0; out.forEach((x) => B.push(x));
+  P.forEach((p) => { if (moved[p.id]) p.b = moved[p.id]; });
+  const extra = out.map((x) => x.key), has = FFShare.has;
+  FFShare.has = (b) => (typeof b === 'string' && extra.indexOf(b.toLowerCase()) >= 0) || has(b);
+  const known = []; FFShare.known.forEach((k) => { known.push(k); const x = out.find((o, n) => n % 2 && out[n - 1].key === k); if (x) known.push(x.key); });
+  FFShare.known = known;   // the Branch key lists each side's two lines together, in the archive's order
+  // explore v1.1.12 drives a page's own tabs with this: each family is its side's tab plus (for a page with a Family lines
+  // row, the StoryMap) that family's lines, by the side's line keys
+  const native = {}; out.forEach((o, n) => { const side = out[n - (n % 2)].key; native[o.key] = { tab: side, lines: o.lines.map((l) => side + '|' + l.key) }; });
+  window.FF_SIDE = { home: home, lines: lines, native: native };
+  // Every page (Halley, 19 Dec 2026: "make sure it is carried onto the other pages, too"): a page's records still carry the
+  // side's key (a Wunder birth says hiam), so the keep() that pages ask goes by the people in the record: a record counts for
+  // each of the four families its people belong to.
+  const fam = {}, inLines = {};   // a relative off the Wheel (a sibling, a child) goes by the one family whose lines name them
+  out.forEach((o) => o.lines.forEach((l) => (l.pids || []).forEach((id) => { (inLines[id] = inLines[id] || {})[o.key] = 1; })));
+  Object.keys(inLines).forEach((id) => { const k = Object.keys(inLines[id]); if (k.length === 1) fam[id] = k[0]; });
+  P.forEach((p) => { if (p && p.id && p.b && (moved[p.id] || !fam[p.id])) fam[p.id] = p.b; });
+  const sides = FFShare.keys.slice();
+  const fkeys = out.map((o) => o.key);
+  const fams = (list, b) => { const f = []; (list || []).forEach((id) => { const k = fam[id]; if (k && fkeys.indexOf(k) >= 0 && f.indexOf(k) < 0) f.push(k); }); return f.length ? f : [b]; };
+  const wrap = (keep) => function (list, b) {
+    if (!b || sides.indexOf(b) < 0) return keep.apply(this, arguments);
+    const f = fams(list, b); return f.some((k) => keep.call(this, list, k));
+  };
+  // A page that asks keep() only while lines are picked (the journey maps) is told the picked families' lines, so
+  // picking Hiam, Wunder, Berg or Zbytovsky narrows it to that family's people too.
+  const famLines = () => {
+    const st = window.FFExplore && FFExplore.state ? FFExplore.state() : null; if (!st || st.p || st.l) return [];
+    const ks = st.cmp ? st.cmp : (st.b ? [st.b] : []);
+    if (!ks.length || !ks.every((k) => fkeys.indexOf(k) >= 0)) return [];
+    const r = []; ks.forEach((k) => (out.find((o) => o.key === k).lines || []).forEach((l) => r.push(k + '|' + l.key))); return r;
+  };
+  ['FFLines', 'FFExplore'].forEach((name) => {
+    let v = window[name];
+    const fix = (x) => {
+      if (x && typeof x.keep === 'function' && !x.keep.ffSides) { x.keep = wrap(x.keep); x.keep.ffSides = 1; }
+      if (x && name === 'FFLines' && typeof x.active === 'function' && !x.active.ffSides) { const a = x.active; x.active = function () { const r = a.apply(this, arguments); return r && r.length ? r : famLines(); }; x.active.ffSides = 1; }
+      return x;
+    };
+    if (v) { fix(v); return; }
+    Object.defineProperty(window, name, { configurable: true, enumerable: true, get: () => v, set: (x) => { v = fix(x); } });
+  });
+  window.FF_SIDE.fams = fams;
+  // The journey maps (Map of moves layers: JM_DATA) colour and filter by family: each journey takes the family of its
+  // people, or, with no people listed, the one family its surnames belong to; the map key gets all four families.
+  const sur = {}, note = (w, k) => { w = String(w || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); if (w.length > 2) (sur[w] = sur[w] || {})[k] = 1; };
+  P.forEach((p) => { if (p && p.n && fkeys.indexOf(fam[p.id]) >= 0) note(last(p.n), fam[p.id]); });
+  out.forEach((o) => o.lines.forEach((l) => String(l.label || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => note(w, o.key))));
+  const byName = (t) => { const f = []; String(t || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => { const m = sur[w.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')]; const k = m && Object.keys(m); if (k && k.length === 1 && f.indexOf(k[0]) < 0) f.push(k[0]); }); return f; };
+  const maps = (d) => {
+    if (!d || !Array.isArray(d.journeys) || !d.groups || Array.isArray(d.groups) || d.ffSides) return d;
+    const set = (j, k) => { if (k === j.group) return; const o = j.group; j.group = k; if (typeof j.groups === 'string') j.groups = k; else if (Array.isArray(j.groups)) j.groups = j.groups.map((x) => (x === o ? k : x)); };
+    const open = [], tally = {};
+    d.journeys.forEach((j) => {
+      if (!j || sides.indexOf(j.group) < 0) return;
+      let f = (j.pids || []).length ? fams(j.pids, j.group).filter((k) => fkeys.indexOf(k) >= 0) : [];
+      if (!(j.pids || []).length) f = byName(j.title + ' ' + (Array.isArray(j.people) ? j.people.map((x) => (x && (x.n || x.name)) || x).join(' ') : (j.people || '')));
+      if (f.length === 1) { (tally[j.group] = tally[j.group] || {})[f[0]] = (tally[j.group][f[0]] || 0) + 1; set(j, f[0]); }
+      else if (!f.length && !(j.pids || []).length) open.push([j, j.group]);
+    });
+    // a journey that names nobody in the tree (early settlers on a Volga map) goes with the family that most of this map's
+    // journeys from the same side went to
+    open.forEach(([j, g]) => { const t = tally[g] || {}, k = Object.keys(t).sort((a, b) => t[b] - t[a])[0]; if (k) set(j, k); });
+    const g = {}; out.forEach((o) => { if (d.groups[o.key] || d.journeys.some((j) => j && j.group === o.key)) g[o.key] = [o.name, o.color]; });
+    Object.keys(d.groups).forEach((k) => { if (!g[k] && fkeys.indexOf(k) < 0) g[k] = d.groups[k]; });
+    d.groups = g; d.ffSides = 1; return d;
+  };
+  // run fn on window[name] once its data file sets it (after branch-share.js has cut it)
+  const after = (name, fn) => {
+    const dsc = Object.getOwnPropertyDescriptor(window, name);
+    if (dsc && 'value' in dsc) { fn(dsc.value); return; }
+    if (dsc && !dsc.configurable) return;
+    let v;
+    Object.defineProperty(window, name, { configurable: true, enumerable: true,
+      get: () => (dsc && dsc.get ? dsc.get() : v),
+      set: (x) => { if (dsc && dsc.set) { dsc.set(x); fn(dsc.get()); } else { v = x; fn(v); } } });
+    if (dsc && dsc.get && dsc.get()) fn(dsc.get());
+  };
+  after('JM_DATA', maps);
+  // Discoveries (Halley 19 Dec: "carried onto the other pages"): its records name a side; each takes the family of its
+  // people (or, with none, of its surnames), and the page's own family list gains the two new families.
+  const one = (f, b) => (f.length && fkeys.indexOf(f[0]) >= 0 ? f[0] : b);
+  const reKey = (x, b, ids, text) => { if (sides.indexOf(b) < 0) return b; const f = ids && ids.length ? fams(ids, b).filter((k) => fkeys.indexOf(k) >= 0) : []; return one(f.length ? f : byName(text), b); };
+  after('DISCOVERY_PEOPLE', (d) => (d || []).forEach((p) => { if (p && p.br) p.br = reKey(p, p.br, [p.id], p.n); }));
+  // (DISCOVERY_CROSSINGS stay keyed by side: Across the ocean builds its map from them and the map step above re-keys it)
+  after('DISCOVERY_STORIES', (d) => (d || []).forEach((x) => { if (x && x.b) { const n = reKey(x, x.b, x.who, x.t + ' ' + x.d); if (Array.isArray(x.branches)) x.branches = x.branches.map((k) => (k === x.b ? n : k)); x.b = n; } }));
+  after('DISCOVERY_MOVES', (d) => (d || []).forEach((m) => { if (Array.isArray(m) && sides.indexOf(m[0]) >= 0) m[0] = reKey(m, m[0], null, m[5]); }));
+  after('FAMILY_FUN_FACTS', (d) => (d || []).forEach((x) => { if (x && x.b) x.b = reKey(x, x.b, null, x.t + ' ' + (x.pre || '')); }));
+  const only = FFShare.only;   // a page's own family table ([key, name] pairs, as Discoveries has) gains Wunder after Hiam etc.
+  FFShare.only = function (list, key) {
+    const r = only.apply(this, arguments);
+    if (Array.isArray(list) && list.length && Array.isArray(list[0]) && typeof list[0][0] === 'string' && typeof list[0][1] === 'string' && !list.ffSides) {
+      const o = list.slice(); list.length = 0;
+      o.forEach((x) => { list.push(x); const n = out.findIndex((y) => y.key === x[0]); if (n >= 0 && n % 2 === 0 && out[n + 1]) list.push([out[n + 1].key, out[n + 1].name].concat(x.slice(2))); });
+      list.ffSides = 1;
+    }
+    return r;
+  };
+  try {   // their colours, for pages that colour by var(--family)
+    const st = document.createElement('style'); st.id = 'branch-share-sides-colours';
+    st.textContent = ':root{' + out.map((o) => '--' + o.key + ':' + o.color).join(';') + '}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  // Halley, 19 Dec 2026 (postcard scan showed only Hiam and Berg coloured): a side view opens on all four families. A family
+  // choice saved on the full archive (localStorage) must not narrow it, so this tab gets its own starting choice, Everyone,
+  // unless the visitor already picked something in this side view. A choice of exactly the two sides also means Everyone here.
+  try {
+    const base = location.pathname.replace(/[^/]*$/, ''), vk = 'ff-visit:ff-explore:' + base;
+    let v = null; try { v = JSON.parse(sessionStorage.getItem(vk) || 'null'); } catch (e) { v = null; }
+    const both = v && Array.isArray(v.cmp) && v.cmp.length === 2 && FFShare.keys.every((k) => v.cmp.indexOf(k) >= 0);
+    if (!v || both) {
+      sessionStorage.setItem(vk, '{}');
+      sessionStorage.setItem('ff-visit:ff-family-lines:' + base, JSON.stringify({ branches: known.slice(), lines: [] }));
+    }
+  } catch (e) { /* storage off: nothing saved to narrow it either */ }
+  }
+})();
+</script>
 <script src="/assets/engine/v1.8.0/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <link rel="stylesheet" href="brand.css?v=3808e8c2" />
@@ -97,9 +264,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   /* Controls that fill a clipped frame: the ring sits just inside the edge. */
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
-<script src="family-lines-data.js?v=74f53917"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script>(function(){var o=new URLSearchParams(location.search).get("open");if(o&&location.hash.length<2){window.__ffOpenHash=1;history.replaceState(history.state,"","#"+encodeURIComponent(o));}})();</script><script src="explore-people-data.js?v=d5faed17"></script><script src="/assets/engine/explore/v1.1.11/explore.js"></script><script>if(window.__ffOpenHash)history.replaceState(history.state,"",location.pathname+location.search);</script><script src="/assets/engine/explore/v1.1.11/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
+<script src="family-lines-data.js?v=74f53917"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script>(function(){var o=new URLSearchParams(location.search).get("open");if(o&&location.hash.length<2){window.__ffOpenHash=1;history.replaceState(history.state,"","#"+encodeURIComponent(o));}})();</script><script src="explore-people-data.js?v=d5faed17"></script><script src="/assets/engine/explore/v1.1.12/explore.js"></script><script>if(window.__ffOpenHash)history.replaceState(history.state,"",location.pathname+location.search);</script><script src="/assets/engine/explore/v1.1.12/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
 <script src="/assets/engine/v1.8.0/place-names.js"></script>
-<link rel="stylesheet" href="mysteries-page.css?v=e44e084a" />
+<link rel="stylesheet" href="mysteries-page.css?v=1acc0e9c" />
 </head>
 <body>
 <header class="top">
@@ -141,7 +308,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <div class="my-cols">
           <div>
             <h3>What the records say</h3>
-            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>A family account, 1999</b>Remembers Joseph Brewer teaching singing schools, keeping the pitch with a tuning fork.<span class="rec-none">No copy here yet</span></span></span></li></ul>
+            <ul class="src"><li><button type="button" class="rec" data-ev="0"><span class="rec-img"><img src="./images/img-miu3fjyikd.jpg" alt="" loading="lazy" /></span><span class="rec-tx"><b>A family account, 1999</b>Remembers Joseph Brewer teaching singing schools, keeping the pitch with a tuning fork.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See it</span></span></button></li></ul>
           </div>
           <div>
             <h3>What that suggests <span class="tag">(not proof)</span></h3><p class="inf">The tuning fork may have been kept by one of his children.</p>
@@ -151,7 +318,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         </div>
         
         <p class="links"><a href="wheel.html?person=P022">Joseph on the Family Wheel</a></p>
-        <script type="application/json" class="my-data">{"ev": [], "form": {"ask": "Do you have Joseph's tuning fork, or remember seeing it?", "fields": [{"k": "note", "label": "What you remember"}], "photo": false, "person": "P022"}}</script>
+        <script type="application/json" class="my-data">{"ev": [{"f": "./images/img-miu3fjyikd.jpg", "t": "The family life of Joseph and Dolly Brewer", "k": "Family Story", "kd": "Written 1999", "c": "Told by Lucy Ellen (Brewer) Lunsford to Mary Jane Brewer Jones, a granddaughter of Joseph and Dolly, who wrote it down in November 1999.", "sx": "Text shared on Ancestry by member stanlhd, 2014; saved to John Carl Harris's family tree.", "pp": [["Joseph Brewer", "P022"]]}], "form": {"ask": "Do you have Joseph's tuning fork, or remember seeing it?", "fields": [{"k": "note", "label": "What you remember"}], "photo": false, "person": "P022"}}</script>
       </div>
     </details></li>
 
@@ -199,7 +366,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <div class="my-cols">
           <div>
             <h3>What the records say</h3>
-            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>A family account, 1999</b>Soon after Lucy was born in 1891, the family moved just across the hill near Sand Lick, Kentucky. Several men helped Joseph build a new home, and he promised them a dance when the house was done. His children later thought that was unusual for such a religious man.<span class="rec-none">No copy here yet</span></span></span></li></ul>
+            <ul class="src"><li><button type="button" class="rec" data-ev="0"><span class="rec-img"><img src="./images/img-miu3fjyikd.jpg" alt="" loading="lazy" /></span><span class="rec-tx"><b>A family account, 1999</b>Soon after Lucy was born in 1891, the family moved just across the hill near Sand Lick, Kentucky. Several men helped Joseph build a new home, and he promised them a dance when the house was done. His children later thought that was unusual for such a religious man.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See it</span></span></button></li></ul>
           </div>
           <div>
             <h3>What that suggests <span class="tag">(not proof)</span></h3><p class="inf">He promised a dance. The account doesn&#x27;t say whether it happened.</p>
@@ -209,7 +376,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         </div>
         <details class="clue"><summary><span class="clue-h">Explore the clue</span> <span class="clue-t">Practice only. Nothing is sent.</span></summary><fieldset><legend>What did Joseph promise the men who helped build his house?</legend><div class="opts"><button type="button" aria-pressed="false" data-k="y">A dance</button><button type="button" aria-pressed="false" data-k="n">A dinner</button><button type="button" aria-pressed="false" data-k="u">Not sure yet</button></div></fieldset><p class="said" aria-live="polite" data-say-y="Right. A dance, which surprised his children, since he was so religious." data-say-n="It was a dance, which surprised his children." data-say-u="A dance. His children thought that was unusual for him."></p></details>
         <p class="links"><a href="wheel.html?person=P022">Joseph on the Family Wheel</a><a href="wheel.html?person=P011">Lucy</a></p>
-        <script type="application/json" class="my-data">{"ev": [], "form": {"ask": "Did anyone hear whether the dance really happened?", "fields": [{"k": "note", "label": "What you remember"}], "photo": false, "person": "P022"}}</script>
+        <script type="application/json" class="my-data">{"ev": [{"f": "./images/img-miu3fjyikd.jpg", "t": "The family life of Joseph and Dolly Brewer", "k": "Family Story", "kd": "Written 1999", "c": "Told by Lucy Ellen (Brewer) Lunsford to Mary Jane Brewer Jones, a granddaughter of Joseph and Dolly, who wrote it down in November 1999.", "sx": "Text shared on Ancestry by member stanlhd, 2014; saved to John Carl Harris's family tree.", "pp": [["Joseph Brewer", "P022"]]}], "form": {"ask": "Did anyone hear whether the dance really happened?", "fields": [{"k": "note", "label": "What you remember"}], "photo": false, "person": "P022"}}</script>
       </div>
     </details></li>
 
@@ -228,7 +395,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <div class="my-cols">
           <div>
             <h3>What the records say</h3>
-            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>A thank-you note, 1991</b>Written after Lucy&#x27;s hundredth birthday on Monday, 1 April 1991, thanking the family and friends who came and sent cards. It repeats her own reason for her long life.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>A birthday portrait</b>Lucy on her hundredth birthday.<span class="rec-none">No copy here yet</span></span></span></li></ul>
+            <ul class="src"><li><button type="button" class="rec" data-ev="0"><span class="rec-img"><img src="./images/img-9cq322qrgv.jpg" alt="" loading="lazy" /></span><span class="rec-tx"><b>A thank-you note, 1991</b>Written after Lucy&#x27;s hundredth birthday on Monday, 1 April 1991, thanking the family and friends who came and sent cards. It repeats her own reason for her long life.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See it</span></span></button></li><li><span class="rec"><span class="rec-tx"><b>A birthday portrait</b>Lucy on her hundredth birthday.<span class="rec-none">No copy here yet</span></span></span></li></ul>
           </div>
           <div>
             <h3>What that suggests <span class="tag">(not proof)</span></h3><p class="inf">It was a big family gathering.</p>
@@ -238,7 +405,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         </div>
         
         <p class="links"><a href="wheel.html?person=P011">Lucy on the Family Wheel</a></p>
-        <script type="application/json" class="my-data">{"ev": [], "form": {"ask": "Were you there, or do you have photos or cards from Lucy's 100th?", "fields": [{"k": "note", "label": "What you remember"}], "photo": false, "person": "P011"}}</script>
+        <script type="application/json" class="my-data">{"ev": [{"f": "./images/img-9cq322qrgv.jpg", "t": "Lucy Lunsford's 100th birthday party", "k": "Family Paper", "kd": "1991", "c": "A notice the family wrote after her party at Westover Retirement Community, Hamilton, on 30 March 1991. She turned 100 on 1 April.", "sx": "Shared on Ancestry by member billiejhall_1, 2016; saved to John Carl Harris's family tree.", "pp": [["Lucy Ellen Brewer", "P011"]]}], "form": {"ask": "Were you there, or do you have photos or cards from Lucy's 100th?", "fields": [{"k": "note", "label": "What you remember"}], "photo": false, "person": "P011"}}</script>
       </div>
     </details></li>
 
@@ -286,7 +453,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <div class="my-cols">
           <div>
             <h3>What the records say</h3>
-            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>Family records</b>Scott and Lizzie&#x27;s son Leonard was born at Dunlap, Kansas, in 1883, near where Lizzie&#x27;s parents farmed.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>Washington Territory census, 1887</b>The family was in Spokane County.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>Portland city directory, 1903</b>After Scott died in 1898, Lizzie and Leonard were in Portland.<span class="rec-none">No copy here yet</span></span></span></li></ul>
+            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>Family records</b>Scott and Lizzie&#x27;s son Leonard was born at Dunlap, Kansas, in 1883, near where Lizzie&#x27;s parents farmed.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>Washington Territory census, 1887</b>The family was in Spokane County.<span class="rec-none">No copy here yet</span></span></span></li><li><button type="button" class="rec" data-ev="0"><span class="rec-img"><img src="./images/img-nm6kexk5qi.jpg" alt="" loading="lazy" /></span><span class="rec-tx"><b>Portland city directory, 1903</b>After Scott died in 1898, Lizzie and Leonard were in Portland.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See it</span></span></button></li></ul>
           </div>
           <div>
             <h3>What that suggests <span class="tag">(not proof)</span></h3><p class="inf">They moved west in the 1880s, as many Kansas families did.</p>
@@ -296,7 +463,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         </div>
         
         <p class="links"><a href="wheel.html?person=P016">Scott on the Family Wheel</a><a href="wheel.html?person=P017">Lizzie</a><a href="wheel.html?person=P008">Leonard</a></p>
-        <script type="application/json" class="my-data">{"ev": [], "form": {"ask": "Did anyone hear stories about the move west?", "fields": [{"k": "note", "label": "What you remember"}], "photo": false, "person": "P016"}}</script>
+        <script type="application/json" class="my-data">{"ev": [{"f": "./images/img-nm6kexk5qi.jpg", "t": "Portland city directory, 1903: Lizzie and Leonard Harris", "k": "Homestead/Place", "kd": "1903", "c": "Portland, Oregon. Sarah D. L. Harris, widow of Winfield S., lives at 289 Ivy, and Leonard S. Harris, a farmer, boards at the same address.", "sx": "Portland, Oregon, city directory, 1903, page 405; image from Ancestry.", "pp": [["Sarah D. Lizzie Stenson", "P017"], ["Leonard Stenson Harris", "P008"], ["Winfield Scott Harris", "P016"]]}], "form": {"ask": "Did anyone hear stories about the move west?", "fields": [{"k": "note", "label": "What you remember"}], "photo": false, "person": "P016"}}</script>
       </div>
     </details></li>
 
@@ -489,7 +656,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <div class="my-cols">
           <div>
             <h3>What the records say</h3>
-            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>His children&#x27;s tribute, 1999</b>The Manchester Enterprise, 19 August 1999, a year after he died, calls him Thomas Ledford Jr.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>Census, 1920</b>Lists Tommy as a son in Taylor Ledford&#x27;s household.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>Draft card, 1918</b>Names Taylor Ledford as his nearest relative.<span class="rec-none">No copy here yet</span></span></span></li></ul>
+            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>His children&#x27;s tribute, 1999</b>The Manchester Enterprise, 19 August 1999, a year after he died, calls him Thomas Ledford Jr.<span class="rec-none">No copy here yet</span></span></span></li><li><button type="button" class="rec" data-ev="0"><span class="rec-img"><img src="./images/img-igdvq2sijr.jpg" alt="" loading="lazy" /></span><span class="rec-tx"><b>Census, 1920</b>Lists Tommy as a son in Taylor Ledford&#x27;s household.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See it</span></span></button></li><li><button type="button" class="rec" data-ev="1"><span class="rec-img"><img src="./images/img-hvi3qsmwpu.jpg" alt="" loading="lazy" /></span><span class="rec-tx"><b>Draft card, 1918</b>Names Taylor Ledford as his nearest relative.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See it</span></span></button></li></ul>
           </div>
           <div>
             <h3>What that suggests <span class="tag">(not proof)</span></h3><p class="inf">The records point to Taylor as his father, so &quot;Jr.&quot; may be a family name for him, or he was named for an older Thomas in the family.</p>
@@ -499,7 +666,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         </div>
         <details class="clue"><summary><span class="clue-h">Explore the clue</span> <span class="clue-t">Practice only. Nothing is sent.</span></summary><fieldset><legend>Who was Tommy&#x27;s father in the 1920 census?</legend><div class="opts"><button type="button" aria-pressed="false" data-k="y">Taylor Ledford</button><button type="button" aria-pressed="false" data-k="n">Thomas Ledford</button><button type="button" aria-pressed="false" data-k="u">Not sure yet</button></div></fieldset><p class="said" aria-live="polite" data-say-y="Right. The census and his draft card both point to Taylor. So where did &quot;Jr.&quot; come from?" data-say-n="Look again: the 1920 census lists him in Taylor Ledford&#x27;s household." data-say-u="The 1920 census and his 1918 draft card both point to Taylor Ledford."></p></details>
         <p class="links"><a href="wheel.html?person=P012">Tommy on the Family Wheel</a><a href="wheel.html?person=P024">His father Taylor</a></p>
-        <script type="application/json" class="my-data">{"ev": [], "form": {"ask": "Did the family call him Junior, or do you know why?", "fields": [{"k": "why", "label": "What you've heard"}], "photo": false, "person": "P012"}}</script>
+        <script type="application/json" class="my-data">{"ev": [{"f": "./images/img-igdvq2sijr.jpg", "t": "1920 census: Taylor Ledford household", "k": "Census", "kd": "1920", "c": "Big Creek, Clay County, Kentucky. Taylor, 39, a farmer, his wife Oda, 29, and eight children; Tommy is 20. Oda is too young to be the mother of the older children.", "sx": "1920 U.S. census, Big Creek, Clay County, Kentucky, sheet 11B (roll T625_566). National Archives; image from the Internet Archive.", "pp": [["Taylor Ledford", "P024"], ["Thomas \"Poppy\" Ledford", "P012"]]}, {"f": "./images/img-hvi3qsmwpu.jpg", "t": "World War I draft registration: Thomas Ledford", "k": "Military", "kd": "September 1918", "c": "Thomas Ledford, 18, born 25 August 1900, of Annalee, Clay County, Kentucky, working in Hamilton, Ohio; a Gordon Avenue address in Hamilton is written at the foot. His nearest relative is Taylor Ledford of Clay County.", "sx": "World War I draft registration card, Clay County, Kentucky, September 1918. National Archives; image from Ancestry.", "pp": [["Thomas \"Poppy\" Ledford", "P012"], ["Taylor Ledford", "P024"]]}], "form": {"ask": "Did the family call him Junior, or do you know why?", "fields": [{"k": "why", "label": "What you've heard"}], "photo": false, "person": "P012"}}</script>
       </div>
     </details></li>
 
@@ -605,7 +772,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <div class="my-cols">
           <div>
             <h3>What the records say</h3>
-            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>Family tree</b>Has an Andrew Harris born in 1765 in New Jersey.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>1820 census, Reily Township, Ohio</b>Counts Andrew Harris as a man aged 16 to 26.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>Jones Harris&#x27;s will, 1845</b>Leaves a share to &quot;Andrew Harris&#x27;s heirs, Leonard P. Harris, Mary Smith and younger sister name not known&quot;, alongside his own children.<span class="rec-none">No copy here yet</span></span></span></li></ul>
+            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>Family tree</b>Has an Andrew Harris born in 1765 in New Jersey.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>1820 census, Reily Township, Ohio</b>Counts Andrew Harris as a man aged 16 to 26.<span class="rec-none">No copy here yet</span></span></span></li><li><button type="button" class="rec" data-ev="0"><span class="rec-img"><img src="./images/img-vhyfwragka.jpg" alt="" loading="lazy" /><span class="rec-n">2 pages</span></span><span class="rec-tx"><b>Jones Harris&#x27;s will, 1845</b>Leaves a share to &quot;Andrew Harris&#x27;s heirs, Leonard P. Harris, Mary Smith and younger sister name not known&quot;, alongside his own children.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See them</span></span></button></li></ul>
           </div>
           <div>
             <h3>What that suggests <span class="tag">(not proof)</span></h3><p class="inf">Our Andrew was probably Jones Harris&#x27;s son, born about 1794 to 1804. The will doesn&#x27;t say &quot;my son&quot;, but his children share alongside Jones&#x27;s own. The Andrew born in 1765 was probably another man.</p>
@@ -615,7 +782,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         </div>
         <details class="clue"><summary><span class="clue-h">Explore the clue</span> <span class="clue-t">Practice only. Nothing is sent.</span></summary><fieldset><legend>In 1820 Andrew was aged 16 to 26. Could he be the Andrew born in 1765?</legend><div class="opts"><button type="button" aria-pressed="false" data-k="y">No, that Andrew would have been 55</button><button type="button" aria-pressed="false" data-k="n">Yes</button><button type="button" aria-pressed="false" data-k="u">Not sure yet</button></div></fieldset><p class="said" aria-live="polite" data-say-y="Right. The Andrew born in 1765 would have been 55 in 1820, so he isn&#x27;t our Andrew." data-say-n="The Andrew born in 1765 would have been 55 in 1820, much older than 16 to 26." data-say-u="The 1820 census makes our Andrew 16 to 26. The Andrew born in 1765 would have been 55."></p></details>
         <p class="links"><a href="wheel.html?person=P670">Andrew on the Family Wheel</a><a href="wheel.html?person=P030">His son Leonard B.</a></p>
-        <script type="application/json" class="my-data">{"ev": [], "form": {"ask": "Do you know the name of Andrew Harris's younger daughter?", "fields": [{"k": "name", "label": "Her name"}], "photo": false, "person": "P670"}}</script>
+        <script type="application/json" class="my-data">{"ev": [{"f": "./images/img-vhyfwragka.jpg", "t": "Will of Jones Harris, page 1", "k": "Vital/Church Record", "kd": "1845", "c": "Jones Harris writes his will in Franklin County, Indiana, leaving one dollar each to the heirs of his sons William and Silas and to his son Lewis.", "sx": "Source: FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).", "pp": [["Andrew Harris", "P670"], ["Leonard B. Harris", "P030"], ["Jones Harris", "P671"]]}, {"f": "./images/img-6bb3v5wthr.jpg", "t": "Will of Jones Harris, page 2", "k": "Vital/Church Record", "kd": "1845", "c": "His estate is shared among Joshua Harris, Margaret Meeker and Andrew Harris's heirs, \"Leonard P. Harris, Mary Smith and younger sister name not known\".", "sx": "Source: FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).", "pp": [["Andrew Harris", "P670"], ["Leonard B. Harris", "P030"], ["Jones Harris", "P671"]]}], "form": {"ask": "Do you know the name of Andrew Harris's younger daughter?", "fields": [{"k": "name", "label": "Her name"}], "photo": false, "person": "P670"}}</script>
       </div>
     </details></li>
 
@@ -634,7 +801,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <div class="my-cols">
           <div>
             <h3>What the records say</h3>
-            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>1900 census, Washington</b>Lizzie, a widow since 1898, is farming with her teenage son and a boarder, Albert Trumbull.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>Portland city directory, 1903</b>Still lists her as Sarah D. L. Harris, widow of Winfield S.<span class="rec-none">No copy here yet</span></span></span></li><li><span class="rec"><span class="rec-tx"><b>1920 census, Cincinnati</b>Lists her as Sarah Trumber, 55, widowed, living with her son Leonard&#x27;s family. The family called her Grandma Trumbull.<span class="rec-none">No copy here yet</span></span></span></li></ul>
+            <ul class="src"><li><span class="rec"><span class="rec-tx"><b>1900 census, Washington</b>Lizzie, a widow since 1898, is farming with her teenage son and a boarder, Albert Trumbull.<span class="rec-none">No copy here yet</span></span></span></li><li><button type="button" class="rec" data-ev="0"><span class="rec-img"><img src="./images/img-nm6kexk5qi.jpg" alt="" loading="lazy" /></span><span class="rec-tx"><b>Portland city directory, 1903</b>Still lists her as Sarah D. L. Harris, widow of Winfield S.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See it</span></span></button></li><li><button type="button" class="rec" data-ev="1"><span class="rec-img"><img src="./images/gazette-trumbull-harris-license-1903.jpg" alt="" loading="lazy" /></span><span class="rec-tx"><b>Morning Oregonian, 22 July 1903</b>The marriage licence list pairs A. L. Trumbull, 49, with Sarah D. L. Harris, 39.<span class="rec-see"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg> See it</span></span></button></li><li><span class="rec"><span class="rec-tx"><b>1920 census, Cincinnati</b>Lists her as Sarah Trumber, 55, widowed, living with her son Leonard&#x27;s family. The family called her Grandma Trumbull.<span class="rec-none">No copy here yet</span></span></span></li></ul>
           </div>
           <div>
             <h3>What that suggests <span class="tag">(not proof)</span></h3><p class="inf">She married Albert Trumbull between 1903 and 1920. By 1920 she was listed as widowed.</p>
@@ -644,7 +811,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         </div>
         <details class="clue"><summary><span class="clue-h">Explore the clue</span> <span class="clue-t">Practice only. Nothing is sent.</span></summary><fieldset><legend>In 1903 Portland&#x27;s directory still calls her Sarah Harris. When did she marry Albert?</legend><div class="opts"><button type="button" aria-pressed="false" data-k="y">Between 1903 and 1920</button><button type="button" aria-pressed="false" data-k="n">Before 1900</button><button type="button" aria-pressed="false" data-k="u">Not sure yet</button></div></fieldset><p class="said" aria-live="polite" data-say-y="Right. She was still Mrs. Harris in 1903 and a widowed Mrs. Trumber by 1920." data-say-n="In 1900 he was only a boarder, and in 1903 she was still Mrs. Harris." data-say-u="She was still Mrs. Harris in 1903, and by 1920 she was a widowed Mrs. Trumber, so they married in between."></p></details>
         <p class="links"><a href="wheel.html?person=P017">Lizzie on the Family Wheel</a></p>
-        <script type="application/json" class="my-data">{"ev": [], "form": {"ask": "Do you know when Lizzie married Albert Trumbull?", "fields": [{"k": "date", "label": "Year or place"}], "photo": false, "person": "P017"}}</script>
+        <script type="application/json" class="my-data">{"ev": [{"f": "./images/img-nm6kexk5qi.jpg", "t": "Portland city directory, 1903: Lizzie and Leonard Harris", "k": "Homestead/Place", "kd": "1903", "c": "Portland, Oregon. Sarah D. L. Harris, widow of Winfield S., lives at 289 Ivy, and Leonard S. Harris, a farmer, boards at the same address.", "sx": "Portland, Oregon, city directory, 1903, page 405; image from Ancestry.", "pp": [["Sarah D. Lizzie Stenson", "P017"], ["Leonard Stenson Harris", "P008"], ["Winfield Scott Harris", "P016"]]}, {"f": "./images/gazette-trumbull-harris-license-1903.jpg", "t": "Sarah’s three initials in the Portland paper", "k": "Newspaper", "kd": "1903", "c": "In the marriage license list just above the building permits, the Morning Oregonian paired A. L. Trumbull with Sarah D. L. Harris. Those three initials match the names Sarah D. Lizzie in the family tree. The column records a license and leaves the wedding date open.", "sx": "Source: Morning Oregonian, 1903-07-22, p. 12.", "pp": [["Sarah D. L. Harris", "P017"]]}], "form": {"ask": "Do you know when Lizzie married Albert Trumbull?", "fields": [{"k": "date", "label": "Year or place"}], "photo": false, "person": "P017"}}</script>
       </div>
     </details></li>
 
@@ -1249,7 +1416,8 @@ Frankfort, KY 40621</p><button type="button" class="cp" aria-controls="ask-ky-vi
   <p class="my-foot">What you send goes to the people who look after this archive. Nothing in the archive changes until one of them has checked it.</p>
 </main>
 <script>window.FF_MYST = {"first": "brewer-tuning-fork", "BR": {"harris": ["Harris", "#B5532A"], "lunsford": ["Lunsford", "#2A7F86"], "ledford": ["Ledford", "#6B4E9B"], "gibson": ["Gibson", "#C29A2B"]}, "P": [["P004", "Leonard Burt \"Bud\" Harris", "1913–1998"], ["P005", "Margaret Eva Lunsford", "1923–2005"], ["P006", "Carl Ledford", "1934–2011"], ["P007", "Mildred Gibson", "1936–2009"], ["P008", "Leonard Stenson Harris", "1883–1965"], ["P009", "Rose Elizabeth Stockman", "1884–1954"], ["P010", "John W. Lunsford", "1884–1965"], ["P011", "Lucy Ellen Brewer", "1891–1992"], ["P012", "Thomas \"Poppy\" Ledford", "1900–1998"], ["P013", "Bertha Burns", "1903–1976"], ["P014", "David Gibson", "1881–1972"], ["P015", "Sally Davidson West", "1898–1971"], ["P016", "Winfield Scott Harris", "1852–1898"], ["P017", "Sarah D. Lizzie Stenson", "1864–1941"], ["P018", "Henry Herman Stockmann", "1865–1938"], ["P019", "Elizabeth Freier", "1861–1949"], ["P020", "William Buckner Lunsford", "1852–1901"], ["P021", "Susan Dixon", "1853–1926"], ["P022", "Joseph Brewer", "1863–1943"], ["P023", "Linda (Dolly) Johnson", "1869–1953"], ["P024", "Taylor Ledford", "1882–1933"], ["P025", "Armilda Robberts", "1876–1981"], ["P026", "Franklin Burns", "1879–1925"], ["P027", "Malvory Brewer", "1883–1918"], ["P028", "Ike Gibson", "1849–1935"], ["P029", "Eliza Jane Gibson", "1848–1914"], ["P030", "Leonard B. Harris", "1823–1900"], ["P031", "Deborah Jennings", "1822–1859"], ["P032", "John William Stenson", "1828–1910"], ["P033", "Charlotte Flora Pierce", "1828–1870"], ["P036", "John Lunsford", "1829–1899"], ["P037", "Easter Henson", "1832–1859"], ["P038", "Howell J. Brewer", "1822–1889"], ["P039", "Mary Ann (Polly) Thomas", "1821–"], ["P040", "Elijah Johnson", "1838–1893"], ["P041", "Carlisle Martin", "1837–1894"], ["P042", "Perry Arthur Burns", "1830–1892"], ["P043", "Sarah Davidson", "1838–1915"], ["P045", "Ann Jennings", "1797–1875"], ["P046", "Sarah Harris", "1794–1829"], ["P047", "John Stenson", "1805–1850"], ["P048", "Sarah Osborne", "1803–1845"], ["P049", "Ephraim Sihon Lunsford", "1793–1878"], ["P050", "Sarah Collins Lunsford", "1802–1896"], ["P051", "Prettyman Brewer", "1787–1830"], ["P052", "Sarah Wilder", "1804–1850"], ["P053", "Cornelius Thomas", "1800–1876"], ["P054", "Margaret Mcguire", "1807–1885"], ["P055", "Herod Johnson", "1799–"], ["P056", "Elizabeth Isaacs", "1803–"], ["P057", "William Burns", "1795–1860"], ["P058", "Rachel Asher", "1808–1878"], ["P059", "James A Davidson", "1801–1852"], ["P060", "Rachel Allen", "1801–"], ["P061", "Silas Harris", "1733–1820"], ["P062", "Margaret Jones", "1741–1808"], ["P078", "Samuel Harris Sr.", "1697–1775"], ["P079", "Sara Johnson", "1697–1761"], ["P670", "Andrew Harris", "1796–1845"], ["P671", "Jones Harris", "1764–1847"]], "archive": "Harris & Ledford Family Archive", "demo": false};</script>
-<script src="mysteries-page.js?v=9ad29277"></script>
+<script src="papers-text.js?v=1ef44854"></script>
+<script src="mysteries-page.js?v=9701ead6"></script>
 <!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=02a3f876"></script><script src="photo-tags.js?v=c3ef9e02"></script><!-- /PHOTO-TAGS-14DEC -->
 </body>
 </html>

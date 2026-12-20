@@ -17,7 +17,23 @@
    "records": [
     {
      "b": "A family account, 1999",
-     "t": "Remembers Joseph Brewer teaching singing schools, keeping the pitch with a tuning fork."
+     "t": "Remembers Joseph Brewer teaching singing schools, keeping the pitch with a tuning fork.",
+     "img": [
+      {
+       "f": "./images/img-miu3fjyikd.jpg",
+       "t": "The family life of Joseph and Dolly Brewer",
+       "k": "Family Story",
+       "kd": "Written 1999",
+       "c": "Told by Lucy Ellen (Brewer) Lunsford to Mary Jane Brewer Jones, a granddaughter of Joseph and Dolly, who wrote it down in November 1999.",
+       "sx": "Text shared on Ancestry by member stanlhd, 2014; saved to John Carl Harris's family tree.",
+       "pp": [
+        [
+         "Joseph Brewer",
+         "P022"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "suggests": "The tuning fork may have been kept by one of his children.",
@@ -93,7 +109,23 @@
    "records": [
     {
      "b": "A family account, 1999",
-     "t": "Soon after Lucy was born in 1891, the family moved just across the hill near Sand Lick, Kentucky. Several men helped Joseph build a new home, and he promised them a dance when the house was done. His children later thought that was unusual for such a religious man."
+     "t": "Soon after Lucy was born in 1891, the family moved just across the hill near Sand Lick, Kentucky. Several men helped Joseph build a new home, and he promised them a dance when the house was done. His children later thought that was unusual for such a religious man.",
+     "img": [
+      {
+       "f": "./images/img-miu3fjyikd.jpg",
+       "t": "The family life of Joseph and Dolly Brewer",
+       "k": "Family Story",
+       "kd": "Written 1999",
+       "c": "Told by Lucy Ellen (Brewer) Lunsford to Mary Jane Brewer Jones, a granddaughter of Joseph and Dolly, who wrote it down in November 1999.",
+       "sx": "Text shared on Ancestry by member stanlhd, 2014; saved to John Carl Harris's family tree.",
+       "pp": [
+        [
+         "Joseph Brewer",
+         "P022"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "suggests": "He promised a dance. The account doesn't say whether it happened.",
@@ -155,7 +187,23 @@
    "records": [
     {
      "b": "A thank-you note, 1991",
-     "t": "Written after Lucy's hundredth birthday on Monday, 1 April 1991, thanking the family and friends who came and sent cards. It repeats her own reason for her long life."
+     "t": "Written after Lucy's hundredth birthday on Monday, 1 April 1991, thanking the family and friends who came and sent cards. It repeats her own reason for her long life.",
+     "img": [
+      {
+       "f": "./images/img-9cq322qrgv.jpg",
+       "t": "Lucy Lunsford's 100th birthday party",
+       "k": "Family Paper",
+       "kd": "1991",
+       "c": "A notice the family wrote after her party at Westover Retirement Community, Hamilton, on 30 March 1991. She turned 100 on 1 April.",
+       "sx": "Shared on Ancestry by member billiejhall_1, 2016; saved to John Carl Harris's family tree.",
+       "pp": [
+        [
+         "Lucy Ellen Brewer",
+         "P011"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "A birthday portrait",
@@ -238,7 +286,31 @@
     },
     {
      "b": "Portland city directory, 1903",
-     "t": "After Scott died in 1898, Lizzie and Leonard were in Portland."
+     "t": "After Scott died in 1898, Lizzie and Leonard were in Portland.",
+     "img": [
+      {
+       "f": "./images/img-nm6kexk5qi.jpg",
+       "t": "Portland city directory, 1903: Lizzie and Leonard Harris",
+       "k": "Homestead/Place",
+       "kd": "1903",
+       "c": "Portland, Oregon. Sarah D. L. Harris, widow of Winfield S., lives at 289 Ivy, and Leonard S. Harris, a farmer, boards at the same address.",
+       "sx": "Portland, Oregon, city directory, 1903, page 405; image from Ancestry.",
+       "pp": [
+        [
+         "Sarah D. Lizzie Stenson",
+         "P017"
+        ],
+        [
+         "Leonard Stenson Harris",
+         "P008"
+        ],
+        [
+         "Winfield Scott Harris",
+         "P016"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "suggests": "They moved west in the 1880s, as many Kansas families did.",
@@ -958,11 +1030,51 @@
     },
     {
      "b": "Census, 1920",
-     "t": "Lists Tommy as a son in Taylor Ledford's household."
+     "t": "Lists Tommy as a son in Taylor Ledford's household.",
+     "img": [
+      {
+       "f": "./images/img-igdvq2sijr.jpg",
+       "t": "1920 census: Taylor Ledford household",
+       "k": "Census",
+       "kd": "1920",
+       "c": "Big Creek, Clay County, Kentucky. Taylor, 39, a farmer, his wife Oda, 29, and eight children; Tommy is 20. Oda is too young to be the mother of the older children.",
+       "sx": "1920 U.S. census, Big Creek, Clay County, Kentucky, sheet 11B (roll T625_566). National Archives; image from the Internet Archive.",
+       "pp": [
+        [
+         "Taylor Ledford",
+         "P024"
+        ],
+        [
+         "Thomas \"Poppy\" Ledford",
+         "P012"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Draft card, 1918",
-     "t": "Names Taylor Ledford as his nearest relative."
+     "t": "Names Taylor Ledford as his nearest relative.",
+     "img": [
+      {
+       "f": "./images/img-hvi3qsmwpu.jpg",
+       "t": "World War I draft registration: Thomas Ledford",
+       "k": "Military",
+       "kd": "September 1918",
+       "c": "Thomas Ledford, 18, born 25 August 1900, of Annalee, Clay County, Kentucky, working in Hamilton, Ohio; a Gordon Avenue address in Hamilton is written at the foot. His nearest relative is Taylor Ledford of Clay County.",
+       "sx": "World War I draft registration card, Clay County, Kentucky, September 1918. National Archives; image from Ancestry.",
+       "pp": [
+        [
+         "Thomas \"Poppy\" Ledford",
+         "P012"
+        ],
+        [
+         "Taylor Ledford",
+         "P024"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "suggests": "The records point to Taylor as his father, so \"Jr.\" may be a family name for him, or he was named for an older Thomas in the family.",
@@ -1240,7 +1352,53 @@
     },
     {
      "b": "Jones Harris's will, 1845",
-     "t": "Leaves a share to \"Andrew Harris's heirs, Leonard P. Harris, Mary Smith and younger sister name not known\", alongside his own children."
+     "t": "Leaves a share to \"Andrew Harris's heirs, Leonard P. Harris, Mary Smith and younger sister name not known\", alongside his own children.",
+     "img": [
+      {
+       "f": "./images/img-vhyfwragka.jpg",
+       "t": "Will of Jones Harris, page 1",
+       "k": "Vital/Church Record",
+       "kd": "1845",
+       "c": "Jones Harris writes his will in Franklin County, Indiana, leaving one dollar each to the heirs of his sons William and Silas and to his son Lewis.",
+       "sx": "Source: FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Leonard B. Harris",
+         "P030"
+        ],
+        [
+         "Jones Harris",
+         "P671"
+        ]
+       ]
+      },
+      {
+       "f": "./images/img-6bb3v5wthr.jpg",
+       "t": "Will of Jones Harris, page 2",
+       "k": "Vital/Church Record",
+       "kd": "1845",
+       "c": "His estate is shared among Joshua Harris, Margaret Meeker and Andrew Harris's heirs, \"Leonard P. Harris, Mary Smith and younger sister name not known\".",
+       "sx": "Source: FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Leonard B. Harris",
+         "P030"
+        ],
+        [
+         "Jones Harris",
+         "P671"
+        ]
+       ]
+      }
+     ]
     }
    ],
    "suggests": "Our Andrew was probably Jones Harris's son, born about 1794 to 1804. The will doesn't say \"my son\", but his children share alongside Jones's own. The Andrew born in 1765 was probably another man.",
@@ -1306,7 +1464,51 @@
     },
     {
      "b": "Portland city directory, 1903",
-     "t": "Still lists her as Sarah D. L. Harris, widow of Winfield S."
+     "t": "Still lists her as Sarah D. L. Harris, widow of Winfield S.",
+     "img": [
+      {
+       "f": "./images/img-nm6kexk5qi.jpg",
+       "t": "Portland city directory, 1903: Lizzie and Leonard Harris",
+       "k": "Homestead/Place",
+       "kd": "1903",
+       "c": "Portland, Oregon. Sarah D. L. Harris, widow of Winfield S., lives at 289 Ivy, and Leonard S. Harris, a farmer, boards at the same address.",
+       "sx": "Portland, Oregon, city directory, 1903, page 405; image from Ancestry.",
+       "pp": [
+        [
+         "Sarah D. Lizzie Stenson",
+         "P017"
+        ],
+        [
+         "Leonard Stenson Harris",
+         "P008"
+        ],
+        [
+         "Winfield Scott Harris",
+         "P016"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Morning Oregonian, 22 July 1903",
+     "t": "The marriage licence list pairs A. L. Trumbull, 49, with Sarah D. L. Harris, 39.",
+     "img": [
+      {
+       "f": "./images/gazette-trumbull-harris-license-1903.jpg",
+       "t": "Sarah’s three initials in the Portland paper",
+       "k": "Newspaper",
+       "kd": "1903",
+       "c": "In the marriage license list just above the building permits, the Morning Oregonian paired A. L. Trumbull with Sarah D. L. Harris. Those three initials match the names Sarah D. Lizzie in the family tree. The column records a license and leaves the wedding date open.",
+       "sx": "Source: Morning Oregonian, 1903-07-22, p. 12.",
+       "pp": [
+        [
+         "Sarah D. L. Harris",
+         "P017"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "1920 census, Cincinnati",
