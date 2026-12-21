@@ -874,7 +874,31 @@
    "records": [
     {
      "b": "His obituary, 1999",
-     "t": "The Manchester Enterprise, 2 September 1999, says he died on Tuesday, 24 August 1999. That date was a Tuesday."
+     "t": "The Manchester Enterprise, 2 September 1999, says he died on Tuesday, 24 August 1999. That date was a Tuesday.",
+     "img": [
+      {
+       "f": "./images/img-tr8mf0cxq0.jpg",
+       "t": "From Big Creek to Roadway Express",
+       "k": "Newspaper",
+       "kd": "1999",
+       "c": "Taylor G. Ledford’s obituary traced the retired Roadway Express driver from Clay County to Hamilton, Ohio. It named Thomas and Bertha Ledford of Big Creek as his parents and recalled his ties to Big Creek Holiness Church.",
+       "sx": "Source: The Manchester Enterprise, 1999-09-02, p. 10.",
+       "pp": [
+        [
+         "Taylor G. Ledford",
+         "P363"
+        ],
+        [
+         "Thomas Ledford",
+         "P012"
+        ],
+        [
+         "Bertha Burns Ledford",
+         "P013"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Family tree",
@@ -1026,7 +1050,35 @@
    "records": [
     {
      "b": "His children's tribute, 1999",
-     "t": "The Manchester Enterprise, 19 August 1999, a year after he died, calls him Thomas Ledford Jr."
+     "t": "The Manchester Enterprise, 19 August 1999, a year after he died, calls him Thomas Ledford Jr.",
+     "img": [
+      {
+       "f": "./images/img-ey1x80qfqa.jpg",
+       "t": "A year later, a photograph for Dad",
+       "k": "Newspaper",
+       "kd": "1999",
+       "c": "On the first anniversary of Thomas Ledford’s death, his family placed a portrait and a memorial in the Enterprise. They remembered Thomas and Bertha Burns Ledford as parents of thirteen and named two sons who had died before them, Cecil and Arlie.",
+       "sx": "Source: The Manchester Enterprise, 1999-08-19, p. 13.",
+       "pp": [
+        [
+         "Thomas Ledford",
+         "P012"
+        ],
+        [
+         "Bertha Burns Ledford",
+         "P013"
+        ],
+        [
+         "Cecil Ledford",
+         "P351"
+        ],
+        [
+         "Arlie Ledford",
+         "P368"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Census, 1920",

@@ -63,7 +63,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "harris"
     ],
-    "img":"",
+    "img":"./images/img-bwvg8sbjt2.jpg",
     "head":"Obituary of Leonard Stenson Harris",
     "cap":"Leonard Stenson Harris died at Fort Hamilton Hospital on Monday 4 October 1965, at 82. Born at Dunlap, Kansas, he grew up near Rosalia, Washington, ran a dairy farm at College Hill from 1904 until 1949, and was buried in Greenwood Cemetery.",
     "cite":"Source: Hamilton Daily News Journal (Hamilton, Ohio), Tuesday 5 October 1965 (date handwritten on the clipping). Shared by an Ancestry member.",
@@ -72,15 +72,14 @@ window.DISCOVERY_PAPERS = [
         "Leonard Stenson Harris",
         "P008"
       ]
-    ],
-    "held":true
+    ]
   },
   {
     "y":1991,
     "bs":[
       "lunsford"
     ],
-    "img":"",
+    "img":"./images/img-iyx4j4rkye.jpg",
     "head":"Story of a Songbird: newspaper feature on Lucy Lunsford",
     "cap":"Twice a week, Lucy Lunsford sang soprano at Westover. Her daughter remembered how much of each hymn Lucy knew by heart.",
     "cite":"Heather Irwin, “Story of a Songbird,” The Journal-News, Hamilton, Ohio. The clipping is filed under March 1991. Shared by billiejhall_1 on Ancestry.",
@@ -89,8 +88,7 @@ window.DISCOVERY_PAPERS = [
         "Lucy Ellen Brewer",
         "P011"
       ]
-    ],
-    "held":true
+    ]
   },
   {
     "id":"page-1090455884",
@@ -98,7 +96,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "gibson"
     ],
-    "img":"",
+    "img":"./images/img-88b1d4i4dy.jpg",
     "head":"From Bear Branch to a fighter base in England",
     "cap":"A wartime dispatch reported that Burley Gibson had farmed in Bear Branch, Kentucky, before joining the military police. By March 1944 he was serving at a Thunderbolt fighter base in England. His section commander recommended him for a Good Conduct Medal.",
     "date":"1944-03-23",
@@ -113,8 +111,7 @@ window.DISCOVERY_PAPERS = [
     "tags":[
       "military service",
       "farming"
-    ],
-    "held":true
+    ]
   },
   {
     "id":"page-821983995",
@@ -324,7 +321,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-4da4wtntth.jpg",
     "head":"From Elk Creek to Trenton",
     "cap":"Hester Lipps was a homemaker in Elk Creek, Kentucky. Her obituary places her brother Lester Burns in Trenton, Ohio. It records that Hester was buried back in Elk Creek, in the cemetery that bears the Lipps name.",
     "date":"1989-12-14",
@@ -345,8 +342,7 @@ window.DISCOVERY_PAPERS = [
       "siblings",
       "Elk Creek"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317258849",
@@ -409,7 +405,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-dzl7k1dnq7.jpg",
     "head":"Eight miles from Manchester, day or night",
     "cap":"In his appeal for another term as coroner, Cecil Ledford told voters exactly how to find him. He lived at Goose Rock, eight miles from Manchester, and invited them to call at any hour. He introduced himself as the son of Thomas Ledford and Bertha Burns.",
     "date":"1965-04-29",
@@ -434,8 +430,7 @@ window.DISCOVERY_PAPERS = [
       "Goose Rock",
       "public service"
     ],
-    "section":"news",
-    "summaryOnly":true
+    "section":"news"
   },
   {
     "id":"page-1320499631",
@@ -443,7 +438,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-sx1pop15gz.jpg",
     "head":"A wedding date tucked into a poem",
     "cap":"Four years after Bertha Ledford died, her family placed a poem in the Enterprise. It opened with her wedding to Thomas on April 19, 1922. The verses remembered the hard times they worked through together and the thirteen children they raised.",
     "date":"1980-03-27",
@@ -464,8 +459,7 @@ window.DISCOVERY_PAPERS = [
       "marriages",
       "poetry"
     ],
-    "section":"wed",
-    "summaryOnly":true
+    "section":"wed"
   },
   {
     "id":"page-1317239450",
@@ -629,7 +623,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-ezg23y9u0u.jpg",
     "head":"Lester Burns’s Ohio home",
     "cap":"The Enterprise carried news from Trenton, Ohio, back to Clay County, Kentucky. Lester Burns, formerly of Clay County, had died in Trenton at 86. His funeral took place in nearby Middletown.",
     "date":"1997-11-20",
@@ -645,8 +639,7 @@ window.DISCOVERY_PAPERS = [
       "obituaries",
       "Trenton"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317248452",
@@ -654,7 +647,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-t2yjc92hrg.jpg",
     "head":"Two lists in Oda Ledford’s obituary",
     "cap":"Oda Ledford’s family notice made a careful distinction. It named five surviving children, including Luther Ledford, and then three surviving stepchildren, Tommy and Sherman Ledford and Stella Napier. Oda was 90 and lived in Big Creek.",
     "date":"1981-02-12",
@@ -683,8 +676,7 @@ window.DISCOVERY_PAPERS = [
       "stepfamilies",
       "Big Creek"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317220791",
@@ -692,7 +684,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-66rkth4sbl.jpg",
     "head":"Two spellings on the same front page",
     "cap":"The headline called him Lloyd. The first line of the obituary called him Loyd. The Enterprise reported that the Botto resident died in Louisville at 55. His funeral took place at Big Creek Pentecostal Church, with burial at Peabody.",
     "date":"1954-06-10",
@@ -708,8 +700,7 @@ window.DISCOVERY_PAPERS = [
       "obituaries",
       "name variations"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317260981",
@@ -742,7 +733,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-lf14irlryx.jpg",
     "head":"Bertha Ledford’s family gathers at home",
     "cap":"Bertha Ledford’s funeral took place at her home on April 1, 1976. The Enterprise recorded her burial at the Ledford Cemetery on Elk Creek. The notice also named her brother Lester Burns in Ohio and her sister Hester Lipps in Kentucky.",
     "date":"1976-04-08",
@@ -767,8 +758,7 @@ window.DISCOVERY_PAPERS = [
       "siblings",
       "Elk Creek"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317735381",
@@ -776,7 +766,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-ey1x80qfqa.jpg",
     "head":"A year later, a photograph for Dad",
     "cap":"On the first anniversary of Thomas Ledford’s death, his family placed a portrait and a memorial in the Enterprise. They remembered Thomas and Bertha Burns Ledford as parents of thirteen and named two sons who had died before them, Cecil and Arlie.",
     "date":"1999-08-19",
@@ -804,8 +794,7 @@ window.DISCOVERY_PAPERS = [
       "memorials",
       "family photographs"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317735831",
@@ -813,7 +802,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-tr8mf0cxq0.jpg",
     "head":"From Big Creek to Roadway Express",
     "cap":"Taylor G. Ledford’s obituary traced the retired Roadway Express driver from Clay County to Hamilton, Ohio. It named Thomas and Bertha Ledford of Big Creek as his parents and recalled his ties to Big Creek Holiness Church.",
     "date":"1999-09-02",
@@ -837,8 +826,7 @@ window.DISCOVERY_PAPERS = [
       "obituaries",
       "trucking"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-445379750",
@@ -847,7 +835,7 @@ window.DISCOVERY_PAPERS = [
       "ledford",
       "gibson"
     ],
-    "img":"",
+    "img":"./images/img-ix2bxhval5.jpg",
     "head":"Carl Ledford’s time off the road",
     "cap":"Carl Ledford spent much of his working life driving a truck over long distances. Off the road, he enjoyed hunting and belonged to the Butler County Coon Hunters Association. His obituary records his marriage to Mildred Gibson in Manchester, Kentucky, on August 27, 1955.",
     "date":"2011-11-04",
@@ -869,8 +857,7 @@ window.DISCOVERY_PAPERS = [
       "clubs",
       "marriages"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317365049",
@@ -915,7 +902,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-y5krsj26gi.jpg",
     "head":"The Knoxville notice that reached back to Kentucky",
     "cap":"Stella Napier’s Knoxville obituary named her brother Tommy Ledford and her half brother Luther Ledford. The notice described Stella as a Baptist and recorded her death at St. Mary’s Hospital at 78.",
     "date":"1986-05-04",
@@ -939,8 +926,7 @@ window.DISCOVERY_PAPERS = [
       "obituaries",
       "siblings"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317297067",
@@ -1344,7 +1330,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-pelz68iiz8.jpg",
     "head":"Twelve children in a front-page notice",
     "cap":"John A. Davidson’s funeral took place in his home at Big Creek. His family buried him in the Marcum Cemetery there. On the front page, the Enterprise listed twelve surviving children, including Oda Ledford of Peabody. Her brother Bige was listed in Peabody too.",
     "date":"1949-04-07",
@@ -1357,7 +1343,6 @@ window.DISCOVERY_PAPERS = [
       "siblings",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {
@@ -1388,7 +1373,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-a1dobin4ec.jpg",
     "head":"An Elk Creek farmer and his Big Creek church",
     "cap":"Theo Davidson farmed at Elk Creek and belonged to Big Creek Holiness Church. His obituary names Chloe as his wife and lists two stepchildren. Among his sisters were Oda Ledford and Martha Rice, both of Peabody. Theo was buried in the Ledford Cemetery on Red Bird.",
     "date":"1975-10-16",
@@ -1401,7 +1386,6 @@ window.DISCOVERY_PAPERS = [
       "churches",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {
@@ -1584,7 +1568,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-advpkhwy0e.jpg",
     "head":"Two daughters in two towns",
     "cap":"The Sentinel-Echo remembered Chloe Ledford Marcum as a homemaker and member of Lily Holiness Church. It placed her two daughters in London, Kentucky, and Hamilton, Ohio. Three days later the Manchester paper reported her burial at Cumberland Memorial Gardens in Lily.",
     "date":"1995-07-24",
@@ -1597,7 +1581,6 @@ window.DISCOVERY_PAPERS = [
       "family",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {
@@ -2481,7 +2464,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "harris"
     ],
-    "img":"",
+    "img":"./images/img-3bpgbes8w0.jpg",
     "head":"A son’s journey east to bring his father home",
     "cap":"Al Stenson went east to bring his father home, hoping the change would help his health. The Fairfield correspondent reported that the funeral took place at Al’s house “yesterday.” The column was dated December 27, placing the funeral on December 26.",
     "date":"1910-12-28",
@@ -2497,7 +2480,6 @@ window.DISCOVERY_PAPERS = [
       "The Spokesman-Review",
       "obit"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {

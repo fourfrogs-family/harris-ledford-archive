@@ -2216,12 +2216,13 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 
 <script src="calendar-data.js?v=0afc3819"></script>
 <script src="discoveries-data.js?v=265732c0"></script><script src="clint-patterns-1812b.js?v=4ef92b69"></script>
-<script src="papers-data.js?v=1eeda7f8"></script>
+<script src="papers-data.js?v=1abfa2a4"></script>
 <script>
 (window.DISCOVERY_PAPERS || []).forEach(function (item) {
   if (/^gazette-[0-9]+[.]jpg$/.test(item.img)) item.img += '?r=878fd14';
 });
 </script>
+<script src="family-media-list.js?v=79351b59"></script><script src="ff-family-media.js?v=eb982286"></script>
 <script src="papers-text.js?v=1ef44854"></script>
 <script src="album-records-data.js?v=54614611"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
@@ -4328,7 +4329,11 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   var PD_BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   var pd = { pg: 0, dec: '', pages: [], keep: null, hl: false, at: null, all: true, has: {} };
   function pdBase(f) { f = String(f || ''); return f.slice(f.lastIndexOf('/') + 1); }
-  function pdHeld(x) { return !!x.summaryOnly || !!x.held || (!!x.img && ((x.y || 0) >= 1964 || (PD_TX.held || []).indexOf(pdBase(x.img)) >= 0)); }   // in copyright: the story in brief, never the scan
+  function pdFam(x) {   // a clipping kept in the private store and opened for anyone with the archive link (family-media-list.js; Halley 21 Dec 2026)
+    var M = window.FF_FAMILY_MEDIA, m = /(?:^|\/)img-([a-z0-9]{10})\.jpg$/.exec(String(x.img || ''));
+    return !!(M && m && M.links && (M.open || []).indexOf(m[1]) >= 0);
+  }
+  function pdHeld(x) { return !!x.summaryOnly || !!x.held || (!!x.img && !pdFam(x) && ((x.y || 0) >= 1964 || (PD_TX.held || []).indexOf(pdBase(x.img)) >= 0)); }   // in copyright: the story in brief, never the scan
   function pdScan(x) { return !!x.img && !pdHeld(x); }
   function pdPaper(x) {
     if (x.mast) return 'The ' + x.mast;
