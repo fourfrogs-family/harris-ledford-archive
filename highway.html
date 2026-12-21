@@ -249,7 +249,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 </script>
 <script src="/assets/engine/v1.8.0/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=74f53917"></script><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=d5faed17"></script><script src="/assets/engine/explore/v1.1.14/explore.js"></script><script src="/assets/engine/explore/v1.1.14/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
-<link rel="stylesheet" href="/assets/engine/v1.8.0/journeys.css" />
+<link rel="stylesheet" href="/assets/engine/v1.9.2/journeys.css" />
 <link rel="stylesheet" href="brand.css?v=fb844fb6" />
 <script src="brand.js?v=f245450f" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
@@ -322,10 +322,16 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     <h2 class="sr">Trips</h2>
     <p id="fstatus" class="sr" role="status"></p>
     <ul id="jlist"></ul>
-    <p class="j-fine">For a hundred years, Kentucky hill families went north to work in the Ohio mill towns, and many were carried home at the end. Towns off the road are placed roughly, for the drawing only. Press play for every trip in turn.</p>
+    <p class="j-fine">For a hundred years, Kentucky hill families went north to work in the Ohio mill towns, and many were carried home at the end.</p>
   </div>
 </main>
 
+<script data-jsty="1" id="hw-land">/* map styles (tools/journey_list_21dec.js): the highway's own drawing in journey-styles terms; not in the line view */
+if (new URLSearchParams(location.search).get('view') !== 'line') window.DISCOVERY_LAND = { w: 0, h: 0, d: '', lng0: -85.9, lat1: 39.75, k: Math.cos(38.25 * Math.PI / 180) * 100 };</script>
+<style data-jsty="1">.jmap .j-mapbox.jsty-tiles svg#map .j-river{display:none}</style>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=ec929f11" data-jsty="1" />
+<script src="vendor/leaflet/leaflet.js?v=5a640ff8" data-jsty="1"></script>
+<script src="/assets/engine/journey-styles-1.0.1.js" data-jsty="1"></script>
 <script>
 /*HIGHWAY-START*/
 const HW_TRIPS = [{"id": "stockmann", "when": "1900", "short": "1900", "b": ["harris"], "who": ["P018"], "title": "The shortest trip", "line": "Henry Stockmann was born in Kentucky in 1865. By 1900 he was a blacksmith in Winton Place, a village outside Cincinnati, across the Ohio River.", "src": "the 1900 census, Winton Place, Millcreek Township", "legs": [{"mode": "mark", "path": ["WINTON_PLACE"]}]}, {"id": "lunsford-1908", "when": "By about 1908", "short": "1908", "b": ["lunsford"], "who": ["P010", "P011"], "title": "Up to the paper mill", "line": "A family-written account of Lucy's life says Johnny went to Hamilton to work at the Champion paper mill, and that when he came home, Lucy, 17, wouldn't date anyone else.", "src": "a family-written account of Lucy's life", "legs": [{"mode": "mark", "guess": true, "path": ["SAND_LICK", "HAMILTON_OH"]}]}, {"id": "lunsford-1912", "when": "May 1912, a few days after the wedding", "short": "1912", "b": ["lunsford"], "who": ["P010", "P011"], "title": "Everything came out red", "line": "A family-written account of Lucy's life says that a few days after their May 1912 wedding they rode a wagon to Berea in the rain and missed the train. Lucy's secondhand red suit ran, and by Hamilton all their clothes were red.", "src": "a family-written account of Lucy's life", "legs": [{"mode": "wagon", "guess": true, "path": ["SAND_LICK", "BEREA"]}, {"mode": "train", "guess": true, "path": ["BEREA", "RICHMOND", "PARIS", "CYNTHIANA", "FALMOUTH", "COVINGTON", "CINCINNATI", "HAMILTON_OH"]}]}, {"id": "gordon-1918", "when": "September 1918 to January 1920", "short": "1918", "b": ["ledford", "lunsford"], "who": ["P012", "P010"], "title": "Two families, one street", "line": "In September 1918, Thomas Ledford, 18, and John Lunsford both registered for the draft giving Gordon Avenue in Hamilton: Thomas at 126, John at 106. Thomas's card gives his permanent home as Anna Lee, Clay County, Kentucky. By January 1920 he was back in his father's household in Big Creek precinct.", "src": "their 1918 draft cards and the 1920 census", "legs": [{"mode": "mark", "guess": true, "path": ["HAMILTON_OH", "BIG_CREEK_KY"]}]}, {"id": "dixon-1925", "when": "1925", "short": "1925", "b": ["lunsford"], "who": ["P021"], "title": "Susan in Hamilton", "line": "By 1925, Susan Lunsford, widow of William, lived at 2 Gordon Avenue in Hamilton. Her headstone gives 11 Nov 1926.", "src": "the 1925 Hamilton city directory and her headstone", "legs": [{"mode": "mark", "path": ["HAMILTON_OH"]}]}, {"id": "ledford-1955", "when": "After 1955", "short": "1955", "b": ["ledford", "gibson"], "who": ["P006", "P007"], "title": "Over the road", "line": "Carl Ledford married Mildred Gibson in Manchester, Kentucky, on 27 August 1955. He worked most of his life as an over-the-road truck driver, and later lived in Morgan Township, Butler County, Ohio.", "src": "Carl's obituary", "legs": [{"mode": "mark", "guess": true, "path": ["MANCHESTER_KY", "MORGAN_TWP_OH"]}]}];
@@ -338,9 +344,10 @@ const HW_PEOPLE = {"P018": {"name": "Henry Herman Stockmann", "short": "Henry St
 /* Up the road and home again: the trips above (written by tools/highway/build_highway.py) drawn as journeys. */
 (function () {
   var P = HW_PLACES, K = Math.cos(38.25 * Math.PI / 180), LON0 = -85.9, LAT1 = 39.75;
-  function xy(la, lo) { return [(lo - LON0) * K * 100, (LAT1 - la) * 100]; }
+  var DL = window.DISCOVERY_LAND; function xy(la, lo) { return DL && DL.merc ? [(lo - LON0) * K * 100, (DL.merc(LAT1) - DL.merc(la)) * K * 100] : [(lo - LON0) * K * 100, (LAT1 - la) * 100]; }   // DL.merc: a tile map style (journey-styles)
   function PX(k) { return xy(P[k].la, P[k].lo); }
   function region(k) { return P[k].la > 38.99 ? 'Ohio' : 'Kentucky'; }
+  function at(k) { return P[k].n.replace(/\s*\(.*?\)\s*$/, '') + ', ' + region(k); }   // town, state (place-names rule)
   var RIVER = [[38.26,-85.76],[38.74,-85.38],[38.68,-85.18],[38.75,-85.07],[38.95,-84.85],[39.07,-84.88],[39.09,-84.82],[39.10,-84.62],[39.095,-84.51],[39.06,-84.40],[38.95,-84.28],[38.81,-84.10],[38.77,-84.00],[38.65,-83.74],[38.70,-83.40],[38.73,-83.00],[38.48,-82.64],[38.42,-82.45]];
   var HILLS = [[37.00,-84.32],[37.28,-84.25],[37.55,-84.12],[37.75,-83.90],[37.95,-83.55],[38.10,-83.20],[38.20,-82.40],[36.60,-82.40],[36.60,-84.32]];
   var ALWAYS = ['HAMILTON_OH', 'CINCINNATI', 'LEXINGTON', 'BEREA', 'BIG_CREEK_KY'], SIDE = { COVINGTON: 'l', INDEPENDENCE_KY: 'l', MILL_CREEK_TWP: 'l', LONDON: 'l', BEREA: 'l', MANCHESTER_KY: 'b' };
@@ -352,7 +359,7 @@ const HW_PEOPLE = {"P018": {"name": "Henry Herman Stockmann", "short": "Henry St
     var last = t.legs[t.legs.length - 1].path.slice(-1)[0], turn = back ? out[out.length - 1].path.slice(-1)[0] : last;
     var yrs = (t.when.match(/\d{4}/g) || []).map(Number), stop = pts.length < 2;   // one place: a stop, no line
     return { id: t.id, group: t.b[0], groups: t.b, title: t.title, when: t.when, y0: yrs[0], y1: yrs[yrs.length - 1],
-      eyebrow: stop ? region(first) : region(first) + ' to ' + region(turn) + (back ? ' and back' : ''), from: P[first].n, to: stop ? '' : (t.to || P[turn].n) + (back ? ' and back' : ''),
+      eyebrow: stop ? region(first) : region(first) + ' to ' + region(turn) + (back ? ' and back' : ''), from: at(first), to: stop ? '' : (t.to || at(turn)) + (back ? ' and back' : ''),
       text: t.line, facts: [['Source', t.src.charAt(0).toUpperCase() + t.src.slice(1)]].concat(modes.indexOf('mark') >= 0 ? [['How', 'Not recorded']] : []),
       people: t.who.map(function (id) { var p = HW_PEOPLE[id]; return { n: p.short || p.name, href: 'wheel.html?person=' + id }; }),
       theory: guess.length > 0 && guess.every(Boolean), pts: pts, modes: modes, guess: guess };
@@ -447,7 +454,7 @@ const HW_PEOPLE = {"P018": {"name": "Henry Herman Stockmann", "short": "Henry St
 })();
 </script>
 <script src="/assets/engine/v1.8.0/map-detail.js"></script>
-<script src="/assets/engine/v1.8.0/journeys.js"></script>
+<script src="/assets/engine/v1.9.2/journeys.js"></script>
 <script>/* engine guard (13 Dec 2026): a 0-byte cached copy is fetched once more past the cache */(function(){var v=(document.querySelector('script[src*="/journeys.js"]')||{}).src||"";if(!window.JM&&v){var s=document.createElement("script");s.src=v.split("?")[0]+"?r="+Date.now();document.body.appendChild(s);}var m=document.querySelector(".jmap"),c=document.querySelector('link[href*="/journeys.css"]');if(m&&c&&!getComputedStyle(m).getPropertyValue("--purple")){var l=document.createElement("link");l.rel="stylesheet";l.href=c.href.split("?")[0]+"?r="+Date.now();document.head.appendChild(l);}})();</script>
 </body>
 </html>
