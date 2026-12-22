@@ -1683,6 +1683,66 @@
    }
   },
   {
+   "id": "lillian-hadger-hedges",
+   "short": "Lillian's maiden name",
+   "b": "harris",
+   "q": "Was Lillian Harris's maiden name Hadger or Hedges?",
+   "tree": "Working theory",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Her husband's death notice, 1923",
+     "t": "The Cincinnati Post notice for Clinton B. Harris calls her Lillian Harris (nee Hadger). The print is small, so Hedger is possible too.",
+     "img": [
+      {
+       "f": "./images/img-eg1o75m57p.png",
+       "t": "Death notice for Clinton B. Harris, 1923",
+       "k": "Newspaper",
+       "kd": "1923",
+       "c": "Clinton B. Harris died at Christ Hospital in Cincinnati on 9 April 1923. The notice names his wife, Lillian Harris (née Hadger).",
+       "sx": "Source: The Cincinnati Post, 9 April 1923, p. 13 (via Newspapers.com).",
+       "pp": [
+        [
+         "Clinton B. Harris",
+         "P264"
+        ],
+        [
+         "Lillian Harris",
+         "P456"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Family tree",
+     "t": "Gives Hedges. The name comes from an online family tree, not from a record."
+    }
+   ],
+   "suggests": "We show Hadger, the name the paper printed. Hedges may be a misreading in the tree.",
+   "missing": "A record from Lillian's own life that gives her maiden name, such as her marriage record or her death record.",
+   "where": [
+    "Hamilton County, Ohio, Probate Court, which keeps marriage records for Cincinnati.",
+    "New Hampshire death records for 1947, if she died in Hillsborough County as the tree says."
+   ],
+   "links": [
+    {
+     "href": "discoveries.html?view=papers&branch=harris&paper=0",
+     "t": "The 1923 notice"
+    }
+   ],
+   "help": {
+    "ask": "Did the family know Lillian's maiden name, or where she came from?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you know"
+     }
+    ],
+    "need": "A record of her maiden name"
+   }
+  },
+  {
    "id": "photo-3xni7thehr",
    "auto": "photo",
    "short": "Who is in this photo: Rose (Stockman) Harris and Bud Harris",

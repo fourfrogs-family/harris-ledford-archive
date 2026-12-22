@@ -1,6 +1,92 @@
 {
  "_about": "Transcripts of the family's own newspaper clippings for Finds > Newspapers. Typed from the clipping by computer (tesseract) and tidied by hand on 15 Dec 2026; [?] marks a word that could not be read for sure. Clippings published 1964 or later are never transcribed (copyright). bx (name boxes for the Highlight button) are added by tools/papers_ocr_15dec.py.",
- "texts": {},
+ "texts": {
+  "gazette-32393996.jpg": [
+   "LONG SERVICE REWARDED.",
+   "[...]en Leonard B. Harris, a farmer, liv[...] this county, died recently he left six [...]hters and three sons, as well as a [...]w. He left an estate of $1,000 in per-[...]ty and some real estate. His will [...] to the daughter Sarah $400, due from [...]tate of the testator's son, W. S. Har[...]ho died some time ago. She is also [...]e all the poultry on the farm, and [...]ousehold goods as she desires from [...]me. She is also to have $400 in Gov-[...]nt bonds. All this is given, the will [...]rth, because of long continued, faith[...] special services to her father. The [...] of the estate is to go to the widow."
+  ],
+  "gazette-1090511737.jpg": [
+   "Molly, the little daughter of Mrs. Amanda Peters, visited her sister at this place last week.",
+   "Mrs. Taylor Ledford has returned to her home at Congo."
+  ],
+  "gazette-land-title-petition-1918.jpg": [
+   "NOTICE OF PETITION TO REGISTER TITLE TO LAND. No. 16654.",
+   "In the Superior Court of the State of California, in and for the County of San Bernardino.",
+   "In the Matter of the Application of Joseph Ingersoll, Alice Ingersoll; Sarah Harris Trumbull, Albert Trumbull; Thomas Campbell, Carrie Margaret Campbell; George Clyde Compton, Fred Ely Delawie, Gertrude Elizabeth Delawie, Laura Emily McClure, William Hyndman McClure, Chas. Treat Paine, Ethel S. Paine, Mary Ann Wixom, David Hadlock Wixom, Americus Vern Chadwick, Emana Arvilla Chadwick, Mack Edwards Connors, Nellie Connors, William Dryden Anderson, Maude Anderson, Rosenda Smith, Petitioners."
+  ],
+  "gazette-torrens-decree-1918.jpg": [
+   "Superior court decree for the registration of land under the Torrens law was signed yesterday for the following persons: Joseph Ingersoll, D. H. Wixom, William D. Anderson, Sarah Harris Trumbull, William Hyneman McClure, Mack Edward Connors, of the city of San Bernardino, Thomas Campbell of Highland, Charles Treat Paine of Redlands, and George Clyde Compton of Barstow, Elizabeth Delawie of Ontario. Forty-five parcels of land are now being advertised to register, Peters & Craney having 22 of them and Newmire & Watkins of Los Angeles having 23 parcels."
+  ],
+  "gazette-taylor-ledford-iowa-1922.jpg": [
+   "Mr. Taylor Ledford has sold his farm at Liberty, and moved to Iowa to make his future home.",
+   "Mr. Taylor Ledford and family will leave for Iowa Tuesday where they expect to make their future home."
+  ],
+  "gazette-versailles-visit-1919.jpg": [
+   "VERSAILLES.",
+   "Mr. and Mrs. Taylor Ledford, of Lexington, spent Sunday with Mr. and Mrs. E. H. Bullock.",
+   "Misses Lucy and Mary Eaves entered school at Midway Monday.",
+   "Ring up, Twin Branch, and give us the news.",
+   "Mrs. Lizzie Goins is visiting her son, John Jones, in Covington.",
+   "Mr. John Jones and family spent the week end with his sister, Mrs. E. H. Bullock.",
+   "Miss Lela Bullock entered school [the clipping ends here]"
+  ],
+  "gazette-jones-harris-notice-1847.jpg": [
+   "Administrator's Notice.",
+   "LETTERS of Administration on the estate (with the will annexed,) of Jones Harris, deceased, late of Franklin county, Indiana, have been granted to the undersigned by the Clerk of the Probate Court of said county. All persons indebted to said estate will make immediate payment; and those having claims against the same, must present them, duly authenticated, within one year. The Estate is probably solvent. JOHN SHULTZ, Ex'r.",
+   "February 16, 1847. 3-3w"
+  ],
+  "gazette-31306200.jpg": [
+   "SHERIFF'S SALE.—THE STATE OF OHIO, HAMILTON COUNTY, CITY OF CINCINNATI, SS.—Pursuant to the command of an order for sale from the Superior Court of Cincinnati, Hamilton County, Ohio, and to me directed, I will offer at Public Sale, in the Rotunda of the Courthouse, in Cincinnati, on FRIDAY, February 20, A. D. 1863, at 11 o'clock A. M., the following described real estate, to wit:",
+   "Situate in the city of Cincinnati, county of Hamilton and State of Ohio, and section 13, town 3, fractional range 2, Miami Purchase, and known and designated as lot numbered twelve (12), in block 3, on plat made by General James Findlay and J. C. and J. L. Ludlow, recorded in Book No. 49, pages 420, 421 and 422, and which said block was afterward subdivided by the executors of General James Findlay, deceased, recorded in Book No. 70, page 33, Hamilton County Records, and being same premises conveyed to George M. Schmidt by John H. Wachendorff.",
+   "Valued at $2,[?]00 00 for ground and improvements.",
+   "Also, the following-described real estate, to wit:",
+   "Situate in the city of Cincinnati, Hamilton County and State of Ohio, namely: All that certain lot number eleven (11), being part of block No 3 of a subdivision of a part of section 13, township 3 and fractional range 2, in the Miami Purchase (now in the city of Cincinnati), made by James Findlay, J C. and J. L. Ludlow, recorded in Book 49, page 420, in the Records of said county: said block No. 3 has been subdivided by the executors of James Findlay, deceased, and recorded in Book 70, page 133, of said Records, and being the same property conveyed by A. Kattenhorn to the said George M. Schmidt by deed dated 5th April, 1858.",
+   "Valued at $2,500 00 for ground and improvements.",
+   "To be sold under order for sale in case No. 14,758 of said Superior Court, wherein John H. Wachendorf is plaintiff, and George M. Schmidt and others are defendants.",
+   "Terms of sale, cash.",
+   "WM. LONG, Sheriff of Hamilton County and Special Master Commissioner. MALLON & VON SEGGERN, Attorneys. Cincinnati, January 20, 1863. jan20--5t-Tu"
+  ],
+  "gazette-32394246.jpg": [
+   "HARRIS—Sept. 15, Clyde Hamilton, youngest son of Mary and the late Leonard B. Harris, aged 24 years and 8 months. Funeral from the residence of his mother, College Hill, Ohio, Monday, at 2 p. m."
+  ],
+  "gazette-392603952.jpg": [
+   "SOLDIERS' HOME.",
+   "Soldiers' Home, Oct. 26.—(Special.)—Charles F. Domm, Adjutant, has resigned, and it is reported that Frank Fife, assistant to the Quartermaster Sergeant, has been offered the place.",
+   "Received on transfer from other Branch Homes:",
+   "Lewis B. Cameron, late of Co. C, 7th N. Y. H. A., Charles Shick, late of Co. F, 214th Pa. Int., each from the Northwestern Branch; Moses Cole, late of Co. D, 3d U. S. C. T., Edwin Hill, late of Co. A, 7th Iowa Inft., Andrew Welsch, late of Co. K, 2d N. Y. Cav., Isaac H. Walkendorf, late of Co. B, 29th Ill. Inft., Hamilton H. McAlemy, late of Co. B, 47th U. S. C. T., William C. Stair, late of Co. A, 107th Pa. Inft., each from the Danville, Ill., Branch."
+  ],
+  "gazette-392741947.jpg": [
+   "William Gilbert, late of Co. F, 145th Ohio Inft., left today for Mendola, Ill., on furlough for 90 days.",
+   "Isaac H. Walkendorf, late of Co. F, 29th Ill. Inft., started today for Lakeland, O., on leave for 30 days."
+  ],
+  "gazette-ames-trumbull-deed-1912.jpg": [
+   "5. Declaration of Homestead. March 15, 1912. Melissa R. Cruickshank, wf of J. W. Cruickshank. Lots 21, 22, blk 41, Townsite of Yucaipa. Value $4500.",
+   "6. Deed. June 10, 1912. $10. Earl Ames et ux to Sarah Harris Trumbull. Ptn lot 6, blk 36, Ro S. B."
+  ],
+  "gazette-trumbull-harris-license-1903.jpg": [
+   "DAILY CITY STATISTICS.",
+   "Marriage Licenses.",
+   "David Browning, 25; Lola Cameron, 23.",
+   "Harry C. Cooper, 38; Lena Wold, 38.",
+   "Joseph Stampfer, 29; Sarah E. Stewart, 29.",
+   "John Vaugh Rounsefeld, over 18; Gertrude Ellinor Rockwell, over 21.",
+   "A. L. Trumbull, 49; Sarah D. L. Harris, 39.",
+   "H. W. Hall, 46; Harriette S. Higgins, 32."
+  ],
+  "gazette-pittsburg-carrs-1920.jpg": [
+   "PITTSBURG.",
+   "Coal hauling has been dead for the past few days, but we think there will soon be relief and everyone will be busy.",
+   "Mr. and Mrs. Boyd Taylor and Mr. and Mrs. Taylor Ledford visited their parents, Mr. and Mrs. John Carr Sunday.",
+   "Mr. J. W. Robinson expects to have as visitors his sisters from Kansas. They are expected to arrive next Tuesday.",
+   "Misses Mae Box and Nora Yaden, two of our teachers, visited homefilks Saturday.",
+   "Misses Margaret, Eva and Inez Carr visted homefolks Saturday and Sun[the clipping ends here]"
+  ],
+  "gazette-asher-memoriam-1925.jpg": [
+   "In Memoriam",
+   "This community was sadly grieved Tuesday Sept. 22nd. by the death of Mrs. W. L. Asher, who died at 2;30 o'clock Tuesday morning. Death was not unexpected, as she had been ill for several months and was apatient suffer, but still her going cast a gloom in our midst and we will miss her greatly.",
+   "She was 51 years 7 months and six days of age, a good christian woman having united with the Christian Church at the age of 17 and lived an active Christian life. She was a was a woman loved by both old and young, as was shown by the numbea who showed their respects to her. she was the daughter of Wm. T. and Martha Ledford, she was married to W. L. Asher Feb. the 16th. to this union was born ten children, four of which preceeded her to the grave, leaving Mrs. Stella Shelton, of Corbin, Taylor, William Jr., Eugene, Addie Inman and her husband to morn her loss."
+  ]
+ },
  "incopyright": {},
  "boxes": {
   "img-eg1o75m57p.png": [
@@ -29,6 +115,204 @@
     0.9062,
     0.2218,
     0.0642
+   ]
+  ],
+  "gazette-32393996.jpg": [
+   [
+    0.184,
+    0.163,
+    0.365,
+    0.056
+   ],
+   [
+    0.484,
+    0.474,
+    0.116,
+    0.05
+   ],
+   [
+    0.745,
+    0.524,
+    0.215,
+    0.05
+   ]
+  ],
+  "gazette-1090511737.jpg": [
+   [
+    0.219,
+    0.6,
+    0.49,
+    0.134
+   ]
+  ],
+  "gazette-land-title-petition-1918.jpg": [
+   [
+    0.08,
+    0.44,
+    0.71,
+    0.04
+   ],
+   [
+    0.84,
+    0.44,
+    0.14,
+    0.04
+   ],
+   [
+    0.03,
+    0.475,
+    0.19,
+    0.04
+   ],
+   [
+    0.4,
+    0.127,
+    0.19,
+    0.037
+   ]
+  ],
+  "gazette-torrens-decree-1918.jpg": [
+   [
+    0.89,
+    0.31,
+    0.1,
+    0.05
+   ],
+   [
+    0.067,
+    0.364,
+    0.335,
+    0.046
+   ]
+  ],
+  "gazette-taylor-ledford-iowa-1922.jpg": [
+   [
+    0.055,
+    0.564,
+    0.4,
+    0.042
+   ],
+   [
+    0.543,
+    0.589,
+    0.276,
+    0.037
+   ]
+  ],
+  "gazette-versailles-visit-1919.jpg": [
+   [
+    0.2,
+    0.15,
+    0.62,
+    0.06
+   ]
+  ],
+  "gazette-jones-harris-notice-1847.jpg": [
+   [
+    0.495,
+    0.235,
+    0.16,
+    0.065
+   ]
+  ],
+  "gazette-31306200.jpg": [
+   [
+    0.32,
+    0.42,
+    0.35,
+    0.022
+   ],
+   [
+    0.53,
+    0.775,
+    0.37,
+    0.022
+   ]
+  ],
+  "gazette-32394246.jpg": [
+   [
+    0.54,
+    0.12,
+    0.27,
+    0.13
+   ],
+   [
+    0.7,
+    0.26,
+    0.27,
+    0.14
+   ],
+   [
+    0.06,
+    0.42,
+    0.13,
+    0.13
+   ]
+  ],
+  "gazette-392603952.jpg": [
+   [
+    0.17,
+    0.75,
+    0.45,
+    0.035
+   ]
+  ],
+  "gazette-392741947.jpg": [
+   [
+    0.11,
+    0.47,
+    0.42,
+    0.1
+   ]
+  ],
+  "gazette-ames-trumbull-deed-1912.jpg": [
+   [
+    0.61,
+    0.7,
+    0.38,
+    0.13
+   ]
+  ],
+  "gazette-trumbull-harris-license-1903.jpg": [
+   [
+    0.05,
+    0.8,
+    0.29,
+    0.07
+   ],
+   [
+    0.44,
+    0.8,
+    0.41,
+    0.07
+   ]
+  ],
+  "gazette-pittsburg-carrs-1920.jpg": [
+   [
+    0.13,
+    0.385,
+    0.53,
+    0.035
+   ]
+  ],
+  "gazette-asher-memoriam-1925.jpg": [
+   [
+    0.08,
+    0.097,
+    0.43,
+    0.024
+   ],
+   [
+    0.29,
+    0.774,
+    0.67,
+    0.02
+   ],
+   [
+    0.08,
+    0.798,
+    0.21,
+    0.02
    ]
   ]
  },
@@ -308,6 +592,16 @@
   "head:Story of a Songbird: newspaper feature on Lucy Lunsford": "Story of a Songbird"
  },
  "_about_heads": "Display headlines (Halley 15 Dec 2026 11:56 am PT: no \"Newspaper item\"/\"Obituary of\", no repeated years, gripping like \"Ella's quiet wedding\"). Key = image file or \"head:<original headline>\". Facts come only from the item's own caption; quotes are the clipping's own words.",
-  "_about_secs": "Keeper-chosen section for a story (Halley 19 Dec: Cooking and Travel sections). Key = file name or \"head:<original headline>\"; value = news, wed, obit, cook or travel. Wins over the headline rule and any section in papers-data.js.",
-  "secs": {"head:A round trip in two Thursdays": "travel", "head:An Indiana visit and a garden to start": "travel", "head:A visit to London in a single sentence": "travel", "head:A Sunday visit and a return trip": "travel", "head:Whose parents were the Carrs?": "travel", "head:Together again after 29 years": "travel", "head:A weekend guest at Everett’s house": "travel", "gazette-1090511737.jpg": "travel", "gazette-392741947.jpg": "travel"}
+ "_about_secs": "Keeper-chosen section for a story (Halley 19 Dec: Cooking and Travel sections). Key = file name or \"head:<original headline>\"; value = news, wed, obit, cook or travel. Wins over the headline rule and any section in papers-data.js.",
+ "secs": {
+  "head:A round trip in two Thursdays": "travel",
+  "head:An Indiana visit and a garden to start": "travel",
+  "head:A visit to London in a single sentence": "travel",
+  "head:A Sunday visit and a return trip": "travel",
+  "head:Whose parents were the Carrs?": "travel",
+  "head:Together again after 29 years": "travel",
+  "head:A weekend guest at Everett’s house": "travel",
+  "gazette-1090511737.jpg": "travel",
+  "gazette-392741947.jpg": "travel"
+ }
 }
