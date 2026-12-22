@@ -2226,7 +2226,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 });
 </script>
 <script src="family-media-list.js?v=79351b59"></script><script src="ff-family-media.js?v=eb982286"></script>
-<script src="papers-text.js?v=23698901"></script>
+<script src="papers-text.js?v=3d71703c"></script>
 <script src="album-records-data.js?v=54614611"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
 <script>
@@ -4359,7 +4359,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     var t = PD_TX.texts[pdBase(x.img)];
     if (t) return { k: 'Transcript', p: t, n: 'Typed from the clipping by computer and tidied by hand. [?] marks a word we could not read for sure.' + (t.join(' ').indexOf('[...]') >= 0 ? ' [...] marks letters cut off at the edge of the clipping.' : '') };   // PAPER-PEOPLE-22DEC
     if (x.tx) return { k: 'Transcript', p: String(x.tx).split(/\n\s*\n/) };
-    return null;
+    return { k: 'Transcript', p: [], none: true, n: (x.txWhy || 'There is no typed text of this clipping yet.') + ' The caption tells what it says.' };   // PAPER-PEOPLE-22DEC: say why, never a dimmed button
   }
   function pdNames(x) {   // the words the Highlight button marks: the tagged people's names and the family names
     var seen = {}, out = [];
@@ -4717,6 +4717,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     b.setAttribute('aria-label', d && d.np ? 'People in this article' : 'People in this record');
     if (!d || !d.np) return;
     var extra = ppqExtra(d); if (extra) document.getElementById('v-caption').insertAdjacentHTML('beforeend', extra);
+    if (d.tx && d.tx.none && !d.bx.length && !d.art) { VHL.disabled = true; VHL.setAttribute('aria-pressed', 'false'); }   // nothing on this scan to mark
     if (d.pp.length) return;
     var w = d.x && d.x.which;
     b.hidden = !w; b.disabled = !w;

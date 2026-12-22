@@ -7,6 +7,7 @@ An article with nobody matched yet never shows a dimmed "People 0":
 - nothing to ask -> the People button is left out.
 - "see": [article id, ...] -> "See also" links to related articles (put the link on both).
 - "myst": [[mystery id, question], ...] -> a link to that Family Mystery.
+- A scan with no typed text: Read the text says so (and why, papers-data "txWhy") instead of being dimmed.
 - pdBase drops a ?r= cache tag, so a transcript or name boxes keyed by file name are found.
 Identical block in all three archives. Usage (from the archive root): python3 tools/paper_people_22dec.py [--check]
 """
@@ -22,6 +23,9 @@ JS_AT = '  /* /VIEWER-FIX-19DEC */\n'
 BASE_OLD = "function pdBase(f) { f = String(f || ''); return f.slice(f.lastIndexOf('/') + 1); }"
 NOTE_OLD = "n: 'Typed from the clipping by computer and tidied by hand. [?] marks a word we could not read for sure.' };"
 NOTE_NEW = "n: 'Typed from the clipping by computer and tidied by hand. [?] marks a word we could not read for sure.' + (t.join(' ').indexOf('[...]') >= 0 ? ' [...] marks letters cut off at the edge of the clipping.' : '') };   // PAPER-PEOPLE-22DEC"
+NONE_OLD = "    if (x.tx) return { k: 'Transcript', p: String(x.tx).split(/\\n\\s*\\n/) };\n    return null;\n"
+NONE_NEW = ("    if (x.tx) return { k: 'Transcript', p: String(x.tx).split(/\\n\\s*\\n/) };\n"
+            "    return { k: 'Transcript', p: [], none: true, n: (x.txWhy || 'There is no typed text of this clipping yet.') + ' The caption tells what it says.' };   // PAPER-PEOPLE-22DEC: say why, never a dimmed button\n")
 BASE_NEW = "function pdBase(f) { f = String(f || '').split('?')[0]; return f.slice(f.lastIndexOf('/') + 1); }   // PAPER-PEOPLE-22DEC: a file's ?r= cache tag is not part of its name"
 
 JS = r'''
@@ -45,6 +49,7 @@ JS = r'''
     b.setAttribute('aria-label', d && d.np ? 'People in this article' : 'People in this record');
     if (!d || !d.np) return;
     var extra = ppqExtra(d); if (extra) document.getElementById('v-caption').insertAdjacentHTML('beforeend', extra);
+    if (d.tx && d.tx.none && !d.bx.length && !d.art) { VHL.disabled = true; VHL.setAttribute('aria-pressed', 'false'); }   // nothing on this scan to mark
     if (d.pp.length) return;
     var w = d.x && d.x.which;
     b.hidden = !w; b.disabled = !w;
@@ -74,10 +79,21 @@ JS = r'''
 def main():
     s = open(F, encoding='utf-8').read()
     t = s
-    if 'PAPER-PEOPLE-22DEC */' not in t:
+    a = t.find('\n  /* PAPER-PEOPLE-22DEC (')
+    if a >= 0:   # already there: put in the current block
+        b = t.index('  /* /PAPER-PEOPLE-22DEC */\n', a) + len('  /* /PAPER-PEOPLE-22DEC */\n')
+        t = t[:a] + JS + t[b:]
+        a = t.index('#v-caption .pc-see { ')
+        b = t.index(CSS_AT, a)
+        t = t[:a] + CSS + t[b:]
+    else:
         assert t.count(CSS_AT) == 1 and t.count(JS_AT) == 1, 'anchors not found'
         t = t.replace(CSS_AT, CSS + CSS_AT, 1)
         t = t.replace(JS_AT, JS_AT + JS, 1)
+    if NONE_OLD in t:
+        t = t.replace(NONE_OLD, NONE_NEW, 1)
+    import re
+    t = re.sub(r"    return \{ k: 'Transcript', p: \[\], none: true, n: .*?// PAPER-PEOPLE-22DEC: say why, never a dimmed button\n", lambda m: NONE_NEW.split('\n', 1)[1], t, count=1)
     if NOTE_OLD in t:
         t = t.replace(NOTE_OLD, NOTE_NEW, 1)
     if BASE_OLD in t:
