@@ -1649,36 +1649,7 @@ window.DISCOVERY_PAPERS = [
     "summaryOnly":true,
     "section":"obit"
   },
-  {
-    "id":"page-1317316919",
-    "y":1985,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"Two Chloes in different columns",
-    "cap":"The deed column follows a transfer involving Luther Ledford and Myrtle Hensley across a column break to Chloe Cummins of Frankfort. Farther along, a separate entry puts the names Chloe Ledford and Chloe Marcum together with Edith Hodge. The two entries were filed five days apart.",
-    "date":"1985-08-29",
-    "cite":"Source: The Manchester Enterprise, 1985-08-29, p. 24, two entries.",
-    "sourceUrl":"https://www.newspapers.com/image/1317316919/",
-    "who":[
-      [
-        "Luther Ledford",
-        "P320"
-      ],
-      [
-        "Myrtle Ledford",
-        "P321"
-      ]
-    ],
-    "tags":[
-      "deeds",
-      "Frankfort",
-      "names"
-    ],
-    "summaryOnly":true,
-    "section":"news"
-  },
+  {"id":"page-1317316919","y":1985,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1985-08-29","cite":"","who":[],"privacyHold":true,"section":"news"},
   {
     "id":"page-445452098",
     "y":2008,
@@ -1706,28 +1677,7 @@ window.DISCOVERY_PAPERS = [
     "summaryOnly":true,
     "section":"obit"
   },
-  {
-    "id":"page-693059249",
-    "y":2002,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"The manager of Fort Boone Plaza",
-    "cap":"Hubert E. Cummins, a World War II veteran, managed the Fort Boone Plaza apartments. His obituary places him in Big Creek and names his wife as Chloe Ledford Cummins. A Frankfort license column in 1980 had paired Hubert Edgar Cummins with Chloe Walker.",
-    "date":"2002-07-24",
-    "cite":"Source: Lexington Herald-Leader, 2002-07-24, p. 16. Also The State Journal (Frankfort), 1980-06-13, p. 11.",
-    "sourceUrl":"https://www.newspapers.com/image/693059249/",
-    "who":[],
-    "tags":[
-      "Frankfort",
-      "employment",
-      "veterans",
-      "obituaries"
-    ],
-    "summaryOnly":true,
-    "section":"obit"
-  },
+  {"id":"page-693059249","y":2002,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"2002-07-24","cite":"","who":[],"privacyHold":true,"section":"obit"},
   {
     "id":"page-1318221968",
     "y":1977,
@@ -1907,26 +1857,7 @@ window.DISCOVERY_PAPERS = [
     "summaryOnly":true,
     "section":"news"
   },
-  {
-    "id":"page-1317737729",
-    "y":1994,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"Hubert’s name on both sides of a deed listing",
-    "cap":"A short notice under August 29 begins with Chloe and Hubert Cummins. The names after the transfer include Hubert E. Cummins and a member of the Walker family. The paper gives no description of the property.",
-    "date":"1994-09-08",
-    "cite":"Source: The Manchester Enterprise, 1994-09-08, p. 18.",
-    "sourceUrl":"https://www.newspapers.com/image/1317737729/",
-    "who":[],
-    "tags":[
-      "deeds",
-      "Clay County"
-    ],
-    "summaryOnly":true,
-    "section":"news"
-  },
+  {"id":"page-1317737729","y":1994,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1994-09-08","cite":"","who":[],"privacyHold":true,"section":"news"},
   {
     "id":"page-1320500200",
     "y":1980,
@@ -2032,74 +1963,9 @@ window.DISCOVERY_PAPERS = [
     "section":"news",
     "which":"Taylor Ledford"
   },
-  {
-    "id":"page-1317237084",
-    "y":1968,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"One Goose Rock name among 58",
-    "cap":"The Enterprise printed 58 names on the front page for the May court term. At the foot of the first column is Ruby Ledford of Goose Rock. Three years earlier, Cecil Ledford had named Goose Rock as the home of his wife Ruby’s parents. That makes her a candidate for this entry. The list leaves open whether she served.",
-    "date":"1968-04-18",
-    "cite":"Source: The Manchester Enterprise, 1968-04-18, p. 1. Also The Manchester Enterprise, April 29, 1965, p. 12, signed appeal by Cecil Ledford.",
-    "sourceUrl":"https://www.newspapers.com/image/1317237084/",
-    "who":[],
-    "tags":[
-      "Goose Rock",
-      "jury lists",
-      "namesakes"
-    ],
-    "summaryOnly":true,
-    "section":"news"
-  },
-  {
-    "id":"page-1137896946",
-    "y":1971,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"Corbin and Manchester meet in the bond column",
-    "cap":"In July 1971 the Mountain Advocate printed two towns on consecutive lines. Elijah Campbell came from Corbin and Ruby Ledford from Manchester. The courthouse listed them under marriage bonds. The wedding date is still an open question.",
-    "date":"1971-07-22",
-    "cite":"Source: The Mountain Advocate, 1971-07-22, p. 9.",
-    "sourceUrl":"https://www.newspapers.com/image/1137896946/",
-    "who":[],
-    "tags":[
-      "Manchester",
-      "Corbin",
-      "marriage bonds"
-    ],
-    "summaryOnly":true,
-    "section":"wed"
-  },
-  {
-    "id":"page-1317280880",
-    "y":1979,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"Three names in a single deed entry",
-    "cap":"A 1979 transfer lists Elijah Campbell and his wife, Ruby Ledford Campbell, together. The longer name connects the couple to the 1971 bond column. Ruby’s obituary later named both of her husbands, the Rev. Cecil Ledford and E. C. Campbell. The little note about tax at the end of the deed entry leaves the price a mystery.",
-    "date":"1979-06-14",
-    "cite":"Source: The Manchester Enterprise, 1979-06-14, p. 19. Also The Mountain Advocate, 1971-07-22, p. 9. Also ClayCoNews, February 15, 2016, “Sister Ruby Ledford Campbell.”",
-    "sourceUrl":"https://www.newspapers.com/image/1317280880/",
-    "who":[
-      [
-        "Cecil Ledford",
-        "P351"
-      ]
-    ],
-    "tags":[
-      "deeds",
-      "Manchester",
-      "marriage bonds"
-    ],
-    "summaryOnly":true,
-    "section":"news"
-  },
+  {"id":"page-1317237084","y":1968,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1968-04-18","cite":"","who":[],"privacyHold":true,"section":"news"},
+  {"id":"page-1137896946","y":1971,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1971-07-22","cite":"","who":[],"privacyHold":true,"section":"wed"},
+  {"id":"page-1317280880","y":1979,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1979-06-14","cite":"","who":[],"privacyHold":true,"section":"news"},
   {
     "id":"page-1317254823",
     "y":1978,
@@ -2250,115 +2116,11 @@ window.DISCOVERY_PAPERS = [
     "summaryOnly":true,
     "section":"obit"
   },
-  {
-    "id":"page-1317264562",
-    "y":1965,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"White roses for a Friday wedding",
-    "cap":"Grace Ledford and Raymond Arnold stood by the fireplace in the Couch home at half past seven on January 29. White candelabras stood at either end of the hearth. White roses and pink and white ribbon decorated the mantel. Grace, a daughter of the Thomas Ledfords of Big Creek, wore a street-length gown. The newlyweds planned to make their home in Middletown, Ohio.",
-    "date":"1965-02-18",
-    "cite":"Source: The Manchester Enterprise, 1965-02-18, p. 7.",
-    "sourceUrl":"https://www.newspapers.com/image/1317264562/",
-    "who":[
-      [
-        "Thomas Ledford",
-        "P012"
-      ]
-    ],
-    "tags":[
-      "Big Creek",
-      "weddings",
-      "Middletown"
-    ],
-    "summaryOnly":true,
-    "section":"wed"
-  },
-  {
-    "id":"page-1317394237",
-    "y":1963,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"Driving lessons in a Volkswagen",
-    "cap":"Wayne Ledford had trophies from the Somerset Drag Strip. Betty Sizemore had the title of advertising manager at the school paper. When the Clay Hi-Times picked them as its couple of the month, readers learned that Wayne was teaching Betty to drive a Volkswagen. The Manchester Enterprise gave the school story another audience in December 1963.",
-    "date":"1963-12-12",
-    "cite":"Source: The Manchester Enterprise, 1963-12-12, p. 8.",
-    "sourceUrl":"https://www.newspapers.com/image/1317394237/",
-    "who":[],
-    "tags":[
-      "Goose Rock",
-      "school newspaper",
-      "cars"
-    ],
-    "summaryOnly":true,
-    "section":"news"
-  },
-  {
-    "id":"page-1317367327",
-    "y":1988,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"A pool party turned into a search for a neighborhood",
-    "cap":"Over lunch and a swim in August 1988, Betty Sizemore Ledford and the other organizers of a Rabbit Ridge reunion started listing the people they remembered growing up with. Many had moved out of state. The organizers took their search to the newspaper, hoping to find everyone in time for a fall gathering. Did anyone keep the list?",
-    "date":"1988-08-18",
-    "cite":"Source: The Manchester Enterprise, 1988-08-18, p. 14.",
-    "sourceUrl":"https://www.newspapers.com/image/1317367327/",
-    "who":[],
-    "tags":[
-      "Rabbit Ridge",
-      "reunions"
-    ],
-    "summaryOnly":true,
-    "section":"news"
-  },
-  {
-    "id":"page-1317256458",
-    "y":1978,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"A water line needed 235 sign-ups",
-    "cap":"Before construction could start on the Manchester–Goose Rock water project, 235 people had to sign up and pay a fee. The city arranged financing for subscribers. In the middle of a neighborhood-by-neighborhood list, Wayne Ledford appears under Billy’s Branch. The paper gives no family details to distinguish him from others of the same name.",
-    "date":"1978-04-13",
-    "cite":"Source: The Manchester Enterprise, 1978-04-13, p. 14.",
-    "sourceUrl":"https://www.newspapers.com/image/1317256458/",
-    "who":[],
-    "tags":[
-      "Goose Rock",
-      "public works",
-      "namesakes"
-    ],
-    "summaryOnly":true,
-    "section":"news"
-  },
-  {
-    "id":"page-1317296012",
-    "y":1970,
-    "bs":[
-      "ledford"
-    ],
-    "img":"",
-    "head":"Nine officers in a photograph, one name to place",
-    "cap":"The New Year’s Day paper carried a group portrait of the officers elected at Red Bird Lodge. The list above it names Wayne Ledford as senior steward. The caption identifies the group as a whole. Which face, if any, belongs to the steward?",
-    "date":"1970-01-01",
-    "cite":"Source: The Manchester Enterprise, 1970-01-01, p. 1.",
-    "sourceUrl":"https://www.newspapers.com/image/1317296012/",
-    "who":[],
-    "tags":[
-      "Red Bird Lodge",
-      "group photographs",
-      "namesakes"
-    ],
-    "summaryOnly":true,
-    "section":"news"
-  },
+  {"id":"page-1317264562","y":1965,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1965-02-18","cite":"","who":[],"privacyHold":true,"section":"wed"},
+  {"id":"page-1317394237","y":1963,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1963-12-12","cite":"","who":[],"privacyHold":true,"section":"news"},
+  {"id":"page-1317367327","y":1988,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1988-08-18","cite":"","who":[],"privacyHold":true,"section":"news"},
+  {"id":"page-1317256458","y":1978,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1978-04-13","cite":"","who":[],"privacyHold":true,"section":"news"},
+  {"id":"page-1317296012","y":1970,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1970-01-01","cite":"","who":[],"privacyHold":true,"section":"news"},
   {
     "id":"page-1138042118",
     "y":1960,
@@ -2571,7 +2333,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"",
     "head":"Four names in Arch Davidson’s funeral notice",
-    "cap":"The Enterprise reported a January 1 service at Muddy Gap Baptist Church for Arch Davidson of Marcum. He was 92. The notice names three daughters, Martha Wombles, Edith Gray and Sallie Gibson of Hyden, and a son, Woodrow Davidson of Cincinnati.",
+    "cap":"The Enterprise reported a January 1 service at Muddy Gap Baptist Church for Arch Davidson of Marcum. He was 92. The notice names three daughters, Martha Wombles, Sallie Gibson of Hyden and a third daughter, and a son.",
     "date":"1963-01-10",
     "cite":"Source: The Manchester Enterprise, 1963-01-10, p. 7.",
     "sourceUrl":"https://www.newspapers.com/image/1317390040/",
@@ -2602,7 +2364,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"",
     "head":"Two names that turn up again in Marcum",
-    "cap":"The notice for Rosie Lee Davidson places her service at New Hope Church in Oneida. It names two children from her marriage to Arch Davidson, Edith Gray of Marcum and Woodrow Davidson of Cincinnati. Both names appear again in Arch’s funeral notice the following January.",
+    "cap":"The notice for Rosie Lee Davidson places her service at New Hope Church in Oneida. It names two children from her marriage to Arch Davidson, a daughter and a son. Both appear again in Arch’s funeral notice the following January.",
     "date":"1962-06-07",
     "cite":"Source: The Manchester Enterprise, 1962-06-07, p. 1.",
     "sourceUrl":"https://www.newspapers.com/image/1317387383/",
