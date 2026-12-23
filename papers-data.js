@@ -1647,7 +1647,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-qtfpjav9so.jpg",
     "head":"Three names in a court notice",
     "cap":"In February the newspapers called the Rev. Squire Marcum’s widow Chloe Marcum. An April court notice printed her name as Chloe Davidson Marcum and reported her appointment as a co-administrator of his estate on April 6.",
     "date":"1981-04-09",
@@ -1659,7 +1659,6 @@ window.DISCOVERY_PAPERS = [
       "probate",
       "names"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1668,7 +1667,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-c6bpae10qf.jpg",
     "head":"A one-word correction at Roy Morgan’s store",
     "cap":"The Enterprise called the Rev. Squire Marcum “The Country Preacher.” A week after reporting his death on Highway 421, the paper corrected the direction of the other truck’s turn. At Roy Morgan’s store the driver was turning onto the highway. The original report said no charges were filed.",
     "date":"1981-02-12",
@@ -1680,7 +1679,6 @@ window.DISCOVERY_PAPERS = [
       "Highway 421",
       "corrections"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1714,7 +1712,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-brj4ji9cfe.jpg",
     "head":"An Indiana visit and a garden to start",
     "cap":"The Peabody column put two pieces of spring news just a few lines apart. Martha Rice and Oda Ledford had visitors from Indiana for Easter. Meanwhile, Luther Ledford and his family were getting ready to start their garden.",
     "date":"1956-04-05",
@@ -1732,7 +1730,6 @@ window.DISCOVERY_PAPERS = [
       "Easter",
       "family visits"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1741,7 +1738,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-un000bmm9v.jpg",
     "head":"A visit to London in a single sentence",
     "cap":"In August 1949 the Enterprise reported that Mrs. Loyd Ledford of Elk was spending time with relatives in London, Kentucky. The little item leaves a question for the family. Which relatives were there to welcome her?",
     "date":"1949-08-25",
@@ -1753,7 +1750,6 @@ window.DISCOVERY_PAPERS = [
       "London Kentucky",
       "family visits"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1762,7 +1758,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-enk2198hnk.jpg",
     "head":"Two appearances in Elk Creek News",
     "cap":"In one paragraph Theo and Chloe Davidson of Botto had company from the Mitchell family. In the very next paragraph the Davidsons went to London on business. Elsewhere on the page, a church report placed Theo at Happy Hill on Sunday.",
     "date":"1959-03-19",
@@ -1774,7 +1770,6 @@ window.DISCOVERY_PAPERS = [
       "Botto",
       "Happy Hill"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {"id":"page-1317737729","y":1994,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1994-09-08","cite":"","who":[],"privacyHold":true,"section":"news"},
@@ -1784,7 +1779,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-uiq0yy6p3u.jpg",
     "head":"Two entries for the Marcum name in May",
     "cap":"A list of deeds recorded in Clay County places two Marcum transactions side by side. One names Squire and Sallie Marcum among the people transferring property to a Squire Marcum. The next names Squire and Chloe Marcum together. The dates in the column tell us when the deeds were recorded.",
     "date":"1980-06-05",
@@ -1796,7 +1791,6 @@ window.DISCOVERY_PAPERS = [
       "Clay County",
       "names"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1805,7 +1799,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-z2zl7r905d.jpg",
     "head":"A seven o’clock meeting at Horse Creek",
     "cap":"Two ministers signed a short invitation in the Enterprise. The Rev. Squire Marcum and the Rev. Tom J. Henson invited every member of Horse Creek Holiness Church to a business meeting on the evening of October 23, 1978.",
     "date":"1978-10-12",
@@ -1817,7 +1811,6 @@ window.DISCOVERY_PAPERS = [
       "churches",
       "community"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1826,7 +1819,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-gu2ujdsxms.jpg",
     "head":"What would Bige Davidson fix first?",
     "cap":"A paid campaign notice from Bige Davidson of Peabody put better roads at the top of his list for District 4. He also wanted more tax-free goods for families in need. John Davidson’s obituary places a son named Bige in Peabody too. The name and town suggest a match, though the ad gives no family details.",
     "date":"1957-02-28",
@@ -1838,7 +1831,6 @@ window.DISCOVERY_PAPERS = [
       "elections",
       "roads"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1847,7 +1839,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-m596j9o5fq.jpg",
     "head":"Six names in May, then four in District 4",
     "cap":"The May 9 ballot excerpt for District 4 listed six candidates, including Bige Davidson. Two weeks later the paper printed four names, with Bige still among them. The June report gave Alfred Hoskins the nomination by 34 votes over Woodson Smith, without giving Bige’s total.",
     "date":"1957-05-09",
@@ -1858,7 +1850,6 @@ window.DISCOVERY_PAPERS = [
       "Clay County",
       "elections"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1891,7 +1882,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-tx2deyunby.jpg",
     "head":"The mechanic from Bales Creek",
     "cap":"Alex Marcum was a Clay County mechanic who lived at Bales Creek. His obituary names a brother in Manchester, Squire Marcum. Three years later, the Rev. Squire Marcum’s obituary helps check the match. Both family lists include Bertha Davidson of Hazard and brothers Green and Hiram. The papers differ on another brother’s name, Carlo in one and Carl in the other.",
     "date":"1978-02-02",
@@ -1904,7 +1895,6 @@ window.DISCOVERY_PAPERS = [
       "Manchester",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {
@@ -1913,7 +1903,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-y7b9xa21ob.jpg",
     "head":"Where to look for Lot 36",
     "cap":"A Manchester property notice gives a precise address for a map. Part of Lot 36 in the Squire Marcum subdivision appears in the notice, which directs readers to Deed Book 105, page 599, in Clay County. By 1994 the name had turned up in the classifieds too, where a house on Squire Marcum Hill was advertised for $60,000. Was it in the same subdivision?",
     "date":"1981-03-19",
@@ -1925,7 +1915,6 @@ window.DISCOVERY_PAPERS = [
       "place names",
       "deeds"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1934,7 +1923,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-2d82y108u0.jpg",
     "head":"The Ball Park Cafe in a surveyor’s description",
     "cap":"After a series of compass bearings and distances, a 1983 property notice names a landmark: the Ball Park Cafe. The restaurant building stood on the tract described in the Squire Marcum subdivision along Richmond Road. A second notice in 1984 points to the same survey by Ace Hensley, dated August 25, 1962, in Deed Book 120, page 271.",
     "date":"1983-06-16",
@@ -1946,7 +1935,6 @@ window.DISCOVERY_PAPERS = [
       "landmarks",
       "deeds"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -1955,7 +1943,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-a7ijvpqdrr.jpg",
     "head":"Taylor was a brother. Sylvania was a Taylor.",
     "cap":"Two Lexington papers listed the siblings of Daniel J. Ledford in February 1932. Read the Sunday list closely and Taylor appears twice, first as the given name of a brother in London, then as the surname of a sister, Sylvania Ledford Taylor. The list gives us a way to distinguish households the next time a Taylor Ledford appears in print. Which family did the Iowa traveler belong to?",
     "date":"1932-02-21",
@@ -1968,7 +1956,6 @@ window.DISCOVERY_PAPERS = [
       "siblings",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {
@@ -2017,7 +2004,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-px5veknyot.jpg",
     "head":"The woman behind Mrs. W. S. Moberly",
     "cap":"Twice the Sentinel-Echo reported that Martha Ledford had visited her daughter, Mrs. W. S. Moberly. To find her first name, follow the family of the Taylor Ledford listed in Daniel’s obituary. His sister Alice Moberly’s notice names Martha Marcum Ledford as her mother. Steve’s calls his bride Allie. Both give the same wedding date, November 26, 1895. Their son’s notice puts William Steve and Alice Ledford Moberly together.",
     "date":"1956-11-08",
@@ -2030,7 +2017,6 @@ window.DISCOVERY_PAPERS = [
       "marriages",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {"id":"page-1317264562","y":1965,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1965-02-18","cite":"","who":[],"privacyHold":true,"section":"wed"},
@@ -2044,7 +2030,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-is8snlcw9d.jpg",
     "head":"Together again after 29 years",
     "cap":"One sister and three brothers made their way to Levi Jackson State Park from North Corbin, California, Ohio and Florida. The Sentinel-Echo said it was the first time in 29 years that all four Moberly siblings had been together. The old Twin Branch columns put several of them on the road in 1931, but neither Cincinnati trip accounts for all four.",
     "date":"1960-08-18",
@@ -2056,7 +2042,6 @@ window.DISCOVERY_PAPERS = [
       "reunions",
       "Moberly household"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -2065,7 +2050,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-f0wi8f02nx.jpg",
     "head":"A Kentucky teacher on an Ohio baseball field",
     "cap":"James Mitchell Moberly, son of William Steve and Alice Ledford Moberly, taught school in Kentucky. In Hamilton, Ohio, he coached Little League and directed sports at the Sharon Park Community Club. His obituary brings the family back to Twin Branch, where he belonged to the Methodist church.",
     "date":"1966-02-17",
@@ -2079,7 +2064,6 @@ window.DISCOVERY_PAPERS = [
       "Moberly household",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {
@@ -2088,7 +2072,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-05gza63lyg.jpg",
     "head":"From Phoenix back to London",
     "cap":"Henry B. Ledford died in Phoenix, Arizona. He was brought back to London, Kentucky, for services and burial in Hibbitts Cemetery. His notice names William and Martha Marcum Ledford as his parents. Those names also appear in the obituary of Alice Moberly, which places her brother Henry on Route 2 in London.",
     "date":"1964-01-02",
@@ -2101,7 +2085,6 @@ window.DISCOVERY_PAPERS = [
       "siblings",
       "obituaries"
     ],
-    "summaryOnly":true,
     "section":"obit"
   },
   {
@@ -2110,7 +2093,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-otnon6jywd.jpg",
     "head":"A weekend guest at Everett’s house",
     "cap":"In May 1931 the Twin Branch column reported that Jim Ledford of Piney Woods spent the weekend with Everett Moberly. Everett’s mother was Alice Ledford. Her brother Daniel’s obituary lists a James Ledford in Akron the following year. Was the visitor Everett’s uncle, or another Jim?",
     "date":"1931-05-28",
@@ -2122,7 +2105,6 @@ window.DISCOVERY_PAPERS = [
       "Piney Woods",
       "namesakes"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -2170,7 +2152,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "ledford"
     ],
-    "img":"",
+    "img":"./images/img-4b4pe9z8ur.jpg",
     "head":"A death notice tucked inside yesterday’s news",
     "cap":"In April 1948 the Sentinel-Echo looked back fifteen years. Under the heading for its March 30, 1933 issue, Taylor Ledford appears on a short list of deaths. March 30 dates the newspaper. The original notice could tell us when Taylor died and which Taylor the paper meant.",
     "date":"1948-04-08",
@@ -2181,7 +2163,6 @@ window.DISCOVERY_PAPERS = [
       "namesakes",
       "newspaper archives"
     ],
-    "summaryOnly":true,
     "section":"news"
   },
   {
@@ -2214,7 +2195,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "gibson"
     ],
-    "img":"",
+    "img":"./images/img-rslb7gf18s.jpg",
     "head":"A Big Creek clue in Martha’s obituary",
     "cap":"Martha Davidson Wombles’s obituary names Arch and Sadie Bowling Davidson as her parents. Farther down the list, a place helps distinguish one of Martha’s siblings. The paper calls her Sally Gibson of Big Creek. It does not say who Sally’s mother was.",
     "date":"1969-08-14",
@@ -2225,8 +2206,7 @@ window.DISCOVERY_PAPERS = [
       "The Manchester Enterprise",
       "obit"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317390040",
@@ -2234,7 +2214,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "gibson"
     ],
-    "img":"",
+    "img":"./images/img-w176k6p713.jpg",
     "head":"Four names in Arch Davidson’s funeral notice",
     "cap":"The Enterprise reported a January 1 service at Muddy Gap Baptist Church for Arch Davidson of Marcum. He was 92. The notice names three daughters, Martha Wombles, Sallie Gibson of Hyden and a third daughter, and a son.",
     "date":"1963-01-10",
@@ -2245,8 +2225,7 @@ window.DISCOVERY_PAPERS = [
       "The Manchester Enterprise",
       "obit"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-1317387383",
@@ -2254,7 +2233,7 @@ window.DISCOVERY_PAPERS = [
     "bs":[
       "gibson"
     ],
-    "img":"",
+    "img":"./images/img-puyvratd2o.jpg",
     "head":"Two names that turn up again in Marcum",
     "cap":"The notice for Rosie Lee Davidson places her service at New Hope Church in Oneida. It names two children from her marriage to Arch Davidson, a daughter and a son. Both appear again in Arch’s funeral notice the following January.",
     "date":"1962-06-07",
@@ -2265,8 +2244,7 @@ window.DISCOVERY_PAPERS = [
       "The Manchester Enterprise",
       "obit"
     ],
-    "section":"obit",
-    "summaryOnly":true
+    "section":"obit"
   },
   {
     "id":"page-392741947",
