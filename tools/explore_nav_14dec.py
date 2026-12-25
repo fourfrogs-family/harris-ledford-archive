@@ -30,7 +30,7 @@ def people():
         if p.get('private') or not p.get('pid') or not p.get('name') or p.get('name') == 'Private':
             continue
         br = str(p.get('branch') or '').strip().lower()
-        rows.append({'id': p['pid'], 'n': p['name'], 'a': int(p['ahn']), 'b': '' if br in ('', 'all') else br, 'y': p.get('lifespan') or ''})
+        rows.append({'id': p['pid'], 'n': p['name'], **({'aka': p['goesBy']} if p.get('goesBy') else {}), 'a': int(p['ahn']), 'b': '' if br in ('', 'all') else br, 'y': p.get('lifespan') or ''})
     rows.sort(key=lambda r: r['a'])
     return ('/* Built by tools/explore_nav_14dec.py from wheel.html: the people the Wheel names (private people left out),\n'
             '   for "Who would you like to explore? A person". Re-run the tool after wheel.html changes. */\n'
