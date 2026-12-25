@@ -1617,7 +1617,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "section":"obit"
   },
-  {"id":"page-1317316919","y":1985,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1985-08-29","cite":"","who":[],"privacyHold":true,"section":"news"},
+  {"id": "held-01", "y": 1985, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
   {
     "id":"page-445452098",
     "y":2008,
@@ -1644,7 +1644,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "section":"obit"
   },
-  {"id":"page-693059249","y":2002,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"2002-07-24","cite":"","who":[],"privacyHold":true,"section":"obit"},
+  {"id": "held-02", "y": 2002, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "obit"},
   {
     "id":"page-1318221968",
     "y":1977,
@@ -1817,7 +1817,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "section":"news"
   },
-  {"id":"page-1317737729","y":1994,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1994-09-08","cite":"","who":[],"privacyHold":true,"section":"news"},
+  {"id": "held-03", "y": 1994, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
   {
     "id":"page-1320500200",
     "y":1980,
@@ -1919,9 +1919,9 @@ window.DISCOVERY_PAPERS = [
     "section":"news",
     "which":"Taylor Ledford"
   },
-  {"id":"page-1317237084","y":1968,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1968-04-18","cite":"","who":[],"privacyHold":true,"section":"news"},
-  {"id":"page-1137896946","y":1971,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1971-07-22","cite":"","who":[],"privacyHold":true,"section":"wed"},
-  {"id":"page-1317280880","y":1979,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1979-06-14","cite":"","who":[],"privacyHold":true,"section":"news"},
+  {"id": "held-04", "y": 1968, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
+  {"id": "held-05", "y": 1971, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "wed"},
+  {"id": "held-06", "y": 1979, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
   {
     "id":"page-1317254823",
     "y":1978,
@@ -2067,11 +2067,11 @@ window.DISCOVERY_PAPERS = [
     ],
     "section":"obit"
   },
-  {"id":"page-1317264562","y":1965,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1965-02-18","cite":"","who":[],"privacyHold":true,"section":"wed"},
-  {"id":"page-1317394237","y":1963,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1963-12-12","cite":"","who":[],"privacyHold":true,"section":"news"},
-  {"id":"page-1317367327","y":1988,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1988-08-18","cite":"","who":[],"privacyHold":true,"section":"news"},
-  {"id":"page-1317256458","y":1978,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1978-04-13","cite":"","who":[],"privacyHold":true,"section":"news"},
-  {"id":"page-1317296012","y":1970,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1970-01-01","cite":"","who":[],"privacyHold":true,"section":"news"},
+  {"id": "held-07", "y": 1965, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "wed"},
+  {"id": "held-08", "y": 1963, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
+  {"id": "held-09", "y": 1988, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
+  {"id": "held-10", "y": 1978, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
+  {"id": "held-11", "y": 1970, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
   {
     "id":"page-1138042118",
     "y":1960,
@@ -2297,7 +2297,7 @@ window.DISCOVERY_PAPERS = [
       ]
     ]
   },
-  {"id": "page-1317387383", "y": 1962, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "1962-01-01", "cite": "", "who": [], "privacyHold": true, "section": "news"},
+  {"id": "held-12", "y": 1962, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
   {
     "id":"page-392741947",
     "y":1906,

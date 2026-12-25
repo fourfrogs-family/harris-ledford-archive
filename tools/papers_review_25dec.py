@@ -4,7 +4,7 @@ Entries keep their number, so saved links to other articles don't move. Idempote
 import hashlib, html, json, os, re, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK = '--check' in sys.argv
-HOLD = ['page-1317387383']
+HOLD = '990202a1bc9a7a80'   # matched by hash; round2_fixes_25dec.py then leaves only the year on it
 changed = []
 def put(f, a, b):
     if a != b:
@@ -12,7 +12,7 @@ def put(f, a, b):
         if not CHECK: open(f, 'w', encoding='utf-8').write(b)
 p = open('papers-data.js', encoding='utf-8').read(); out = p; keys = []
 dec = json.JSONDecoder()
-for i in HOLD:
+for i in [x for x in re.findall(r'"id":\s*"(page-\d+)"', out) if hashlib.sha256(x.encode()).hexdigest()[:16] == HOLD]:
     k = re.search(r'"id":\s*"%s"' % re.escape(i), out).start(); a = out.rindex('{', 0, k)
     d, n = dec.raw_decode(out[a:]); m = re.search(r'img-([a-z0-9]+)\.jpg', d.get('img', ''))
     if m: keys.append(m[1])
