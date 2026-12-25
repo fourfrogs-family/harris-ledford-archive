@@ -4,12 +4,14 @@
     typed title page shows its evidence in the picture's place instead.
   - Collection: a newspaper with no scan shows the paper's name in the picture's place, so its headline is there once.
     The line above the finds no longer repeats the family already named at the top of the page.
+  - Photographs: names, places and full dates in a caption are links, as they already are in records and newspapers.
   - Across the ocean: a family with no crossing on record says so and offers every crossing, instead of "Showing 0 crossings".
     python3 tools/evidence_first_25dec.py [--check]"""
 import os, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E = {
  'mysteries-page.js': [
+  ("$('#v-caption').textContent = d.c || '';", "if (window.FFLink && d.c) $('#v-caption').innerHTML = FFLink.html(d.c, (d.pp || []).map(function (q) { return q[1]; }).filter(Boolean)); else $('#v-caption').textContent = d.c || '';"),
   ("(more ? 'Hide the details' : 'More about this question')", "(/stg-det/.test(fig) ? (more ? 'Hide the details' : 'More about this question') : more ? 'Hide the evidence' : 'See the evidence')"),
   ("    stage.innerHTML = '<div class=\"stg-top\">'", "    var fig = figHtml(d, data);\n    stage.innerHTML = '<div class=\"stg-top\">'"),
   ("aria-labelledby=\"stg-q\">' + figHtml(d, data) +", "aria-labelledby=\"stg-q\">' + fig +"),
@@ -17,6 +19,7 @@ E = {
    "var photo = !!(data.form && data.form.photo);\n    ev.forEach(function (e, i) { if (e && e.f && (photo || e.k !== 'Family Story')) imgs.push(i); });   // a typed title page is no picture: show the evidence instead"),
  ],
  'discoveries.html': [
+  ("    cap.classList.toggle('pc', on);\n    if (!on) return;\n", "    cap.classList.toggle('pc', on);\n    if (!on) { if (d && d.c) cap.innerHTML = pcText(d.c, (d.pp || []).map(function (q) { return q[1]; }).filter(Boolean), d.y || (d.x && d.x.y)); return; }   // a photo's caption links its people, places and dates like every other caption\n"),
   ("'<span class=\"fr-th paper\" aria-hidden=\"true\"><small>' + esc(o.mast || 'Newspaper') + '</small>' + esc(o.t) + '</span>'",
    "'<span class=\"fr-th paper\" aria-hidden=\"true\">' + (pdPaper(o.x) ? '<small>Newspaper</small>' + esc(pdPaper(o.x)) : 'Newspaper') + '</span>'"),
   ("var h = isAll() ? (window.FFShare && FFShare.on ? 'Showing ' + esc(FFShare.phrase) : 'Showing every branch') : 'Showing ' + esc(selWhere());\n",
