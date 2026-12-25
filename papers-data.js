@@ -15,9 +15,19 @@ window.DISCOVERY_PAPERS = [
       [
         "Clinton B. Harris",
         "P264"
+      ],
+      [
+        "Lillian Harris",
+        "P456"
       ]
     ],
-    "sourceUrl":"https://www.newspapers.com/image/761575989/"
+    "sourceUrl":"https://www.newspapers.com/image/761575989/",
+    "myst":[
+      [
+        "lillian-hadger-hedges",
+        "Was Lillian Harris’s maiden name Hadger or Hedges?"
+      ]
+    ]
   },
   {
     "y":1941,
@@ -1179,7 +1189,12 @@ window.DISCOVERY_PAPERS = [
     "date":"1912-06-12",
     "cite":"Source: San Bernardino Sun, 1912-06-12, p. 8. See also March 14, 1913, p. 9 and April 26, 1918, p. 8.",
     "sourceUrl":"https://cdnc.ucr.edu/?a=d&d=SBS19120612.1.8",
-    "who":[],
+    "who":[
+      [
+        "Sarah Harris Trumbull",
+        "P017"
+      ]
+    ],
     "tags":[
       "deeds",
       "San Bernardino"
@@ -1193,17 +1208,31 @@ window.DISCOVERY_PAPERS = [
       "harris"
     ],
     "img":"./images/gazette-land-title-petition-1918.jpg",
-    "head":"Seventeen parcels in one petition",
-    "cap":"In January 1918, the San Bernardino Sun printed a petition to register land titles. Sarah Harris Trumbull was one of several applicants. The notice lists seventeen parcels in all, without spelling out which ones belonged to Sarah.",
+    "head":"Sarah and Albert on petition No. 16654",
+    "cap":"In January 1918 the San Bernardino Sun printed petition No. 16654 to register land titles. Sarah Harris Trumbull and Albert Trumbull were among the applicants.",
     "date":"1918-01-12",
     "cite":"Source: San Bernardino Sun, 1918-01-12, p. 10.",
     "sourceUrl":"https://cdnc.ucr.edu/?a=d&d=SBS19180112.1.10",
-    "who":[],
+    "who":[
+      [
+        "Sarah Harris Trumbull",
+        "P017"
+      ],
+      [
+        "Albert Trumbull",
+        ""
+      ]
+    ],
     "tags":[
       "land titles",
-      "San Bernardino"
+      "San Bernardino",
+      "No. 16654",
+      "Torrens"
     ],
-    "section":"news"
+    "section":"news",
+    "see":[
+      "SBS-19180505"
+    ]
   },
   {
     "id":"SBS-19180505",
@@ -1213,16 +1242,26 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"./images/gazette-torrens-decree-1918.jpg",
     "head":"Sarah’s name in a court report",
-    "cap":"In a short item on land titles, the Sun named Sarah Harris Trumbull of San Bernardino among the people covered by a new Superior Court decree. The report mentions the Torrens system of registering land but gives no case number to connect the decree to a particular petition.",
+    "cap":"On 4 May 1918 a Superior Court decree registered land under the Torrens law for ten people, Sarah Harris Trumbull among them. The Sun’s report the next day prints no case number, but all ten were applicants on petition No. 16654 in January, so the decree likely concerns that petition. The court file would confirm it.",
     "date":"1918-05-05",
     "cite":"Source: San Bernardino Sun, 1918-05-05, p. 7.",
     "sourceUrl":"https://cdnc.ucr.edu/?a=d&d=SBS19180505.1.7",
-    "who":[],
+    "who":[
+      [
+        "Sarah Harris Trumbull",
+        "P017"
+      ]
+    ],
     "tags":[
       "land titles",
-      "San Bernardino"
+      "San Bernardino",
+      "No. 16654",
+      "Torrens"
     ],
-    "section":"news"
+    "section":"news",
+    "see":[
+      "SBS-19180112"
+    ]
   },
   {
     "id":"SBS-19221228",
@@ -1236,7 +1275,12 @@ window.DISCOVERY_PAPERS = [
     "date":"1922-12-28",
     "cite":"Source: San Bernardino Sun, 1922-12-28, p. 15. School site report in the same paper, December 3, 1922, p. 9.",
     "sourceUrl":"https://cdnc.ucr.edu/?a=d&d=SBS19221228.1.15",
-    "who":[],
+    "who":[
+      [
+        "Sarah Harris Trumbull",
+        "P017"
+      ]
+    ],
     "tags":[
       "schools",
       "San Bernardino",
@@ -1871,7 +1915,8 @@ window.DISCOVERY_PAPERS = [
       "Iowa",
       "Corbin"
     ],
-    "section":"news"
+    "section":"news",
+    "which":"Taylor Ledford"
   },
   {"id":"page-1317237084","y":1968,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1968-04-18","cite":"","who":[],"privacyHold":true,"section":"news"},
   {"id":"page-1137896946","y":1971,"bs":["privacy-hold"],"img":"","head":"Held for review","cap":"","date":"1971-07-22","cite":"","who":[],"privacyHold":true,"section":"wed"},
@@ -1976,7 +2021,8 @@ window.DISCOVERY_PAPERS = [
       "Lexington",
       "Pine Top"
     ],
-    "section":"news"
+    "section":"news",
+    "which":"Taylor Ledford"
   },
   {
     "id":"page-1088991187",
@@ -1996,7 +2042,8 @@ window.DISCOVERY_PAPERS = [
       "Laurel County",
       "county fair"
     ],
-    "section":"news"
+    "section":"news",
+    "which":"Taylor Ledford"
   },
   {
     "id":"page-1137946976",
@@ -2144,7 +2191,8 @@ window.DISCOVERY_PAPERS = [
       "Congo",
       "namesakes"
     ],
-    "section":"news"
+    "section":"news",
+    "which":"Taylor Ledford"
   },
   {
     "id":"page-1138031306",
@@ -2163,7 +2211,14 @@ window.DISCOVERY_PAPERS = [
       "namesakes",
       "newspaper archives"
     ],
-    "section":"news"
+    "section":"news",
+    "which":"Taylor Ledford",
+    "myst":[
+      [
+        "taylor-ledford-death-notice",
+        "Which Taylor Ledford is on the 1933 list of deaths?"
+      ]
+    ]
   },
   {
     "id":"page-566174002",
@@ -2206,7 +2261,13 @@ window.DISCOVERY_PAPERS = [
       "The Manchester Enterprise",
       "obit"
     ],
-    "section":"obit"
+    "section":"obit",
+    "myst":[
+      [
+        "sallie-sally-gibson",
+        "Are Sallie Gibson of Hyden and Sally Gibson of Big Creek the same woman?"
+      ]
+    ]
   },
   {
     "id":"page-1317390040",
@@ -2220,12 +2281,23 @@ window.DISCOVERY_PAPERS = [
     "date":"1963-01-10",
     "cite":"Source: The Manchester Enterprise, 1963-01-10, p. 7.",
     "sourceUrl":"https://www.newspapers.com/image/1317390040/",
-    "who":[],
+    "who":[
+      [
+        "Sallie Gibson",
+        "P015"
+      ]
+    ],
     "tags":[
       "The Manchester Enterprise",
       "obit"
     ],
-    "section":"obit"
+    "section":"obit",
+    "myst":[
+      [
+        "sallie-sally-gibson",
+        "Are Sallie Gibson of Hyden and Sally Gibson of Big Creek the same woman?"
+      ]
+    ]
   },
   {
     "id":"page-1317387383",
@@ -2244,7 +2316,13 @@ window.DISCOVERY_PAPERS = [
       "The Manchester Enterprise",
       "obit"
     ],
-    "section":"obit"
+    "section":"obit",
+    "myst":[
+      [
+        "sallie-sally-gibson",
+        "Are Sallie Gibson of Hyden and Sally Gibson of Big Creek the same woman?"
+      ]
+    ]
   },
   {
     "id":"page-392741947",
