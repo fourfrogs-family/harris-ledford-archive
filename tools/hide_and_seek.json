@@ -1,0 +1,25 @@
+{
+  "ask": "gbmtoahlc",
+  "face": [50,30,60],
+  "names": {"P008":"Leonard S. Harris","P030":"Leonard B. Harris","P014":"Dave Gibson","P017":"Lizzie Stenson"},
+  "see": {
+    "P004": ["img-hzfv94ae4w.jpg","ola","",[58,28,34]],
+    "P006": ["img-yin35dkfjx.jpg","gcoa","",[43,28,50]],
+    "P008": ["img-qy5j0121tj.jpg","o","a",[44,25,72]],
+    "P009": ["img-k6b6gt5nde.jpg","a","lo",[54,28,42]],
+    "P010": ["img-8ind77kdxr.jpg","gt","",[48,33,80]],
+    "P011": ["img-gco85kx9lh.jpg","g","",[50,38,80]],
+    "P012": ["img-kjpbsygnga.jpg","a","",[43,27,50]],
+    "P013": ["img-47i635ev96.jpg","co","ga",[56,33,66]],
+    "P014": ["img-bijrixbrzs.jpg","ola","gmc",[51,19,26]],
+    "P015": ["img-tgmebdjse2.jpg","g","",[52,35,60]],
+    "P016": ["img-u3my3p4vke.jpg","m","",[55,27,64]],
+    "P017": ["img-sfpwsxqgfh.jpg","goa","",[53,50,30]],
+    "P024": ["img-43yh9yxwk2.jpg","ho","gac",[43,16,32]],
+    "P026": ["img-pxzsv5c6mq.jpg","hoa","l",[50,30,32]],
+    "P030": ["img-29nzwfs5c6.jpg","bm","",[48,28,62]],
+    "P031": ["img-ig9q8gp7gx.jpg","","t",[48,32,80]],
+    "P032": ["img-tnct7mgpvv.jpg","gbm","t",[56,30,64]],
+    "P043": ["img-mdptu5awr8.jpg","a","ol",[42,30,62]]
+  }
+}
