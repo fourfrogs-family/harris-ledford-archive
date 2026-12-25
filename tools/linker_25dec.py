@@ -234,6 +234,9 @@ for _k in list(_pa):
         _ts = _pp[0] + ', ' + _pp[-1]
         if _ts not in _pa and not any(x != _k and x.split(', ')[0] == _pp[0] and x.split(', ')[-1] == _pp[-1] and len(x.split(', ')) >= 3 for x in _pa):
             _pa[_ts] = _pa[_k]   # only when one place has that town and state
+# a town the map doesn't have goes to its county, when the map has the county, before the state
+for _t, _c in {'mckee, kentucky': 'jackson county, kentucky', 'hyden, kentucky': 'leslie county, kentucky', 'elk creek, kentucky': 'clay county, kentucky'}.items():
+    if _c in _pa: _pa.setdefault(_t, _pa[_c])
 PLACE_ALL = json.dumps(_pa, ensure_ascii=False, separators=(',', ':'))
 DATA = ('/* ff-linker-data.js: what the one linker may link (LINKER-25DEC). Written by tools/linker_25dec.py from\n'
         '   discoveries.html (keeper lists: tools/stories/name_links.json, place links) and the people with a Wheel card. */\n'

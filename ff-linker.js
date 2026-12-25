@@ -99,6 +99,7 @@
     }
     var SP_MONTHS = /^(January|February|March|April|May|June|July|August|September|October|November|December)$/;
     function spSkip(t, s, f, p) {   // a match that is not this person: "Mrs. Clitus Georgeson" is his wife; "the third of June" is a month
+      if (SP_PLAIN.some(function (x) { return t.substr(s, x.length) === x; })) return true;   // COPY-PASS-25DEC: an open question stays plain
       var before = t.slice(Math.max(0, s - 6), s), after = t.slice(s + f.length, s + f.length + 3);
       if (p.s !== 'F' && /Mrs\.?\s$/.test(before) && !/\bMr\.? and Mrs\.?\s$/.test(t.slice(Math.max(0, s - 14), s))) return true;
       if (/^(\s[A-Z][A-Za-zÀ-ɏ-]+)?,?\sJr\b/.test(t.slice(s + f.length, s + f.length + 30))) return true;   // "Thomas Sawyer Jr." is the son
