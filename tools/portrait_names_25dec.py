@@ -12,7 +12,7 @@ import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OLD = 'Winfield Scott, Deborah (Jennings) and Leonard S. Harris'
 NEW = 'Winfield Scott Harris and Leonard S. Harris'
-ASK = 'The family tree names the woman as Deborah Jennings, but she died in 1859 and Leonard was born in 1883. Who is she?'
+ASK = 'The family tree names the woman as Deborah Jennings, but she died in 1859 and Leonard was born in 1883, so the woman in the photo is someone else.'
 FILES = ['album-records-data.js', 'storymap.html', 'mysteries-trial.html', 'tools/whats_new_snapshot.json'] + \
         sorted(os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'wheel*.html')))
 # the caption key straight after the title (album, StoryMap, Wheel and Mysteries each spell it their own way)
