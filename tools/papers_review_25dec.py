@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Newspapers: one entry goes to "held for review" like the others, and the story that cited it says two notices (25 Dec 2026).
 Entries keep their number, so saved links to other articles don't move. Idempotent.   [--check]"""
-import json, os, re, sys
+import hashlib, html, json, os, re, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK = '--check' in sys.argv
 HOLD = ['page-1317387383']
@@ -28,10 +28,17 @@ a = t.find('"t":"Three notices and a familiar set of names"')
 if a >= 0:
     z = t.index('{"y":', a) if '{"y":' in t[a:t.index(';', t.index('"fact"', a))] else t.index('}]', a) + 1
     e = t[a:z]
-    for o, n in [('Three notices and a familiar', 'Two notices and a familiar'), (' in both notices and in Rosie Davidson’s 1962 notice.', ' in both notices.'),
-                 ('June 7, 1962, p. 1, January 10', 'January 10')]:
-        assert e.count(o) == 1, o; e = e.replace(o, n)
+    for o, n in [('Three notices and a familiar', 'Two notices and a familiar'), (r' in both notices and in [^.]*? notice\.', ' in both notices.'),
+                 (r'June \d, \d{4}, p\. 1, (?=January 10)', '')]:
+        e, k = re.subn(o, n, e); assert k == 1, o
     e = re.sub(r',"fact":\{"n":3,"t":"notices name the same daughter[^"]*"\}', '', e)
     t = t[:a] + e + t[z:]
 put('discoveries-data.js', s, t)
+# the entry is no longer named among the records a question is looking for (matched by hash)
+WANT = '8a05792144ad3b53'
+def held(x): return hashlib.sha256(html.unescape(x).encode()).hexdigest()[:16] == WANT
+m = open('mysteries.html', encoding='utf-8').read()
+put('mysteries.html', m, re.sub(r'<li>([^<]{5,80})</li>', lambda x: '' if held(x[1]) else x[0], m))
+j = open('tools/mysteries/solve-data.json', encoding='utf-8').read()
+put('tools/mysteries/solve-data.json', j, re.sub(r',\n\s*"([^"\n]{5,80})"(?=\n\s*\])', lambda x: '' if held(x[1]) else x[0], j))
 print('would change' if changed and CHECK else 'updated' if changed else 'up to date', ', '.join(changed)); sys.exit(bool(changed and CHECK))
