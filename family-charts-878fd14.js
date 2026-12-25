@@ -6,7 +6,7 @@ window.HLNumbers={"P":[{"id":"P001","n":"Clinton","f":"Clinton","bs":["harris","
    Rules kept here: estimates show as ranges ("25 or 26", "about 26"); no death year = listed apart, never guessed;
    a person counts once; related spellings sit beside a name, never merged; every view has a Table at the same spot;
    no rankings of people; no autoplay. Whose family comes from the page (pick(): branch pills + FFLines, which
-   reads the shared "Who would you like to explore?" state once that lands), never a picker of its own. */
+   reads the shared "Choose who to explore" state once that lands), never a picker of its own. */
 (function () {
   'use strict';
   var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -110,7 +110,7 @@ window.HLNumbers={"P":[{"id":"P001","n":"Clinton","f":"Clinton","bs":["harris","
     return t + (mark || '') + '</div>';
   }
 
-  /* ---- 2. Who shared the same world? ---- */
+  /* ---- 2. Who shared the same world ---- */
   function pairOk() { return S.a && S.b && S.a !== S.b && inScope(S.a) && inScope(S.b) && BY[S.a].b && BY[S.b].b; }
   function defaultPair() {
     if (pairOk()) return;
@@ -137,7 +137,7 @@ window.HLNumbers={"P":[{"id":"P001","n":"Clinton","f":"Clinton","bs":["harris","
     else if(!ad||!bd) say='A missing death year leaves the overlap uncertain.';
     else if(hi===lo) say='The recorded years meet in '+lo+'. The order of events matters within that year.';
     else say='Their recorded lifetimes overlap from '+ab+lo+' to '+hi+'.';
-    var h = '<h2 class="ffc-q">Who shared the same world?</h2><p class="ffc-how">Pick any two relatives. The outlined box marks the years they were both alive. Faded ends are estimated years; a dot alone marks a birth without a reliable death year.</p><p class="ffc-say">' + say + '</p>';
+    var h = '<h2 class="ffc-q">Who shared the same world</h2><p class="ffc-how">Pick any two relatives. The outlined box marks the years they were both alive. Faded ends are estimated years; a dot alone marks a birth without a reliable death year.</p><p class="ffc-say">' + say + '</p>';
     var ageThen = function(p,y){if(y<p.b.y||p.d&&y>p.d.y)return 'Outside recorded years';if(!p.d||y===p.d.y||y===p.b.y)return 'Uncertain';return ageR(p,[0,'year',y]).t};
     if (S.tbl) return h + table(['Person', 'Born', 'Died', 'Age when the other was born'], [[A, B], [B, A]].map(function (x) { var p = x[0], q = x[1]; return [link(p), (est(p.b) ? 'about ' : '') + p.b.y, p.d ? (est(p.d) ? 'about ' : '') + p.d.y : 'Not recorded', ageThen(p, q.b.y)]; }));
     var y0 = Math.min(A.b.y, B.b.y) - 5, y1 = Math.max(ad !== null ? ad : A.b.y, bd !== null ? bd : B.b.y) + 5;

@@ -21,13 +21,7 @@ window.DISCOVERY_PAPERS = [
         "P456"
       ]
     ],
-    "sourceUrl":"https://www.newspapers.com/image/761575989/",
-    "myst":[
-      [
-        "lillian-hadger-hedges",
-        "Was Lillian Harris’s maiden name Hadger or Hedges?"
-      ]
-    ]
+    "sourceUrl":"https://www.newspapers.com/image/761575989/"
   },
   {
     "y":1941,
@@ -1785,7 +1779,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"./images/img-un000bmm9v.jpg",
     "head":"A visit to London in a single sentence",
-    "cap":"In August 1949 the Enterprise reported that Mrs. Loyd Ledford of Elk was spending time with relatives in London, Kentucky. The little item leaves a question for the family. Which relatives were there to welcome her?",
+    "cap":"In August 1949 the Enterprise reported that Mrs. Loyd Ledford of Elk was spending time with relatives in London, Kentucky.",
     "date":"1949-08-25",
     "cite":"Source: The Manchester Enterprise, 1949-08-25, p. 5.",
     "sourceUrl":"https://www.newspapers.com/image/1317212405/",
@@ -1865,7 +1859,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-gu2ujdsxms.jpg",
-    "head":"What would Bige Davidson fix first?",
+    "head":"Bige Davidson put roads first",
     "cap":"A paid campaign notice from Bige Davidson of Peabody put better roads at the top of his list for District 4. He also wanted more tax-free goods for families in need. John Davidson’s obituary places a son named Bige in Peabody too. The name and town suggest a match, though the ad gives no family details.",
     "date":"1957-02-28",
     "cite":"Source: The Manchester Enterprise, 1957-02-28, p. 1. Also The Manchester Enterprise, 1957-02-21, p. 10. Also The Manchester Enterprise, 1949-04-07, p. 1.",
@@ -1904,7 +1898,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/gazette-taylor-ledford-iowa-1922.jpg",
-    "head":"Which Taylor Ledford went to Iowa?",
+    "head":"A Taylor Ledford heads for Iowa",
     "cap":"On one page of the Laurel County Sun, a family had already sold its farm at Liberty and moved to Iowa. The next column said the Ledfords would leave on Tuesday. In July the paper reported a return from Iowa and then a move to Corbin. The columns name Taylor Ledford, but they never establish that he was the Taylor in the Big Creek family.",
     "date":"1922-02-14",
     "cite":"Source: Laurel County Sun, 1922-02-14, p. 5. Also Laurel County Sun, 1922-07-18, p. 5. Also Laurel County Sun, 1922-07-25, p. 1.",
@@ -1951,7 +1945,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"./images/img-y7b9xa21ob.jpg",
     "head":"Where to look for Lot 36",
-    "cap":"A Manchester property notice gives a precise address for a map. Part of Lot 36 in the Squire Marcum subdivision appears in the notice, which directs readers to Deed Book 105, page 599, in Clay County. By 1994 the name had turned up in the classifieds too, where a house on Squire Marcum Hill was advertised for $60,000. Was it in the same subdivision?",
+    "cap":"A Manchester property notice gives a precise address for a map. Part of Lot 36 in the Squire Marcum subdivision appears in the notice, which directs readers to Deed Book 105, page 599, in Clay County. By 1994 the name had turned up in the classifieds too, where a house on Squire Marcum Hill was advertised for $60,000.",
     "date":"1981-03-19",
     "cite":"Source: The Manchester Enterprise, 1981-03-19, p. 7. Also The Manchester Enterprise, 1994-02-10, p. 12.",
     "sourceUrl":"https://www.newspapers.com/image/1317248944/",
@@ -1991,7 +1985,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"./images/img-a7ijvpqdrr.jpg",
     "head":"Taylor was a brother. Sylvania was a Taylor.",
-    "cap":"Two Lexington papers listed the siblings of Daniel J. Ledford in February 1932. Read the Sunday list closely and Taylor appears twice, first as the given name of a brother in London, then as the surname of a sister, Sylvania Ledford Taylor. The list gives us a way to distinguish households the next time a Taylor Ledford appears in print. Which family did the Iowa traveler belong to?",
+    "cap":"Two Lexington papers listed the siblings of Daniel J. Ledford in February 1932. Read the Sunday list closely and Taylor appears twice, first as the given name of a brother in London, then as the surname of a sister, Sylvania Ledford Taylor. The list gives us a way to distinguish households the next time a Taylor Ledford appears in print.",
     "date":"1932-02-21",
     "cite":"Source: The Lexington Herald, 1932-02-21, p. 18. Also Lexington Herald-Leader, 1932-02-20, p. 11.",
     "sourceUrl":"https://www.newspapers.com/image/681334055/",
@@ -2012,7 +2006,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"./images/gazette-versailles-visit-1919.jpg",
     "head":"A Sunday visit and a return trip",
-    "cap":"In September 1919 the Versailles column reported that Mr. and Mrs. Taylor Ledford of Lexington spent Sunday with the Bullocks. Three weeks later the column reported a visit in the other direction. Mrs. Bullock and three children had visited the Ledfords near Lexington. In 1931 Pine Top welcomed a Taylor Ledford family back from near Lexington. Was it the same couple?",
+    "cap":"In September 1919 the Versailles column reported that Mr. and Mrs. Taylor Ledford of Lexington spent Sunday with the Bullocks. Three weeks later the column reported a visit in the other direction. Mrs. Bullock and three children had visited the Ledfords near Lexington. In 1931 Pine Top welcomed a Taylor Ledford family back from near Lexington.",
     "date":"1919-09-18",
     "cite":"Source: The Sentinel-Echo, 1919-09-18, p. 3. Also The Sentinel-Echo, 1919-10-09, p. 3. Also The Sentinel-Echo, 1931-01-08, p. 7.",
     "sourceUrl":"https://www.newspapers.com/image/1088121785/",
@@ -2032,7 +2026,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/gazette-pittsburg-carrs-1920.jpg",
-    "head":"Whose parents were the Carrs?",
+    "head":"A Sunday with the Carrs",
     "cap":"A Sunday visit made the paper in 1920. Two couples, the Boyd Taylors and the Taylor Ledfords, had visited Mr. and Mrs. John Carr. The columnist called the hosts “their parents” without saying which visitors were their children. A Laurel County fair board list puts Taylor Ledford alongside two Carrs in 1913. It leaves the same puzzle open.",
     "date":"1920-09-16",
     "cite":"Source: The Sentinel-Echo, 1920-09-16, p. 3. Also The Sentinel-Echo, 1913-01-02, p. 1.",
@@ -2143,7 +2137,7 @@ window.DISCOVERY_PAPERS = [
     ],
     "img":"./images/img-otnon6jywd.jpg",
     "head":"A weekend guest at Everett’s house",
-    "cap":"In May 1931 the Twin Branch column reported that Jim Ledford of Piney Woods spent the weekend with Everett Moberly. Everett’s mother was Alice Ledford. Her brother Daniel’s obituary lists a James Ledford in Akron the following year. Was the visitor Everett’s uncle, or another Jim?",
+    "cap":"In May 1931 the Twin Branch column reported that Jim Ledford of Piney Woods spent the weekend with Everett Moberly. Everett’s mother was Alice Ledford. Her brother Daniel’s obituary lists a James Ledford in Akron the following year. The column doesn't say whether the visitor was Everett’s uncle or another Jim.",
     "date":"1931-05-28",
     "cite":"Source: The Sentinel-Echo, 1931-05-28, p. 3. Also The Lexington Herald, 1932-02-21, p. 18. Also The Sentinel-Echo, 1956-11-08, p. 2.",
     "sourceUrl":"https://www.newspapers.com/image/1085514764/",
@@ -2162,7 +2156,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/gazette-asher-memoriam-1925.jpg",
-    "head":"Six children or seven? A week changed the count",
+    "head":"Seven children, then six: a week changed the count",
     "cap":"The Laurel County Sun reported that Mrs. W. L. Asher left seven children and had lost three in infancy. A memorial a week later named her parents, Wm. T. and Martha Ledford, and counted ten births and four earlier deaths. That leaves six surviving children. Both accounts are worth keeping until another record explains the difference.",
     "date":"1925-09-30",
     "cite":"Source: Laurel County Sun, 1925-09-30, p. 2. Also Laurel County Sun, 1925-09-23, p. 1.",
@@ -2213,13 +2207,7 @@ window.DISCOVERY_PAPERS = [
       "newspaper archives"
     ],
     "section":"news",
-    "which":"Taylor Ledford",
-    "myst":[
-      [
-        "taylor-ledford-death-notice",
-        "Which Taylor Ledford is on the 1933 list of deaths?"
-      ]
-    ]
+    "which":"Taylor Ledford"
   },
   {
     "id":"page-566174002",
@@ -2262,13 +2250,7 @@ window.DISCOVERY_PAPERS = [
       "The Manchester Enterprise",
       "obit"
     ],
-    "section":"obit",
-    "myst":[
-      [
-        "sallie-sally-gibson",
-        "Are Sallie Gibson of Hyden and Sally Gibson of Big Creek the same woman?"
-      ]
-    ]
+    "section":"obit"
   },
   {
     "id":"page-1317390040",
@@ -2289,13 +2271,7 @@ window.DISCOVERY_PAPERS = [
       "The Manchester Enterprise",
       "obit"
     ],
-    "section":"obit",
-    "myst":[
-      [
-        "sallie-sally-gibson",
-        "Are Sallie Gibson of Hyden and Sally Gibson of Big Creek the same woman?"
-      ]
-    ]
+    "section":"obit"
   },
   {"id": "held-12", "y": 1962, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "", "cite": "", "who": [], "privacyHold": true, "section": "news"},
   {
