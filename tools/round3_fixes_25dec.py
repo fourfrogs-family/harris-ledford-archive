@@ -45,7 +45,11 @@ def family(s):
     return s[:i] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + s[i + z:]
 
 
-def pair(s): return s.replace(*PAIR).replace('map-layers-1.8.2.js', 'map-layers-1.8.3.js')
+ROBERT = 'with a third Stenson shoemaker, Robert, on Tollhouse Hill.'
+WHICH = " The page doesn't show which John belongs to this family."
+
+
+def pair(s): return s.replace(*PAIR).replace(ROBERT + WHICH, ROBERT).replace(ROBERT, ROBERT + WHICH).replace('map-layers-1.8.2.js', 'map-layers-1.8.3.js')
 
 
 def records(s):
