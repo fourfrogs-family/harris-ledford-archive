@@ -55,6 +55,42 @@
    "alt": "Sarah Davidson",
    "note": "Crop from family photo; caption names her as the grandmother (the only woman).",
    "crop": "img-mdptu5awr8.jpg"
+  },
+  "P012": {
+   "src": "img-zhpv2yf5gk.jpg",
+   "box": [
+    0.375,
+    0,
+    0.843,
+    0.416
+   ],
+   "alt": "Thomas \"Poppy\" Ledford",
+   "note": "Crop from the couple photo in their front yard (Tommy right). The crop came from the family tree; the whole photo shows in galleries (crop rule 25 Dec).",
+   "crop": "img-ib8huaayqx.jpg"
+  },
+  "P013": {
+   "src": "img-zhpv2yf5gk.jpg",
+   "box": [
+    0,
+    0.079,
+    0.432,
+    0.53
+   ],
+   "alt": "Bertha Burns",
+   "note": "Crop from the couple photo in their front yard (Bertha left). The crop came from the family tree; the whole photo shows in galleries (crop rule 25 Dec).",
+   "crop": "img-47i635ev96.jpg"
+  },
+  "P015": {
+   "src": "img-tgmebdjse2.jpg",
+   "box": [
+    0.112,
+    0.05,
+    0.973,
+    0.91
+   ],
+   "alt": "Sally Davidson West",
+   "note": "Toned crop of the portrait shared in 2008. The whole portrait shows in galleries (crop rule 25 Dec).",
+   "crop": "img-j9hmwvuby3.jpg"
   }
  },
  "groups": [
