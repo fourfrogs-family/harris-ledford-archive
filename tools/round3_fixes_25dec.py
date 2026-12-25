@@ -6,6 +6,7 @@
   album-records-data.js  Five records that were only on StoryMap are in Family records too (the album tool reads the Wheel's
                          sources, and these are not on a card). Run again after tools/album_records_13dec.py.
   storymap.html          The 1848 Nottingham directory names two John Stensons, so the caption no longer links the name to one.
+                         Map layers 1.8.3 (brand PR 200, publish that first): Play works with only places picked.
 Afterwards run tools/version_tags.py and tools/secret_share.py pages."""
 import json, os, re, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -44,7 +45,7 @@ def family(s):
     return s[:i] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + s[i + z:]
 
 
-def pair(s): return s.replace(*PAIR)
+def pair(s): return s.replace(*PAIR).replace('map-layers-1.8.2.js', 'map-layers-1.8.3.js')
 
 
 def records(s):
