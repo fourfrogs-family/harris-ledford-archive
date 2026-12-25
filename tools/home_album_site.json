@@ -61,11 +61,6 @@
       "icon": "person",
       "title": "Grandma Trumbull's drugstore",
       "text": "After Winfield died in 1898, Lizzie Stenson Harris moved to Portland, married Albert Trumbull, called Bert, and ran a drugstore with him. The family called her Grandma Trumbull.",
-      "question": "Who was Lizzie Stenson's mother?",
-      "ask": {
-        "label": "Help solve it",
-        "href": "mysteries.html?open=stenson-mother&from=home"
-      },
       "record": {
         "title": "Married in Portland",
         "fields": [
@@ -143,7 +138,6 @@
       "icon": "person",
       "title": "Building the nursing outpost",
       "text": "A family photo shows Taylor G. Ledford at the Frontier Nursing Service outpost on Red Bird, and its caption says he helped build it. The nurses rode on horseback to families all over these mountains.",
-      "question": "Which Taylor was it, the father born in 1882 or his son T. G.?",
       "record": {
         "title": "From the photo's caption",
         "fields": [
