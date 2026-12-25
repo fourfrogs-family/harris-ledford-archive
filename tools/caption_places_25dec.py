@@ -85,8 +85,8 @@ EDITS = {
    "St. Clair Township, Ohio. Leonard B. Harris, 37, a farmer, and his wife Rose E., 41. The rows for their children are left off because they may be living."
   ],
   [
-   "McKee, Jackson County, Kentucky. The bond for the marriage of Wm Lunsford and Susan Dickson, dated 7 March 1874.",
-   "McKee, Kentucky. The bond for the marriage of Wm Lunsford and Susan Dickson, dated 7 March 1874."
+   "McKee, Jackson County, Kentucky. The bond for the marriage of Wm Lunsford and Susan Dickson, dated 2 March 1874.",
+   "McKee, Kentucky. The bond for the marriage of Wm Lunsford and Susan Dickson, dated 2 March 1874."
   ],
   [
    "Big Creek, Clay County, Kentucky. Taylor, 17, a farmer, his wife Armilda, 24, and their son Loyd, 1. They had been married a year.",
