@@ -1611,6 +1611,22 @@ html body #fr-sur .ff-row > .ff-act { min-height: 48px; }
   #viewer:not(.np) #v-src-btn { grid-area: 2 / 1 / 3 / 3; } #viewer:not(.np) #v-ppl-btn { grid-area: 2 / 3 / 3 / 5; } #viewer:not(.np) #v-zoom-btn { grid-area: 2 / 5 / 3 / 7; }
 }
 @media (max-height: 520px) { #viewer:not(.np) #v-caption, #viewer:not(.np) #v-caption.pc { height: 3.1em; } #viewer:not(.np) #v-title { -webkit-line-clamp: 1; min-height: 1.3em; } }
+/* ZOOM-PREDICTABLE-24DEC */
+#v-zg { position: absolute; left: 10px; top: 10px; z-index: 3; display: flex; flex-direction: row; background: #fffdf8; border: 1px solid #d9d0bf; border-radius: 10px; box-shadow: 0 2px 8px rgba(29,27,25,.18); overflow: hidden; }
+#v-zg[hidden] { display: none !important; }
+#v-zg button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-left: 1px solid #e4dccf; background: transparent; color: #1d1b19; font: 600 14px/1 Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+#v-zg button:first-child { border-left: 0; }
+#v-zg b { font-weight: inherit; }
+#v-zg button span { display: inline-block; width: 1em; text-align: center; font-size: 17px; }
+#v-zg button:hover:not(:disabled) { background: #f4efe4; }
+#v-zg button:focus-visible { outline: 3px solid #351f38; outline-offset: -3px; }
+#v-zg button:disabled { color: #8a8290; cursor: default; }
+#v-img.is-zoomed { flex: none !important; max-width: none !important; max-height: none !important; }
+@media (max-width: 640px), (max-height: 480px) { #v-zg { left: 6px; top: 6px; } #v-zg button { padding: 0 10px; font-size: 13px; } #v-zg .zl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+.openbook .pic .ss-enl { display: inline-flex; align-items: center; gap: 6px; margin: 8px auto 0; min-height: 40px; padding: 0 14px; border: 1px solid #1d1b19; border-radius: 999px; background: #fffdf8; color: #1d1b19; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.openbook .pic .ss-enl svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.openbook .pic .ss-enl:focus-visible { outline: 3px solid #351f38; outline-offset: 2px; }
+.openbook .pic { text-align: center; }
 </style>
 </head>
 <body>
@@ -1841,8 +1857,8 @@ function prepare({facts,stories,storySeen,branches,people,spText,esc,lines,place
      const s=m[0],link=document.createElement('a'),year=/^\d{4}$/.test(s);
      const dest=names.get(s),id=dest?.id;
      const query=s==='Hangman Creek'?'Hangman Creek, Spokane, Washington':s==='Gordon Avenue'?'Gordon Avenue, Hamilton, Ohio':s==='Hudson'?'Hudson River, New York':s==='America'?'United States':x?.pl?.startsWith(s+',')?x.pl:s;
-     link.href=year?yearLink(s,x?.b):id?'storymap.html?place='+encodeURIComponent(id)+'&branch='+encodeURIComponent(dest.b):'https://www.openstreetmap.org/search?query='+encodeURIComponent(query);
-     if(!year&&!id)link.referrerPolicy='no-referrer';
+     link.href=year?yearLink(s,x?.b):id?'storymap.html?place='+encodeURIComponent(id)+'&branch='+encodeURIComponent(dest.b):'';
+     if(!year&&!id){frag.append(t.slice(pos,m.index),s);pos=m.index+s.length;continue}   // PLACE-LINKS-24DEC: no outside map search; plain text
      link.textContent=s;link.setAttribute('aria-label',s+(year?' on the Timeline':id?' on the family map':' on OpenStreetMap'));
      frag.append(t.slice(pos,m.index),link);pos=m.index+s.length;
     }
@@ -2188,6 +2204,11 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 #pd-page .pd-qs button { min-height: 32px; margin: 2px 4px; padding: 0 12px; border: 1px solid #1d1b19; border-radius: 999px; background: transparent; font: 600 13px Inter, system-ui, sans-serif; color: #1d1b19; cursor: pointer; }
 #pd-page .pd-qs button:focus-visible { outline: 3px solid #351f38; outline-offset: 2px; }
 #pd-page .pd-qs .nt { display: block; margin-top: 2px; font-size: 12px; color: #4a4250; }
+/* GAZETTE-ELSEWHERE-24DEC */
+#pd-page .pd-qw input::placeholder { color: #4a4250; opacity: 1; font-weight: 600; }
+#pd-page .pd-qs .pd-else { display: block; margin-top: 4px; font-size: 13px; color: #1d1b19; }
+#pd-page .pd-qs .pd-else a { color: #351f38; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+#pd-page .pd-qs .pd-else .nt { display: inline; }
 #pd-page mark.pd-qm { background: #f6d98f; color: inherit; padding: 0 1px; border-radius: 2px; }
 #pd-page .pd-st.qhit .pd-t { -webkit-line-clamp: 4; }
 #pd-page .pd-st.qhit .pd-t::first-letter { font-weight: inherit; font-size: inherit; }   /* 06 L-qs-b: a search passage starts mid-text, so no raised first letter */
@@ -2197,7 +2218,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       <header class="pd-mast">
         <p class="pd-ear l" id="pd-earl"></p><h2 class="pd-name" id="pd-name">The Family Gazette</h2><p class="pd-ear r" id="pd-earr">Every story is about your family</p><p class="pd-dl" id="pd-dl"></p>
         <nav class="pd-secs" aria-label="Sections of the paper"><button type="button" class="pd-tb" data-sec="front" aria-pressed="false"><span class="pd-l">Front page</span><span class="pd-s">Front</span> <span class="pd-c" data-n="front">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="news" aria-pressed="false"><span class="pd-l">Family news</span><span class="pd-s">News</span> <span class="pd-c" data-n="news">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="wed" aria-pressed="false">Weddings <span class="pd-c" data-n="wed">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="obit" aria-pressed="false"><span class="pd-l">Obituaries</span><span class="pd-s">Obits</span> <span class="pd-c" data-n="obit">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="cook" aria-pressed="false">Cooking <span class="pd-c" data-n="cook">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="travel" aria-pressed="false">Travel <span class="pd-c" data-n="travel">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="all" aria-pressed="false"><span class="pd-l">All articles</span><span class="pd-s">All</span> <span class="pd-c" data-n="all">0</span><span class="sr-pd" data-w="1"> articles</span></button></nav>
-        <div class="pd-line" role="group" aria-label="Turn the paper"><button type="button" class="pd-tb rd" id="pd-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><p class="pd-where" style="margin:0"><span id="pd-sec"></span><span id="pd-n" aria-live="polite"></span><span id="pd-date"></span><span id="pd-pg"></span></p><div class="pd-qw" role="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><label for="pd-q" class="pd-ql">Search<span class="sr-pd"> the Gazette</span></label><input type="search" id="pd-q" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="pd-qx" id="pd-qx" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><select class="pd-sel" id="pd-yrs" aria-label="Years"><option value="">All years</option></select><button type="button" class="pd-tb rd" id="pd-next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="pd-qs" id="pd-qs" role="status" hidden></p>
+        <div class="pd-line" role="group" aria-label="Turn the paper"><button type="button" class="pd-tb rd" id="pd-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><p class="pd-where" style="margin:0"><span id="pd-sec"></span><span id="pd-n" aria-live="polite"></span><span id="pd-date"></span><span id="pd-pg"></span></p><div class="pd-qw" role="search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><label for="pd-q" class="sr-pd">Search the Gazette</label><input type="search" id="pd-q" placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="pd-qx" id="pd-qx" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><select class="pd-sel" id="pd-yrs" aria-label="Years"><option value="">All years</option></select><button type="button" class="pd-tb rd" id="pd-next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="pd-qs" id="pd-qs" role="status" hidden></p>
       </header>
       <div class="pd-cols" id="pd-cols" role="list"></div>
     </article>
@@ -2713,7 +2734,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   /*STORY-PEOPLE-JS: names link to the Wheel, "People in this story", "Back then" (tools/stories/story_people.py) */
   var SP_BY = {}, SP_PAR = {};
   PEOPLE.forEach(function (p) { SP_BY[p.id] = p; });
-  var SP_AKA = /*NAME-ALIASES*/{"P014":["Dave Gibson"]}/*NAME-ALIASES-END*/, SP_LINKS = /*NAME-LINKS*/[["Butler County Coon Hunters Association","event","coon"],["Honorable Order of Kentucky Colonels","event","Kentucky Colonel"],["Westover Retirement Community","place","Westover Retirement Community, Hamilton, Ohio"],["Frontier Nursing Service","event",""],["University of Cincinnati","place","University of Cincinnati, Cincinnati, Ohio"],["Black Snake John Brewer","person","Black Snake John"],["Burns-Davidson Cemetery","place","Brutus, Kentucky"],["Peach Orchard Mountain","place","Rockcastle County, Kentucky"],["Washington Territory","place","Washington, United States"],["Hamilton-Cleves Road","place","Hamilton-Cleves Road, Ohio"],["Mill Creek Township","place","Mill Creek Township, Hamilton County, Ohio"],["Alexander Thompson","person",""],["Uncle John Sandlin","person","John Sandlin"],["Riverside Cemetery","place","Riverside Cemetery, Middletown, Connecticut"],["Greenwood Cemetery","place","Greenwood Cemetery, Canton, Illinois"],["William Snodgrass","person",""],["Rev. Thomas James","person","Thomas James"],["Illinois Infantry","event",""],["Santa Fe Railroad","event",""],["Cumberland County","place","Cumberland County, New Jersey"],["John Carl Harris","person",""],["Grandma Trumbull","person","Trumbull"],["Johnnie Lunsford","person",""],["Virgil St. Clair","person",""],["Mary Weld Harris","person",""],["Washington State","place","Washington, United States"],["Duke of Rutland","person",""],["Albert Trumbull","person",""],["Johnny Lunsford","person",""],["North Bend Road","place","North Bend Road, College Hill, Cincinnati, Ohio"],["Washington Park","place","Washington Park, Chicago, Illinois"],["Tanglewood Lake","place","Hamilton, Ohio"],["Queen Victoria","person",""],["William Browne","person",""],["Joseph Glidden","person",""],["Frank Campbell","person",""],["John McConnell","person",""],["Alfred Stenson","person",""],["Belvoir Castle","place","Belvoir Castle, Leicestershire, England"],["Jackson County","place","Jackson County, Kentucky"],["Spokane County","place","Spokane County, Washington"],["San Bernardino","place","San Bernardino, California"],["North Carolina","place","North Carolina, United States"],["Whitman County","place","Whitman County, Washington"],["Prince Albert","person",""],["John L. Scott","person",""],["Isaac Ellwood","person",""],["Deacon Harris","person","Harris"],["T. G. Ledford","person","Ledford"],["Tommy Ledford","person",""],["Arlie Ledford","person",""],["George Brewer","person",""],["Daniel Harris","person",""],["Lake Michigan","place","Lake Michigan"],["Staten Island","place","Staten Island, New York"],["Niagara Falls","place","Niagara Falls, New York"],["Hangman Creek","place","Hangman Creek, Spokane, Washington"],["Summer Street","place","Hamilton, Ohio"],["Gordon Avenue","place","Gordon Avenue, Hamilton, Ohio"],["Leslie County","place","Leslie County, Kentucky"],["Butler County","place","Butler County, Ohio"],["Squire Capps","person","Capps"],["Samuel Ayres","person",""],["Edith Harris","person",""],["Eliza Sexton","person",""],["Oscar Harris","person",""],["Samuel Coley","person",""],["Hudson River","place","Hudson River, New York"],["Neosho River","place","Neosho River, Kansas"],["Jacobs Creek","place","Chase County, Kansas"],["Chase County","place","Chase County, Kansas"],["College Hill","place","College Hill, Cincinnati, Ohio"],["Sunburg Lake","place","Hamilton, Ohio"],["Saudi Arabia","place","Saudi Arabia"],["John Jessup","person",""],["Ann Prudden","person",""],["Great Flood","event","flood"],["Main Street","place","Main Street, DeKalb, Illinois"],["Clay County","place","Clay County, Kentucky"],["Sam Brewer","person",""],["Al Stenson","person",""],["Erie Canal","place","Erie Canal, New York"],["Oak Harbor","place","Oak Harbor, Ohio"],["Civil War","event",""],["Lake Erie","place","Lake Erie"],["Sand Lick","place","Sand Lick, Kentucky"],["Big Creek","place","Big Creek, Clay County, Kentucky"],["Lake Nina","place","Hamilton, Ohio"],["Elk Creek","place","Clay County, Kentucky"],["Red Bird","place","Red Bird, Clay County, Kentucky"]]/*NAME-LINKS-END*/, SP_PLAIN = /*NAME-PLAIN*/[]/*NAME-PLAIN-END*/;
+  var SP_AKA = /*NAME-ALIASES*/{"P014":["Dave Gibson"]}/*NAME-ALIASES-END*/, SP_LINKS = /*NAME-LINKS*/[["Butler County Coon Hunters Association","event","coon"],["Honorable Order of Kentucky Colonels","event","Kentucky Colonel"],["Westover Retirement Community","place","Westover Retirement Community, Hamilton, Ohio"],["Frontier Nursing Service","event",""],["University of Cincinnati","place","University of Cincinnati, Cincinnati, Ohio"],["Black Snake John Brewer","person","Black Snake John"],["Burns-Davidson Cemetery","place","Brutus, Kentucky"],["Peach Orchard Mountain","place","Rockcastle County, Kentucky"],["Washington Territory","place","Washington, United States"],["Hamilton-Cleves Road","place","Hamilton-Cleves Road, Ohio"],["Mill Creek Township","place","Mill Creek Township, Hamilton County, Ohio"],["Alexander Thompson","person",""],["Uncle John Sandlin","person","John Sandlin"],["Riverside Cemetery","place","Riverside Cemetery, Middletown, Connecticut"],["Greenwood Cemetery","place","Greenwood Cemetery, Canton, Illinois"],["William Snodgrass","person",""],["Rev. Thomas James","person","Thomas James"],["Illinois Infantry","event",""],["Santa Fe Railroad","event",""],["Cumberland County","place","Cumberland County, New Jersey"],["Hopewell Township","place","Hopewell, Cumberland County, New Jersey"],["John Carl Harris","person",""],["Grandma Trumbull","person","Trumbull"],["Johnnie Lunsford","person",""],["Virgil St. Clair","person",""],["Mary Weld Harris","person",""],["Washington State","place","Washington, United States"],["Duke of Rutland","person",""],["Albert Trumbull","person",""],["Johnny Lunsford","person",""],["North Bend Road","place","North Bend Road, College Hill, Cincinnati, Ohio"],["Washington Park","place","Washington Park, Chicago, Illinois"],["Tanglewood Lake","place","Hamilton, Ohio"],["Queen Victoria","person",""],["William Browne","person",""],["Joseph Glidden","person",""],["Frank Campbell","person",""],["John McConnell","person",""],["Alfred Stenson","person",""],["Belvoir Castle","place","Belvoir Castle, Leicestershire, England"],["Jackson County","place","Jackson County, Kentucky"],["Spokane County","place","Spokane County, Washington"],["San Bernardino","place","San Bernardino, California"],["North Carolina","place","North Carolina, United States"],["Whitman County","place","Whitman County, Washington"],["Prince Albert","person",""],["John L. Scott","person",""],["Isaac Ellwood","person",""],["Deacon Harris","person","Harris"],["T. G. Ledford","person","Ledford"],["Tommy Ledford","person",""],["Arlie Ledford","person",""],["George Brewer","person",""],["Daniel Harris","person",""],["Lake Michigan","place","Lake Michigan"],["Staten Island","place","Staten Island, New York"],["Niagara Falls","place","Niagara Falls, New York"],["Hangman Creek","place","Hangman Creek, Spokane, Washington"],["Summer Street","place","Hamilton, Ohio"],["Gordon Avenue","place","Gordon Avenue, Hamilton, Ohio"],["Leslie County","place","Leslie County, Kentucky"],["Butler County","place","Butler County, Ohio"],["Squire Capps","person","Capps"],["Samuel Ayres","person",""],["Edith Harris","person",""],["Eliza Sexton","person",""],["Oscar Harris","person",""],["Samuel Coley","person",""],["Hudson River","place","Hudson River, New York"],["Neosho River","place","Neosho River, Kansas"],["Jacobs Creek","place","Chase County, Kansas"],["Chase County","place","Chase County, Kansas"],["College Hill","place","College Hill, Cincinnati, Ohio"],["Sunburg Lake","place","Hamilton, Ohio"],["Saudi Arabia","place","Saudi Arabia"],["John Jessup","person",""],["Ann Prudden","person",""],["Great Flood","event","flood"],["Main Street","place","Main Street, DeKalb, Illinois"],["Clay County","place","Clay County, Kentucky"],["Sam Brewer","person",""],["Al Stenson","person",""],["Erie Canal","place","Erie Canal, New York"],["Oak Harbor","place","Oak Harbor, Ohio"],["Civil War","event",""],["Lake Erie","place","Lake Erie"],["Sand Lick","place","Sand Lick, Kentucky"],["Big Creek","place","Big Creek, Clay County, Kentucky"],["Lake Nina","place","Hamilton, Ohio"],["Elk Creek","place","Clay County, Kentucky"],["Red Bird","place","Red Bird, Clay County, Kentucky"]]/*NAME-LINKS-END*/, SP_PLACE_IDS = /*PLACE-IDS*/{"Big Creek, Clay County, Kentucky":["BIG_CREEK_KY","ledford"],"Butler County, Ohio":["BUTLER_CO_OH","harris"],"Clay County, Kentucky":["CLAY_CO_KY","ledford"],"Cumberland County, New Jersey":["CUMBERLAND_CO_NJ","harris"],"Hopewell, Cumberland County, New Jersey":["HOPEWELL_CUMB","harris"],"Jackson County, Kentucky":["JACKSON_CO_KY","lunsford"],"Leslie County, Kentucky":["LESLIE_CO","gibson"],"Niagara Falls, New York":["NIAGARA_FALLS_NY","harris"],"San Bernardino, California":["SAN_BERNARDINO","harris"]}/*PLACE-IDS-END*/, SP_PLAIN = /*NAME-PLAIN*/[]/*NAME-PLAIN-END*/;
   PEOPLE.forEach(function (p) { (p.ev || []).forEach(function (e) { if (e[1] === 'child' && SP_BY[e[4]]) (SP_PAR[e[4]] = SP_PAR[e[4]] || []).push(p.id); }); });
   function spOf(p, kind) { var o = []; (p.ev || []).forEach(function (e) { if (e[1] === kind && SP_BY[e[4]] && o.indexOf(e[4]) < 0) o.push(e[4]); }); return o; }
   function spYears(p) {
@@ -2863,7 +2884,10 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     // goes to the Timeline search, a place or home to the map search; first mention only
     SP_LINKS.forEach(function (l) {
       var at = find(l[0]); if (!at) return;
-      add(at[0], at[1], l[1] === 'place' ? 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(l[2] || l[0]) : 'storymap.html?view=timeline&tlq=' + encodeURIComponent(l[2] || l[0]), l[1]);
+      if (l[1] === 'place') {   // PLACE-LINKS-24DEC: the family map's own place, or plain text (no outside search)
+        var pp = SP_PLACE_IDS[l[2] || l[0]]; if (pp) add(at[0], at[1], 'storymap.html?place=' + encodeURIComponent(pp[0]) + '&branch=' + encodeURIComponent(pp[1]), 'place'); return;
+      }
+      add(at[0], at[1], 'storymap.html?view=timeline&tlq=' + encodeURIComponent(l[2] || l[0]), l[1]);
     });
     hits.sort(function (a, b) { return a[0] - b[0]; });
     var html = '', at = 0;
@@ -2972,10 +2996,10 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       '<div class="flyleaf" aria-hidden="true"></div>' +
       '<div class="page"><h3 tabindex="-1">' + esc(x.t) + '</h3>' +
       '<div class="where">' + (x.pl ? PIN + '<span>' + esc(x.pl) + '</span>' : '') + ssHtml(x) + '</div>' + '<p>' + spText(x) + '</p>' + spWho(x) + spBack(x) + '<div class="pfoot k">' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + ' branch</div></div>' +
-      (x.f ? '<div class="pic">' + x.f.map(function (f, n) { return '<button type="button" class="open" data-view-pic="' + n + '" aria-label="' + esc('Open in the viewer: ' + f.t) + '"><img alt="' + esc(f.t) + '" src="' + src(f.f) + '"></button>'; }).join('') +
+      (x.f && x.f.length ? '<div class="pic">' + x.f.map(function (f, n) { return '<button type="button" class="open" data-view-pic="' + n + '" aria-label="' + esc('Enlarge photo: ' + f.t) + '"><img alt="' + esc(f.t) + '" src="' + src(f.f) + '"></button><button type="button" class="ss-enl" data-view-pic="' + n + '" aria-label="' + esc('Enlarge photo: ' + f.t) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Enlarge photo</button>'; }).join('') +
         '<div class="pfoot">' + x.f.map(function (f) { return esc([f.t, f.k, f.kd].filter(Boolean).join(' \u00B7 ')); }).join('<br>') + '</div></div>'
         // A story with no picture still opens as two pages: the right-hand page shows the year and asks for a picture.
-        : '<div class="pic blank"><div class="by">' + esc(x.y) + '</div><p>No picture goes with this story yet.</p><a class="btn" href="share.html">Share a photo or document</a></div>');
+        : '<div class="pic blank"><div class="by">' + esc(x.y) + '</div><p>No picture goes with this story yet.</p><a class="btn" href="share.html?kind=photo' + ((x.who || []).filter(function (id) { return SP_BY[id]; })[0] ? '&amp;person=' + encodeURIComponent((x.who || []).filter(function (id) { return SP_BY[id]; })[0]) : '') + '">Add a photo</a></div>');
     // The book comes off the shelf: it flies from its place to the middle of the screen, then its cover swings open.
     // Stepping to the next book, a resize, or "reduce motion" skips the flight and just shows the open book.
     var stage = document.getElementById('bookstage');
@@ -3034,19 +3058,64 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     if (tx.n) h += '<div class="tx-note">' + esc(tx.n) + '</div>';
     return h;
   }
-  function setZoom(on) {
-    var img = document.getElementById('v-img'), box = img.parentNode;
-    img.classList.toggle('is-zoomed', on);
-    box.style.alignItems = on ? 'flex-start' : ''; box.style.justifyContent = on ? 'flex-start' : '';
-    if (!on) { box.scrollTop = 0; box.scrollLeft = 0; }
-    document.getElementById('v-zoom-btn').lastChild.textContent = on ? ' Fit to window' : ' Zoom in';
+  /* ZOOM-PREDICTABLE-24DEC */
+  // Founder QC item 24: fit (0) and three steps larger. Labels never change; the zoom group stays in one corner.
+  var ZSTEP = [0, 160, 240, 360];
+  function zLevel() { return +(document.getElementById('v-img').getAttribute('data-z') || 0); }
+  function setZoom(on, fx, fy) {
+    var img = document.getElementById('v-img'), box = img.parentNode, was = zLevel();
+    var z = on === true ? 1 : !on ? 0 : Math.max(0, Math.min(ZSTEP.length - 1, +on));
+    if (fx == null) {   // keep the middle of the view where it is
+      fx = was && img.offsetWidth ? (box.scrollLeft + box.clientWidth / 2) / img.offsetWidth : .5;
+      fy = was && img.offsetHeight ? (box.scrollTop + box.clientHeight / 2) / img.offsetHeight : .5;
+    }
+    img.setAttribute('data-z', String(z));
+    img.classList.toggle('is-zoomed', z > 0);
+    img.style.width = z ? ZSTEP[z] + '%' : '';
+    box.style.alignItems = z ? 'flex-start' : ''; box.style.justifyContent = z ? 'flex-start' : '';
+    if (!z) { box.scrollTop = 0; box.scrollLeft = 0; }
+    else requestAnimationFrame(function () { box.scrollLeft = img.offsetWidth * fx - box.clientWidth / 2; box.scrollTop = img.offsetHeight * fy - box.clientHeight / 2; });
+    zSync();
+  }
+  function zSync() {
+    var z = zLevel(), g = document.getElementById('v-zg'); if (!g) return;
+    var img = document.getElementById('v-img'), off = img.hidden, box = img.parentNode;
+    g.hidden = off;
+    if (!off) { g.style.left = (box.offsetLeft + 8) + 'px'; g.style.top = (box.offsetTop + 8) + 'px';
+      var pv = document.getElementById('v-prev');   // a short picture box: keep the row clear of Previous's column
+      if (pv && pv.offsetParent) { var a = pv.getBoundingClientRect(), r = g.getBoundingClientRect();
+        if (!(a.right <= r.left || a.left >= r.right || a.bottom <= r.top || a.top >= r.bottom)) g.style.left = (parseFloat(g.style.left) + a.right - r.left + 8) + 'px'; } }   // 06 F-zp-b: top corner of the picture, clear of Previous, Next and the button row
+    document.getElementById('v-zin').disabled = off || z >= ZSTEP.length - 1;
+    document.getElementById('v-zout').disabled = off || z <= 0;
+    document.getElementById('v-zfit').disabled = off || z <= 0;
   }
   function toggleZoom(ev) {
-    var img = document.getElementById('v-img'), on = !img.classList.contains('is-zoomed'), fx = .5, fy = .5;
-    if (on && ev && ev.target === img) { var r = img.getBoundingClientRect(); fx = (ev.clientX - r.left) / r.width; fy = (ev.clientY - r.top) / r.height; }
-    setZoom(on);
-    if (on) requestAnimationFrame(function () { var box = img.parentNode; box.scrollLeft = img.offsetWidth * fx - box.clientWidth / 2; box.scrollTop = img.offsetHeight * fy - box.clientHeight / 2; });
+    var img = document.getElementById('v-img'), z = zLevel(), fx = null, fy = null;
+    if (ev && ev.target === img) { var r = img.getBoundingClientRect(); fx = (ev.clientX - r.left) / r.width; fy = (ev.clientY - r.top) / r.height; }
+    setZoom(z >= ZSTEP.length - 1 ? 0 : z + 1, fx, fy);
   }
+  (function zGroup() {
+    var img = document.getElementById('v-img'), box = img.parentNode, host = box.parentNode;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    var g = document.createElement('div'); g.id = 'v-zg'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Zoom');
+    g.innerHTML = '<button type="button" id="v-zin"><span aria-hidden="true">+</span><b class="zl"> Zoom in</b></button>' +
+      '<button type="button" id="v-zout"><span aria-hidden="true">\u2212</span><b class="zl"> Zoom out</b></button>' +
+      '<button type="button" id="v-zfit">Fit<b class="zl"> to window</b></button>';
+    host.appendChild(g);
+    window.addEventListener('resize', zSync);
+    document.getElementById('v-zin').addEventListener('click', function (e) { e.stopPropagation(); setZoom(zLevel() + 1); });
+    document.getElementById('v-zout').addEventListener('click', function (e) { e.stopPropagation(); setZoom(zLevel() - 1); });
+    document.getElementById('v-zfit').addEventListener('click', function (e) { e.stopPropagation(); setZoom(0); });
+    var p0 = 0;   // two-finger pinch steps the zoom; one finger pans (the box scrolls)
+    function dist(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    box.addEventListener('touchstart', function (e) { if (e.touches.length === 2) p0 = dist(e.touches); }, { passive: true });
+    box.addEventListener('touchmove', function (e) {
+      if (e.touches.length !== 2 || !p0) return; e.preventDefault();
+      var r = dist(e.touches) / p0;
+      if (r > 1.3) { setZoom(zLevel() + 1); p0 = dist(e.touches); } else if (r < .77) { setZoom(zLevel() - 1); p0 = dist(e.touches); }
+    }, { passive: false });
+    box.addEventListener('touchend', function (e) { if (e.touches.length < 2) p0 = 0; });
+  })();
   function showPanel(k) {
     var d = viewer.list[viewer.pos], panel = document.getElementById('v-tx'), ppl = d.pp || [], src = (d.sx || '').replace(/^Source: /, '');
     viewer.open = viewer.open === k ? null : k;
@@ -3064,6 +3133,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     document.getElementById('v-title').textContent = d.t;
     setZoom(false);
     document.getElementById('v-img').src = fileSrc(d.f); document.getElementById('v-img').alt = d.t;
+    document.getElementById('v-zoom-btn').hidden = true;   // item 24: pictures use the zoom group; the row slot stays (typed articles show Bigger text there)
+    setTimeout(zSync, 0);
     document.getElementById('v-caption').textContent = d.c;
     document.getElementById('v-count').textContent = n > 1 ? (viewer.pos + 1) + ' / ' + n : '';
     document.getElementById('v-prev').hidden = document.getElementById('v-next').hidden = n < 2;
@@ -3075,6 +3146,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     ['read', 'src', 'ppl'].forEach(function (j) { document.getElementById('v-' + j + '-btn').setAttribute('aria-expanded', 'false'); });
   }
   function openViewer(list, pos, colour, from) {
+    var bs0 = document.getElementById('bookstage'); if (bs0 && bs0.innerHTML) bs0.inert = true;   // item 24: one dialog at a time
     viewer.list = list; viewer.pos = pos || 0; viewer.c = colour || ''; viewer.back = from || null;
     showInViewer();
     document.getElementById('viewer').hidden = false; document.body.style.overflow = 'hidden';
@@ -3082,6 +3154,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   }
   function closeViewer() {
     document.getElementById('viewer').hidden = true; document.body.style.overflow = '';
+    var bs1 = document.getElementById('bookstage'); if (bs1) bs1.inert = false;
     // The results grid may be redrawn while the photo is open.
     var back = viewer.back, key = back && back.getAttribute('data-fr');
     if (key && !back.isConnected) {
@@ -4621,7 +4694,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     /* the "fixed" rule: in paper mode every button keeps its place; one that has nothing to show is dimmed, not removed */
     ['read', 'src', 'ppl'].forEach(function (j) { var b = document.getElementById('v-' + j + '-btn'); b.hidden = false; b.disabled = j === 'read' ? !d.tx : j === 'src' ? !d.sx : !d.pp.length; });
     VHL.disabled = !(d.bx.length || d.tx || d.art); VHL.setAttribute('aria-pressed', String(pd.hl && !VHL.disabled));
-    var zb = document.getElementById('v-zoom-btn'); zb.hidden = false; zb.disabled = false;
+    var zb = document.getElementById('v-zoom-btn'); zb.hidden = false; zb.disabled = !d.art; zb.style.visibility = d.art ? '' : 'hidden';   // item 24: scans use the zoom group; the slot keeps its place
     if (pd.keep && !document.getElementById('v-' + pd.keep + '-btn').disabled) showPanel(pd.keep);
     pdPlace(); if (!VIMG.complete) VIMG.addEventListener('load', pdPlace, { once: true });
   };
@@ -4742,6 +4815,16 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   (function () {
     var inp = document.getElementById('pd-q'), clr = document.getElementById('pd-qx'), stat = document.getElementById('pd-qs'), t = 0, before = null, KEY = 'ff-pdq:' + location.pathname;
     function save() { try { sessionStorage.setItem(KEY, JSON.stringify({ q: pd.q, all: pd.all, want: pd.want || '', pg: pd.pg, dec: pd.dec, before: before })); } catch (e) {} }
+    function pdElsewhere() {   // GAZETTE-ELSEWHERE-24DEC: matching people on the Wheel, separate from the article count
+      var P = window.FF_PEOPLE || [], H = [], cnt = {};
+      [window.FF_ALBUM || [], window.FF_RECORDS || []].forEach(function (L) { L.forEach(function (it) { var seen = {}; (it.pp || []).forEach(function (q) { if (q && q[1] && !seen[q[1]]) { seen[q[1]] = 1; cnt[q[1]] = (cnt[q[1]] || 0) + 1; } }); }); });
+      var S = window.FFShare;   // 06 F-ge-a: a branch share link narrows these people the same way as the articles
+      var hit = P.filter(function (p) { if (!p.id || H.indexOf(p.id) >= 0) return false; if (S && S.on && !(S.has && S.has(p.b))) return false; /* fail closed: only people in a shared branch */ var h = ' ' + pdFold(p.n) + ' '; return pd.qTerms.every(function (t) { return h.indexOf(t) >= 0; }); });
+      if (!hit.length) return '';
+      return '<span class="pd-else">Elsewhere in this family: ' + hit.slice(0, 3).map(function (p) { var c = cnt[p.id] || 0;
+        return '<a href="wheel.html?person=' + encodeURIComponent(p.id) + '">' + esc(p.n) + '</a>' + (p.y ? ' ' + esc(String(p.y).replace(/\s*\u2013\s*/, '\u2013')) : '') + (c ? ', ' + c + (c === 1 ? ' photo or record' : ' photos and records') : '');
+      }).join('; ') + (hit.length > 3 ? '<span class="nt">; ' + (hit.length - 3) + ' more on the Wheel</span>' : '') + '</span>';
+    }
     function status() {
       if (!pd.q) { stat.hidden = true; stat.innerHTML = ''; return; }
       var lim = [], wide = [];
@@ -4753,7 +4836,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       var scans = pdList().filter(function (x) { return pdScan(x); }), typed = scans.filter(function (x) { return !!PD_TX.texts[pdBase(x.img)] || !!x.tx; }).length;
       var all = ppListAll().filter(pdScan), allTyped = all.filter(function (x) { return !!PD_TX.texts[pdBase(x.img)] || !!x.tx; }).length;
       stat.innerHTML = (n ? n + (n === 1 ? ' article matches' : ' articles match') : 'No articles match') + ' \u201c' + esc(pd.q) + '\u201d' + (lim.length ? ' in ' + lim.join(', ') : '') + '.' + (wide.length ? ' ' + wide.join('') : '') +
-        (all.length && allTyped < all.length ? '<span class="nt">' + allTyped + ' of ' + all.length + ' clippings have a typed transcript so far. Words that appear only in a scan can\u2019t be found yet.</span>' : '');
+        (all.length && allTyped < all.length ? '<span class="nt">' + allTyped + ' of ' + all.length + ' clippings have a typed transcript so far. Words that appear only in a scan can\u2019t be found yet.</span>' : '') + pdElsewhere();
       stat.hidden = false;
     }
     function apply(keepPage) {
