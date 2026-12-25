@@ -2300,31 +2300,7 @@ window.DISCOVERY_PAPERS = [
       ]
     ]
   },
-  {
-    "id":"page-1317387383",
-    "y":1962,
-    "bs":[
-      "gibson"
-    ],
-    "img":"./images/img-puyvratd2o.jpg",
-    "head":"Two names that turn up again in Marcum",
-    "cap":"The notice for Rosie Lee Davidson places her service at New Hope Church in Oneida. It names two children from her marriage to Arch Davidson, a daughter and a son. Both appear again in Arch’s funeral notice the following January.",
-    "date":"1962-06-07",
-    "cite":"Source: The Manchester Enterprise, 1962-06-07, p. 1.",
-    "sourceUrl":"https://www.newspapers.com/image/1317387383/",
-    "who":[],
-    "tags":[
-      "The Manchester Enterprise",
-      "obit"
-    ],
-    "section":"obit",
-    "myst":[
-      [
-        "sallie-sally-gibson",
-        "Are Sallie Gibson of Hyden and Sally Gibson of Big Creek the same woman?"
-      ]
-    ]
-  },
+  {"id": "page-1317387383", "y": 1962, "bs": ["privacy-hold"], "img": "", "head": "Held for review", "cap": "", "date": "1962-01-01", "cite": "", "who": [], "privacyHold": true, "section": "news"},
   {
     "id":"page-392741947",
     "y":1906,
