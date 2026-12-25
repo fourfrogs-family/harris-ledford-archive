@@ -2283,10 +2283,7 @@ window.DISCOVERY_PAPERS = [
     "cite":"Source: The Manchester Enterprise, 1963-01-10, p. 7.",
     "sourceUrl":"https://www.newspapers.com/image/1317390040/",
     "who":[
-      [
-        "Sallie Gibson",
-        "P015"
-      ]
+      ["Sallie Gibson", ""]
     ],
     "tags":[
       "The Manchester Enterprise",
