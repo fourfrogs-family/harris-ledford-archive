@@ -727,11 +727,12 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-lf14irlryx.jpg",
-    "head":"Bertha Ledford’s family gathers at home",
-    "cap":"Bertha Ledford’s funeral took place at her home on April 1, 1976. The Enterprise recorded her burial at the Ledford Cemetery on Elk Creek. The notice also named her brother Lester Burns in Ohio and her sister Hester Lipps in Kentucky.",
+    "head":"Eight names, then eleven",
+    "cap":"Both April notices for Bertha Ledford reported eleven surviving children. Count the names in the first and you’ll find only eight. A week later, the Enterprise named all eleven. It also reported her funeral at her home on April 1 and her burial at the Ledford Cemetery on Elk Creek.",
     "date":"1976-04-08",
-    "cite":"Source: The Manchester Enterprise, 1976-04-08, p. 7.",
+    "cite":"Source: The Manchester Enterprise, 1976-04-08, p. 7. Earlier notice in the same newspaper, 1976-04-01, p. 5.",
     "sourceUrl":"https://www.newspapers.com/image/1317363393/",
+    "sourceUrl2":"https://www.newspapers.com/image/1317363134/",
     "who":[
       [
         "Bertha Burns Ledford",
@@ -2342,5 +2343,7 @@ window.DISCOVERY_PAPERS = [
       "news"
     ],
     "section":"news"
-  }
+  },
+  {"id":"page-1317267427","y":1982,"bs":["gibson"],"img":"","head":"The two lists in Hallie’s notice","cap":"Hallie Sizemore of Bear Branch died in 1982. Her obituary sorted her relatives into two groups. It listed Burley Gibson among her brothers and sisters and Mildred Ledford among her half-sisters. The notice doesn’t say which parent Hallie and Mildred shared.","date":"1982-11-11","cite":"Source: The Manchester Enterprise, 1982-11-11, p. 8.","sourceUrl":"https://www.newspapers.com/image/1317267427/","who":[["Burley Gibson","P338"],["Mildred Gibson Ledford","P007"]],"tags":["Bear Branch","siblings"],"summaryOnly":true,"section":"obit"},
+  {"id":"page-102322370","y":1987,"bs":["gibson"],"img":"","head":"A service in Oakley, a graveside in Hyden","cap":"Sophia Gibson Stephenson lived in Oakley. Her Cincinnati death notice announced a Wednesday service and a graveside service on Thursday at the Gibson family cemetery in Hyden, Kentucky. It named Burley Gibson and Mildred Ledford together in one sibling list.","date":"1987-06-30","cite":"Source: The Cincinnati Enquirer, 1987-06-30, p. 22.","sourceUrl":"https://www.newspapers.com/image/102322370/","who":[["Sophia Gibson Stephenson","P348"],["Burley Gibson","P338"],["Mildred Gibson Ledford","P007"]],"tags":["Oakley","Hyden","siblings"],"summaryOnly":true,"section":"obit"}
 ];
