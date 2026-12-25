@@ -757,7 +757,7 @@ document.getElementById('prev').addEventListener('click', () => { if (state.m ==
 document.getElementById('next').addEventListener('click', () => { if (state.m === 12) { state.m = 1; state.y++; } else state.m++; state.d = 1; rememberDay(); render(); });
 document.getElementById('today').addEventListener('click', () => { state.y = now.getFullYear(); state.m = now.getMonth() + 1; state.d = now.getDate(); rememberDay(); render(); });
 document.getElementById('day-list').addEventListener('click', (event) => {
-  const link = event.target.closest('a[href^="wheel.html?person="]');
+  const link = event.target.closest('a[href]:not([target])');
   if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     rememberDay(link.getAttribute('href'));
   }
@@ -785,7 +785,7 @@ window.addEventListener('pageshow', (event) => {
   const profileHref = history.state?.calendarDay?.profileHref;
   if (!profileHref || (!event.persisted && navigation?.type !== 'back_forward')) return;
   holdReturnFocus(() => {
-    const links = document.querySelectorAll('#day-list a[href^="wheel.html?person="]');
+    const links = document.querySelectorAll('#day-list a[href]');
     return Array.from(links).find((item) => item.getAttribute('href') === profileHref) || document.querySelector('#grid .day.sel');
   });
   rememberDay();
