@@ -234,7 +234,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   }
 })();
 </script>
-<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=ff1bc5d4"></script><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=49608c39"></script><script src="/assets/engine/explore/v1.1.21/explore.js"></script><script src="/assets/engine/explore/v1.1.21/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
+<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=ff1bc5d4"></script><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=b29493e9"></script><script src="/assets/engine/explore/v1.1.21/explore.js"></script><script src="/assets/engine/explore/v1.1.21/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <link rel="stylesheet" href="brand.css?v=ffa6fd89" />
 <script src="brand.js?v=f245450f" defer></script>
@@ -277,7 +277,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
   <div id="formwrap">
     <h1>Add a date</h1>
-    <p class="sh-lede">Know when someone was born, got married, or moved? Share the date you know, even if you only know part of it.</p>
+    <p class="sh-lede">Share a birth, a wedding, a move or another family date you know, even if you only know part of it.</p>
     <div class="sh-practice practice-only" id="practice" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
       <p><b>This is a practice form.</b> Nothing you enter is sent or saved.</p>
@@ -288,7 +288,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     <form id="f" novalidate>
       <!-- 1. Who -->
       <fieldset class="q" id="q-who">
-        <legend><span class="num" aria-hidden="true"></span>Whose date is it?</legend>
+        <legend><span class="num" aria-hidden="true"></span>Whose date it is</legend>
         <span class="hint" id="who-hint">Search by name, or choose from the family tree. For a wedding, add the other person if you know who they were.</span>
         <ul class="chips" id="chips" aria-label="People"></ul>
         <p class="note" id="pnote" role="status" hidden></p>
@@ -311,7 +311,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 2. What -->
       <fieldset class="q" id="q-event">
-        <legend><span class="num" aria-hidden="true"></span>What happened?</legend>
+        <legend><span class="num" aria-hidden="true"></span>What happened</legend>
         <div class="kinds ev">
           <label class="kind"><input type="radio" name="event" value="Born" /><span><b>Born</b></span></label>
           <label class="kind"><input type="radio" name="event" value="Baptized" /><span><b>Baptized</b></span></label>
@@ -320,13 +320,13 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
           <label class="kind"><input type="radio" name="event" value="Buried" /><span><b>Buried</b></span></label>
           <label class="kind"><input type="radio" name="event" value="Something else" /><span><b>Something else</b></span></label>
         </div>
-        <div class="f" id="otherwrap" hidden><label for="other">What was it?</label><input type="text" id="other" maxlength="120" placeholder="Moved, emigrated, graduated" aria-describedby="event-err" /></div>
+        <div class="f" id="otherwrap" hidden><label for="other">What it was</label><input type="text" id="other" maxlength="120" placeholder="Moved, emigrated, graduated" aria-describedby="event-err" /></div>
         <span class="err" id="event-err" hidden></span>
       </fieldset>
 
       <!-- 3. When and where -->
       <fieldset class="q" id="q-when">
-        <legend><span class="num" aria-hidden="true"></span>When and where?</legend>
+        <legend><span class="num" aria-hidden="true"></span>When and where</legend>
         <span class="hint" id="when-hint">Enter as much of the date as you know. You can enter just the year, or the day and month without the year.</span>
         <div class="dmy">
           <div><label for="day">Day</label><select id="day" aria-describedby="when-hint when-err"><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
@@ -344,7 +344,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
           <input type="text" id="aswritten" maxlength="200" aria-describedby="aw-hint" />
         </div>
         <div class="f">
-          <label for="where">Where? <span class="opt">(if you know)</span></label>
+          <label for="where">Where <span class="opt">(if you know)</span></label>
           <input type="text" id="where" maxlength="250" autocomplete="off" placeholder="A town, farm or church" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="psugg" />
           <span class="ff-sr-only" id="where-live" role="status" aria-live="polite"></span>
           <ul class="sugg" id="psugg" aria-label="Places already on the site" hidden></ul>
@@ -353,7 +353,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 4. How do you know -->
       <fieldset class="q" id="q-how">
-        <legend><span class="num" aria-hidden="true"></span>How do you know?</legend>
+        <legend><span class="num" aria-hidden="true"></span>How you know</legend>
         <span class="hint">Tell us whether you found it in a record, remember it yourself, or heard it from someone else.</span>
         <div class="choices">
           <label class="choice"><input type="radio" name="how" value="A record shows it" /><span>A record shows it<small>A certificate, family Bible, gravestone or church book</small></span></label>
@@ -362,9 +362,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
           <label class="choice"><input type="radio" name="how" value="Not sure" checked /><span>I'm not sure</span></label>
         </div>
         <div class="f" id="recwrap" hidden>
-          <label for="record">What record did you use? <span class="opt">(if you like)</span></label>
+          <label for="record">The record you used <span class="opt">(if you like)</span></label>
           <input type="text" id="record" maxlength="250" placeholder="Gravestone at St. Mary's, Fredericksburg" />
-          <p class="hint practice-only" style="margin:6px 0 0">Have a photo of it? <a href="share.html?kind=photo" id="share-link" style="font-weight:600;color:var(--ink)">Share a photo</a> after this.</p>
+          <p class="hint practice-only" style="margin:6px 0 0">You can <a href="share.html?kind=photo" id="share-link" style="font-weight:600;color:var(--ink)">Share a photo</a> after this.</p>
         </div>
       </fieldset>
 
@@ -397,8 +397,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <span class="small practice-only">Nothing is sent from this page.</span>
       </div>
     </form>
-    <p class="alt live-only" hidden>Having trouble sending? Email it to <a href="mailto:ribbit@fourfrogs.family?subject=Family%20date">ribbit@fourfrogs.family</a> and say whose date it is.</p>
-    <p class="alt">Have a photo, a memory or a correction? <a href="share.html">Share with the family</a></p>
+    <p class="alt live-only" hidden>If it won't send, email it to <a href="mailto:ribbit@fourfrogs.family?subject=Family%20date">ribbit@fourfrogs.family</a> and say whose date it is.</p>
+    <p class="alt">A photo, a memory or a correction: <a href="share.html">Share with the family</a></p>
   </div>
 
   <section id="done" tabindex="-1" aria-labelledby="done-t" hidden>
@@ -437,7 +437,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
   // ---- People on the family wheel (public people only; [id, name, years, branch, other names, generation])
   var PEOPLE = 
-/*PEOPLE-START*/[["P001","Clint Harris & siblings","","all","",1],["P003","Darlene Michele Ledford","","maternal","",2],["P002","John Clinton Harris","","paternal","",2],["P006","Carl Ledford","1934 – 2011","ledford","",3],["P004","Leonard Burt \"Bud\" Harris","1913 – 1998","harris","Leonard Bud Harris",3],["P005","Margaret Eva Lunsford","1923 – 2005","lunsford","",3],["P007","Mildred Gibson","1936 – 2009","gibson","",3],["P013","Bertha Burns","1903 – 1976","ledford","",4],["P014","David Gibson","1881 – 1972","gibson","",4],["P010","John W. Lunsford","1884 – 1965","lunsford","Prvt. John William \"Willie\" Lunsford Jr, enlisted U S Army",4],["P008","Leonard Stenson Harris","1883 – 1965","harris","",4],["P011","Lucy Ellen Brewer","1891 – 1992","lunsford","Lucy E. Lunsford",4],["P009","Rose Elizabeth Stockman","1884 – 1954","harris","",4],["P015","Sally Davidson West","1898 – 1971","gibson","",4],["P012","Thomas \"Poppy\" Ledford","1900 – 1998","ledford","",4],["P025","Armilda Robberts","1876 – 1981","ledford","",5],["P029","Eliza Jane Gibson","1848 – 1914","gibson","",5],["P019","Elizabeth Freier","1861 – 1949","harris","",5],["P026","Franklin Burns","1879 – 1925","ledford","",5],["P018","Henry Herman Stockmann","1865 – 1938","harris","",5],["P028","Ike Gibson","1849 – 1935","gibson","",5],["P022","Joseph Brewer","1863 – 1943","lunsford","",5],["P023","Linda (Dolly) Johnson","1869 – 1953","lunsford","",5],["P027","Malvory Brewer","1883 – 1918","ledford","",5],["P017","Sarah D. Lizzie Stenson","1864 – 1941","harris","",5],["P021","Susan Dixon","1853 – 1926","lunsford","",5],["P024","Taylor Ledford","1882 – 1933","ledford","",5],["P020","William Buckner Lunsford","1852 – 1901","lunsford","",5],["P016","Winfield Scott Harris","1852 – 1898","harris","",5],["P041","Carlisle Martin","1837 – 1894","lunsford","",6],["P033","Charlotte Flora Pierce","1828 – 1870","harris","",6],["P031","Deborah Jennings","1822 – 1859","harris","Sarah Deborah Jennings",6],["P037","Easter Henson","1832 – 1859","lunsford","",6],["P040","Elijah Johnson","1838 – 1893","lunsford","",6],["P038","Howell J. Brewer","1822 – 1889","lunsford","",6],["P036","John Lunsford","1829 – 1899","lunsford","",6],["P032","John William Stenson","1828 – 1910","harris","",6],["P030","Leonard B. Harris","1823 – 1900","harris","",6],["P039","Mary Ann (Polly) Thomas","1821 – ?","lunsford","",6],["P042","Perry Arthur Burns","1830 – 1892","ledford","",6],["P043","Sarah Davidson","1838 – 1915","ledford","",6],["P670","Andrew Harris","1796 – 1845","harris","",7],["P045","Ann Jennings","1797 – 1875","harris","Susan",7],["P053","Cornelius Thomas","1800 – 1876","lunsford","",7],["P056","Elizabeth Isaacs","1803 – ?","lunsford","",7],["P049","Ephraim Sihon Lunsford","1793 – 1878","lunsford","",7],["P055","Herod Johnson","1799 – ?","lunsford","",7],["P059","James A Davidson","1801 – 1852","ledford","",7],["P047","John Stenson","1805 – 1850","harris","",7],["P054","Margaret Mcguire","1807 – 1885","lunsford","Margret Thomas",7],["P051","Prettyman Brewer","1787 – 1830","lunsford","",7],["P060","Rachel Allen","1801 – ?","ledford","",7],["P058","Rachel Asher","1808 – 1878","ledford","Rachel Belle Burns",7],["P050","Sarah Collins Lunsford","1802 – 1896","lunsford","",7],["P046","Sarah Harris","1794 – 1829","harris","",7],["P048","Sarah Osborne","1803 – 1845","harris","",7],["P052","Sarah Wilder","1804 – 1850","lunsford","",7],["P057","William Burns","1795 – 1860","ledford","",7],["P671","Jones Harris","1764 – 1847","harris","Jones Harris Sen.",8],["P062","Margaret Jones","1741 – 1808","harris","",9],["P061","Silas Harris","1733 – 1820","harris","",9],["P078","Samuel Harris Sr.","1697 – 1775","harris","",10],["P079","Sara Johnson","1697 – 1761","harris","Sarah Johnson",10]]/*PEOPLE-END*/;
+/*PEOPLE-START*/[["P001","Clint Harris & siblings","","all","",1],["P003","Darlene Michele Ledford","","maternal","Michele D. Harris",2],["P002","John Clinton Harris","","paternal","",2],["P006","Carl Ledford","1934 – 2011","ledford","",3],["P004","Leonard Burt \"Bud\" Harris","1913 – 1998","harris","Leonard Bud Harris",3],["P005","Margaret Eva Lunsford","1923 – 2005","lunsford","",3],["P007","Mildred Gibson","1936 – 2009","gibson","",3],["P013","Bertha Burns","1903 – 1976","ledford","",4],["P014","David Gibson","1881 – 1972","gibson","",4],["P010","John W. Lunsford","1884 – 1965","lunsford","Prvt. John William \"Willie\" Lunsford Jr, enlisted U S Army",4],["P008","Leonard Stenson Harris","1883 – 1965","harris","",4],["P011","Lucy Ellen Brewer","1891 – 1992","lunsford","Lucy E. Lunsford",4],["P009","Rose Elizabeth Stockman","1884 – 1954","harris","",4],["P015","Sally Davidson West","1898 – 1971","gibson","",4],["P012","Thomas \"Poppy\" Ledford","1900 – 1998","ledford","",4],["P025","Armilda Robberts","1876 – 1981","ledford","",5],["P029","Eliza Jane Gibson","1848 – 1914","gibson","",5],["P019","Elizabeth Freier","1861 – 1949","harris","",5],["P026","Franklin Burns","1879 – 1925","ledford","",5],["P018","Henry Herman Stockmann","1865 – 1938","harris","",5],["P028","Ike Gibson","1849 – 1935","gibson","",5],["P022","Joseph Brewer","1863 – 1943","lunsford","",5],["P023","Linda (Dolly) Johnson","1869 – 1953","lunsford","",5],["P027","Malvory Brewer","1883 – 1918","ledford","",5],["P017","Sarah D. Lizzie Stenson","1864 – 1941","harris","",5],["P021","Susan Dixon","1853 – 1926","lunsford","",5],["P024","Taylor Ledford","1882 – 1933","ledford","",5],["P020","William Buckner Lunsford","1852 – 1901","lunsford","",5],["P016","Winfield Scott Harris","1852 – 1898","harris","",5],["P041","Carlisle Martin","1837 – 1894","lunsford","",6],["P033","Charlotte Flora Pierce","1828 – 1870","harris","",6],["P031","Deborah Jennings","1822 – 1859","harris","Sarah Deborah Jennings",6],["P037","Easter Henson","1832 – 1859","lunsford","",6],["P040","Elijah Johnson","1838 – 1893","lunsford","",6],["P038","Howell J. Brewer","1822 – 1889","lunsford","",6],["P036","John Lunsford","1829 – 1899","lunsford","",6],["P032","John William Stenson","1828 – 1910","harris","",6],["P030","Leonard B. Harris","1823 – 1900","harris","",6],["P039","Mary Ann (Polly) Thomas","1821 – ?","lunsford","",6],["P042","Perry Arthur Burns","1830 – 1892","ledford","",6],["P043","Sarah Davidson","1838 – 1915","ledford","",6],["P670","Andrew Harris","1796 – 1845","harris","",7],["P045","Ann Jennings","1797 – 1875","harris","Susan",7],["P053","Cornelius Thomas","1800 – 1876","lunsford","",7],["P056","Elizabeth Isaacs","1803 – ?","lunsford","",7],["P049","Ephraim Sihon Lunsford","1793 – 1878","lunsford","",7],["P055","Herod Johnson","1799 – ?","lunsford","",7],["P059","James A Davidson","1801 – 1852","ledford","",7],["P047","John Stenson","1805 – 1850","harris","",7],["P054","Margaret Mcguire","1807 – 1885","lunsford","Margret Thomas",7],["P051","Prettyman Brewer","1787 – 1830","lunsford","",7],["P060","Rachel Allen","1801 – ?","ledford","",7],["P058","Rachel Asher","1808 – 1878","ledford","Rachel Belle Burns",7],["P050","Sarah Collins Lunsford","1802 – 1896","lunsford","",7],["P046","Sarah Harris","1794 – 1829","harris","",7],["P048","Sarah Osborne","1803 – 1845","harris","",7],["P052","Sarah Wilder","1804 – 1850","lunsford","",7],["P057","William Burns","1795 – 1860","ledford","",7],["P671","Jones Harris","1764 – 1847","harris","Jones Harris Sen.",8],["P062","Margaret Jones","1741 – 1808","harris","",9],["P061","Silas Harris","1733 – 1820","harris","",9],["P078","Samuel Harris Sr.","1697 – 1773","harris","",10],["P079","Sara Johnson","1697 – 1761","harris","Sarah Johnson",10]]/*PEOPLE-END*/;
   // No dates on the wheel means the person may be living: treat them as living (fail closed).
   function isLiving(p) { return !p[2]; }
   function colour(p) { return 'var(--' + (BRANCH[p[3]] ? p[3] : 'all') + ')'; }
@@ -628,7 +628,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     $('cancel').hidden = false;
   }
   syncBack();
-  // ---- Places already on the site, under "Where?"
+  // ---- Places already on the site, under "Where"
   var PLACES = /*PLACES-START*/[["ASHE_CO","Ashe County, North Carolina"],["BEAR_BRANCH_KY","Bear Branch, Leslie County, Kentucky"],["BIG_CREEK_KY","Big Creek, Clay County, Kentucky"],["BRISTOL_ENG","Bristol"],["BRUTUS_KY","Brutus, Clay County, Kentucky"],["BUTLER_CO_OH","Butler County, Ohio"],["CINCINNATI","Cincinnati, Ohio"],["CLAY_CO_KY","Clay County, Kentucky"],["COLLEGE_HILL_OH","College Hill, Hamilton County, Ohio"],["CUMBERLAND_CO_NJ","Cumberland County, New Jersey"],["DEKALB_CO_IL","DeKalb County, Illinois"],["DUNLAP_KS","Dunlap, Morris County, Kansas"],["ENFIELD_IL","Enfield, Illinois"],["ESTILL_CO","Estill County, Kentucky"],["FAIRFIELD_OH","Fairfield, Butler County, Ohio"],["FAIRFIELD_CT","Fairfield, Connecticut"],["FAIRFIELD_WA","Fairfield, Spokane County, Washington"],["FLOYD_CO_KY","Floyd County, Kentucky"],["GERMANY","Germany"],["GOOSE_ROCK_KY","Goose Rock, Clay County, Kentucky"],["HAMILTON_CO_OH","Hamilton County, Ohio"],["HAMILTON_OH","Hamilton, Butler County, Ohio"],["HAWKINS_CO_TN","Hawkins County, Tennessee"],["HOPEWELL_CUMB","Hopewell, Cumberland County, New Jersey"],["HOPEWELL_MERCER","Hopewell, Mercer County, New Jersey"],["HYDEN_KY","Hyden, Leslie County, Kentucky"],["ILLINOIS","Illinois"],["INDEPENDENCE_KY","Independence, Kenton County, Kentucky"],["IRVINE_KY","Irvine, Estill County, Kentucky"],["JACKSON_CO_KY","Jackson County, Kentucky"],["KAVANAUGH_KY","Kavanaugh, Jackson County, Kentucky"],["KENTUCKY","Kentucky"],["LEE_CO_KY","Lee County, Kentucky"],["LESLIE_CO","Leslie County, Kentucky"],["LEWISTOWN_IL","Lewistown, Illinois"],["MADISON_CO_KY","Madison County, Kentucky"],["MANCHESTER_KY","Manchester, Clay County, Kentucky"],["MCKEE_KY","McKee, Jackson County, Kentucky"],["MILAN_DEKALB_IL","Milan Township, DeKalb County, Illinois"],["MILL_CREEK_TWP","Mill Creek Township, Hamilton County, Ohio"],["MOORE_CO_NC","Moore County, North Carolina"],["MORGAN_TWP_OH","Morgan Township, Butler County, Ohio"],["NEW_JERSEY","New Jersey"],["NEW_YORK","New York"],["NIAGARA_FALLS_NY","Niagara Falls, New York"],["NORTH_CAROLINA","North Carolina"],["NORTH_COLLEGE_HILL","North College Hill, Hamilton County, Ohio"],["NOTTINGHAM","Nottingham"],["OHIO","Ohio"],["OWSLEY_CO","Owsley County, Kentucky"],["PEABODY_KY","Peabody, Clay County, Kentucky"],["PENNSYLVANIA","Pennsylvania"],["POND_CREEK_KY","Pond Creek, Jackson County, Kentucky"],["PORTLAND_OR","Portland, Oregon"],["REILY_OH","Reily, Butler County, Ohio"],["ROSALIA_WA","Rosalia, Whitman County, Washington"],["SALEM_CO_NJ","Salem County, New Jersey"],["SAN_BERNARDINO","San Bernardino, California"],["SCOTT_CO_VA","Scott County, Virginia"],["SPOKANE_CO","Spokane County, Washington"],["SPOKANE","Spokane, Washington"],["ST_CLAIR_TWP_OH","St. Clair Township, Butler County, Ohio"],["ST_FRANCOIS_CO","St. Francois County, Missouri"],["STOW_CREEK_NJ","Stow Creek, Cumberland County, New Jersey"],["STURGEON_KY","Sturgeon, Jackson County, Kentucky"],["SYCAMORE_TWP","Sycamore Township, Hamilton County, Ohio"],["TENNESSEE","Tennessee"],["TRIXIE_KY","Trixie, Clay County, Kentucky"],["VERMONT_IL","Vermont, Illinois"],["WANETA_KY","Waneta (Sand Lick), Jackson County, Kentucky"],["WILKES_CO_NC","Wilkes County, North Carolina"],["WINTON_PLACE","Winton Place, Hamilton County, Ohio"]]/*PLACES-END*/;
   var whereIn = $('where'), psugg = $('psugg'), placePick = null;
   var PINDEX = PLACES.map(function (p) { return { p: p, n: norm(p[1]).split(' ') }; });
