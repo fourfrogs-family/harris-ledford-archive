@@ -41,7 +41,7 @@ M = {
  'lunsford-parents': dict(h=L, t="Probably William and Susan. Two of John's sisters name them, and Susan lived on John's street in Hamilton in 1925.", against=('Still missing', "No record of John's own names his parents.")),
  'stenson-mother': dict(h=L, t="John Stenson is probably her father: she is in his household at 6. The 1870 census doesn't give relationships, and Charlotte's name comes only from a family tree."),
  'stockmann-parents': dict(h=L),
- 'leonard-mother': dict(h=L, t="Probably a Susan. Leonard's death register and burial card both say so, and Andrew's marriage to Ann Jennings came the same month he was born.",
+ 'leonard-mother': dict(h=L, t="Probably a Susan. Leonard's death register and burial card both say so, and Andrew's marriage to Ann Jennings came about four months after he was born.",
    against=('Against it', 'Both 1900 records were made after his death, by someone who may not have known.')),
  'tg-death-date': dict(h=L, t='24 August. The obituary gives the date and the weekday, and they agree. The index says 23 August.'),
  'bertha-birthday': dict(h=U, t="Her family chose 3 July for her stone. The tree and Find a Grave say 5 July. None of them was made when she was born, so we can't choose."),
