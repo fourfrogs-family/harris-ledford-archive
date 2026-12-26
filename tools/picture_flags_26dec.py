@@ -21,6 +21,7 @@ BADYEAR = {'img-2ww9wgy2d4.jpg': '1917', 'img-3xni7thehr.jpg': '1919', 'img-xqvg
 NUM = {'img-bia9gu6n7h.jpg': '(2 of 2)', 'img-ykz3hqcdei.jpg': '(1 of 2)'}
 OLD_T, NEW_T = 'Leonard Stenson Harris with an unnamed companion', 'Leonard Stenson Harris with two women, 1930s'
 changed = []
+TRIALS = sorted(glob.glob('*trial*.html'))
 
 
 def objects(s, f):   # the innermost object holding this picture's file name as a value
@@ -89,6 +90,58 @@ def samuel(p, s):
     return s
 
 
+# 5. Linda (Dolly) Johnson Brewer (P023) died 19 February 1953: her headstone and her daughter Lucy's account (about 1975)
+#    agree; the family tree and the Find a Grave index give 19 January (Desk PASS, sheet written). The mystery moves to
+#    "What seems likely" in the Desk's wording, with Lucy's account as a record row.
+P23 = [
+    (r'(\{"m":)1(,"d":19,"y":1953,"e":"Death","p":\[\["Linda \(Dolly\) Johnson","P023"\]\])', r'\g<1>2\2'),
+    (r'(\{"y":1953,"m":)1(,"d":19,"e":"Death","p":\[\["Linda \(Dolly\) Johnson","P023"\]\])', r'\g<1>2\2'),
+    (r'("id":"P023","n":"Linda \(Dolly\) Johnson",(?:[^{}]|\{[^{}]*\})*?"d":\{"y":1953,"q":"","t":")19 January 1953","m":1,', r'\g<1>19 February 1953","m":2,'),
+    (r'("n":"Linda \(Dolly\) Johnson","f":"Linda",(?:[^{}]|\{[^{}]*\})*?"d":\{"y":1953,"q":"","m":)1(,"d":19\})', r'\g<1>2\2'),
+]
+W23 = [('"deathDate":"19 January 1953"', '"deathDate":"19 February 1953"'), ('["Died","19 January 1953"', '["Died","19 February 1953"')]
+NOTE23 = "Her headstone and her daughter Lucy's account of the family, written down about 1975, give 19 February 1953. The family tree gives 19 January."
+SEE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg>')
+LUCY_LI = ('<li><button type="button" class="rec" data-ev="1"><span class="rec-img"><img src="./images/thumbs/img-wnjhpvu8rt.jpg" alt="" loading="lazy" /></span>'
+           '<span class="rec-tx"><b>Her daughter Lucy\'s account, about 1975</b>Lucy Brewer Lunsford\'s sketch of her parents gives 19 February 1953.'
+           '<span class="rec-see">' + SEE + ' See it</span></span></button></li>')
+LUCY_EV = {'f': './images/img-wnjhpvu8rt.jpg', 't': 'Joseph and Dolly Johnson Brewer: a sketch by their daughter Lucy', 'k': 'Family Story', 'kd': 'about 1975',
+           'c': 'Lucy Brewer Lunsford’s sketch of her parents, written down about 1975. It gives her mother’s death as 19 February 1953.',
+           'sx': "Text shared on Ancestry by member StaceyBrewer79, 2008; saved to John Carl Harris's family tree.",
+           'pp': [['Lucy Ellen Brewer', 'P011'], ['Linda (Dolly) Johnson', 'P023'], ['Joseph Brewer', 'P022']]}
+OLD_INF = re.compile(r'<h3>What we don&#x27;t know</h3><p class="inf">Her stone says 19 February\.[^<]*</p>')
+NEW_INF = ('<h3>What seems likely</h3><p class="inf">19 February 1953. Her headstone at Birch Lick says so, and so does her daughter Lucy\'s account '
+           'of the family, written down about 1975.</p><p class="inf inf-alt"><b>Against it:</b> The family tree and the Find a Grave index give '
+           '19 January 1953. No death certificate or 1953 notice has been found.</p>')
+
+
+def dolly(p, s):
+    if p.startswith('wheel') and p.endswith('.html') and 'trial' not in p:
+        m = re.search(r'\{"ahn":\d+,"gen":\d+,"pid":"P023"', s)
+        if m:
+            _, z = DEC.raw_decode(s[m.start():]); o = s[m.start():m.start() + z]
+            for a, b in W23: o = o.replace(a, b)
+            if NOTE23 not in o:
+                o = re.sub(r'"notes":"((?:[^"\\]|\\.)*)"', lambda q: '"notes":"' + (q[1] + ' ' if q[1] else '') + NOTE23.replace("'", "'") + '"', o, count=1)
+            s = s[:m.start()] + o + s[m.start() + z:]
+    if p == 'mysteries.html':
+        i = s.find('id="linda-brewer-death"')
+        if i > 0:
+            j = s.find('</details></li>', i); b = s[i:j]
+            b = OLD_INF.sub(lambda _: NEW_INF, b)
+            if 'img-wnjhpvu8rt' not in b:
+                k = b.find('</ul>', b.find('<ul class="src">'))
+                fam = b.find('<li><span class="rec"><span class="rec-tx"><b>Family tree and Find a Grave</b>')
+                at = fam if 0 < fam < k else k
+                b = b[:at] + LUCY_LI + b[at:]
+                m = re.search(r'(<script type="application/json" class="my-data">)(.*?)(</script>)', b, re.S)
+                d = json.loads(m[2].replace('<\\/', '</')); d['ev'].append(LUCY_EV)
+                b = b[:m.start(2)] + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + b[m.end(2):]
+            s = s[:i] + b + s[j:]
+    for a, b in P23: s = re.sub(a, b, s)
+    return s
+
+
 files = [p for p in sorted(set(glob.glob('*.html') + glob.glob('*.js'))) if 'trial' not in p and p != 'whole-family-data.js']
 for p in files:
     s0 = s = open(p, encoding='utf-8').read()
@@ -98,6 +151,12 @@ for p in files:
             s = s[:a] + fix(s[a:z], f) + s[z:]
     s = s.replace(OLD_T, NEW_T)
     s = samuel(p, s)
+    s = dolly(p, s)
+    if s != s0:
+        changed.append(p)
+        if not CHECK: open(p, 'w', encoding='utf-8').write(s)
+for p in TRIALS:   # old trial pages (not linked): the title only
+    s0 = open(p, encoding='utf-8').read(); s = s0.replace(OLD_T, NEW_T)
     if s != s0:
         changed.append(p)
         if not CHECK: open(p, 'w', encoding='utf-8').write(s)
