@@ -40,5 +40,177 @@
       22
     ],
     "why": "The row with family records and the Family Wheel give 22 October 1885; 10 October is from a family tree only."
+  },
+  "P030 Birth": {
+    "pick": [
+      1823,
+      8,
+      0
+    ],
+    "set": {
+      "pl": "Reily, Butler County, Ohio",
+      "q": ""
+    },
+    "why": "C8 Research Desk, 26 Dec 2026: the 1900 census, Mill Creek Township, enumeration district 311, sheet 16A, line 27, says August 1823, aged 76; the burial card's 77 years at 26 August 1900 fits. December 1823 and 1824 come from family trees. The conflict is a Family Mystery.",
+    "v": [
+      "December 1823, Reily, Butler County, Ohio (a family tree)",
+      "1824, Ohio (a family tree)"
+    ]
+  },
+  "P012 Death": {
+    "pick": [
+      1998,
+      8,
+      19
+    ],
+    "why": "C8 Research Desk, 26 Dec 2026: 19 August 1998, Big Creek, stands.",
+    "v": [
+      "August 1998, Manchester, Clay County, Kentucky (a family tree)"
+    ]
+  },
+  "P013 Birth": {
+    "pick": [
+      1903,
+      7,
+      5
+    ],
+    "why": "C8 Research Desk, 26 Dec 2026: 5 July 1903 stands; 1904 is a tree variant.",
+    "v": [
+      "1904 (a family tree)"
+    ]
+  },
+  "P048 Birth": {
+    "pick": [
+      1803,
+      11,
+      22
+    ],
+    "why": "C8 Research Desk, 26 Dec 2026: both dates come only from trees; the Wheel card's stands.",
+    "v": [
+      "February 1802 (a family tree)"
+    ]
+  },
+  "P051 Birth": {
+    "pick": [
+      1787,
+      0,
+      0
+    ],
+    "why": "C8 Research Desk, 26 Dec 2026: both dates come only from trees; the Wheel card's stands.",
+    "v": [
+      "1790 (a family tree)"
+    ]
+  },
+  "P061+P062 Marriage": {
+    "pick": [
+      1762,
+      0,
+      0
+    ],
+    "set": {
+      "q": "From a family tree, no other sources"
+    },
+    "why": "C8 Research Desk, 26 Dec 2026: no record for either year; she was born in 1741.",
+    "v": [
+      "1757, Cumberland County, New Jersey (a family tree)"
+    ]
+  },
+  "_life": {
+    "P030": [
+      [
+        [
+          "Born",
+          "December 1823",
+          "REILY_OH"
+        ],
+        [
+          "Born",
+          "August 1823",
+          "REILY_OH"
+        ]
+      ]
+    ],
+    "P004": [
+      [
+        [
+          "Lived here",
+          "2002",
+          "HAMILTON_OH"
+        ],
+        null
+      ]
+    ],
+    "P061": [
+      [
+        [
+          "Married",
+          "1757",
+          "CUMBERLAND_CO_NJ"
+        ],
+        null
+      ]
+    ],
+    "P062": [
+      [
+        [
+          "Married",
+          "1757",
+          "CUMBERLAND_CO_NJ"
+        ],
+        null
+      ]
+    ],
+    "P098": [
+      [
+        [
+          "Married",
+          "1650",
+          "ROWLEY_MA"
+        ],
+        null
+      ]
+    ],
+    "P099": [
+      [
+        [
+          "Married",
+          "1650",
+          "ROWLEY_MA"
+        ],
+        null
+      ]
+    ],
+    "P127": [
+      [
+        [
+          "Married",
+          "1592",
+          "LONDON_ENG"
+        ],
+        null
+      ]
+    ],
+    "P128": [
+      [
+        [
+          "Married",
+          "1592",
+          "LONDON_ENG"
+        ],
+        null
+      ],
+      [
+        [
+          "Died",
+          "1565",
+          "LONDON_ENG"
+        ],
+        [
+          "Died",
+          "1634",
+          "WARWICK_VA"
+        ]
+      ]
+    ]
   }
 }
