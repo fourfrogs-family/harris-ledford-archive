@@ -1,0 +1,270 @@
+{
+ "text": [
+  [
+   "wheel*.html",
+   "\"birthDate\":\"December 1823\"",
+   "\"birthDate\":\"August 1823\""
+  ],
+  [
+   "wheel*.html",
+   "Open question: Andrew Harris (born 1765) married Ann Jennings on 20 December 1823, the month Leonard B. was born and nine months after a sister.",
+   "Open question: Andrew Harris (born 1765) married Ann Jennings on 20 December 1823, four months after Leonard B. was born and nine months after a sister."
+  ],
+  [
+   "map-layers-data.js",
+   "He married there in December 1823, the month his son Leonard was born at Reily.",
+   "He married there in December 1823, four months after his son Leonard was born at Reily."
+  ],
+  [
+   "kansas-palouse.html",
+   "He married there in December 1823, the month his son Leonard was born at Reily.",
+   "He married there in December 1823, four months after his son Leonard was born at Reily."
+  ],
+  [
+   "tools/historic_routes.json",
+   "He married there in December 1823, the month his son Leonard was born at Reily.",
+   "He married there in December 1823, four months after his son Leonard was born at Reily."
+  ],
+  [
+   "storymap.html",
+   "Andrew Harris married in Butler County in December 1823, the month his son Leonard was born at Reily.",
+   "Andrew Harris married in Butler County in December 1823, four months after his son Leonard was born at Reily."
+  ],
+  [
+   "storymap.html",
+   "Leonard B. Harris was born at Reily in December 1823",
+   "Leonard B. Harris was born at Reily in August 1823"
+  ],
+  [
+   "places.html",
+   "Leonard B. Harris was born at Reily in December 1823",
+   "Leonard B. Harris was born at Reily in August 1823"
+  ],
+  [
+   "map-explore-data.js",
+   "{\"y\":1823,\"d\":\"December 1823\",\"n\":\"Leonard B. Harris\"",
+   "{\"y\":1823,\"d\":\"August 1823\",\"n\":\"Leonard B. Harris\""
+  ],
+  [
+   "discoveries-data.js",
+   "\"b\":{\"y\":1823,\"q\":\"\",\"t\":\"December 1823\",\"m\":12}",
+   "\"b\":{\"y\":1823,\"q\":\"\",\"t\":\"August 1823\",\"m\":8}"
+  ],
+  [
+   "clint-patterns-1812b.js",
+   "\"id\":\"P030\",\"n\":\"Leonard B. Harris\",\"f\":\"Leonard\",\"bs\":[\"harris\"],\"br\":\"harris\",\"b\":{\"y\":1823,\"q\":\"\",\"m\":12",
+   "\"id\":\"P030\",\"n\":\"Leonard B. Harris\",\"f\":\"Leonard\",\"bs\":[\"harris\"],\"br\":\"harris\",\"b\":{\"y\":1823,\"q\":\"\",\"m\":8"
+  ],
+  [
+   "clint-patterns-1812.js",
+   "\"id\":\"P030\",\"n\":\"Leonard B. Harris\",\"f\":\"Leonard\",\"bs\":[\"harris\"],\"br\":\"harris\",\"b\":{\"y\":1823,\"q\":\"\",\"m\":12",
+   "\"id\":\"P030\",\"n\":\"Leonard B. Harris\",\"f\":\"Leonard\",\"bs\":[\"harris\"],\"br\":\"harris\",\"b\":{\"y\":1823,\"q\":\"\",\"m\":8"
+  ],
+  [
+   "family-charts-878fd14.js",
+   "\"id\":\"P030\",\"n\":\"Leonard B. Harris\",\"f\":\"Leonard\",\"bs\":[\"harris\"],\"br\":\"harris\",\"b\":{\"y\":1823,\"q\":\"\",\"m\":12",
+   "\"id\":\"P030\",\"n\":\"Leonard B. Harris\",\"f\":\"Leonard\",\"bs\":[\"harris\"],\"br\":\"harris\",\"b\":{\"y\":1823,\"q\":\"\",\"m\":8"
+  ],
+  [
+   "whole-family-data.js",
+   "\"b\":[\"December 1823\",\"Reily, Butler County, Ohio\"]",
+   "\"b\":[\"August 1823\",\"Reily, Butler County, Ohio\"]"
+  ],
+  [
+   "whole-family-data.js",
+   "\"d\":[\"15 August 1998\",\"Big Creek, Clay County, Kentucky\"]",
+   "\"d\":[\"19 August 1998\",\"Big Creek, Clay County, Kentucky\"]"
+  ],
+  [
+   "mysteries.html",
+   "Andrew Harris married Ann Jennings. Leonard was born that same month.",
+   "Andrew Harris married Ann Jennings. Leonard was born about four months earlier."
+  ],
+  [
+   "tools/mysteries/solve-data.json",
+   "Andrew Harris married Ann Jennings. Leonard was born that same month.",
+   "Andrew Harris married Ann Jennings. Leonard was born about four months earlier."
+  ],
+  [
+   "mysteries.html",
+   "s marriage to Ann Jennings came the same month he was born.",
+   "s marriage to Ann Jennings came about four months after he was born."
+  ],
+  [
+   "tools/mysteries_evidence_25dec.py",
+   "s marriage to Ann Jennings came the same month he was born.",
+   "s marriage to Ann Jennings came about four months after he was born."
+  ],
+  [
+   "mysteries-trial.html",
+   "The family tree has December 1823, but no day.",
+   "The 1900 census has August 1823, but no day."
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Thomas Harris died at Chelsea, Massachusetts, in 1634, the first of the family in America.\"",
+   "\"tl\": \"Thomas Harris was the first of the family in America.\", \"storyNote\": \"Thomas Harris died at Chelsea, Massachusetts, in 1634, the first of the family in America.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Thomas Harris, son of Daniel, was born at Middletown in 1657.\"",
+   "\"tl\": \"The family was here by 1657.\", \"storyNote\": \"Thomas Harris, son of Daniel, was born at Middletown in 1657.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Samuel Harris, born in Connecticut in 1697, was in Cumberland County by the time his son Silas was born in 1733.\"",
+   "\"tl\": \"The family was here by 1733.\", \"storyNote\": \"Samuel Harris, born in Connecticut in 1697, was in Cumberland County by the time his son Silas was born in 1733.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Andrew Harris married in Butler County in December 1823, four months after his son Leonard was born at Reily.\"",
+   "\"tl\": \"Andrew Harris was in Butler County by December 1823, when he married there.\", \"storyNote\": \"Andrew Harris married in Butler County in December 1823, four months after his son Leonard was born at Reily.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Winfield Scott Harris was born in Hamilton County in 1852.\"",
+   "\"tl\": \"The family was here by 1852.\", \"storyNote\": \"Winfield Scott Harris was born in Hamilton County in 1852.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Leonard Stenson Harris of College Hill married Rose Stockman in Hamilton County on 26 April 1905.\"",
+   "\"tl\": \"The family was here by 1905.\", \"storyNote\": \"Leonard Stenson Harris of College Hill married Rose Stockman in Hamilton County on 26 April 1905.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"John Stenson died at Niagara Falls on 2 September 1850.\"",
+   "\"tl\": \"The family was here by 1850.\", \"storyNote\": \"John Stenson died at Niagara Falls on 2 September 1850.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Lizzie Stenson was born at Milan on 8 August 1864.\"",
+   "\"tl\": \"The family was here by 1864.\", \"storyNote\": \"Lizzie Stenson was born at Milan on 8 August 1864.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"John William Stenson died at Fairfield on 24 December 1910.\"",
+   "\"tl\": \"The family was here by 1910.\", \"storyNote\": \"John William Stenson died at Fairfield on 24 December 1910.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Rose Stockman married Leonard Stenson Harris of College Hill in 1905.\"",
+   "\"tl\": \"The family was here by 1905.\", \"storyNote\": \"Rose Stockman married Leonard Stenson Harris of College Hill in 1905.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"John Lunsford was born in Clay County in 1829.\"",
+   "\"tl\": \"The family was here by 1829.\", \"storyNote\": \"John Lunsford was born in Clay County in 1829.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Margaret Lunsford was born at Hamilton on 28 January 1923.\"",
+   "\"tl\": \"The family was here by 1923.\", \"storyNote\": \"Margaret Lunsford was born at Hamilton on 28 January 1923.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Thomas Brewer was born in London in 1540.\"",
+   "\"tl\": \"The family was here by 1540.\", \"storyNote\": \"Thomas Brewer was born in London in 1540.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"A John Brewer was born in Isle of Wight County, Virginia, in 1635.\"",
+   "\"tl\": \"The family was here by 1635.\", \"storyNote\": \"A John Brewer was born in Isle of Wight County, Virginia, in 1635.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Lanier Brewer was born in Surry County in 1716.\"",
+   "\"tl\": \"The family was here by 1716.\", \"storyNote\": \"Lanier Brewer was born in Surry County in 1716.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Prettyman Brewer was born in Moore County in 1787.\"",
+   "\"tl\": \"The family was here by 1787.\", \"storyNote\": \"Prettyman Brewer was born in Moore County in 1787.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Howell Brewer was born in Tennessee in 1822.\"",
+   "\"tl\": \"The family was here by 1822.\", \"storyNote\": \"Howell Brewer was born in Tennessee in 1822.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Mary Catherine McConnell was born in Virginia in 1741.\"",
+   "\"tl\": \"The family was here by 1741.\", \"storyNote\": \"Mary Catherine McConnell was born in Virginia in 1741.\""
+  ],
+  [
+   "storymap.html",
+   "\"storyNote\": \"Bertha Burns was born at Brutus in 1903 and married Thomas Ledford of Big Creek.\"",
+   "\"tl\": \"The family was here by 1903.\", \"storyNote\": \"Bertha Burns was born at Brutus in 1903 and married Thomas Ledford of Big Creek.\""
+  ],
+  [
+   "storymap.html",
+   "desc: m.storyNote || `Moved from",
+   "desc: m.tl || m.storyNote || `Moved from"
+  ]
+ ],
+ "mysteries": [
+  {
+   "id": "leonard-birth-month",
+   "near": "leonard-mother",
+   "b": "harris",
+   "c": "#B5532A",
+   "fam": "Harris family",
+   "q": "Was Leonard B. Harris born in August or December 1823?",
+   "s2": "A record with his birthday",
+   "s3": "Records disagree",
+   "need": "Does anyone have a family Bible page or another record with his birthday?",
+   "recs": [
+    [
+     "ev",
+     "./images/img-xw6kjau8q7.jpg",
+     "1900 census, Mill Creek Township, Ohio",
+     "Says he was born in August 1823 and was 76."
+    ],
+    [
+     "rec",
+     "img-aj9sqh4suz.jpg",
+     "His burial card, 1900",
+     "Says he was 77 when he died on 26 August 1900."
+    ],
+    [
+     "none",
+     "",
+     "Family tree",
+     "Gives December 1823."
+    ]
+   ],
+   "h": "What seems likely",
+   "t": "August. The census was taken while he was living, and the age on his burial card fits it. With a December birthday he would have been 76 when he died.",
+   "alt": [
+    "Against it",
+    "The family tree gives December 1823, and one other tree entry gives 1824."
+   ],
+   "nxt": [
+    "A family Bible page or a photo of his gravestone.",
+    "His 1861 marriage record, which may give his age."
+   ],
+   "links": [
+    [
+     "wheel.html?person=P030",
+     "Leonard on the Family Wheel"
+    ]
+   ],
+   "person": "P030",
+   "ev": [
+    {
+     "f": "./images/img-xw6kjau8q7.jpg",
+     "t": "1900 census: Leonard B. Harris household",
+     "k": "Census",
+     "kd": "1900",
+     "c": "L. B. Harris, 76, a farmer in Mill Creek Township, Ohio, born in August 1823.",
+     "sx": "1900 U.S. census, Mill Creek Township, Hamilton County, Ohio, enumeration district 311, sheet 16 (roll 1283). National Archives; image from the Internet Archive.",
+     "pp": [
+      [
+       "Leonard B. Harris",
+       "P030"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
