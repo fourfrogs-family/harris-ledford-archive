@@ -7,7 +7,7 @@
       newspapers and Family Mysteries.
    2. Loads the engine's ff-search.js after nav-shell.js on every page that has the shared header.
    Never searched (fail closed): private people and their relatives; living relatives; an undated close relative (06 H-fs-a);
-   newspaper items held for review; anything with no family named.
+   newspaper items held for privacy (one shown only in brief is found by its headline and brief); anything with no family named.
    Run it after any builder that changes those pages, then version_tags.py. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
@@ -101,7 +101,7 @@ const item = (k, n, u, y, s, b, x) => { b = known(b); if (!b.length || !plain(n)
 (D.DISCOVERY_STORIES || []).forEach((x, i) => { if (!x || x.privacyHold) return; item('story', x.t, 'discoveries.html?view=stories&book=' + i, x.y, x.pl, x.b, [names(x.who), x.d].join('; ')); });
 const pic = (k) => (x) => { if (!x || x.privacyHold) return; item(k, x.t, 'discoveries.html?view=' + (k === 'photo' ? 'album' : 'records') + '&photo=' + encodeURIComponent(x.f.split('/').pop()), x.yl || x.y, x.pl, x.bs, [names(x.pp), x.k, x.c].join('; ')); };
 (D.FF_ALBUM || []).forEach(pic('photo')); (D.FF_RECORDS || []).forEach(pic('record'));
-(D.DISCOVERY_PAPERS || []).forEach((x, i) => { if (!x || x.privacyHold || x.held) return; item('paper', x.head, 'discoveries.html?view=papers&paper=' + i, x.date || x.y, x.mast || '', x.bs || x.b, [names(x.who), x.cap || x.deck, x.cite].join('; ')); });
+(D.DISCOVERY_PAPERS || []).forEach((x, i) => { if (!x || x.privacyHold) return; item('paper', x.head, 'discoveries.html?view=papers&paper=' + i, x.date || x.y, x.mast || '', x.bs || x.b, [names(x.who), x.cap || x.deck, x.cite].join('; ')); });
 if (has('mysteries.html')) {
   const re = /<li data-b="([^"]*)"[^>]*>\s*<details class="my"[^>]*id="([^"]+)"[\s\S]*?<h2 class="q">([\s\S]*?)<\/h2>([\s\S]*?)<\/li>\s*(?=<li|<\/ul>)/g; let m; const h = rd('mysteries.html');
   while ((m = re.exec(h))) item('mystery', m[3], 'mysteries.html?open=' + encodeURIComponent(m[2]), '', fams(m[1].split(/[ ,]+/)), m[1].split(/[ ,]+/), '');

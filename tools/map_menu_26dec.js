@@ -211,7 +211,9 @@ function page() {
     const lk = state.overview ? ovLineKeys() : activeLineKeys().map((k) => state.branch + '|' + k);
     const keys = lk.length ? lk : ovList().flatMap((b) => BRANCH_META[b].lineFilters.map((f) => b + '|' + f.key));
     const name = state.overview ? (lk.length ? lk.map(ovLineLabel).join(' and ') : ovIsAll() ? 'the whole family' : ovList().map(ovName).join(' and ')) : ovName(state.branch);
-    return split({ name, wheel: 1, people: uniq(onLines(keys)) }, lineDocList());
+    const people = onLines(keys);   // the whole family is never fewer than one map layer shows: brothers, sisters and spouses named there count too
+    if (name === 'the whole family' && !(window.FFShare && FFShare.on)) (window.ffMapLayers ? ffMapLayers.layers : []).forEach((l) => l.journeys.forEach((j) => { (j.people || []).forEach((p) => people.push(person(p.n, (/person=(P\d+)/.exec(p.href || '') || [])[1]))); (j.rows || []).forEach((r) => (r.who || [r]).forEach((p) => p.n && people.push(person(p.n, p.pid)))); }));
+    return split({ name, wheel: 1, people: uniq(people) }, lineDocList());
   }
   const size = (k) => k === 'people' ? (F.people ? F.people.length : F.np) : k === 'photos' ? (F.photos ? F.photos.length : F.nph) : k === 'docs' ? (F.docs ? F.docs.length : F.ndc) : (window.ffPlaceCount ? ffPlaceCount() : 0);
   function paint() {
