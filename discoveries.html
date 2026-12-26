@@ -176,7 +176,7 @@
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script src="/assets/feedback/ff-feedback.js?v=a323c569" defer></script>
+<script src="/assets/feedback/ff-feedback.js?v=e5cb07f7" defer></script>
 <title>Discoveries: Harris &amp; Ledford Family Archive</title>
 <meta name="robots" content="noindex" />
 <meta property="og:type" content="website" />
@@ -1282,7 +1282,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   /* Controls that fill a clipped frame: the ring sits just inside the edge. */
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
-<script src="family-lines-data.js?v=ff1bc5d4"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=b29493e9"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=9458ea0b"></script><!-- /SITE-SEARCH-26DEC -->
+<script src="family-lines-data.js?v=ff1bc5d4"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=b29493e9"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=d3b1c4e9"></script><!-- /SITE-SEARCH-26DEC -->
 <style id="fl-host-css">#fl-host{display:flex;padding:8px 16px;border-bottom:1px solid var(--hair,#e4dccf)}#fl-host>#ff-lines{flex:1 1 0;min-width:0}</style>
 <style id="numbers-fix-13dec">
 /* 06 Numbers QA, 13 Dec 2026: same in all three archives */
@@ -3147,7 +3147,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   }
   /* ZOOM-PREDICTABLE-24DEC */
   // Founder QC item 24: fit (0) and three steps larger. Labels never change; the zoom group stays in one corner.
-  var ZSTEP = [0, 125, 150, 200, 300];   /* VIEWER2-26DEC: smaller steps */
+  var ZSTEP = [0, 160, 240, 360];
   function zLevel() { return +(document.getElementById('v-img').getAttribute('data-z') || 0); }
   function setZoom(on, fx, fy) {
     var img = document.getElementById('v-img'), box = img.parentNode, was = zLevel();
@@ -3174,7 +3174,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
         if (!(a.right <= r.left || a.left >= r.right || a.bottom <= r.top || a.top >= r.bottom)) g.style.left = (parseFloat(g.style.left) + a.right - r.left + 8) + 'px'; } }   // 06 F-zp-b: top corner of the picture, clear of Previous, Next and the button row
     document.getElementById('v-zin').disabled = off || z >= ZSTEP.length - 1;
     document.getElementById('v-zout').disabled = off || z <= 0;
-    document.getElementById('v-zfit').disabled = off || z <= 0; var zf = document.getElementById('v-zfit'); zf.firstChild.nodeValue = z ? ZSTEP[z] + '%' : 'Fit'; zf.setAttribute('aria-label', z ? 'Zoomed to ' + ZSTEP[z] + '%. Back to fit' : 'Fit to window');   /* VIEWER2-26DEC */
+    document.getElementById('v-zfit').disabled = off || z <= 0;
   }
   function toggleZoom(ev) {
     var img = document.getElementById('v-img'), z = zLevel(), fx = null, fy = null;
@@ -5935,7 +5935,6 @@ document.addEventListener('error', function (e) {
 })();
 </script>
 <!-- /VIEWER-STEADY-25DEC -->
-<!-- FF-VIEWER2-26DEC --><script>window.FF_VIEWER2 = {"code":"HLA","same":{"img-g7stje4ifu.jpg":"img-2imhaeicnn.jpg"}};</script><script src="ff-viewer2.js?v=510b140f" defer></script><!-- /FF-VIEWER2-26DEC -->
 <!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=b934f194"></script><script src="photo-tags.js?v=c3ed44bb"></script><!-- /PHOTO-TAGS-14DEC -->
 </body>
 </html>
