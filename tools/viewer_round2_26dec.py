@@ -24,7 +24,7 @@ REPO = os.path.basename(ROOT)
 CODE = {'georgeson-hiam': 'GH', 'harris-ledford-archive': 'HLA'}.get(REPO, '')
 SRC = os.path.join(ROOT, 'tools', 'viewer2', 'ff-viewer2.js')
 SAME = os.path.join(ROOT, 'tools', 'viewer2-same.json')
-MARK = re.compile(r'\n?<!-- FF-VIEWER2-26DEC -->.*?<!-- /FF-VIEWER2-26DEC -->', re.S)
+MARK = re.compile(r'\n?<!-- FF-VIEWER2-26DEC -->.*?<!-- /FF-VIEWER2-26DEC -->\n?', re.S)
 VIEWER = re.compile(r'id="(?:v-img|lb-img|lightbox-img)"')
 FEED = re.compile(r'(/assets/feedback/ff-feedback\.js)(?:\?v=[0-9a-f]*)?')
 OLD_STEPS, NEW_STEPS = 'var ZSTEP = [0, 160, 240, 360];', 'var ZSTEP = [0, 125, 150, 200, 300];   /* VIEWER2-26DEC: smaller steps */'
@@ -56,9 +56,18 @@ def page_text(t, cfg, fv):
     return t
 
 
+def stamper():
+    ns = {}
+    f = os.path.join(ROOT, 'tools', 'version_tags.py')
+    if os.path.isfile(f):
+        exec(compile(open(f).read().split("\nif __name__ == '__main__':")[0], f, 'exec'), ns)
+    return ns.get('stamp', lambda t, root='.': t)
+
+
 def main():
     check = '--check' in sys.argv
     os.chdir(ROOT)
+    stamp = stamper()
     same = json.load(open(SAME)) if os.path.isfile(SAME) else {}
     same = {k: v for k, v in same.items() if not k.startswith('_')}
     cfg = {'code': CODE, 'same': same}
@@ -71,10 +80,14 @@ def main():
         if not VIEWER.search(t):
             continue
         want[page] = page_text(t, cfg, fv)
+    pages = [k for k in want if k.endswith('.html')]
     tool = os.path.join('tools', 'zoom_predictable_24dec.py')
     if os.path.isfile(tool):
         t = open(tool, encoding='utf-8').read()
         want[tool] = t.replace(OLD_STEPS, NEW_STEPS).replace(OLD_FIT, NEW_FIT) if NEW_FIT not in t else t.replace(OLD_STEPS, NEW_STEPS)
+    if not check: open('ff-viewer2.js', 'w', encoding='utf-8').write(js)
+    for k in pages:
+        want[k] = stamp(want[k])
     for f, new in want.items():
         old = open(f, encoding='utf-8').read() if os.path.isfile(f) else None
         if old == new:
