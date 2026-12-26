@@ -24,7 +24,7 @@ REPO = os.path.basename(ROOT)
 CODE = {'georgeson-hiam': 'GH', 'harris-ledford-archive': 'HLA'}.get(REPO, '')
 SRC = os.path.join(ROOT, 'tools', 'viewer2', 'ff-viewer2.js')
 SAME = os.path.join(ROOT, 'tools', 'viewer2-same.json')
-MARK = re.compile(r'\n?<!-- FF-VIEWER2-26DEC -->.*?<!-- /FF-VIEWER2-26DEC -->\n?', re.S)
+MARK = re.compile(r'\n?<!-- FF-VIEWER2-26DEC -->.*?<!-- /FF-VIEWER2-26DEC -->', re.S)
 VIEWER = re.compile(r'id="(?:v-img|lb-img|lightbox-img)"')
 FEED = re.compile(r'(/assets/feedback/ff-feedback\.js)(?:\?v=[0-9a-f]*)?')
 OLD_STEPS, NEW_STEPS = 'var ZSTEP = [0, 160, 240, 360];', 'var ZSTEP = [0, 125, 150, 200, 300];   /* VIEWER2-26DEC: smaller steps */'
@@ -45,8 +45,8 @@ def page_text(t, cfg, fv):
     t = MARK.sub('', t)
     block = ('\n<!-- FF-VIEWER2-26DEC --><script>window.FF_VIEWER2 = ' + json.dumps(cfg, separators=(',', ':')) + ';</script>'
              '<script src="ff-viewer2.js" defer></script><!-- /FF-VIEWER2-26DEC -->')
-    i = t.rfind('</body>')
-    t = t[:i] + block + '\n' + t[i:] if i >= 0 else t + block
+    m = re.search(r'<body[^>]*>', t)   # just inside <body>: other tools keep their blocks at the end of the page
+    t = t[:m.end()] + block + t[m.end():] if m else t + block
     if fv:
         t = FEED.sub(lambda m: m.group(1) + '?v=' + fv, t)
     if OLD_STEPS in t:
