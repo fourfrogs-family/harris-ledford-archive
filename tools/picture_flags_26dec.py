@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Clint's pictures: three Desk data flags, settled by the Research frog (26 Dec 2026). Idempotent.
+"""Clint's pictures: the four Desk data flags, settled by the Research frog (26 Dec 2026). Idempotent.
      python3 tools/picture_flags_26dec.py [--check]
 Source: captions-26dec/clint-picture-flags-settled-v1.md (project folder).
   1. Six pictures lose a year that no source gives (Images!D blank, Ancestry title has none). If a record later dates
      one, put the year back with that source. Carl Ledford's portrait also loses the Wheel's "gy": 1964.
   2. The two Harry Barnett pictures were numbered the wrong way round: img-bia9gu6n7h is 2 of 2, img-ykz3hqcdei 1 of 2.
   3. img-q47nqmf4yz shows Leonard with two women: "Leonard Stenson Harris with two women, 1930s" (no "unnamed" in a title).
-Samuel Harris's birth year (flag 4) waits for the Desk readback; not here.
+  4. Samuel Harris Sr. (P078) was born in 1696, year only, place unknown: the printed Cumberland County Genealogical
+     Data (p79) gives 1696, which fits the stone's "77th year" in January 1773 (Desk PASS, sheet People P078 written).
+     John Carl Harris's tree gives 8 June 1697 at Fairfield, Connecticut; that stays in whole-family-data.js and on the
+     tree-marked Calendar and map stops, and becomes one record row on the samuel-harris-stone mystery.
 Run after the data builders and context_captions; then linker, version_tags, secret_share pages."""
 import glob, json, os, re, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -45,7 +48,48 @@ def fix(o, f):
     return o
 
 
-files = [p for p in sorted(set(glob.glob('*.html') + glob.glob('*.js'))) if 'trial' not in p]
+# 4. Samuel Harris Sr. (P078): born 1696, year only
+P78 = [
+    # the Calendar keeps the tree's day, marked as the tree's (like the other tree-only dates)
+    (r'(\{"m":6,"d":8,"y":1697,"e":"Birth","p":\[\["Samuel Harris Sr\.","P078"\]\],"pl":"Fairfield, Connecticut","b":"harris","t":"")\}',
+     r'\1,"q":"From a family tree, no other sources"}'),
+    (r'(\["P078", ?"Samuel Harris Sr\.", ?")1697( ?– ?1773)', r'\g<1>1696\2'),
+    (r'(\["P078","Samuel Harris Sr\.","1696–1773","harris",)1697', r'\g<1>1696'),
+    (r'(\{"id":"P078","n":"Samuel Harris Sr\.","a":512,"b":"harris","y":")1697', r'\g<1>1696'),
+    (r'(\{"id":"P078","n":"Samuel Harris Sr\.","l":")1697( – 1773"[^{}]*? )1697( – 1773)', r'\g<1>1696\g<2>1696\3'),
+    (r'(\{"id":"P078","n":"Samuel Harris Sr\.","l":")1697', r'\g<1>1696'),
+    (r'("u":"wheel\.html\?person=P078","w":[\d.]+,"y":")1697', r'\g<1>1696'),
+    (r'("id":"P078","n":"Samuel Harris Sr\.","f":"Samuel","s":"M","br":"harris","g":10,"c":"United States","u":"unproven","b":)\{"y":1697,"q":"","t":"8 June 1697","m":6,"d":8\}', r'\g<1>{"y":1696,"q":"","t":"1696"}'),
+    # no birth day, so no birth season; his age at Silas's birth follows the year
+    (r'("id":"P078","n":"Samuel Harris Sr\.",[^{}]*?"b":\{"y":1696,"q":"","t":"1696"\}),"z":\[2,\[2,3\]\]', r'\1'),
+    (r'("id":"P078","n":"Samuel Harris Sr\.",(?:[^{}]|\{[^{}]*\})*?"ev":\[\[)36(,"child",1733,"had Silas Harris")', r'\g<1>37\2'),
+    (r'("n":"Samuel Harris Sr\.","f":"Samuel","bs":\["harris"\],"br":"harris","b":)\{"y":1697,"q":"","m":6,"d":8\}', r'\g<1>{"y":1696,"q":""}'),
+]
+W78 = [('"lifespan":"1697 – 1773"', '"lifespan":"1696 – 1773"'), ('"birthDate":"8 June 1697"', '"birthDate":"1696"'),
+       ('"birthPlace":"Fairfield, Connecticut"', '"birthPlace":""'), ('["Born","8 June 1697","FAIRFIELD_CT"]', '["Born","1696",""]'),
+       ('"ageAtDeath":75', '"ageAtDeath":76')]
+NOTE78 = ' A printed book of Cumberland County families gives his birth as 1696. John Carl Harris\'s family tree gives 8 June 1697 at Fairfield, Connecticut.'
+TREE_LI = ('<li><span class="rec"><span class="rec-tx"><b>John Carl Harris\'s family tree</b>Gives 8 June 1697 at Fairfield, Connecticut.'
+           '</span></span></li>')
+
+
+def samuel(p, s):
+    if p.startswith('wheel') and p.endswith('.html'):
+        m = re.search(r'\{"ahn":\d+,"gen":\d+,"pid":"P078"', s)
+        if m:
+            _, z = DEC.raw_decode(s[m.start():]); o = s[m.start():m.start() + z]
+            for a, b in W78: o = o.replace(a, b)
+            if NOTE78.strip() not in o:
+                o = re.sub(r'"notes":"((?:[^"\\]|\\.)*)"', lambda q: '"notes":"' + q[1] + NOTE78 + '"', o, count=1)
+            s = s[:m.start()] + o + s[m.start() + z:]
+    if p == 'mysteries.html':
+        i = s.find('id="samuel-harris-stone"'); j = s.find('</ul>', s.find('<ul class="src">', i))
+        if i > 0 and 'family tree</b>Gives 8 June 1697' not in s[i:j]: s = s[:j] + TREE_LI + s[j:]
+    for a, b in P78: s = re.sub(a, b, s)
+    return s
+
+
+files = [p for p in sorted(set(glob.glob('*.html') + glob.glob('*.js'))) if 'trial' not in p and p != 'whole-family-data.js']
 for p in files:
     s0 = s = open(p, encoding='utf-8').read()
     for f in NOYEAR + list(NUM):
@@ -53,6 +97,7 @@ for p in files:
         for a, z in objects(s, f):
             s = s[:a] + fix(s[a:z], f) + s[z:]
     s = s.replace(OLD_T, NEW_T)
+    s = samuel(p, s)
     if s != s0:
         changed.append(p)
         if not CHECK: open(p, 'w', encoding='utf-8').write(s)
