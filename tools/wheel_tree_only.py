@@ -7,7 +7,7 @@ people to be brought into clint's wheel").
 What it does
   - Adds every direct ancestor the sheet held back ("Sheet only: held back (generation 8 or earlier, tree only)", 74 people,
     generations 8 to 17) to ANCESTORS, marked the same way as the tree-only people already on the Wheel: uncertainty
-    "Working Theory" and the standard "Unproven: ... John Harris's family tree on Ancestry ..." note.
+    "Working Theory" and the standard "Unproven: ... John Carl Harris's family tree on Ancestry ..." note.
   - On the Harris line above Leonard B. (everyone above Andrew Harris, ahn 64) adds one sentence saying a records check
     points to a different Andrew, so the line may belong to another family (Harris QC, 3 Dec 2026).
   - Adds the places they need to PLACES, and empties DEEP (the "Further back" lists), since everyone in them is now on the Wheel.
@@ -23,7 +23,7 @@ from visitor_text import visitor   # viewers get the short, plain version (Halle
 DATA = 'tools/tree_only_ancestors.json'
 if '--data' in sys.argv: DATA = sys.argv[sys.argv.index('--data') + 1]
 TREE_LABEL = "From a family tree, no other sources"   # Halley's wording, 4 Dec 11:55 am
-PROOF = "Unproven: the link to parents comes from John Harris's family tree on Ancestry and no record has been seen yet."
+PROOF = "Unproven: the link to parents comes from John Carl Harris's family tree on Ancestry and no record has been seen yet."
 HARRIS_DOUBT = ("A records check in December 2026 suggests Leonard B. Harris's father was a younger Andrew Harris than the one in the tree, "
                 "so this Harris line above Leonard B. may belong to another family.")
 

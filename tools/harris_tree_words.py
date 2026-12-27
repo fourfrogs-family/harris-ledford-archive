@@ -1,7 +1,7 @@
 """Clint's Wheel and Home: no bare "the tree" (Halley, 4 Dec 2026, about midnight: "remove the 121 mentions").
 
 Visitors won't know whose tree "the tree" is. Every mention that means John Harris's tree names it:
-"John Harris's family tree on Ancestry" (the same words as on his StoryMap, tools/harris_copy_3dec.py). "Unproven (tree
+"John Carl Harris's family tree on Ancestry" (the same words as on his StoryMap, tools/harris_copy_3dec.py). "Unproven (tree
 only):" in the Wheel's research notes becomes "Unproven:" (the note itself says where the link comes from).
 Left as they are: the literal tree ("reading his bible under the tree in the back yard"), the hidden "Twice in the tree"
 colouring (not shown), and the §6 heading "Further back in the family tree" (the same on every family site).
@@ -10,7 +10,7 @@ Harris & Ledford site only. Run from the repo root; safe to run again.
 """
 import re
 
-JH = "John Harris's family tree on Ancestry"
+JH = "John Carl Harris's family tree on Ancestry"
 KEEP = ("under the tree in the back yard", "Twice in the tree", "In the tree twice", "Further back in the family tree")
 
 def fix(s):
