@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script src="family-media-list.js?v=f9cc419c"></script><script src="ff-family-media.js?v=eb982286"></script>
+<script src="family-media-list.js?v=f9cc419c"></script><script src="ff-family-media.js?v=f432e53f"></script>
   <script src="/assets/feedback/ff-feedback.js?v=241562ab" defer></script>
   <title>Harris &amp; Ledford Family Archive: Family Wheel</title>
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
@@ -249,7 +249,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 </style>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
-<link rel="stylesheet" href="brand.css?v=c5d41950" />
+<link rel="stylesheet" href="brand.css?v=1a8e4f57" />
 <script src="brand.js?v=d071dc49" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
@@ -3973,7 +3973,7 @@ html body:not(#ff-x):not(#ff-y):not(#ff-z) #wh-bar span.lens-pick > .whb-box > #
       const years = rows.map((r) => parseInt(r.y, 10)).filter(Boolean);
       const el = document.createElement('details'); el.id = 'deep-box'; el.dataset.ahn = String(state.selectedAhn);
       el.innerHTML = `<summary>Further back in the family tree: ${rows.length} more ${rows.length === 1 ? 'ancestor' : 'ancestors'}${years.length ? ', to ' + Math.min(...years) : ''}</summary>
-        <p class="dn">These names come from John Harris's family tree on Ancestry, exactly as entered there. No record has been checked for any of them yet, so read them as leads for a genealogist, not as findings.</p>
+        <p class="dn">These names come from John Carl Harris's family tree on Ancestry, exactly as entered there. No record has been checked for any of them yet, so read them as leads for a genealogist, not as findings.</p>
         <ol>${rows.map((r) => `<li style="padding-left:${4 + Math.min(r.d, 9) * 14}px"><span class="dr">${esc(r.r)}</span><b>${esc(r.n)}</b>${r.y ? ' <span style="color:#4a4250">' + esc(r.y) + '</span>' : ''}${(r.b || r.e) ? `<span class="dp">${r.b ? 'born ' + esc(r.b) : ''}${r.b && r.e ? ' · ' : ''}${r.e ? 'died ' + esc(r.e) : ''}</span>` : ''}${r.x ? `<span class="dp">${esc(r.x)}</span>` : ''}</li>`).join('')}</ol>`;
       box.appendChild(el);
     };

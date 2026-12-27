@@ -2,7 +2,7 @@
 
   C1 "the tree": visitors won't know who "the tree" is. Where a stop or crossing is already marked as unproven (dashed
      line, dashed timeline card, the stop's "Unproven" box), the "The tree says / has / names" lead-in goes and the fact
-     is said plainly. Where the tree has to stay the subject, it is named: "John Harris's family tree on Ancestry".
+     is said plainly. Where the tree has to stay the subject, it is named: "John Carl Harris's family tree on Ancestry".
      (The Wheel pages' ~121 mentions go to the Harris QC chat as a change request, with his sheet updated to match.)
   C2 the Stockmann stop: "The pin marks the country; his home town has not been found." comes out of the text; the stop
      is drawn as a wide hollow ring instead of a dot, and the Map key gains "Wide ring: only the country is known"
@@ -13,7 +13,7 @@ Run from the repo root; safe to run again ("already" when done). Every replaceme
 def load(p): return open(p, encoding='utf-8').read()
 def save(p, s): open(p, 'w', encoding='utf-8').write(s)
 
-JH = "John Harris's family tree on Ancestry"
+JH = "John Carl Harris's family tree on Ancestry"
 EDITS = [
     ("The family tree carries the Harris name further back, to a Cotswold village", "The Harris name goes further back, to a Cotswold village"),
     ("The family tree takes the Brewers back to London and tidewater Virginia by 1635", "The Brewers go back to London and tidewater Virginia by 1635"),

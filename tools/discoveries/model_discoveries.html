@@ -1268,7 +1268,7 @@ html body #fr-sur .ff-row > .ff-act { min-height: 48px; }
       return '<div class="shelfrow">' + (state.draft && ri === 0 ? GOLDBOOK : '') + r.map(function (i) {
         var x = S[i], z = bookSize(x), h = 0; for (var c = 0; c < x.t.length; c++) h = (h * 31 + x.t.charCodeAt(c)) % 9973;   // steady per title, so a book looks the same however the shelf is sorted
         return (shelf.label[i] ? '<div class="divider"><span>' + esc(shelf.label[i]) + '</span></div>' : '') +
-          '<button type="button" class="book s' + (h % 3) + '" data-book="' + i + '" aria-expanded="false" aria-label="' + esc(x.y + ': ' + x.t) + '" style="--c:' + col(x.b) + ';--dk:' + [0, 8, 14, 4, 18][h % 5] + '%;width:' + (z.w + [0, 2, 4][h % 3]) + 'px;height:' + z.h + 'px"><span class="ttl" style="' + 'height:' + (z.h - 48) + 'px">' + esc(x.t) + '</span><span class="yr">' + esc(x.y) + '</span></button>';
+          '<button type="button" class="book s' + (h % 3) + '" data-book="' + i + '" aria-expanded="false" aria-label="' + esc(x.y + ': ' + x.t) + '" style="--c:' + col(x.b) + ';--dk:' + [0, 8, 14, 4, 18][h % 5] + '%;width:' + (z.w + [0, 2, 4][h % 3]) + 'px;height:' + z.h + 'px"><span class="ttl" style="' + 'height:' + (z.h - 48) + 'px">' + esc(x.t) + '</span> <span class="yr">' + esc(x.y) + '</span></button>';
       }).join('') + '</div>';
     }).join('');
     shelf.width = box.clientWidth;
