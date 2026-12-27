@@ -7,9 +7,12 @@
   'use strict';
   var D = window.FF_WHOLE_FAMILY; if (!D) return;
   var P = D.people, M = D.meta, byId = {}, byAhn = {};
+  // A share link lists only the families it shares (27 Dec 2026), like every other page
+  if (window.FFShare && FFShare.on) P = P.filter(function (p) { return p.br && FFShare.has(p.br); });
   P.forEach(function (p) { byId[p.id] = p; if (p.ahn) byAhn[p.ahn] = p; });
   var BR = {}, ORDER = [];
   ((window.FF_LINES_DATA || {}).branches || []).forEach(function (b) { BR[b.key] = { name: b.name, color: b.color }; ORDER.push(b.key); });
+  if (M.order) ORDER.sort(function (a, b) { return M.order.indexOf(a) - M.order.indexOf(b); });
   var OTHER = { name: 'Married in, and other links', color: '#B8B0A0' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function surname(p) { var w = p.n.replace(/\([^)]*\)|"[^"]*"/g, ' ').trim().split(/\s+/); var l = w[w.length - 1] || ''; return /^(sr|jr|i+|reverend|knight)\.?$/i.test(l) && w.length > 1 ? w[w.length - 2] : l; }
@@ -79,11 +82,11 @@
 
   var pills = '<button type="button" class="fb" data-br="all" aria-pressed="true">Everyone</button>' + ORDER.map(function (k) {
     return '<button type="button" class="fb" data-br="' + k + '" aria-pressed="false" style="--c:' + BR[k].color + '"><i></i>' + esc(BR[k].name) + '</button>';
-  }).join('') + '<button type="button" class="fb" data-br="other" aria-pressed="false" style="--c:' + OTHER.color + '"><i></i>Married in</button>';
+  }).join('') + (P.some(function (p) { return !p.br; }) ? '<button type="button" class="fb" data-br="other" aria-pressed="false" style="--c:' + OTHER.color + '"><i></i>Married in</button>' : '');
   main.innerHTML =
     '<h1>Everyone in the family tree</h1>' +
-    '<p class="lede"><b>' + P.length + ' people</b> from ' + esc(M.tree) + ' (exported ' + esc(M.export) + '), going back ' + M.deepest + ' generations, together with the family’s own research. ' +
-    'People marked <span class="tag tree" style="vertical-align:1px">Family tree</span> have not been checked against records yet.</p>' +
+    '<p class="lede"><b>' + P.length + ' people</b>' + (M.tree ? ' from ' + esc(M.tree) + ' (exported ' + esc(M.export) + '), going back ' + M.deepest + ' generations, together with the family’s own research. ' +
+    'People marked <span class="tag tree" style="vertical-align:1px">Family tree</span> have not been checked against records yet.' : window.FFShare && FFShare.on ? '.' : ', going back ' + M.deepest + ' generations.') + '</p>' +
     '<div class="tools"><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a4250" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>' +
     '<input id="wf-q" type="search" placeholder="Search a name, place or year" autocomplete="off" aria-label="Search a name, place or year"></label></div>' +
     '<div class="tools" role="group" aria-label="Family line">' + pills + '</div>' +

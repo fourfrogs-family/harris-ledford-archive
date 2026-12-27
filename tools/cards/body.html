@@ -146,7 +146,7 @@
     return '<svg viewBox="0 0 200 200" role="img" aria-label="' + esc(d.label) + ' deck"><circle cx="100" cy="100" r="70" fill="none" stroke="' + t + '" stroke-width="4" opacity=".8"/>' +
       '<circle cx="100" cy="100" r="60" fill="none" stroke="' + t + '" stroke-width="1.5" opacity=".6"/>' +
       '<text x="100" y="94" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="' + t + '">THE</text>' +
-      '<text x="100" y="120" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="' + (d.label.length > 6 ? 24 : 30) + '" fill="' + t + '">' + esc(d.label) + '</text>' +
+      '<text x="100" y="120" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="' + (d.label.length > 10 ? 17 : d.label.length > 9 ? 20 : d.label.length > 6 ? 24 : 30) + '" fill="' + t + '">' + esc(d.label) + '</text>' +
       '<text x="100" y="140" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="13" letter-spacing="2" fill="' + t + '">DECK</text></svg>';
   }
   var SURPRISE = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="52" y="34" width="96" height="132" rx="10" fill="#F6E3A8" stroke="#8A6A1E" stroke-width="4" transform="rotate(-8 100 100)"/><rect x="52" y="34" width="96" height="132" rx="10" fill="#FFFFFF" stroke="#8A6A1E" stroke-width="4" transform="rotate(6 100 100)"/><text x="100" y="128" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="84" fill="#5C4510">?</text></svg>';
