@@ -1,0 +1,386 @@
+{
+ "ASHE_CO": {
+  "n": "Ashe County, North Carolina",
+  "v": "ok"
+ },
+ "AUGUSTA_CO": {
+  "n": "Augusta County, Virginia",
+  "v": "ok"
+ },
+ "BEAR_BRANCH_KY": {
+  "n": "Bear Branch, Leslie County, Kentucky",
+  "v": "ok"
+ },
+ "BELFORD": {
+  "n": "Belford, Northumberland",
+  "v": "ok"
+ },
+ "BIG_CREEK_KY": {
+  "n": "Big Creek, Clay County, Kentucky",
+  "v": "ok"
+ },
+ "BLUNHAM": {
+  "n": "Blunham, Bedfordshire",
+  "v": "ok"
+ },
+ "BRISTOL_ENG": {
+  "n": "Bristol",
+  "v": "ok"
+ },
+ "BRUNSWICK_CO_VA": {
+  "n": "Brunswick County, Virginia",
+  "v": "ok"
+ },
+ "BRUTUS_KY": {
+  "n": "Brutus, Clay County, Kentucky",
+  "v": "ok"
+ },
+ "BUTLER_CO_OH": {
+  "n": "Butler County, Ohio",
+  "v": "ok"
+ },
+ "CECIL_CO": {
+  "n": "Cecil County, Maryland",
+  "v": "ok"
+ },
+ "CHARD": {
+  "n": "Chard, Somerset",
+  "v": "ok"
+ },
+ "CHARLES_CITY": {
+  "n": "Charles City County, Virginia",
+  "v": "ok"
+ },
+ "CHELTENHAM": {
+  "n": "Cheltenham, Gloucestershire",
+  "v": "ok"
+ },
+ "CINCINNATI": {
+  "n": "Cincinnati, Ohio",
+  "v": "ok"
+ },
+ "CLAY_CO_KY": {
+  "n": "Clay County, Kentucky",
+  "v": "ok"
+ },
+ "COHANSEY_NJ": {
+  "n": "Cohansey, New Jersey",
+  "v": "ok"
+ },
+ "CREWKERNE": {
+  "n": "Crewkerne, Somerset",
+  "v": "ok"
+ },
+ "CUMBERLAND_CO_NJ": {
+  "n": "Cumberland County, New Jersey",
+  "v": "ok"
+ },
+ "DEKALB_CO_IL": {
+  "n": "DeKalb County, Illinois",
+  "v": "ok"
+ },
+ "DUNLAP_KS": {
+  "n": "Dunlap, Morris County, Kansas",
+  "v": "ok"
+ },
+ "ENFIELD_IL": {
+  "n": "Enfield, Illinois",
+  "v": "ok"
+ },
+ "ENGLAND": {
+  "n": "England",
+  "v": "ok"
+ },
+ "ESTILL_CO": {
+  "n": "Estill County, Kentucky",
+  "v": "ok"
+ },
+ "FAIRFIELD_CT": {
+  "n": "Fairfield, Connecticut",
+  "v": "ok"
+ },
+ "FAIRFIELD_OH": {
+  "n": "Fairfield, Butler County, Ohio",
+  "v": "ok"
+ },
+ "FLOYD_CO_KY": {
+  "n": "Floyd County, Kentucky",
+  "v": "ok"
+ },
+ "GLOUCESTERSHIRE": {
+  "n": "Gloucestershire",
+  "v": "ok"
+ },
+ "GOOSE_ROCK_KY": {
+  "n": "Goose Rock, Clay County, Kentucky",
+  "v": "ok"
+ },
+ "GREAT_MUNDEN": {
+  "n": "Great Munden, Hertfordshire",
+  "v": "ok"
+ },
+ "HAMILTON_CO_OH": {
+  "n": "Hamilton County, Ohio",
+  "v": "ok"
+ },
+ "HAMILTON_OH": {
+  "n": "Hamilton, Butler County, Ohio",
+  "v": "ok"
+ },
+ "HATHEROP": {
+  "n": "Hatherop, Gloucestershire",
+  "v": "ok"
+ },
+ "HERTFORDSHIRE": {
+  "n": "Hertfordshire",
+  "v": "ok"
+ },
+ "HOPEWELL_CUMB": {
+  "n": "Hopewell, Cumberland County, New Jersey",
+  "v": "ok"
+ },
+ "HOPEWELL_MERCER": {
+  "n": "Hopewell, Mercer County, New Jersey",
+  "v": "ok"
+ },
+ "HYDEN_KY": {
+  "n": "Hyden, Leslie County, Kentucky",
+  "v": "ok"
+ },
+ "INDEPENDENCE_KY": {
+  "n": "Independence, Kenton County, Kentucky",
+  "v": "ok"
+ },
+ "IREDELL_CO": {
+  "n": "Iredell County, North Carolina",
+  "v": "ok"
+ },
+ "ISLE_OF_WIGHT": {
+  "n": "Isle of Wight County, Virginia",
+  "v": "ok"
+ },
+ "JACKSON_CO_KY": {
+  "n": "Jackson County, Kentucky",
+  "v": "ok"
+ },
+ "KAVANAUGH_KY": {
+  "n": "Kavanaugh, Jackson County, Kentucky",
+  "v": "ok"
+ },
+ "KENTUCKY": {
+  "n": "Kentucky",
+  "v": "ok"
+ },
+ "KINGS_WALDEN": {
+  "n": "Kings Walden, Hertfordshire",
+  "v": "ok"
+ },
+ "LESLIE_CO": {
+  "n": "Leslie County, Kentucky",
+  "v": "ok"
+ },
+ "LEWISTOWN_IL": {
+  "n": "Lewistown, Illinois",
+  "v": "ok"
+ },
+ "LONDON_ENG": {
+  "n": "London",
+  "v": "ok"
+ },
+ "LOUISA_CO": {
+  "n": "Louisa County, Virginia",
+  "v": "ok"
+ },
+ "MADISON_CO_KY": {
+  "n": "Madison County, Kentucky",
+  "v": "ok"
+ },
+ "MANCHESTER_KY": {
+  "n": "Manchester, Clay County, Kentucky",
+  "v": "ok"
+ },
+ "MCKEE_KY": {
+  "n": "McKee, Jackson County, Kentucky",
+  "v": "ok"
+ },
+ "MIDDLETOWN_CT": {
+  "n": "Middletown, Connecticut",
+  "v": "ok"
+ },
+ "MILAN_DEKALB_IL": {
+  "n": "Milan Township, DeKalb County, Illinois",
+  "v": "ok"
+ },
+ "MILFORD_CT": {
+  "n": "Milford, Connecticut",
+  "v": "ok"
+ },
+ "MILL_CREEK_TWP": {
+  "n": "Mill Creek Township, Hamilton County, Ohio",
+  "v": "ok"
+ },
+ "MOORE_CO_NC": {
+  "n": "Moore County, North Carolina",
+  "v": "ok"
+ },
+ "NEW_ENGLAND": {
+  "n": "New England",
+  "v": "ok"
+ },
+ "NEW_HAVEN": {
+  "n": "New Haven, Connecticut",
+  "v": "ok"
+ },
+ "NEW_YORK": {
+  "n": "New York",
+  "v": "ok"
+ },
+ "NORTHERN_IRELAND": {
+  "n": "Northern Ireland",
+  "v": "ok"
+ },
+ "NORTH_CAROLINA": {
+  "n": "North Carolina",
+  "v": "ok"
+ },
+ "NORTH_COLLEGE_HILL": {
+  "n": "North College Hill, Hamilton County, Ohio",
+  "v": "ok"
+ },
+ "NOTTINGHAM": {
+  "n": "Nottingham",
+  "v": "ok"
+ },
+ "OWSLEY_CO": {
+  "n": "Owsley County, Kentucky",
+  "v": "ok"
+ },
+ "PEABODY_KY": {
+  "n": "Peabody, Clay County, Kentucky",
+  "v": "ok"
+ },
+ "PENNSYLVANIA": {
+  "n": "Pennsylvania",
+  "v": "ok"
+ },
+ "POND_CREEK_KY": {
+  "n": "Pond Creek, Jackson County, Kentucky",
+  "v": "ok"
+ },
+ "PORTLAND_OR": {
+  "n": "Portland, Oregon",
+  "v": "ok"
+ },
+ "PRITTLEWELL": {
+  "n": "Prittlewell, Essex",
+  "v": "ok"
+ },
+ "REILY_OH": {
+  "n": "Reily, Butler County, Ohio",
+  "v": "ok"
+ },
+ "ROWLEY_MA": {
+  "n": "Rowley, Massachusetts",
+  "v": "ok"
+ },
+ "ROXBURY_MA": {
+  "n": "Roxbury, Massachusetts",
+  "v": "ok"
+ },
+ "SALEM_CO_NJ": {
+  "n": "Salem County, New Jersey",
+  "v": "ok"
+ },
+ "SCOTT_CO_VA": {
+  "n": "Scott County, Virginia",
+  "v": "ok"
+ },
+ "SOMERLEYTON": {
+  "n": "Somerleyton, Suffolk",
+  "v": "ok"
+ },
+ "SOMERSET": {
+  "n": "Somerset",
+  "v": "ok"
+ },
+ "SOUTHAMPTON_NY": {
+  "n": "Southampton, Long Island, New York",
+  "v": "ok"
+ },
+ "SPOKANE": {
+  "n": "Spokane, Washington",
+  "v": "ok"
+ },
+ "SPOKANE_CO": {
+  "n": "Spokane County, Washington",
+  "v": "ok"
+ },
+ "STURGEON_KY": {
+  "n": "Sturgeon, Jackson County, Kentucky",
+  "v": "ok"
+ },
+ "ST_CLAIR_TWP_OH": {
+  "n": "St. Clair Township, Butler County, Ohio",
+  "v": "ok"
+ },
+ "SUDBURY_MA": {
+  "n": "Sudbury, Massachusetts",
+  "v": "ok"
+ },
+ "SUDBURY_SUFFOLK": {
+  "n": "Sudbury, Suffolk",
+  "v": "ok"
+ },
+ "SURRY_CO_VA": {
+  "n": "Surry County, Virginia",
+  "v": "ok"
+ },
+ "SYCAMORE_TWP": {
+  "n": "Sycamore Township, Hamilton County, Ohio",
+  "v": "ok"
+ },
+ "TENNESSEE": {
+  "n": "Tennessee",
+  "v": "ok"
+ },
+ "TRING": {
+  "n": "Tring, Hertfordshire",
+  "v": "ok"
+ },
+ "TRIXIE_KY": {
+  "n": "Trixie, Clay County, Kentucky",
+  "v": "ok"
+ },
+ "VERMONT_IL": {
+  "n": "Vermont, Illinois",
+  "v": "ok"
+ },
+ "VIRGINIA": {
+  "n": "Virginia",
+  "v": "ok"
+ },
+ "WANETA_KY": {
+  "n": "Waneta (Sand Lick), Jackson County, Kentucky",
+  "v": "ok"
+ },
+ "WASHINGTON_CO_VA": {
+  "n": "Washington County, Virginia",
+  "v": "ok"
+ },
+ "WILKES_CO_NC": {
+  "n": "Wilkes County, North Carolina",
+  "v": "ok"
+ },
+ "WINDSOR_CT": {
+  "n": "Windsor, Connecticut",
+  "v": "ok"
+ },
+ "WINTON_PLACE": {
+  "n": "Winton Place, Hamilton County, Ohio",
+  "v": "ok"
+ },
+ "WISE_CO": {
+  "n": "Wise County, Virginia",
+  "v": "ok"
+ }
+}

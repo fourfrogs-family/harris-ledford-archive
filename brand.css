@@ -1,0 +1,728 @@
+/* Four Frogs Family brand touches (fourfrogs.family). Chosen by Halley, 3 Dec 2026.
+   Light touch only: a purple top line, purple instead of near-black on "selected" buttons and dark boxes,
+   purple number cards, and a "Made by" band at the foot of scrolling pages (added by brand.js).
+   Reading text, layout and the four branch colours are not changed. To undo: remove the two lines
+   tools/brand_touches.py added to each page's <head>, or empty this file. */
+
+@font-face { font-family: "Grandstander"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("grandstander-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Grandstander"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("grandstander-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --ff-purple: #351f38; --ff-lavender: #8a6a8d; --ff-cream: #f1e7cf; --ff-lime: #cad942; }
+
+/* 1. thin purple line across the very top of every page */
+body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--ff-purple); z-index: 9999; pointer-events: none; }
+
+/* 2. purple instead of near-black on selected buttons and dark boxes */
+.site-home.is-here,
+nav.site-nav .site-tab.is-current, .dseg .site-tab.is-current,
+.fam a.all, .pill.all.on, .chip.on, .segb.on,
+.xspeed button[aria-pressed="true"], .zoom-btn[aria-expanded="true"], .lens-sets button.on,
+.big.go, .xctl .btn { background: var(--ff-purple) !important; border-color: var(--ff-purple) !important; color: #fff !important; }
+.badge, .disc-fact, .factcard, .maths p, #otd .leaf .mo, .rung.on, .rung:hover, .ystrip .yb.now::after { background: var(--ff-purple) !important; }
+#otd .leaf { border-color: var(--ff-purple) !important; }
+.add-btn:hover, .add-btn:focus-visible, .disc-links a:hover, .disc-links a:focus-visible { background: var(--ff-purple) !important; border-color: var(--ff-purple) !important; color: #fff !important; }
+.site-home:hover, .site-home:focus-visible { border-color: var(--ff-purple); }
+
+/* 3. number cards on the home page */
+.wn-tally div { border: 1.5px solid var(--ff-lavender) !important; box-shadow: inset 0 4px 0 var(--ff-purple); }
+.wn-tally b { color: var(--ff-purple) !important; }
+
+/* 4. proven / probable note under the home-page cards */
+.proof-note { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px 0 24px; padding: 14px 18px; border-left: 4px solid var(--ff-lavender); background: #fff; border-radius: 10px; font: 500 16px/1.45 Inter, system-ui, sans-serif; color: #1E2421; text-align: left; }
+.proof-note svg { flex: none; width: 22px; height: 22px; color: var(--ff-purple); }
+.proof-note svg.seal { width: 38px; height: 42px; }
+
+/* 5. "Made by" band (brand.js adds it on scrolling pages and hides the old footer line) */
+html.ff-has-band { background: var(--ff-purple); }
+html.ff-has-band footer { display: none !important; }
+.ff-band { margin: 40px 0 0; background: var(--ff-purple); color: var(--ff-cream); text-align: center; padding: 18px 16px 22px; }
+.ff-band a { color: var(--ff-cream); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font: 700 17px/1.2 "Grandstander", Georgia, serif; letter-spacing: .02em; word-spacing: .2em; }
+.ff-band a:focus-visible { outline: 2px solid var(--ff-cream); outline-offset: 4px; border-radius: 4px; }
+.ff-band small { display: block; margin-top: 6px; font: 500 15px/1.4 Inter, system-ui, sans-serif; color: #e6dbe7; }
+.ff-frog { width: 30px; height: 30px; flex: none; }
+
+/* One pill look on every page (page QC, 3 Dec 2026): a branch that shows is tinted in its colour with a coloured
+   edge; "All" (styled above) is purple. Home's pills open a branch's Wheel and show the all-on look. */
+.fam a:not(.all) { background: color-mix(in srgb, var(--c) 12%, white); border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
+/* Small phones (360 px): the five pills stay wholly on screen; the padding gives way, never the text size. */
+@media (max-width: 380px) {
+  .fam-phone a, #pills .pill, #all-branches-tab, .branch-tab, #branch-pills > button { padding-left: 7px !important; padding-right: 7px !important; gap: 4px !important; }
+}
+
+/* a11y Round 7 (Dec 2026). A7.1: a visible focus ring for keyboard users on every control, whatever the page set.
+   Shows only when moving with the keyboard (and in text fields), so taps and clicks look as before. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid #351f38 !important; outline-offset: 2px !important;
+}
+.ff-band :focus-visible, .zoom-box :focus-visible, #photo-lightbox [class*="bg-ink"] :focus-visible { outline-color: #cad942 !important; }
+/* A7.8: text for screen readers only. */
+.ff-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* A7.2: the phone's "reduce motion" setting turns off CSS movement on every page. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Bigger text (Dec 2026, Halley's calls; brief-bigger-text-button-3dec). Whole page 25% bigger, remembered in this browser. */
+html.ff-big { zoom: 1.25; }
+.ff-textsize { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 140px; height: 38px; padding: 0 12px; border: 1px solid #DDD6C8; border-radius: 999px; background: #fff; color: #1E2421; font: 600 15px/1 Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap; flex: none; touch-action: manipulation; }
+.ff-textsize .aa { font: 700 15px/1 Georgia, serif; letter-spacing: -.5px; } .ff-textsize .aa span { font-size: 18px; }
+.ff-textsize:hover { border-color: var(--ff-purple); }
+.ff-textsize[aria-pressed="true"] { background: var(--ff-purple); color: #fff; border-color: var(--ff-purple); }
+@media (min-width: 900px) {
+  /* right after Home (Home: 24 px from the left, 89 px wide); the pills start 15 px after it, as they did after Home */
+  .ff-textsize { position: absolute !important; top: 9px; left: 121px; z-index: 45; }
+  body > header, .sitebar { padding-left: 276px !important; }
+  .fam-phone { padding-left: 276px !important; }
+}
+@media (max-width: 899px) {
+  /* three rows on every page: Home and Bigger text; the section switch; the branch pills */
+  .ff-textsize { order: -3 !important; margin-left: auto !important; height: 44px; }
+  html nav.site-nav { order: -2 !important; flex: 0 0 100% !important; max-width: none !important; height: 46px !important; }
+  html nav.site-nav > .site-tab { font-size: 15px !important; }   /* 'html' so it outranks older phone squeezes (Clint's 400 px rule) */
+  html :is(header > div > div:has(> nav.site-nav), .sitebar) { flex-wrap: wrap !important; }
+  header > div > div:has(> nav.site-nav) { row-gap: 12px !important; }   /* the Wheel's and Home's rows let the switch drop */
+  .sitebar { height: auto !important; padding-top: 9px !important; padding-bottom: 9px !important; row-gap: 12px !important; }
+  html :is(#pills, #branch-pills, [aria-label="Grandparent Branches"], .fam-phone) { flex-wrap: wrap !important; row-gap: 6px !important; column-gap: 5px !important; }
+  html :is(#pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab, .fam-phone a) { flex: 1 1 auto !important; font-size: 15px !important; padding-left: 7px !important; padding-right: 7px !important; gap: 4px !important; margin: 0 !important; max-width: calc(50% - 3px); }
+}
+/* Bigger text: the header keeps its normal on-screen size at every width (so nothing in it moves or wraps); only the page below grows */
+html.ff-big body > header, html.ff-big .sitebar, html.ff-big .fam-phone { zoom: .8; }
+/* the full-screen picture viewers size themselves to the screen and have their own Zoom in, so they keep their normal size too */
+html.ff-big #lightbox-modal, html.ff-big #photo-lightbox { zoom: .8; }
+/* full-screen pages (Wheel, StoryMap) size the page to the screen; under the zoom that box must shrink by the same 1.25 */
+/* 100% and not 80vw/80vh: Safari already counts the zoom in vw and vh, so 80vw left a fifth of the screen empty (22 Dec 2026) */
+html.ff-big body.w-screen { width: 100% !important; }
+html.ff-big:has(> body.h-screen) { height: 100%; }
+html.ff-big body.h-screen { height: 100% !important; }
+/* screen-width sums (100vw) come out 25% too wide under the zoom: the Wheel's Colour by button */
+@media (max-width: 700px) { html.ff-big #wh-bar #lens-btn { width: calc(80vw - 110px) !important; } }
+
+/* With the button, the pills and the switch no longer fit one row below 1280 px, so the narrow-computer layout
+   (pills on their own row under Home, as at 900-1199 px) runs up to 1279 px on every page. */
+@media (max-width: 0px) { /* switched off 4 Dec 2026: one header row from 1152 px (tools/header_one_row.py) */
+  body > header.shrink-0 { min-height: 98px !important; }
+  header.top > .lead { order: 3; flex: 0 0 100% !important; } header.top > nav.site-nav { order: 2; margin-left: auto; }
+  .sitebar > .fam { display: none !important; } .sitebar > nav.site-nav { margin-left: auto; flex: none; }
+  .fam-phone { display: flex !important; justify-content: flex-start; flex-wrap: wrap; gap: 6px; padding: 10px 24px 0 276px; }
+  .fam.fam-phone { padding-top: 3px !important; }
+  body > header.shrink-0 { height: 98px !important; box-sizing: border-box !important; align-content: flex-start; }
+  header.shrink-0:has(> .site-nav-spacer) { padding-right: 24px !important; }
+  body > header.shrink-0 > [aria-label="Grandparent Branches"] { flex: 0 0 auto !important; margin: 50px 0 0 0 !important; flex-wrap: nowrap !important; }
+  body > header.shrink-0 #branch-pills { margin-top: 50px !important; flex-wrap: nowrap !important; max-width: none !important; width: auto !important; flex: 0 0 auto !important; }
+  body > header.shrink-0 > div > div:has(> nav.site-nav) { display: contents !important; }
+}
+
+/* a11y B3 (Halley, 3 Dec 2026): no label smaller than 13 px outside the header. Reading text is unchanged. */
+:is([class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"], [class*="text-[11.5px]"],
+  [class*="text-[12px]"], [class*="text-[12.5px]"], .text-xs,
+  .eyebrow, .dow, .mo, .segb, .seg-btn, .speed-btn, .basemap-btn, .lens-chip, .pl-long,
+  #wh-reset, #chart-hint, #day-title, #ov-info, label[for="gen-select"], #wh-bar .whb-box > span,
+  #lens-btn > span, .dseg .site-tab, .wn-log h3, .wn-tally span, .ev .k,
+  [style*=" 9px Inter"], [style*=" 9px/"], [style*="font-size:9px"], [style*="font-size: 9px"], [style*=" 10px Inter"], [style*=" 10px/"], [style*="font-size:10px"], [style*="font-size: 10px"], [style*=" 10.5px Inter"], [style*=" 10.5px/"], [style*="font-size:10.5px"], [style*="font-size: 10.5px"], [style*=" 11px Inter"], [style*=" 11px/"], [style*="font-size:11px"], [style*="font-size: 11px"], [style*=" 11.2px Inter"], [style*=" 11.2px/"], [style*="font-size:11.2px"], [style*="font-size: 11.2px"], [style*=" 11.5px Inter"], [style*=" 11.5px/"], [style*="font-size:11.5px"], [style*="font-size: 11.5px"], [style*=" 12px Inter"], [style*=" 12px/"], [style*="font-size:12px"], [style*="font-size: 12px"], [style*=" 12.5px Inter"], [style*=" 12.5px/"], [style*="font-size:12.5px"], [style*="font-size: 12.5px"]):not(header *, .sitebar *, nav.site-nav *, .fam *, .fam-phone *, .ff-band *, .ff-sr-only) {
+  font-size: 15px !important;
+}
+
+/* a11y B4 (Halley, 3 Dec 2026): small buttons reach the 44 px rule. StoryMap play bar and map, Wheel zoom and dock. */
+.speed-btn { min-height: 44px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center; }
+#ov-play, #play-pause-btn { width: 44px !important; height: 44px !important; }
+#ov-info { width: 44px !important; height: 44px !important; font-size: 19px !important; }
+.basemap-btn { min-height: 44px !important; padding-left: 12px !important; padding-right: 12px !important; }
+.leaflet-control-zoom a { display: block !important; width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 22px !important; text-align: center; }
+input[type="range"].time-slider { height: 44px !important; background: linear-gradient(#E2DDD3, #E2DDD3) center / 100% 10px no-repeat !important; }   /* 44 px to grab, 10 px track drawn */
+input[type="range"].time-slider::-webkit-slider-thumb { width: 30px !important; height: 30px !important; }
+input[type="range"].time-slider::-moz-range-thumb { width: 30px !important; height: 30px !important; }
+#zoom-in, #zoom-out { width: auto !important; min-width: 44px; height: 44px !important; padding: 0 12px !important; gap: 6px; font: 600 15px Inter, system-ui, sans-serif !important; }
+#zoom-reset { display: none !important; }
+:has(> #zoom-in) { bottom: 72px !important; }
+#geom-210, #geom-360, #wh-reset { min-height: 44px !important; }
+@media (max-width: 640px) {
+  :has(> #ov-play), :has(> #play-pause-btn) { flex-wrap: wrap !important; row-gap: 8px; }
+  :has(> #ov-play) > div:last-child, :has(> #play-pause-btn) > div.flex-1 { flex: 1 1 100% !important; }
+}
+
+/* a11y B4b (Halley, 3 Dec 2026): every page's control row is 44 px tall. */
+#wh-bar #lens-prev, #wh-bar #lens-next, #wh-bar .lens-pick > #lens-btn, #wh-bar .lens-pick > .whb-box, #wh-bar .whb-box,
+#wh-bar [aria-label="Fewer generations"], #wh-bar [aria-label="More generations"] { height: 44px !important; min-height: 44px; }
+:has(> #search-input) { height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; display: flex !important; align-items: center; box-sizing: border-box; }
+#search-input { min-height: 0 !important; height: 100% !important; align-self: stretch; }   /* the whole box takes the tap */
+#wh-bar #wh-lens-row, #wh-bar #wh-keys #wh-country-row.is-shown { height: 46px !important; }
+.lens-chip { min-height: 44px !important; }
+.segb { min-height: 44px !important; }
+[aria-label="What the map shows"] button { min-height: 44px !important; }
+
+/* Discoveries page row 44 px (brief call 6, from a11y B4b, Halley 3 Dec 2026): Crossings · Bookshelf · Numbers · Subway map.
+   On a phone it sits inside the shared header, so it grows with the header here. */
+.dseg .site-tab { min-height: 44px !important; box-sizing: border-box; }
+
+/* N22-PILLS (Halley's pick B and rule 1A, 4 Dec 2026; tools/pills_one_rule.py). One look for every branch pill:
+   only a pill that is on is solid purple; with All on, only All. A pill that is off is white and fully readable,
+   and keeps its colour dot as the key. */
+:is(#pills .pill, #branch-pills > button, #legend-items > button, #all-branches-tab, .branch-tab, .fam a, .fam-phone a) {
+  background: #fff !important; border-color: #E2DDD3 !important; box-shadow: none !important; color: #1E2421 !important; opacity: 1 !important; }
+:is(#pills .pill, #branch-pills > button, #legend-items > button, #all-branches-tab, .branch-tab, .fam a, .fam-phone a):is([aria-pressed="true"], .all) {
+  background: var(--ff-purple) !important; border-color: var(--ff-purple) !important; color: #fff !important; }
+:is(#pills .pill, #branch-pills > button, #legend-items > button, .branch-tab)[aria-pressed="true"] :is(.dot, span[style*="border-radius:999px"], span[style*="border-radius: 999px"]) {
+  box-shadow: 0 0 0 1.5px #fff; }
+/* the line under the pills naming what is on (brand.js) */
+.ff-showing { flex: 0 0 100%; display: block; margin: 4px 0 0; font: 500 15px/18px Inter, system-ui, sans-serif; color: #3D4541; white-space: normal; }
+.ff-showing b { font-weight: 600; color: #1E2421; }
+/* every two-way switch and colour key: the same purple "on"; nothing unselected fades */
+.seg-btn.active, [data-ov-mode][aria-pressed="true"], .speed-btn[aria-pressed="true"], .tl-layout-btn.bg-ink,
+.tl-line-pill[aria-pressed="true"], .lens-chip.on {
+  background: var(--ff-purple) !important; border-color: var(--ff-purple) !important; color: #fff !important; box-shadow: none !important; }
+.tl-line-pill[aria-pressed="false"] { background: #fff !important; color: #1E2421 !important; border: 1px solid #E2DDD3 !important; }
+.lens-chip.on b { color: #fff !important; }
+.lens-chip.off { opacity: 1 !important; }
+/* the Wheel's key row closes up when it has nothing in it (coloured by branch, the header pills are the key) */
+#wh-row2:not(:has(#wh-lens-row:not([style*="none"]))):not(:has(#wh-country-row.is-shown)) { display: none !important; }
+/* /N22-PILLS */
+
+/* N13-WHEEL retired 12 Dec 2026: the Wheel's zoom and dock now sit where the example archive puts them (one look, Halley 11 Dec). */
+
+/* N14-WHEEL (Halley, 4 Dec 2026; tools/wheel_lines_n14.py): the "Now showing only ..." line is under the wheel and wraps;
+   on a phone Colour by and Depth are as wide as the search box. */
+#root-banner { position: static !important; transform: none !important; translate: none !important; margin: 6px auto 0 !important; align-self: center; width: fit-content; max-width: calc(100% - 24px);
+  white-space: normal !important; text-align: center; flex-wrap: wrap; justify-content: center; border-radius: 14px !important; font-size: 15px !important; line-height: 1.4; }
+#root-banner.hidden { display: none !important; }
+@media (max-width: 640px) {
+  #wh-bar .lens-pick { display: flex !important; width: 100% !important; }
+  #wh-bar .lens-pick > #lens-btn, #wh-bar .lens-pick > .whb-box { flex: 1 1 auto !important; width: auto !important; min-width: 0; }
+}
+/* /N14-WHEEL */
+
+/* N12-WRAP (Halley's pick 2A, 4 Dec 2026; tools/rows_wrap_n12.py): rows that don't fit wrap; nothing hides off the side. */
+html body :is(#branch-pills, #pills, .fam, .fam-phone) {
+  flex-wrap: wrap !important; overflow: visible !important; row-gap: 8px; -webkit-mask-image: none !important; mask-image: none !important; }
+@media (min-width: 641px) {
+  html body :is(#wh-lens-row, #legend-items, #wh-bar #wh-country-row.is-shown) {
+    flex-wrap: wrap !important; overflow: visible !important; height: auto !important; row-gap: 8px;
+    -webkit-mask-image: none !important; mask-image: none !important; }
+  html body :is(#wh-lens-row, #legend-items) > * { flex: 0 0 auto !important; }
+  html body :is(#cty-prev, #cty-next) { display: none !important; }
+}
+/* /N12-WRAP */
+
+/* N12-ARROWS (Halley's pick A, 4 Dec 2026; tools/wheel_key_arrows.py): on a phone the Wheel's colour key is one row
+   with an arrow at each end; an arrow fades at the end and stays in place. Hidden from 641 px up (the row wraps). */
+.ff-keyrow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ff-keyrow > #wh-lens-row { flex: 1 1 auto; min-width: 0; -webkit-mask-image: none !important; mask-image: none !important; }
+.ff-key-arr { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid #DDD6C8; background: #fff;
+  color: #1E2421; font: 600 22px/1 Inter, system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; }
+.ff-key-arr[aria-disabled="true"] { opacity: .35; cursor: default; }
+@media (min-width: 641px) { .ff-key-arr { display: none !important; } }
+/* /N12-ARROWS */
+
+/* N11-FADE (Halley, 4 Dec 2026; tools/arrows_fade_n11.py): an arrow with nothing further that way fades and stays put. */
+#wh-bar .lens-pick .arr[aria-disabled="true"], .cty-arr[aria-disabled="true"] { opacity: .35 !important; cursor: default !important; }
+/* /N11-FADE */
+
+/* N20-TWINS (Halley, 4 Dec 2026; tools/wheel_cousins_n20.py): both wedges of an ancestor who is on the wheel twice light up together. */
+path.wedge-path.ff-twin-lit { stroke: #351f38 !important; stroke-width: 4px !important; }
+.ff-twin-mark:focus { outline: none; }
+.ff-twin-mark:focus-visible circle { stroke: #351f38; stroke-width: 3px; }
+/* /N20-TWINS */
+
+/* ==== Four Frogs look, ported from the example archive (12 Dec 2026, tools/brand_port_12dec.py) ==== */
+/* Brand pass (Halley, 7 Dec 2026): brand colours and the sitemap's menu names, compact. */
+/* The menu in the brand's colours (as on the brand pages' top bar): purple, cream names, lime for the page you're on. */
+html nav.site-nav, html .dseg { background: var(--ff-purple) !important; border-color: var(--ff-purple) !important; }
+html nav.site-nav .site-tab, html .dseg .site-tab { color: var(--ff-cream) !important; }
+html nav.site-nav .site-tab:hover, html .dseg .site-tab:hover { color: #fff !important; text-decoration: underline; text-decoration-color: var(--ff-lime); text-underline-offset: 4px; }
+html nav.site-nav .site-tab.is-current, html .dseg .site-tab.is-current, html nav.site-nav .site-tab[aria-current="page"] {
+  background: var(--ff-lime) !important; border-color: var(--ff-lime) !important; color: var(--ff-purple) !important; text-decoration: none; }
+html nav.site-nav :focus-visible, html .dseg :focus-visible { outline-color: var(--ff-lime) !important; }
+
+/* "Site info" sheet on the full-screen pages, slim (Halley, 3:47 pm: "MUCH slimmer"). ff-footer.js stays byte-identical
+   across sites; these rules change only how the sheet looks on this archive. One short band: the links in a row, the
+   column headings kept for screen readers only, Close at the end of the row. */
+.ffcf-sheet { max-height: 60vh !important; border-radius: 14px 14px 0 0 !important; }
+.ffcf-sheet .ffcf-top { position: absolute; top: 6px; right: 8px; padding: 0 !important; z-index: 2; }
+.ffcf-sheet .ffcf-close { margin: 0 !important; min-height: 44px; }
+.ffcf-sheet .ffcf-in { display: flex !important; flex-wrap: wrap; align-items: center; gap: 0 22px !important; padding: 6px 150px 8px 20px !important; max-width: none !important; }
+.ffcf-sheet .ffcf-brand a { min-height: 44px; font-size: 16px !important; gap: 8px !important; }
+.ffcf-sheet .ffcf-frog { width: 26px !important; height: 26px !important; }
+.ffcf-sheet .ffcf-brand p { display: none; }
+.ffcf-sheet .ffcf nav { display: contents; margin: 0 !important; }
+.ffcf-sheet .ffcf h2 { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ffcf-sheet .ffcf ul { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.ffcf-sheet .ffcf li a { min-height: 44px !important; font-size: 15px !important; border: 0 !important; }
+.ffcf-sheet .ffcf li a::after { content: none !important; }
+@media (max-width: 659px) { .ffcf-sheet .ffcf-in { padding: 54px 16px 10px !important; gap: 0 16px !important; } .ffcf-sheet .ffcf-top { top: 6px; } }
+/* Long menu names on a computer, short ones on a phone (the sitemap's names: Family tree, Map of moves). */
+.ff-sm { display: none; }
+@media (max-width: 599px) { .ff-lg { display: none; } .ff-sm { display: inline; } }
+
+/* ---- Round 3 (Halley, 7 Dec 2026, 3:57 pm): "this is a footnote, not a highlight" — tighter, site-wide ---- */
+html .proof-foot { margin: 14px 0 0 !important; }
+html .proof-foot .proof-note { display: block; margin: 0 !important; padding: 0 !important; border: 0; background: none; border-radius: 0; font: 400 15px/1.45 Inter, system-ui, sans-serif !important; color: var(--muted, #4a4250); text-align: center; }
+html .proof-foot .proof-note svg.seal { display: none; }
+html body footer:not(.ffcf) { padding: 12px 0 16px !important; margin-top: 12px !important; font-size: 15px !important; }
+
+/* ---- Round 4: views re-pass (8 Dec 2026, Halley: "a repass at the storymap, timeline, calendar in our design bible") ----
+   One header on every page, measured against Design Bible ch 03 (15 px floor), ch 04 §2 (44 px control row, shared
+   controls at the same spot on every page) and ch 09 S3/S6. Slim comes from cutting padding, never from shrinking
+   what people read or tap. Desktop: Home, Bigger text, the branch pills, the menu on one 60 px row. Phone: Home and
+   Bigger text; the menu; the pills (the same three rows on every page). */
+html body .site-home, html body .ff-textsize { height: 44px !important; min-height: 44px; font-size: 15px !important; }
+html body .site-home { min-width: 44px; }
+html body .ff-textsize .aa { font-size: 15px !important; }
+html body :is(#pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab, .fam a, .fam-phone a) {
+  min-height: 44px !important; height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important;
+  font-size: 15px !important; line-height: 1 !important; box-sizing: border-box; display: inline-flex !important; align-items: center;
+  padding-left: 11px !important; padding-right: 11px !important; gap: 6px !important; }
+html body #all-branches-tab, html body #pills .pill.all, html body #branch-pills > button:first-child { min-width: 48px !important; justify-content: center; }
+html body .pl-long { display: none !important; }   /* "All", as on phones: the row fits beside Home at 1366 px */
+html body :is(#pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) :is(.dot, span[class*="rounded-full"]) { width: 9px !important; height: 9px !important; }
+/* the menu: each name is a 44 px target; the lime "you are here" is drawn 6 px inside it, so the bar stays slim */
+html body nav.site-nav { height: 44px !important; padding: 0 !important; gap: 0 !important; overflow: visible !important; }
+html body nav.site-nav > .site-tab { width: auto !important; height: 44px !important; min-height: 44px; padding: 0 6px !important;
+  font: 500 15px/1 Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; border: 6px solid transparent !important;
+  background-clip: padding-box !important; box-sizing: border-box !important; white-space: nowrap; }
+html body nav.site-nav > .site-tab.is-current, html body nav.site-nav > .site-tab[aria-current="page"] { border-color: transparent !important; }
+html body nav.site-nav > .site-tab :is(.ff-lg, .ff-sm) { font-size: inherit !important; }
+@media (min-width: 900px) {
+  html body header:has(nav.site-nav), html body > header.top, html body .sitebar {
+    position: relative !important; min-height: 60px !important; height: auto !important; box-sizing: border-box !important;
+    padding: 8px 24px 8px 263px !important; display: flex !important; flex-wrap: wrap !important; align-items: center !important;
+    align-content: center !important; column-gap: 16px !important; row-gap: 8px !important; }
+  html body .site-home { position: absolute !important; top: 8px !important; left: 24px !important; right: auto !important; margin: 0 !important; }
+  html body .ff-textsize { position: absolute !important; top: 8px !important; left: 117px !important; width: 134px !important; }
+  html body header:has(nav.site-nav) nav.site-nav, html body > header.top nav.site-nav, html body .sitebar nav.site-nav {
+    position: static !important; margin: 0 0 0 auto !important; transform: none !important; right: auto !important; top: auto !important; flex: none !important; }
+  html body header .site-nav-spacer { display: none !important; }
+  html body header:has(nav.site-nav) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"]) { margin: 0 !important; gap: 6px !important; flex-wrap: wrap !important; }
+  html body > header.top > .lead { margin: 0 !important; }
+  /* the site menu row stays on screen while you scroll, on desktop too (founder 7 Dec; Halley 11 Dec: the menu follows, not the newspaper bar) */
+  html body header.ffsh:has(nav.site-nav), html body > header.top.ffsh { position: sticky !important; }
+  html body header:has(nav.site-nav) > div:has(nav.site-nav), html body header > div > div:has(> nav.site-nav) { display: contents !important; }
+}
+/* below 1360 px the pills and the menu don't fit beside Home: the pills take a second row, under Home, left-aligned */
+@media (min-width: 900px) and (max-width: 1359px) {
+  html body header:has(nav.site-nav), html body > header.top { padding-top: 8px !important; }
+  html body header:has(nav.site-nav) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"]), html body > header.top > .lead { order: 5 !important; flex: 0 0 calc(100% + 239px) !important; margin-left: -239px !important; }
+  html body > header.top > .lead > #pills { flex: none !important; margin-left: 0 !important; }
+}
+@media (max-width: 899px) {
+  html body header:has(nav.site-nav), html body > header.top { padding: 8px 16px !important; row-gap: 8px !important; column-gap: 8px !important; }
+  html body .ff-textsize { order: -3 !important; margin-left: auto !important; }
+  html body .site-home { order: -4 !important; position: static !important; }
+  html body nav.site-nav { order: -2 !important; flex: 0 0 100% !important; }
+  html body nav.site-nav > .site-tab { flex: 1 1 auto !important; padding: 0 4px !important; }
+  html body header > div > div:has(> nav.site-nav) { flex: 0 0 100% !important; min-width: 0 !important; }
+  html body header:has(nav.site-nav) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"]), html body > header.top > .lead { order: 3 !important; flex: 0 0 100% !important; margin: 0 !important; }
+  html body header:has(nav.site-nav) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"]) { display: flex !important; flex-wrap: wrap !important; overflow: visible !important; gap: 6px !important; }
+  html body :is(#pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { flex: 1 1 auto !important; justify-content: center; padding: 0 10px !important; max-width: none !important; }
+}
+@media (max-width: 380px) { html body nav.site-nav > .site-tab { font-size: 15px !important; padding: 0 2px !important; border-width: 4px !important; } }
+/* 06 G1 (11 Dec 2026): at 320 px the five names had no room between them and the lime "you are here" touched its
+   neighbours. The 4 px transparent borders go (40 px back), the header's side padding narrows, and the names get a small gap. */
+@media (max-width: 380px) {
+  html body header:has(nav.site-nav), html body > header.top { padding-left: 8px !important; padding-right: 8px !important; }
+  html body nav.site-nav { gap: 2px !important; padding-left: 4px !important; padding-right: 4px !important; }
+  html body nav.site-nav > .site-tab { border-width: 0 !important; padding: 0 5px !important; position: relative; isolation: isolate; }
+  /* the lime mark is a slim pill drawn inside the 44 px tap area, so a short name like "Tree" doesn't become a lime circle */
+  html body nav.site-nav > .site-tab:is(.is-current, [aria-current="page"]) { background: transparent !important; }
+  html body nav.site-nav > .site-tab:is(.is-current, [aria-current="page"])::before { content: ""; position: absolute; inset: 8px 0; border-radius: 999px; background: var(--ff-lime); z-index: -1; }
+}
+/* Underlines break around descenders (g, p, y) instead of cutting through them (Halley, 11 Dec) */
+html body :is(a, button, [role="link"]) { text-decoration-skip-ink: auto; }
+/* Same as the example archive (one look, Halley 11 Dec): Tailwind underline classes sit below descenders (06 L-37b) */
+html body :is(.underline, .hover\:underline:hover, .group:hover .group-hover\:underline) { text-underline-offset: .3em; }
+/* "Showing: …" under the header pills stays for screen readers but takes no room (Halley, 11 Dec: it broke the Wheel row). */
+html body header .ff-showing { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* HDR-13DEC (Halley, 13 Dec 2026, 12:27 pm PT: "the menu is jumping around. we need it as consistent as possible across
+   all pages"). tools/header_wheel_13dec.py, same in all three archives. One header on every page:
+   computer: Home, Bigger text | branch names | the menu, My account. Phone: the branch names; Home, Bigger text,
+   My account; the menu; then anything that belongs to the page (Discoveries' own tabs). The phone order follows the
+   founder's 7 Dec call for scrolling pages (the branch names scroll away, Home and the menu stay on screen) and now
+   holds on the Wheel, StoryMap and the archive home page too. Search: one spot on every page. */
+/* the branch row keeps its height before the pills are drawn, so nothing below it jumps while the page loads */
+html body header:has(nav.site-nav) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"]) { min-height: 44px; }
+/* the same dot in every pill, so the names wrap the same way on every page */
+html body #branch-pills > button > span:first-child:not(:last-child), html body :is(.fam, .fam-phone) a i { width: 9px !important; height: 9px !important; flex: none; }
+/* My account */
+html body .ff-acct-w { position: relative; flex: none; }
+html body .ff-acct { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 44px; min-width: 44px;
+  padding: 0 12px; border-radius: 999px; border: 1px solid #e4dccf; background: #fff; color: #2a1a2c; cursor: pointer;
+  font: 500 15px/1 Inter, system-ui, sans-serif; box-sizing: border-box; }
+html body .ff-acct svg { width: 18px; height: 18px; flex: none; }
+html body .ff-acct[aria-expanded="true"] { background: #351F38; border-color: #351F38; color: #fff; }
+html body .ff-acct-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: 264px; max-width: calc(100vw - 16px);
+  background: #fff; border: 1px solid #e4dccf; border-radius: 12px; box-shadow: 0 10px 28px rgba(42,26,44,.16); padding: 6px; box-sizing: border-box;
+  font: 400 15px/1.3 Inter, system-ui, sans-serif; color: #2a1a2c; text-align: left; }
+html body .ff-acct-menu[hidden] { display: none; }
+html body .ff-acct-menu h2 { margin: 6px 10px 4px; font: 600 15px/1.2 Inter, system-ui, sans-serif; color: #4a4250; }
+html body .ff-acct-menu ul { list-style: none; margin: 0; padding: 0; }
+html body .ff-acct-menu :is(a, button, .ff-acct-soon) { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left;
+  text-decoration: none; box-sizing: border-box; cursor: pointer; }
+html body .ff-acct-menu :is(a, button):hover { background: #f3efe6; }
+html body .ff-acct-menu .ff-acct-soon { cursor: default; color: #4a4250; }
+html body .ff-acct-menu .ff-acct-soon em { font: 500 15px/1 Inter, system-ui, sans-serif; font-style: normal; color: #4a4250;
+  background: #f3efe6; border-radius: 999px; padding: 4px 8px; }
+html body .ff-acct-menu .ff-acct-sep { height: 1px; background: #e4dccf; margin: 4px 6px; }
+@media (min-width: 900px) {
+  html body :is(header, .sitebar) .ff-acct-w { order: 4; }
+}
+/* the archive home page on a computer: its branch links sit in the header (never in a separate row under it) */
+@media (min-width: 900px) {
+  html body .fam.fam-phone { display: none !important; }
+  html body .sitebar > .fam:not(.fam-phone) { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; }
+  html body .sitebar { height: auto !important; min-height: 60px !important; }
+}
+/* the archive home page on a computer: the branch links take the second row under Home, as the pills do on every page */
+@media (min-width: 900px) and (max-width: 1359px) {
+  html body .sitebar > .fam { order: 5 !important; flex: 0 0 calc(100% + 239px) !important; margin-left: -239px !important; flex-wrap: wrap; }
+}
+@media (max-width: 1099px) { html body .ff-acct { padding: 0; width: 44px; } html body .ff-acct .w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (max-width: 899px) {
+  /* the Wheel's header has two wrapper boxes the other pages don't: they step aside, so its rows land where every page's do */
+  html body header:has(nav.site-nav) > div:has(nav.site-nav), html body header > div > div:has(> nav.site-nav) { display: contents !important; }
+  html body header:has(nav.site-nav) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+  html body header:has(nav.site-nav) > div > div:has(> #branch-emblem) { display: none !important; }
+  html body :is(header, .sitebar) .site-home { order: -6 !important; }
+  html body :is(header, .sitebar) .ff-textsize { order: -5 !important; margin-left: auto !important; }
+  html body :is(header, .sitebar) .ff-acct-w { order: -4 !important; }
+  html body :is(header, .sitebar) nav.site-nav { order: -2 !important; flex: 0 0 100% !important; }
+  /* the archive home page: the same rows, and its branch links in the same spot as the pills */
+  html body .sitebar { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: flex-start !important;
+    height: auto !important; padding: 8px 16px !important; row-gap: 8px !important; column-gap: 8px !important; }
+  html body .sitebar .site-home { margin: 0 !important; }
+  html body .fam-phone { display: flex !important; flex-wrap: wrap !important; justify-content: flex-start !important; gap: 6px !important;
+    overflow: visible !important; padding: 8px 16px 0 !important; margin: 0 !important; min-height: 44px; align-content: flex-start; box-sizing: content-box; }
+  html body .fam.fam-phone { padding-top: 8px !important; padding-bottom: 0 !important; border-bottom: 0 !important; }
+  html body .sitebar { border-bottom: 1px solid #e4dccf !important; }
+  html body .fam-phone a { flex: 1 1 auto !important; justify-content: center; padding: 0 10px !important; font-size: 15px !important; }
+  html body .fam-phone .pl-long { display: none !important; }
+  html body header:has(nav.site-nav) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"]) { min-height: 44px; align-content: flex-start; order: -8 !important; }
+  html body > header.top.top > .lead, html body > header.top.ffsh > .lead { order: -8 !important; }
+  /* Discoveries' own tabs come after the branch names, so the names sit in the same spot on every page
+     (Halley 13 Dec; was before them, owner 3 Dec C4) */
+  html body > header.top.top > #disc-sub, html body > header.top.ffsh > #disc-sub { order: 6 !important; }
+}
+/* two rows of branch names are kept only where they can wrap (under 600 px); wider, one row, so the Wheel keeps its size */
+@media (max-width: 599px) {
+  html body .fam-phone, html body header:has(nav.site-nav) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"]) { min-height: 94px; }
+}
+@media (max-width: 380px) { /* after the phone block, so it wins */ html body .sitebar { padding-left: 8px !important; padding-right: 8px !important; } html body .fam-phone { padding-left: 8px !important; padding-right: 8px !important; } }
+/* Search: one spot on every page that has it (Family tree, Timeline, Places). Computer: the right end of the first row
+   under the header. Phone, and Bigger text under 1100 px: the first row under the header, full width (06 F-hdr-b). */
+html body :is(#wh-bar, #tl-bar, .plbar) { position: relative; }
+html body :is(#wh-bar .tlb-row > .relative:has(#search-input), #tl-search-box, #pl-sbox) {
+  box-sizing: border-box !important; height: 44px !important; margin: 0 !important; }
+html body #wh-bar .tlb-row > .relative:has(#search-input) > div:first-child { width: 100% !important; max-width: none !important; }
+html body :is(#wh-bar .tlb-row > .relative:has(#search-input) > div:first-child, #tl-search-box, #pl-sbox) {
+  display: flex !important; align-items: center !important; height: 44px !important;
+  box-sizing: border-box !important; padding: 0 12px !important; background: #fff !important; border: 1px solid #e4dccf !important; border-radius: 8px !important; }
+html body :is(#search-input, #tl-search-input, #pl-q) { font: 400 15px/1.2 Inter, system-ui, sans-serif !important; min-width: 0; flex: 1 1 auto; height: 40px; border: 0 !important; background: transparent !important; }
+@media (min-width: 701px) {
+  html:not(.ff-big) body :is(#wh-bar .tlb-row > .relative:has(#search-input), #tl-search-box, #pl-sbox) {
+    position: absolute !important; top: 10px !important; right: 24px !important; left: auto !important; width: 280px !important; }
+  html:not(.ff-big) body :is(#wh-bar > .tlb-row:first-child, #tl-bar > .tlb-row:first-child, .plbar) { padding-right: 296px !important; min-height: 44px; }
+}
+@media (min-width: 1100px) {
+  html.ff-big body :is(#wh-bar .tlb-row > .relative:has(#search-input), #tl-search-box, #pl-sbox) {
+    position: absolute !important; top: 10px !important; right: 24px !important; left: auto !important; width: 280px !important; }
+  html.ff-big body :is(#wh-bar > .tlb-row:first-child, #tl-bar > .tlb-row:first-child, .plbar) { padding-right: 296px !important; min-height: 44px; }
+}
+@media (max-width: 700px) {
+  html body :is(#wh-bar .tlb-row > .relative:has(#search-input), #tl-search-box, #pl-sbox) {
+    position: relative !important; order: -10 !important; flex: 0 0 100% !important; width: 100% !important; }
+  html body :is(#wh-bar > .tlb-row:first-child, #tl-bar > .tlb-row:first-child, .plbar) { flex-wrap: wrap !important; }
+  html body :is(#wh-bar, #tl-bar, .plbar) { padding-left: 16px !important; padding-right: 16px !important; }
+}
+/* Bigger text on screens under 1100 px: the search box takes the first row, full width, so nothing covers it (06 F-hdr-b) */
+@media (min-width: 701px) and (max-width: 1099px) {
+  html.ff-big body :is(#wh-bar .tlb-row > .relative:has(#search-input), #tl-search-box, #pl-sbox) {
+    position: relative !important; order: -10 !important; flex: 0 0 100% !important; width: 100% !important; }
+  html.ff-big body :is(#wh-bar > .tlb-row:first-child, #tl-bar > .tlb-row:first-child, .plbar) { flex-wrap: wrap !important; }
+}
+@media (max-width: 380px) { html body :is(#wh-bar, #tl-bar, .plbar) { padding-left: 8px !important; padding-right: 8px !important; } }
+/* Wheel, 640-1199 px (06 F-hdr-a): the person's card slides over the wheel, as on a phone, so the wheel keeps its full
+   size and nothing moves. From 1200 px the card takes its own column and the wheel is sized to fit beside it. */
+@media (min-width: 640px) and (max-width: 1199px) {
+  html body :has(> #dossier-panel) { position: relative; }
+  html body #dossier-panel { position: absolute !important; top: 0; right: 0; bottom: 0; z-index: 30; box-shadow: -8px 0 24px rgba(42,26,44,.14); }
+}
+/* the Wheel's family-lines row is added a moment after the page draws: its room is kept from the start */
+@media (min-width: 701px) { html:has(script[src*="family-lines.js"]) body #wh-bar > .tlb-row:first-child { min-height: 96px; align-content: flex-start; } }
+@media (max-width: 640px) {
+  html:has(script[src*="family-lines.js"]) body #wh-toggle-row { min-height: 90px; flex-wrap: wrap; align-content: flex-start; }
+  /* the phone's "Search and filters" row is made by the page's script: its room is kept until it arrives */
+  html body main:has(> #chart-container):not(:has(> #wh-toggle-row)) { padding-top: 32px; }
+  html:has(script[src*="family-lines.js"]) body main:has(> #chart-container):not(:has(> #wh-toggle-row)) { padding-top: 90px; }
+}
+/* My account is added by brand.js a moment after the page draws: its room beside the menu is kept from the start */
+@media (min-width: 900px) { html body :is(header, .sitebar) nav.site-nav:not(:has(.ff-acct-w)) { padding-right: 44px !important; } }
+/* On a computer, My account is a person icon at the right end of the dark menu bar (Halley, 13 Dec 3:08 pm PT: as its own
+   button it dropped to a row of its own on some screens). It takes 44 px, so it never wraps. Phones keep their row. */
+@media (min-width: 900px) {
+  html body nav.site-nav > .ff-acct-w { display: flex; align-items: center; order: 99; }
+  html body nav.site-nav .ff-acct { width: 44px; padding: 0; border: 0; background: transparent; color: var(--ff-cream, #f6f1e7); }
+  html body nav.site-nav .ff-acct:hover { background: rgba(255,255,255,.14); }
+  html body nav.site-nav .ff-acct[aria-expanded="true"] { background: var(--ff-lime, #d4e157); color: #2a1a2c; }
+  html body nav.site-nav .ff-acct svg { width: 20px; height: 20px; }
+  html body nav.site-nav .ff-acct .w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html body nav.site-nav .ff-acct-menu { text-align: left; color: #2a1a2c; }
+}
+@media (max-width: 899px) { html body :is(header, .sitebar):not(:has(.ff-acct-w)) .ff-textsize { margin-right: 52px !important; } }
+/* Brand pass, stage 2 (13 Dec): a person's name that links to their card looks like a link, in the text's own colour;
+   the Bookshelf's "Sort the shelf" label meets the 13 px floor (a11y B3). */
+html body a.ff-person { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+html body a.ff-person:hover { text-decoration-thickness: 2px; }
+html body .sortlab { font-size: 15px !important; }
+/* Journey maps (Halley, 13 Dec 3:00 pm PT: "this header is just still way too big ... use the real estate wisely"):
+   Back, the title, the line under it and Map / Line diagram share one row; "The history behind these moves" sits at
+   the right end of that row and opens as a panel over the map, so the map starts right under the site header. */
+@media (min-width: 760px) {
+  html body .jmap > .jhead { display: flex !important; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 44px; margin: 0 !important; }
+  html body .jmap > .jhead h1 { font-size: 20px !important; line-height: 1.3 !important; margin: 0 !important; flex: 0 1 auto; }
+  html body .jmap > .jhead > p { margin: 0 !important; font-size: 15px !important; line-height: 1.3; color: #4a4250; flex: 1 1 220px; min-width: 0; }
+  html body .jmap > .jhead .j-views { flex: none !important; flex-basis: auto !important; margin: 0 !important; }
+}
+@media (min-width: 1000px) {
+  html body .jmap:has(> .j-ctx) { position: relative; }
+  html body .jmap:has(> .j-ctx) > .jhead { padding-right: 300px; }
+  html body .jmap > .j-ctx { position: absolute; top: var(--ff-jtop, 12px); right: var(--ff-jright, 26px); margin: 0 !important; z-index: 20; max-width: none; }
+  html body .jmap > .j-ctx summary { white-space: nowrap; padding: 0 4px; }
+  html body .jmap > .j-ctx[open] { width: min(560px, calc(100vw - 48px)); background: #fff; border: 1px solid #e4dccf; border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(42,26,44,.18); padding: 0 14px 12px; max-height: 60vh; overflow: auto; }
+}
+/* Counts as number + icon in one compact row (Halley, 13 Dec 4:13 pm PT); brand.js HDR-13DEC writes the icons */
+html body:not(#ff-x):not(#ff-y) :is(.ff-count-row, .ov-counts) { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+html body:not(#ff-x):not(#ff-y) :is(#line-people-btn, #line-docs-btn, #tl-docs-badge, #tl-count-badge, .ov-count).ff-counts {
+  display: inline-flex !important; align-items: center; gap: 12px; min-height: 44px; min-width: 44px; margin: 0 !important;
+  padding: 0 10px !important; border: 1px solid #e4dccf !important; border-radius: 999px !important; background: #fff !important;
+  color: #2a1a2c !important; font: 600 15px/1 Inter, system-ui, sans-serif !important; text-decoration: none !important; white-space: nowrap; }
+html body:not(#ff-x):not(#ff-y) #tl-count-badge.ff-counts { border-color: transparent !important; background: transparent !important; padding: 0 4px !important; }
+html body:not(#ff-x):not(#ff-y) :is(#line-people-btn, #line-docs-btn, #tl-docs-badge, .ov-count).ff-counts:hover { border-color: #2a1a2c !important; }
+html body .ff-cnt { display: inline-flex; align-items: center; gap: 4px; }
+html body .ff-cnt-row { display: inline-flex; align-items: center; gap: 12px; }
+html body .ff-cnt-sr { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+html body .ff-ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* The Wheel's colour key is always one row of the same height, with arrows at both ends, as on a phone (Halley, 13 Dec
+   2:26 pm PT: Star signs pushed the Wheel down, Branch pulled it up). Before, the key wrapped on a computer (pick 2A,
+   4 Dec), so its height changed with each colouring. Coloured by branch, the row holds a one-line note instead. */
+html body #wh-bar #wh-row2 { min-height: 46px; }
+html body #wh-bar #wh-row2#wh-row2#wh-row2:not(#ff-x) { display: flex !important; }   /* beats N22-PILLS, which closed it up when coloured by branch */
+html body #wh-bar :is(#wh-lens-row, #wh-country-row.is-shown, .ff-keyrow) { height: 46px !important; box-sizing: border-box !important; }
+@media (min-width: 641px) {
+  html body #wh-bar :is(#wh-lens-row, #legend-items, #wh-country-row.is-shown) {
+    flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; row-gap: 0; scrollbar-width: none; }
+  html body #wh-bar :is(#wh-lens-row, #legend-items) > * { flex: 0 0 auto !important; }
+  html body #wh-bar .ff-keyrow > .ff-key-arr { display: inline-flex !important; }
+  html body #wh-bar :is(#cty-prev, #cty-next) { display: inline-flex !important; align-items: center; }
+}
+html body #wh-bar .ff-keyrow:has(> #wh-lens-row[style*="none"]) { display: none !important; }
+html body #ff-branch-note { display: none; align-items: center; gap: 8px; min-height: 46px; margin: 0; min-width: 0; font: 400 15px/1.3 Inter, system-ui, sans-serif; color: #4a4250; }
+html body #wh-keys:has(#wh-lens-row[style*="none"]):not(:has(#wh-country-row.is-shown)) #ff-branch-note { display: flex; }
+/* the branch pills (Halley, 15 Dec 2026): the Origin pattern's pills and arrows, the same size and place */
+html body #ff-branch-note .ff-bp-row { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-behavior: smooth; }
+html body #ff-branch-note .ff-bp-row::-webkit-scrollbar { display: none; }
+html body #ff-branch-note .ff-bp-row.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
+html body #ff-branch-note .ff-bp { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font: 600 15px/1.3 Inter, system-ui, sans-serif; border: 1px solid #E2DDD3; background: #fff; color: #1E2421; cursor: pointer; white-space: nowrap; transition: background-color .15s, border-color .15s; }
+html body #ff-branch-note .ff-bp[aria-pressed="true"] { background: var(--ff-purple); border-color: var(--ff-purple); color: #fff; }
+html body #ff-branch-note .ff-bp-sw { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(30,36,33,.25); flex-shrink: 0; }
+html body #ff-branch-note .ff-bp[aria-pressed="true"] .ff-bp-sw { box-shadow: 0 0 0 1.5px #fff; }
+html body #ff-branch-note .ff-bp-arr { display: inline-flex; align-items: center; }
+html body #ff-branch-note .ff-bp-arr[aria-disabled="true"] { opacity: .35; cursor: default; }
+@media (prefers-reduced-motion: reduce) { html body #ff-branch-note .ff-bp-row { scroll-behavior: auto; } html body #ff-branch-note .ff-bp { transition: none; } }
+/* /HDR-13DEC */
+/* COUNCIL-14DEC: the My account menu never runs off a short screen (phone landscape, Bigger text); it scrolls inside
+   itself instead (Council review 13 Dec, Grandma First item 3). */
+html body .ff-acct-menu { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; }
+html.ff-big body .ff-acct-menu { max-height: calc((100vh - 120px) / 1.25); max-height: calc((100dvh - 120px) / 1.25); }
+/* The word "Account" shows under the person icon at every size (Halley, 14 Dec, card "Add the word Account"; Council
+   Grandma First item 1). Same spot as before; the button is a little wider so the word never cuts or wraps. */
+html body .ff-acct, html body nav.site-nav .ff-acct { flex-direction: column; gap: 1px; width: auto !important; min-width: 44px; padding: 0 8px !important; }
+html body .ff-acct .w, html body nav.site-nav .ff-acct .w { position: static !important; width: auto !important; height: auto !important; overflow: visible !important;
+  clip: auto !important; white-space: nowrap; font: 600 15px/1 Inter, system-ui, sans-serif; }
+html body .ff-acct svg, html body nav.site-nav .ff-acct svg { width: 18px; height: 18px; }
+/* room for the word without moving where the header wraps (06 L-cf-d): 2 px sides on Account, 2 px less on each tab */
+html body .ff-acct, html body nav.site-nav .ff-acct { padding: 0 2px !important; }
+html body nav.site-nav > .site-tab { padding: 0 4px !important; }
+@media (min-width: 900px) { html body nav.site-nav > .ff-acct-w { margin-right: 8px; } }   /* clear of the bar's rounded end */
+@media (min-width: 900px) { html body :is(header, .sitebar) nav.site-nav:not(:has(.ff-acct-w)) { padding-right: 72px !important; } }
+@media (max-width: 899px) { html body :is(header, .sitebar):not(:has(.ff-acct-w)) .ff-textsize { margin-right: 80px !important; } }
+/* /COUNCIL-14DEC */
+/* SLIM-14DEC (Halley, 14 Dec 2026: "slim what can be slimmed while still passing my dad's clumsy big thumb test",
+   site wide). tools/slim_14dec.py, same in all three archives. Targets stay 44 px or more with gaps of 6 px or more;
+   padding, bar heights, empty space and oversized type shrink. The Map of moves is not touched here. */
+/* the header: a little less air above, below and between its rows */
+html body:not(#ff-x):not(#ff-y) header:has(nav.site-nav) { padding-top: 6px !important; padding-bottom: 6px !important; row-gap: 6px !important; }
+@media (max-width: 899px) {
+  html body:not(#ff-x):not(#ff-y) header:has(nav.site-nav), html body:not(#ff-x):not(#ff-y) .sitebar { row-gap: 6px !important; }
+  html body:not(#ff-x):not(#ff-y) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"], .fam-phone) { gap: 6px !important; }
+}
+/* the bar under the header, on every page that has one */
+html body:not(#ff-x):not(#ff-y) :is(#wh-bar, #tl-bar, #disc-sub, .bar.plbar, body > .bar, .bar.fl-bar) { padding-top: 4px !important; padding-bottom: 4px !important; }
+/* the "fixed" rule: Family lines is the first thing in the bar on every page (Timeline, Places, Map of moves, Calendar, Discoveries) */
+html body:not(#ff-x):not(#ff-y) :is(body > .bar, #disc-sub) > #ff-lines { order: -1 !important; }
+@media (min-width: 641px) { html body:not(#ff-x):not(#ff-y) :is(body > .bar:not(.plbar), #disc-sub):has(> #ff-lines) { padding-top: 2px !important; } }
+/* the one search spot follows the bar up */
+html body:not(#ff-x):not(#ff-y) :is(#wh-bar .tlb-row > .relative:has(#search-input), #tl-search-box, #pl-sbox)[style], html body:not(#ff-x):not(#ff-y) :is(#wh-bar .tlb-row > .relative:has(#search-input), #tl-search-box, #pl-sbox) { top: 6px !important; }
+html body:not(#ff-x):not(#ff-y) :is(#tl-bar, #wh-bar) .tlb-row + .tlb-row { margin-top: 4px !important; padding-top: 4px !important; }
+html body:not(#ff-x):not(#ff-y) #disc-sub :is(.seg, nav, [role=tablist]):not(#ff-lines) { padding: 2px !important; }
+html body:not(#ff-x):not(#ff-y) #tl-bar .inline-flex.p-0\.5 { padding: 0 !important; }
+/* the Wheel: on a wide screen Family lines joins the Colour by / Depth row (room is kept for the "older · Show" button,
+   so the row never changes height), and the key row sits closer */
+@media (min-width: 1380px) {
+  html:not(.ff-big) body:not(#ff-x):not(#ff-y) #wh-bar .tlb-row:has(> .tlb-right) { flex-wrap: nowrap !important; min-height: 44px !important; align-content: center !important; }
+  html:not(.ff-big) body:not(#ff-x):not(#ff-y) #wh-bar .tlb-row > #ff-lines { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; }
+}
+html body:not(#ff-x):not(#ff-y) #wh-bar #wh-row2 { margin-top: 4px !important; padding-top: 4px !important; }
+/* the "X more in older generations" button sits after the Depth arrows; the navigator itself keeps its size */
+html body:not(#ff-x):not(#ff-y) .lens-pick .a11y-more.ff-more-nav { margin-left: 8px !important; }
+html body:not(#ff-x):not(#ff-y) #ff-lines > .a11y-more.ff-more-row { flex: none !important; margin-left: 8px !important; }
+html body:not(#ff-x):not(#ff-y) #wh-lens-row > .a11y-more.ff-more-row { flex: none !important; margin-right: 4px !important; }
+html body:not(#ff-x):not(#ff-y) #ff-lines:has(> .ff-more-row) > #fl-chips { flex: 1 1 0 !important; min-width: 0 !important; }
+html body:not(#ff-x):not(#ff-y) .a11y-more { min-height: 44px !important; }
+/* the Timeline */
+html body:not(#ff-x):not(#ff-y) #timeline-scroll { padding-top: 8px !important; }
+html body:not(#ff-x):not(#ff-y) #tl-top { margin-bottom: 8px !important; }
+html body:not(#ff-x):not(#ff-y) #share-tl-btn-top { min-height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex !important; align-items: center; }
+html body:not(#ff-x):not(#ff-y) #timeline-content .space-y-2\.5 > * + * { margin-top: 8px !important; }
+html body:not(#ff-x):not(#ff-y) #timeline-content .rounded-xl.border.p-3\.5 { padding: 10px 12px !important; }
+/* count chips: closer icons, one size down */
+html body:not(#ff-x):not(#ff-y) :is(#line-people-btn, #line-docs-btn, #tl-docs-badge, #tl-count-badge).ff-counts { gap: 8px !important; padding-left: 8px !important; padding-right: 8px !important; font-size: 15px !important; }
+html body:not(#ff-x):not(#ff-y) :is(#line-people-btn, #line-docs-btn, #tl-docs-badge, #tl-count-badge) .ff-cnt-row { gap: 8px !important; }
+@media (max-width: 640px) {
+  html body:not(#ff-x):not(#ff-y) :is(#tl-docs-badge, #tl-count-badge).ff-counts { padding-left: 4px !important; padding-right: 4px !important; gap: 6px !important; }
+  html body:not(#ff-x):not(#ff-y) :is(#tl-docs-badge, #tl-count-badge) .ff-cnt-row { gap: 6px !important; }
+  html body:not(#ff-x):not(#ff-y) #tl-bar .tlb-row { column-gap: 6px !important; }
+  html body:not(#ff-x):not(#ff-y) #tl-key-btn { padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* Discoveries: the fun-fact box and the three doors */
+html body:not(#ff-x):not(#ff-y) main#view-cards { padding-top: 12px !important; }
+html body:not(#ff-x):not(#ff-y) #num-fact.factcard { padding: 8px 16px !important; margin: 0 0 14px !important; }
+html body:not(#ff-x):not(#ff-y) #view-cards .cards > a.card { padding: 18px !important; }
+/* the Bookshelf: a wider case, so the shelves are fewer and the opening view ends on a whole shelf (Halley, 6:13 pm PT) */
+html body:not(#ff-x):not(#ff-y) main#view-stories { padding-top: 8px !important; }
+html body:not(#ff-x):not(#ff-y) #view-stories .crown { padding-top: 4px !important; padding-bottom: 4px !important; }
+@media (min-width: 1100px) {
+  html body:not(#ff-x):not(#ff-y) main#view-stories { width: auto !important; max-width: min(1400px, calc(100% - 48px)) !important; margin-left: auto !important; margin-right: auto !important; }
+}
+/* Places */
+html body:not(#ff-x):not(#ff-y) main#pl { padding-top: 12px !important; }
+html body:not(#ff-x):not(#ff-y) main#pl > h1 { font-size: 20px !important; line-height: 1.3 !important; margin-bottom: 2px !important; }
+html body:not(#ff-x):not(#ff-y) main#pl > p.lede { margin: 2px 0 8px !important; }
+html body:not(#ff-x):not(#ff-y) main#pl .idx > a { padding-top: 8px !important; padding-bottom: 8px !important; min-height: 44px; box-sizing: border-box; }
+/* Calendar */
+html body:not(#ff-x):not(#ff-y) main#calmain { padding-top: 10px !important; }
+@media (min-width: 900px) { html body:not(#ff-x):not(#ff-y) #calmain #grid .day { height: 60px !important; min-height: 60px !important; aspect-ratio: auto !important; } }
+/* the "fixed" rule (Halley, 14 Dec 6:14 pm PT): the month buttons keep one width and the grid always keeps six weeks of
+   room, so Previous, Today, Next and everything under the grid stay put from month to month */
+@media (min-width: 641px) { html body:not(#ff-x):not(#ff-y) .monthhead :is(#prev, #next) { min-width: 132px !important; justify-content: center; } }
+@media (max-width: 640px) { html body:not(#ff-x):not(#ff-y) .monthhead :is(#prev, #next) { min-width: 118px !important; justify-content: center; } }
+html body:not(#ff-x):not(#ff-y) #calmain #grid { grid-template-rows: auto repeat(6, minmax(50px, auto)) !important; }
+@media (min-width: 900px) { html body:not(#ff-x):not(#ff-y) #calmain #grid { grid-template-rows: auto repeat(6, 60px) !important; } }
+html body:not(#ff-x):not(#ff-y) #calmain #day-list article.ev { padding: 10px 14px !important; margin-bottom: 8px !important; }
+/* Trading cards and journey pages: the title row */
+html body:not(#ff-x):not(#ff-y) main#cd { padding-top: 8px !important; }
+html body:not(#ff-x):not(#ff-y) .cd-head { margin-bottom: 8px !important; }
+/* targets that were under 44 px */
+html body:not(#ff-x):not(#ff-y) .fffb-open { min-height: 44px !important; }
+html body:not(#ff-x):not(#ff-y) :is(.lens-pick .arr, #wh-bar .arr) { min-width: 44px !important; }
+html body:not(#ff-x):not(#ff-y) #wh-toggle { min-height: 44px !important; }
+html body:not(#ff-x):not(#ff-y) .tl-toggle { min-height: 44px !important; }
+html body:not(#ff-x):not(#ff-y) :is(a.otd-all, #fact-next) { min-height: 44px !important; display: inline-flex !important; align-items: center; justify-content: center; }
+html body:not(#ff-x):not(#ff-y) .fl-more { min-width: 44px !important; }
+html body:not(#ff-x):not(#ff-y) .mf-btn { min-height: 44px !important; }
+/* the 44 px arrows take their extra width from inside the name boxes, so both navigators fit one row as before;
+   a long lens name wraps to two lines rather than being cut */
+@media (min-width: 701px) {
+  html body:not(#ff-x):not(#ff-y) #wh-bar .lens-pick > #lens-btn { width: 306px !important; padding-left: 28px !important; padding-right: 6px !important; gap: 6px !important; }
+  html body:not(#ff-x):not(#ff-y) #wh-bar #lens-btn > span { white-space: normal !important; line-height: 1.15 !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-overflow: clip !important; }
+  html body:not(#ff-x):not(#ff-y) #wh-bar .lens-pick > .whb-box { width: 192px !important; padding-left: 28px !important; padding-right: 6px !important; min-width: 0 !important; flex: 0 0 auto !important; }
+}
+/* /SLIM-14DEC */
+/* VIEWER-BIG-14DEC: with Bigger text (html zoom 1.25) a vh/dvh height comes out 25% too tall, so the Finds and Mysteries
+   picture viewers ran past the screen: Close above the top, Source/People/Zoom below the bottom (06 F-vw-a, 14 Dec 2026).
+   Divide those heights by the zoom, and let the box scroll if it is still too tall. */
+html.ff-big #viewer .vbox { max-height: calc(92vh / 1.25); overflow: auto; }
+html.ff-big #viewer .tx-panel { max-height: calc(34vh / 1.25); }
+@media (max-width: 640px) { html.ff-big #viewer .vbox { height: calc(100dvh / 1.25); max-height: calc(100dvh / 1.25); } }
+/* /VIEWER-BIG-14DEC */
+
+/* ADD-15DEC: Add something, before My account (tools/add_something_15dec.py, same in all three archives) */
+html body a.ff-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; flex: none;
+  padding: 0 14px; border-radius: 999px; border: 2px solid #b8c636; background: #cad942; color: #2a1a2c; text-decoration: none;
+  font: 600 15px/1 Inter, system-ui, sans-serif; box-sizing: border-box; white-space: nowrap; }
+html body a.ff-add svg { width: 18px; height: 18px; flex: none; }
+html body a.ff-add:hover { background: #d7e45a; }
+html body a.ff-add:focus-visible { outline: 3px solid #351F38; outline-offset: 2px; }
+@media (min-width: 900px) { html body :is(header, .sitebar) a.ff-add { order: 4; } html body nav.site-nav > a.ff-add { order: 98; margin: 0 4px; padding: 0 10px; gap: 4px; }
+  /* where the bar has no room left (about 900-960 px), it wraps inside itself rather than pushing the page sideways */
+  html body nav.site-nav:has(> a.ff-add) { flex-wrap: wrap; justify-content: flex-end; row-gap: 4px; min-width: 0; flex-shrink: 1 !important; } }
+@media (max-width: 899px) { html body :is(header, .sitebar) a.ff-add { order: -4 !important; } }
+/* 375 px and wider: "+ Add" (the full words stay for screen readers): on a phone it fits the Home / Bigger text / Account
+   row without moving Account; on a computer the menu bar keeps its one row (C5 FIX 1, 15 Dec) */
+@media (min-width: 375px) { html body a.ff-add { padding: 0 12px; } html body a.ff-add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html body a.ff-add::after { content: "Add"; } }
+/* the narrowest phones (under 375 px). In the one-row header (.ffs-end: Bigger text, Add, Account; it never wraps) the
+   short "+ Add" stays, so My account is never pushed off the screen, Bigger text included (06 F-as-a, 15 Dec).
+   An older header that can wrap gives Add something its own whole row under Home, Bigger text and Account. */
+@media (max-width: 374px) { html body .ffs-end > a.ff-add { padding: 0 12px; }
+  html body .ffs-end > a.ff-add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html body .ffs-end > a.ff-add::after { content: "Add"; }
+  html body :is(header, .sitebar) a.ff-add:not(.ffs-end > *) { order: -3 !important; flex: 1 1 100%; } }
+/* computers 900-1099 px with Bigger text: the menu bar and the one-row header share the width, so Add something shows
+   its + alone (a 44 px round button, full words for screen readers and as a tooltip) and My account stays on screen (06 F-as-b) */
+@media (min-width: 900px) and (max-width: 1099px) { html.ff-big body .ffs-end > a.ff-add { width: 44px; padding: 0; gap: 0; }
+  html.ff-big body .ffs-end > a.ff-add::after { content: none; } }
+/* /ADD-15DEC */
+
+/* PHONE-21DEC: phone pass for the Android app (Halley, 21 Dec 2026). Same block in every archive. Touch areas grow without moving
+   anything where the list is dense (::after); the Tell us bubble never sits on the Mysteries Skip button. */
+@media (max-width: 899px) {
+  html body .dz-more, html body .fa-three small a.fa-3x { display: inline-flex; align-items: center; min-height: 44px; }
+  html body .rc-list .ar-link { position: relative; }
+  html body .rc-list .ar-link::after { content: ""; position: absolute; inset: -9px 0; }
+  html body .my-view button { min-width: 44px; }
+  html body .ff-nav #ff-pos { margin-right: 6px; }
+  html body .ff-nav #ff-total { margin-left: 5px; }
+  html body #wh-toggle-row > .tl-toggle { position: static; }
+}
+/* Collection tabs (All, Photos, Records, Stories, News): all five fit, down to 320 px and with Bigger text */
+@media (max-width: 899px) { html body #disc-sub { min-width: 0; max-width: 100%; box-sizing: border-box; } html body #disc-sub .dseg { max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; } }
+@media (max-width: 389px) { html body #disc-sub .dseg .site-tab { padding: 7px 11px !important; } }
+@media (max-width: 359px) { html body #disc-sub .dseg .site-tab { padding: 7px 9px !important; } }
+@media (max-width: 430px) { html.ff-big body #disc-sub .dseg .site-tab { padding: 7px 8px !important; } }
+@media (max-width: 389px) { html.ff-big body #disc-sub .dseg .site-tab { padding: 7px 5px !important; } }
+@media (max-width: 359px) { html.ff-big body #disc-sub { padding-left: 2px !important; padding-right: 2px !important; } html.ff-big body #disc-sub .dseg .site-tab { padding: 7px 4px !important; } }
+@media (max-width: 640px) { html body .stg-row { padding-right: 52px; } }
+/* /PHONE-21DEC */
+
+/* TAP-TARGETS-27DEC: small links and buttons get a bigger place to tap; nothing moves or looks larger. Same block in every archive. */
+html body :is(.al-who, .rc-who) a, html body dl.facts dd a { position: relative; padding-block: 3px; }
+html body .al-who a:only-of-type { padding-block: 13px; }
+html body a.ff-ln { padding-block: 3px; margin-block: -3px; }
+html body .rc-who { position: relative; }
+html body .rc-who a:only-of-type { padding-block: 3px 12px; }
+html body .rc-list .ar-link { position: relative; }
+html body .rc-list .ar-link::after { content: ""; position: absolute; inset: -12px 0 -8px; }
+html body #ff-branch-note .ff-bp-row { padding-block: 7px; margin-block: -7px; }
+html body #ff-branch-note .ff-bp, html body .cty-arr { position: relative; }
+html body #ff-branch-note .ff-bp::after { content: ""; position: absolute; inset: -8px 0; }
+html body .cty-arr::after { content: ""; position: absolute; inset: -8px; }
+html body .dz-more, html body #archive-name-counts > summary, html body a.ff-home-link { min-height: 44px; line-height: 44px; }
+html body .dz-more, html body a.ff-home-link { display: inline-block; }
+html body .my-view button { min-width: 44px; }
+html body #ff-pos { min-height: 44px; }
+html body a.tl-skip { padding-block: 13px; }
+/* /TAP-TARGETS-27DEC */
+
+/*COMPACT-TITLE: one slim page title on every archive page, never over 20 px (Halley 14 Dec standing rule; brand
+  tools/compact_header_check.js L3; sitewide QC 19 Dec found 14 gh / 15 hl / 9 mv pages at 24–36 px). Bigger text
+  still scales it with the page. Keep this the last rule in the file. */
+html body:not(#ff-x):not(#ff-y):not(#ff-z) h1 { font-size: 20px !important; line-height: 1.3 !important; }
+/*COMPACT-TITLE-END*/
+
+/* text floor 26 Dec 2026: the map library's controls and credits at 15 px (vendor/leaflet/leaflet.css says 12) */
+.leaflet-container, .leaflet-container .leaflet-control-attribution, .leaflet-control-scale-line, .leaflet-popup-content-wrapper { font-size: 15px; }

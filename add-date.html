@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script id="add-page-26dec">/* ADD-PAGE-26DEC (tools/add_page_26dec.py): Add a date now lives inside Add something.
+   On its own this page opens add.html with A date chosen; inside Add something (?embed=1) it shows just the form. */
+(function () { var q = new URLSearchParams(location.search);
+  if (q.get('embed') === '1') { document.documentElement.classList.add('ff-embed'); return; }
+  if (!document.documentElement.hasAttribute('data-practice')) { q.set('what', 'date'); location.replace('add.html?' + q.toString() + location.hash); } })();
+</script>
+<style id="add-page-26dec-css">
+html.ff-embed body { background: transparent; }
+html.ff-embed header.top, html.ff-embed .ffs-bar, html.ff-embed .ffs-tabs, html.ff-embed .ffx-bar, html.ff-embed #ffs, html.ff-embed .ffs,
+html.ff-embed footer, html.ff-embed .ff-footer, html.ff-embed #ff-footer, html.ff-embed .ff-fb, html.ff-embed #ff-feedback, html.ff-embed .skip, html.ff-embed main#main > h1,
+html.ff-embed .sh-back, html.ff-embed #done-back { display: none !important; }
+html.ff-embed main#main { margin: 0 !important; padding: 12px 14px 18px !important; max-width: none !important; }
+</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="/assets/feedback/ff-feedback.js?v=e5cb07f7" defer></script>
+<title>Add a date: Harris &amp; Ledford Family Archive</title>
+<meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Harris &amp; Ledford Family Archive" />
+<meta property="og:description" content="A family wheel, migration StoryMap, timeline and calendar for the Harris, Lunsford, Ledford and Gibson families." />
+<meta property="og:url" content="https://fourfrogs.family/harris-ledford-archive/add-date.html" />
+<meta name="description" content="Tell the Harris &amp; Ledford Family Archive about a birth, marriage, death or other family date. Nothing is shown on the site until it has been reviewed." />
+<link rel="stylesheet" href="fonts/fonts.css?v=a0522903" />
+<link rel="stylesheet" href="/assets/engine/v1.8.0/forms.css" />
+<meta http-equiv="Content-Security-Policy" content="connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'" />
+<style>
+  :root { --ink:#2a1a2c; --muted:#4a4250; --hair:#e4dccf; --parch:#f8f5ee; --parch2:#F2EEE6; --harris:#B5532A; --lunsford:#2A7F86; --ledford:#6B4E9B; --gibson:#C29A2B; --bad:#9B2C2C; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parch); color:var(--ink); font:400 16px/1.5 Inter,system-ui,sans-serif; }
+  a { color:inherit; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:10px 24px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  nav.site-nav { display:inline-flex; align-items:center; gap:4px; padding:4px; height:38px; border:1px solid var(--hair); border-radius:999px; background:var(--parch2); }
+  nav.site-nav .site-tab { width:86px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; font:500 15px Inter,sans-serif; color:var(--muted); text-decoration:none; }
+  nav.site-nav .site-tab:hover { color:var(--ink); }
+
+  [hidden] { display:none !important; }
+</style>
+<style id="site-home-css">
+/* One round button at the far right of every header: Home on every page, Discoveries on the home page.
+   Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
+   On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #e4dccf; background:#fff; color:#2a1a2c; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#2a1a2c; outline:none; }
+.site-home svg { width:18px; height:18px; display:block; }
+@media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 auto; width:auto !important; min-width:0; padding:0 !important; font-size:15px; } nav.site-nav { gap:2px; } }
+header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
+@media (max-width: 899px) { header.top { padding-left:16px !important; padding-right:16px !important; } header.top nav.site-nav { order:-2; margin-left:0; } header.top .site-home { order:-1; } header.top > div:first-child { flex:0 0 100%; } }
+</style>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 15px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#2a1a2c; border-color:#2a1a2c; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:15px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
+/* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
+/* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
+   the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+/* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+</style>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
+<script id="branch-share-sides">
+/* A couple's two sides shared together (Halley, 19 Dec 2026: "when i'm in the hiam-berg view only, wunder and hiam
+   would appear under different lines instead of grouped under hiam"): on this page each side splits into its two
+   grandparent lines, so the children's four grandparents are four families of their own (Hiam, Wunder, Berg, Zbytovsky).
+   Runs before explore.js reads the families. Nothing runs without such a share link. Same people and ids. */
+(function () {
+  // runs the moment explore-people-data.js sets FF_PEOPLE (this script sits before the EXPLORE-NAV blocks, which
+  // explore_nav_14dec.py owns and rewrites), so the split is done before explore.js reads the families
+  // (on pages without the Family lines comment it sits before branch-share.js, so the share is read only then)
+  if (!window.FF_PEOPLE) { let v; Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, get: () => v,
+    set: (x) => { Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, writable: true, value: x }); try { split(); } catch (e) {} } }); return; }
+  split();
+  function split() {
+  if (!window.FFShare || !FFShare.on || FFShare.keys.length !== 2) return;
+  if (!window.FF_LINES_DATA || !Array.isArray(FF_LINES_DATA.branches)) return;
+  const COLOURS = {"harris": "#B5532A", "lunsford": "#2A7F86", "ledford": "#6B4E9B", "gibson": "#C29A2B"};   // the archive's branch colours, in its order
+  const P = window.FF_PEOPLE || [], A = {}; P.forEach((p) => { if (p && p.id && p.a) A[p.id] = +p.a; });
+  const B = FF_LINES_DATA.branches, root = {};
+  B.forEach((b) => P.forEach((p) => { if (p.b === b.key && p.a && (!root[b.key] || p.a < root[b.key])) root[b.key] = +p.a; }));
+  const r = FFShare.keys.map((k) => root[k]).sort((x, y) => x - y);
+  if (r.length !== 2 || !r[0] || r[1] !== r[0] + 1 || r[0] % 2) return;
+  const home = r[0] / 2, top = (a) => { while (a > 4 * home + 3) a = Math.floor(a / 2); return a; };
+  const spare = Object.keys(COLOURS).filter((k) => FFShare.keys.indexOf(k) < 0).map((k) => COLOURS[k]);
+  const lines = {}, out = [], moved = {}, sub = {};
+  P.forEach((p) => { if (p.a && +p.a >= 4 * home) { const g = top(+p.a); if (g <= 4 * home + 3) (sub[g] = sub[g] || []).push(p); } });
+  const last = (n) => String(n || '').replace(/\s*\(.*?\)|,.*$/g, '').trim().split(/\s+/).filter((w) => !/^(jr|sr|ii|iii|iv)\.?$/i.test(w)).pop() || '';
+  [2 * home, 2 * home + 1].forEach((sideA, j) => {
+    const b = B.find((x) => root[x.key] === sideA); if (!b) return;
+    const by = {};   // grandparent slot -> its lines, each cut to that grandparent's people
+    (b.lines || []).forEach((l) => {
+      const as = (l.pids || []).map((i) => A[i]).filter((a) => a && a >= 4 * home); if (!as.length) return;
+      const g = top(Math.min.apply(null, as));
+      const pids = (l.pids || []).filter((i) => !A[i] || A[i] < 4 * home || top(A[i]) === g);
+      (by[g] = by[g] || []).push(Object.assign({}, l, { pids: pids }));
+    });
+    [2 * sideA, 2 * sideA + 1].forEach((g, i) => {
+      const who = (sub[g] || []).find((p) => +p.a === g);
+      let ls = by[g] || [];
+      const name = i === 0 ? b.name : (ls[0] ? (ls[0].label || ls[0].key) : last(who && who.n));
+      if (!name) return;
+      const key = i === 0 ? b.key : name.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+      const color = i === 0 ? b.color : (spare[j] || b.color);
+      if (!ls.length) ls = [{ key: name.replace(/[^A-Za-z]/g, '') || 'Line', label: name, color: color, text: '#FFFFFF', pids: (sub[g] || []).map((p) => p.id) }];
+      lines[g] = { key: key, name: name, color: color, surnames: ls.map((l) => l.label).join(' • ') };
+      out.push({ key: key, name: name, color: color, lines: ls });
+      if (i) (sub[g] || []).forEach((p) => { moved[p.id] = key; });
+    });
+  });
+  if (out.length !== 4) return;
+  B.length = 0; out.forEach((x) => B.push(x));
+  P.forEach((p) => { if (moved[p.id]) p.b = moved[p.id]; });
+  const extra = out.map((x) => x.key), has = FFShare.has;
+  FFShare.has = (b) => (typeof b === 'string' && extra.indexOf(b.toLowerCase()) >= 0) || has(b);
+  const known = []; FFShare.known.forEach((k) => { known.push(k); const x = out.find((o, n) => n % 2 && out[n - 1].key === k); if (x) known.push(x.key); });
+  FFShare.known = known;   // the Branch key lists each side's two lines together, in the archive's order
+  // explore v1.1.12 drives a page's own tabs with this: each family is its side's tab plus (for a page with a Family lines
+  // row, the StoryMap) that family's lines, by the side's line keys
+  const native = {}; out.forEach((o, n) => { const side = out[n - (n % 2)].key; native[o.key] = { tab: side, lines: o.lines.map((l) => side + '|' + l.key) }; });
+  window.FF_SIDE = { home: home, lines: lines, native: native };
+  // Every page (Halley, 19 Dec 2026: "make sure it is carried onto the other pages, too"): a page's records still carry the
+  // side's key (a Wunder birth says hiam), so the keep() that pages ask goes by the people in the record: a record counts for
+  // each of the four families its people belong to.
+  const fam = {}, inLines = {};   // a relative off the Wheel (a sibling, a child) goes by the one family whose lines name them
+  out.forEach((o) => o.lines.forEach((l) => (l.pids || []).forEach((id) => { (inLines[id] = inLines[id] || {})[o.key] = 1; })));
+  Object.keys(inLines).forEach((id) => { const k = Object.keys(inLines[id]); if (k.length === 1) fam[id] = k[0]; });
+  P.forEach((p) => { if (p && p.id && p.b && (moved[p.id] || !fam[p.id])) fam[p.id] = p.b; });
+  const sides = FFShare.keys.slice();
+  const fkeys = out.map((o) => o.key);
+  const fams = (list, b) => { const f = []; (list || []).forEach((id) => { const k = fam[id]; if (k && fkeys.indexOf(k) >= 0 && f.indexOf(k) < 0) f.push(k); }); return f.length ? f : [b]; };
+  const wrap = (keep) => function (list, b) {
+    if (!b || sides.indexOf(b) < 0) return keep.apply(this, arguments);
+    const f = fams(list, b); return f.some((k) => keep.call(this, list, k));
+  };
+  // A page that asks keep() only while lines are picked (the journey maps) is told the picked families' lines, so
+  // picking Hiam, Wunder, Berg or Zbytovsky narrows it to that family's people too.
+  const famLines = () => {
+    const st = window.FFExplore && FFExplore.state ? FFExplore.state() : null; if (!st || st.p || st.l) return [];
+    const ks = st.cmp ? st.cmp : (st.b ? [st.b] : []);
+    if (!ks.length || !ks.every((k) => fkeys.indexOf(k) >= 0)) return [];
+    const r = []; ks.forEach((k) => (out.find((o) => o.key === k).lines || []).forEach((l) => r.push(k + '|' + l.key))); return r;
+  };
+  ['FFLines', 'FFExplore'].forEach((name) => {
+    let v = window[name];
+    const fix = (x) => {
+      if (x && typeof x.keep === 'function' && !x.keep.ffSides) { x.keep = wrap(x.keep); x.keep.ffSides = 1; }
+      if (x && name === 'FFLines' && typeof x.active === 'function' && !x.active.ffSides) { const a = x.active; x.active = function () { const r = a.apply(this, arguments); return r && r.length ? r : famLines(); }; x.active.ffSides = 1; }
+      return x;
+    };
+    if (v) { fix(v); return; }
+    Object.defineProperty(window, name, { configurable: true, enumerable: true, get: () => v, set: (x) => { v = fix(x); } });
+  });
+  window.FF_SIDE.fams = fams;
+  // The journey maps (Map of moves layers: JM_DATA) colour and filter by family: each journey takes the family of its
+  // people, or, with no people listed, the one family its surnames belong to; the map key gets all four families.
+  const sur = {}, note = (w, k) => { w = String(w || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); if (w.length > 2) (sur[w] = sur[w] || {})[k] = 1; };
+  P.forEach((p) => { if (p && p.n && fkeys.indexOf(fam[p.id]) >= 0) note(last(p.n), fam[p.id]); });
+  out.forEach((o) => o.lines.forEach((l) => String(l.label || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => note(w, o.key))));
+  const byName = (t) => { const f = []; String(t || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => { const m = sur[w.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')]; const k = m && Object.keys(m); if (k && k.length === 1 && f.indexOf(k[0]) < 0) f.push(k[0]); }); return f; };
+  const maps = (d) => {
+    if (!d || !Array.isArray(d.journeys) || !d.groups || Array.isArray(d.groups) || d.ffSides) return d;
+    const set = (j, k) => { if (k === j.group) return; const o = j.group; j.group = k; if (typeof j.groups === 'string') j.groups = k; else if (Array.isArray(j.groups)) j.groups = j.groups.map((x) => (x === o ? k : x)); };
+    const open = [], tally = {};
+    d.journeys.forEach((j) => {
+      if (!j || sides.indexOf(j.group) < 0) return;
+      let f = (j.pids || []).length ? fams(j.pids, j.group).filter((k) => fkeys.indexOf(k) >= 0) : [];
+      if (!(j.pids || []).length) f = byName(j.title + ' ' + (Array.isArray(j.people) ? j.people.map((x) => (x && (x.n || x.name)) || x).join(' ') : (j.people || '')));
+      if (f.length === 1) { (tally[j.group] = tally[j.group] || {})[f[0]] = (tally[j.group][f[0]] || 0) + 1; set(j, f[0]); }
+      else if (!f.length && !(j.pids || []).length) open.push([j, j.group]);
+    });
+    // a journey that names nobody in the tree (early settlers on a Volga map) goes with the family that most of this map's
+    // journeys from the same side went to
+    open.forEach(([j, g]) => { const t = tally[g] || {}, k = Object.keys(t).sort((a, b) => t[b] - t[a])[0]; if (k) set(j, k); });
+    const g = {}; out.forEach((o) => { if (d.groups[o.key] || d.journeys.some((j) => j && j.group === o.key)) g[o.key] = [o.name, o.color]; });
+    Object.keys(d.groups).forEach((k) => { if (!g[k] && fkeys.indexOf(k) < 0) g[k] = d.groups[k]; });
+    d.groups = g; d.ffSides = 1; return d;
+  };
+  // run fn on window[name] once its data file sets it (after branch-share.js has cut it)
+  const after = (name, fn) => {
+    const dsc = Object.getOwnPropertyDescriptor(window, name);
+    if (dsc && 'value' in dsc) { fn(dsc.value); return; }
+    if (dsc && !dsc.configurable) return;
+    let v;
+    Object.defineProperty(window, name, { configurable: true, enumerable: true,
+      get: () => (dsc && dsc.get ? dsc.get() : v),
+      set: (x) => { if (dsc && dsc.set) { dsc.set(x); fn(dsc.get()); } else { v = x; fn(v); } } });
+    if (dsc && dsc.get && dsc.get()) fn(dsc.get());
+  };
+  after('JM_DATA', maps);
+  // Discoveries (Halley 19 Dec: "carried onto the other pages"): its records name a side; each takes the family of its
+  // people (or, with none, of its surnames), and the page's own family list gains the two new families.
+  const one = (f, b) => (f.length && fkeys.indexOf(f[0]) >= 0 ? f[0] : b);
+  const reKey = (x, b, ids, text) => { if (sides.indexOf(b) < 0) return b; const f = ids && ids.length ? fams(ids, b).filter((k) => fkeys.indexOf(k) >= 0) : []; return one(f.length ? f : byName(text), b); };
+  after('DISCOVERY_PEOPLE', (d) => (d || []).forEach((p) => { if (p && p.br) p.br = reKey(p, p.br, [p.id], p.n); }));
+  // (DISCOVERY_CROSSINGS stay keyed by side: Across the ocean builds its map from them and the map step above re-keys it)
+  after('DISCOVERY_STORIES', (d) => (d || []).forEach((x) => { if (x && x.b) { const n = reKey(x, x.b, x.who, x.t + ' ' + x.d); if (Array.isArray(x.branches)) x.branches = x.branches.map((k) => (k === x.b ? n : k)); x.b = n; } }));
+  after('DISCOVERY_MOVES', (d) => (d || []).forEach((m) => { if (Array.isArray(m) && sides.indexOf(m[0]) >= 0) m[0] = reKey(m, m[0], null, m[5]); }));
+  after('FAMILY_FUN_FACTS', (d) => (d || []).forEach((x) => { if (x && x.b) x.b = reKey(x, x.b, null, x.t + ' ' + (x.pre || '')); }));
+  const only = FFShare.only;   // a page's own family table ([key, name] pairs, as Discoveries has) gains Wunder after Hiam etc.
+  FFShare.only = function (list, key) {
+    const r = only.apply(this, arguments);
+    if (Array.isArray(list) && list.length && Array.isArray(list[0]) && typeof list[0][0] === 'string' && typeof list[0][1] === 'string' && !list.ffSides) {
+      const o = list.slice(); list.length = 0;
+      o.forEach((x) => { list.push(x); const n = out.findIndex((y) => y.key === x[0]); if (n >= 0 && n % 2 === 0 && out[n + 1]) list.push([out[n + 1].key, out[n + 1].name].concat(x.slice(2))); });
+      list.ffSides = 1;
+    }
+    return r;
+  };
+  try {   // their colours, for pages that colour by var(--family)
+    const st = document.createElement('style'); st.id = 'branch-share-sides-colours';
+    st.textContent = ':root{' + out.map((o) => '--' + o.key + ':' + o.color).join(';') + '}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  // Halley, 19 Dec 2026 (postcard scan showed only Hiam and Berg coloured): a side view opens on all four families. A family
+  // choice saved on the full archive (localStorage) must not narrow it, so this tab gets its own starting choice, Everyone,
+  // unless the visitor already picked something in this side view. A choice of exactly the two sides also means Everyone here.
+  try {
+    const base = location.pathname.replace(/[^/]*$/, ''), vk = 'ff-visit:ff-explore:' + base;
+    let v = null; try { v = JSON.parse(sessionStorage.getItem(vk) || 'null'); } catch (e) { v = null; }
+    const both = v && Array.isArray(v.cmp) && v.cmp.length === 2 && FFShare.keys.every((k) => v.cmp.indexOf(k) >= 0);
+    if (!v || both) {
+      sessionStorage.setItem(vk, '{}');
+      sessionStorage.setItem('ff-visit:ff-family-lines:' + base, JSON.stringify({ branches: known.slice(), lines: [] }));
+    }
+  } catch (e) { /* storage off: nothing saved to narrow it either */ }
+  }
+})();
+</script>
+<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=ff1bc5d4"></script><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=7253725a"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=18435f80"></script><!-- /SITE-SEARCH-26DEC -->
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<link rel="stylesheet" href="brand.css?v=1a8e4f57" />
+<script src="brand.js?v=d071dc49" defer></script>
+<script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
+<style id="hdr-one-row">
+  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
+</style>
+<script src="/assets/engine/v1.8.0/place-names.js"></script>
+</head>
+<body>
+<header class="top">
+  <nav class="site-nav" aria-label="Sections">
+    <a href="wheel.html" class="site-tab"><span class="ff-lg">Family Wheel</span><span class="ff-sm">Wheel</span></a>
+    <a href="storymap.html" class="site-tab"><span class="ff-lg">Map of moves</span><span class="ff-sm">Map</span></a>
+    <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
+    <a href="calendar.html" class="site-tab">Calendar</a>
+    <a href="discoveries.html" class="site-tab"><span class="ff-lg">Discoveries</span><span class="ff-sm">Discover</span></a>
+  </nav>
+  <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+</header>
+
+<main class="sh" id="main">
+  <a class="sh-back" id="back" href="calendar.html"><span aria-hidden="true">&larr;</span> <span id="back-t">Back to the Calendar</span></a>
+
+  <div id="formwrap">
+    <h1>Add a date</h1>
+    <p class="sh-lede">Share a birth, a wedding, a move or another family date you know, even if you only know part of it.</p>
+    <div class="sh-practice practice-only" id="practice" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
+      <p><b>This is a practice form.</b> Nothing you enter is sent or saved.</p>
+    </div>
+
+    <div class="sumerr" id="sumerr" tabindex="-1" hidden><h2>Please check 1 thing</h2><ul id="sumerr-list"></ul></div>
+
+    <form id="f" novalidate>
+      <!-- 1. Who -->
+      <fieldset class="q" id="q-who">
+        <legend><span class="num" aria-hidden="true"></span>Whose date it is</legend>
+        <span class="hint" id="who-hint">Search by name, or choose from the family tree. For a wedding, add the other person if you know who they were.</span>
+        <ul class="chips" id="chips" aria-label="People"></ul>
+        <p class="note" id="pnote" role="status" hidden></p>
+        <label class="ff-sr-only" for="who">Add a person</label>
+        <div class="who-row">
+          <input type="search" id="who" maxlength="120" autocomplete="off" placeholder="Search by name" role="combobox" aria-expanded="false" aria-describedby="who-hint who-err" aria-controls="sugg" aria-autocomplete="list" enterkeyhint="done" />
+          <button type="button" class="btn" id="tree-open" aria-expanded="false" aria-controls="tree-pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 5 16.5M12 11.5l7 5"/></svg>Choose from the family tree</button>
+        </div>
+        <span class="ff-sr-only" id="who-live" role="status" aria-live="polite"></span>
+        <ul class="sugg" id="sugg" aria-label="Matching people" hidden></ul>
+        <div class="tree-pick" id="tree-pick" role="region" aria-labelledby="tree-pick-h" hidden>
+          <div class="tp-head"><h3 id="tree-pick-h">Choose from the family tree</h3><button type="button" class="btn tp-close" id="tree-close">Close</button></div>
+          <p class="hint" style="margin:0 0 6px">Pick a side of the family, then tap the person.</p>
+          <div class="tp-branches" id="tp-branches" role="group" aria-label="Side of the family"></div>
+          <div id="tp-list"></div>
+        </div>
+        <span class="err" id="who-err" hidden></span>
+        <p class="note priv" id="living-note" hidden>Someone you picked is <b>living</b>. Living people's dates stay private: they help the family tree, but they aren't shown on the Calendar or the Timeline.</p>
+      </fieldset>
+
+      <!-- 2. What -->
+      <fieldset class="q" id="q-event">
+        <legend><span class="num" aria-hidden="true"></span>What happened</legend>
+        <div class="kinds ev">
+          <label class="kind"><input type="radio" name="event" value="Born" /><span><b>Born</b></span></label>
+          <label class="kind"><input type="radio" name="event" value="Baptized" /><span><b>Baptized</b></span></label>
+          <label class="kind"><input type="radio" name="event" value="Married" /><span><b>Married</b></span></label>
+          <label class="kind"><input type="radio" name="event" value="Died" /><span><b>Died</b></span></label>
+          <label class="kind"><input type="radio" name="event" value="Buried" /><span><b>Buried</b></span></label>
+          <label class="kind"><input type="radio" name="event" value="Something else" /><span><b>Something else</b></span></label>
+        </div>
+        <div class="f" id="otherwrap" hidden><label for="other">What it was</label><input type="text" id="other" maxlength="120" placeholder="Moved, emigrated, graduated" aria-describedby="event-err" /></div>
+        <span class="err" id="event-err" hidden></span>
+      </fieldset>
+
+      <!-- 3. When and where -->
+      <fieldset class="q" id="q-when">
+        <legend><span class="num" aria-hidden="true"></span>When and where</legend>
+        <span class="hint" id="when-hint">Enter as much of the date as you know. You can enter just the year, or the day and month without the year.</span>
+        <div class="dmy">
+          <div><label for="day">Day</label><select id="day" aria-describedby="when-hint when-err"><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
+          <div><label for="month">Month</label><select id="month" aria-describedby="when-err"><option value=""></option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+          <div><label for="year">Year</label><input type="text" inputmode="numeric" id="year" maxlength="4" autocomplete="off" list="years" aria-describedby="when-err" /><datalist id="years"></datalist></div>
+        </div>
+        <span class="err" id="when-err" hidden></span>
+        <p class="hint diff" id="when-diff" role="status" hidden></p>
+        <div class="choices" style="margin-top:6px">
+          <label class="choice"><input type="checkbox" id="guess" /><span>This date is approximate</span></label>
+        </div>
+        <div class="f">
+          <label for="aswritten">Date as written in the record <span class="opt">(if different)</span></label>
+          <span class="hint" id="aw-hint">For example an old calendar or another language: &ldquo;12 Brumaire an XII&rdquo;, &ldquo;den 3. Mai&rdquo;. The family keeps the original wording.</span>
+          <input type="text" id="aswritten" maxlength="200" aria-describedby="aw-hint" />
+        </div>
+        <div class="f">
+          <label for="where">Where <span class="opt">(if you know)</span></label>
+          <input type="text" id="where" maxlength="250" autocomplete="off" placeholder="A town, farm or church" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="psugg" />
+          <span class="ff-sr-only" id="where-live" role="status" aria-live="polite"></span>
+          <ul class="sugg" id="psugg" aria-label="Places already on the site" hidden></ul>
+        </div>
+      </fieldset>
+
+      <!-- 4. How do you know -->
+      <fieldset class="q" id="q-how">
+        <legend><span class="num" aria-hidden="true"></span>How you know</legend>
+        <span class="hint">Tell us whether you found it in a record, remember it yourself, or heard it from someone else.</span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="how" value="A record shows it" /><span>A record shows it<small>A certificate, family Bible, gravestone or church book</small></span></label>
+          <label class="choice"><input type="radio" name="how" value="I remember it myself" /><span>I remember it myself<small>For example, I was there</small></span></label>
+          <label class="choice"><input type="radio" name="how" value="Family told me" /><span>Family told me</span></label>
+          <label class="choice"><input type="radio" name="how" value="Not sure" checked /><span>I'm not sure</span></label>
+        </div>
+        <div class="f" id="recwrap" hidden>
+          <label for="record">The record you used <span class="opt">(if you like)</span></label>
+          <input type="text" id="record" maxlength="250" placeholder="Gravestone at St. Mary's, Fredericksburg" />
+          <p class="hint practice-only" style="margin:6px 0 0">You can <a href="share.html?kind=photo" id="share-link" style="font-weight:600;color:var(--ink)">Share a photo</a> after this.</p>
+        </div>
+      </fieldset>
+
+      <!-- 5. Privacy -->
+      <fieldset class="q" id="q-see">
+        <legend><span class="num" aria-hidden="true"></span>Privacy</legend>
+        <span class="hint">Nothing is added until the archive's caretakers have checked it.</span>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" id="living" /><span>This person is still living</span></label>
+        </div>
+        <p class="note priv" id="liv-note2" hidden>Their date stays private. It helps the family tree but isn't shown on the Calendar or the Timeline.</p>
+        <div class="choices" style="margin-top:4px">
+          <label class="choice"><input type="checkbox" id="credit" /><span>Credit me for sharing this date</span></label>
+        </div>
+        <p class="hint practice-only" style="margin:6px 0 0">In a real archive you'd be signed in, so your name comes from your account. This practice page never asks for your name, email or phone.</p>
+      </fieldset>
+
+      <fieldset class="q live-only" id="q-me" hidden>
+        <legend><span class="num" aria-hidden="true"></span>About you</legend>
+        <span class="hint">So the family knows who sent it. Your email or phone is never shown.</span>
+        <div class="f"><label for="name">Your name</label><input type="text" id="name" maxlength="120" autocomplete="name" aria-describedby="name-err" /><span class="err" id="name-err" hidden></span></div>
+        <div class="f"><label for="contact">Your email or phone <span class="opt">(if you like)</span></label><span class="hint" id="contact-hint">Only used if there's a question about what you sent.</span><input type="text" id="contact" maxlength="200" autocomplete="email" aria-describedby="contact-hint" /></div>
+        <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off" /></label></div>
+      </fieldset>
+      <p class="sumerr" id="fail" role="alert" hidden></p>
+      <p class="note" id="wait" role="status" hidden></p>
+      <div class="actions">
+        <button type="submit" class="btn go" id="send">Add the date (practice)</button>
+        <a class="btn" id="cancel" href="calendar.html" hidden>Cancel</a>
+        <span class="small practice-only">Nothing is sent from this page.</span>
+      </div>
+    </form>
+    <p class="alt live-only" hidden>If it won't send, email it to <a href="mailto:ribbit@fourfrogs.family?subject=Family%20date">ribbit@fourfrogs.family</a> and say whose date it is.</p>
+    <p class="alt">A photo, a memory or a correction: <a href="share.html">Share with the family</a></p>
+  </div>
+
+  <section id="done" tabindex="-1" aria-labelledby="done-t" hidden>
+    <div class="done-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><h1 id="done-t">Practice finished</h1></div>
+    <p class="sh-lede" id="done-lede"><b>Nothing was sent or saved.</b> Here is the date you would have added.</p>
+    <div class="q"><dl class="recap" id="recap"></dl></div>
+    <div class="q">
+      <h2 class="qh" id="done-sh">What happens in a real family archive</h2>
+      <ol class="steps" style="clear:both">
+        <li id="done-1">The archive’s caretakers check it before adding it.</li>
+        <li id="done-where">Once added, it shows on the Calendar, the Timeline and the person's page.</li>
+        <li id="done-3">You can find the date under your contributions and ask for it to be removed.</li>
+      </ol>
+    </div>
+    <div class="actions">
+      <a class="btn go" id="done-back" href="calendar.html">Back to the Calendar</a>
+      <button type="button" class="btn" id="again">Add another date</button>
+      <button type="button" class="btn" id="again-new">Choose someone else</button>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  // The address of the Google script that receives what is sent (ends in /exec; the same one share.html uses).
+  // Empty = practice form: nothing is sent, the page says so, and its Content-Security-Policy blocks sending anyway.
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyNHWEpyJo4uTma5qiEX73rzs57hfN4sF36xq845Oe-Zk1_Hr9r6rUKRQZNYBvu7tFb9g/exec';
+  var LIVE = !!ENDPOINT;
+  var MAX = 25 * 1024 * 1024, MAX_FILES = 10;
+  var OK_EXT = /\.(jpe?g|png|gif|webp|heic|heif|tiff?|bmp|pdf)$/i;
+  var MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif', 'image/tiff': 'tif', 'image/bmp': 'bmp', 'application/pdf': 'pdf' };
+  var BRANCH = { harris: 'Harris branch', lunsford: 'Lunsford branch', ledford: 'Ledford branch', gibson: 'Gibson branch', all: 'Home generation' };
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function has(tokens, q) { return q.every(function (w) { return tokens.some(function (t) { return t.indexOf(w) === 0; }); }); }
+
+  // ---- People on the family wheel (public people only; [id, name, years, branch, other names, generation])
+  var PEOPLE = 
+/*PEOPLE-START*/[["P001","Clint Harris & siblings","","all","",1],["P003","Darlene Michele Ledford","","maternal","Michele D. Harris",2],["P002","John Clinton Harris","","paternal","",2],["P006","Carl Ledford","1934 – 2011","ledford","",3],["P004","Leonard Burt \"Bud\" Harris","1913 – 1998","harris","Leonard Bud Harris",3],["P005","Margaret Eva Lunsford","1923 – 2005","lunsford","",3],["P007","Mildred Gibson","1936 – 2009","gibson","",3],["P013","Bertha Burns","1903 – 1976","ledford","",4],["P014","David Gibson","1881 – 1972","gibson","",4],["P010","John W. Lunsford","1884 – 1965","lunsford","Prvt. John William \"Willie\" Lunsford Jr, enlisted U S Army",4],["P008","Leonard Stenson Harris","1883 – 1965","harris","",4],["P011","Lucy Ellen Brewer","1891 – 1992","lunsford","Lucy E. Lunsford",4],["P009","Rose Elizabeth Stockman","1884 – 1954","harris","",4],["P015","Sally Davidson West","1898 – 1971","gibson","",4],["P012","Thomas \"Poppy\" Ledford","1900 – 1998","ledford","",4],["P025","Armilda Robberts","1876 – 1981","ledford","",5],["P029","Eliza Jane Gibson","1848 – 1914","gibson","",5],["P019","Elizabeth Freier","1861 – 1949","harris","",5],["P026","Franklin Burns","1879 – 1925","ledford","",5],["P018","Henry Herman Stockmann","1865 – 1938","harris","",5],["P028","Ike Gibson","1849 – 1935","gibson","",5],["P022","Joseph Brewer","1863 – 1943","lunsford","",5],["P023","Linda (Dolly) Johnson","1869 – 1953","lunsford","",5],["P027","Malvory Brewer","1883 – 1918","ledford","",5],["P017","Sarah D. Lizzie Stenson","1864 – 1941","harris","",5],["P021","Susan Dixon","1853 – 1926","lunsford","",5],["P024","Taylor Ledford","1882 – 1933","ledford","",5],["P020","William Buckner Lunsford","1852 – 1901","lunsford","",5],["P016","Winfield Scott Harris","1852 – 1898","harris","",5],["P041","Carlisle Martin","1837 – 1894","lunsford","",6],["P033","Charlotte Flora Pierce","1828 – 1870","harris","",6],["P031","Deborah Jennings","1822 – 1859","harris","Sarah Deborah Jennings",6],["P037","Easter Henson","1832 – 1859","lunsford","",6],["P040","Elijah Johnson","1838 – 1893","lunsford","",6],["P038","Howell J. Brewer","1822 – 1889","lunsford","",6],["P036","John Lunsford","1829 – 1899","lunsford","",6],["P032","John William Stenson","1828 – 1910","harris","",6],["P030","Leonard B. Harris","1823 – 1900","harris","",6],["P039","Mary Ann (Polly) Thomas","1821 – ?","lunsford","",6],["P042","Perry Arthur Burns","1830 – 1892","ledford","",6],["P043","Sarah Davidson","1838 – 1915","ledford","",6],["P670","Andrew Harris","1796 – 1845","harris","",7],["P045","Ann Jennings","1797 – 1875","harris","Susan",7],["P053","Cornelius Thomas","1800 – 1876","lunsford","",7],["P056","Elizabeth Isaacs","1803 – ?","lunsford","",7],["P049","Ephraim Sihon Lunsford","1793 – 1878","lunsford","",7],["P055","Herod Johnson","1799 – ?","lunsford","",7],["P059","James A Davidson","1801 – 1852","ledford","",7],["P047","John Stenson","1805 – 1850","harris","",7],["P054","Margaret Mcguire","1807 – 1885","lunsford","Margret Thomas",7],["P051","Prettyman Brewer","1787 – 1830","lunsford","",7],["P060","Rachel Allen","1801 – ?","ledford","",7],["P058","Rachel Asher","1808 – 1878","ledford","Rachel Belle Burns",7],["P050","Sarah Collins Lunsford","1802 – 1896","lunsford","",7],["P046","Sarah Harris","1794 – 1829","harris","",7],["P048","Sarah Osborne","1803 – 1845","harris","",7],["P052","Sarah Wilder","1804 – 1850","lunsford","",7],["P057","William Burns","1795 – 1860","ledford","",7],["P671","Jones Harris","1764 – 1847","harris","Jones Harris Sen.",8],["P062","Margaret Jones","1741 – 1808","harris","",9],["P061","Silas Harris","1733 – 1820","harris","",9],["P078","Samuel Harris Sr.","1696 – 1773","harris","",10],["P079","Sara Johnson","1697 – 1761","harris","Sarah Johnson",10]]/*PEOPLE-END*/;
+  // No dates on the wheel means the person may be living: treat them as living (fail closed).
+  function isLiving(p) { return !p[2]; }
+  function colour(p) { return 'var(--' + (BRANCH[p[3]] ? p[3] : 'all') + ')'; }
+  // One row per person: a person can sit in two places on the Wheel (cousin marriages), and both rows have the same id.
+  PEOPLE = PEOPLE.filter(function (p, i) { return PEOPLE.findIndex(function (q) { return q[0] === p[0]; }) === i; });
+  var INDEX = PEOPLE.map(function (p) { return { p: p, n: norm(p[1]).split(' '), o: norm(p[4]).split(' ') }; });
+
+  // ---- 1. Who it's about: chips, with suggestions from the wheel
+  var who = $('who'), sugg = $('sugg'), chips = $('chips'), picked = [];   // {p: wheel row or null, name}
+  function drawChips() {
+    chips.textContent = '';
+    picked.forEach(function (it, i) {
+      var li = el('li', 'chip'); if (it.p) li.style.setProperty('--c', colour(it.p));
+      var t = el('span', null, it.name);
+      if (it.p && it.p[2]) { t.appendChild(document.createTextNode(' ')); t.appendChild(el('span', 'yrs', it.p[2])); }
+      if (!it.p) { t.appendChild(document.createTextNode(' ')); t.appendChild(el('span', 'yrs', '(as typed)')); }
+      li.appendChild(t);
+      var x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + it.name);
+      x.addEventListener('click', function () { picked.splice(i, 1); drawChips(); who.focus(); });
+      li.appendChild(x); chips.appendChild(li);
+    });
+    var living = picked.some(function (it) { return it.p && isLiving(it.p); });
+    $('living-note').hidden = !living;
+    // A person the tree knows may be living keeps that protection: the box is ticked and locked while they are picked.
+    var lv = $('living');
+    if (living) { lv.checked = true; lv.disabled = true; lv.setAttribute('data-auto', '1'); }
+    else if (lv.getAttribute('data-auto')) { lv.disabled = false; lv.checked = false; lv.removeAttribute('data-auto'); }
+    syncPrivacy(); syncBack();
+  }
+  function add(p, name) {
+    if (picked.some(function (it) { return (p && it.p === p) || (!p && norm(it.name) === norm(name)); })) return;
+    picked.push({ p: p, name: p ? p[1] : name });
+    drawChips();
+  }
+  function suggest() {
+    var raw = who.value.trim(), q = norm(raw).split(' ').filter(Boolean);
+    sugg.textContent = '';
+    if (norm(raw).length < 2) { sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); return; }
+    var hits = [];
+    INDEX.forEach(function (x) {
+      if (picked.some(function (it) { return it.p === x.p; })) return;
+      var byName = has(x.n, q);
+      if (byName || has(x.n.concat(x.o), q)) hits.push({ p: x.p, rank: (byName ? 0 : 100) + x.p[5] });
+    });
+    hits.sort(function (a, b) { return a.rank - b.rank; });
+    hits.slice(0, 5).forEach(function (h) {
+      var li = el('li'), b = el('button'); b.type = 'button';
+      var d = el('i', 'dot'); d.style.setProperty('--c', colour(h.p)); b.appendChild(d);
+      var t = el('span', null, h.p[1]);
+      var sub = [h.p[2], BRANCH[h.p[3]] || ''].filter(Boolean).join(' · ');
+      t.appendChild(document.createTextNode(' ')); t.appendChild(el('small', null, sub));
+      b.appendChild(t);
+      b.addEventListener('click', function () { add(h.p); who.value = ''; sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); who.focus(); });
+      li.appendChild(b); sugg.appendChild(li);
+    });
+    // Always offer to keep the name as typed, for someone who isn't on the wheel.
+    var li = el('li'), b = el('button'); b.type = 'button';
+    b.appendChild(el('span', null, 'Add “' + raw + '” as typed'));
+    b.addEventListener('click', function () { add(null, raw.slice(0, 120)); who.value = ''; sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); who.focus(); });
+    li.appendChild(b); sugg.appendChild(li);
+    sugg.hidden = false; who.setAttribute('aria-expanded', 'true');
+    var nh = Math.min(hits.length, 5);
+    $('who-live').textContent = (nh ? nh + (nh === 1 ? ' person matches' : ' people match') : 'No one on the tree matches') + '. Press the down arrow to choose.';
+  }
+  who.addEventListener('input', suggest);
+  who.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); var first = sugg.querySelector('button'); if (!sugg.hidden && first) first.click(); }
+    else if (e.key === 'ArrowDown' && !sugg.hidden) { e.preventDefault(); var f = sugg.querySelector('button'); if (f) f.focus(); }
+    else if (e.key === 'ArrowDown' && !who.value.trim()) { e.preventDefault(); openTree(); }
+    else if (e.key === 'Escape') { sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); }
+  });
+  function listKeys(list, input) {
+    list.addEventListener('keydown', function (e) {
+      var bs = Array.prototype.slice.call(list.querySelectorAll('button')), i = bs.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && i < bs.length - 1) { e.preventDefault(); bs[i + 1].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? bs[i - 1] : input).focus(); }
+      else if (e.key === 'Escape') { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.focus(); }
+    });
+  }
+  listKeys(sugg, who);
+
+  // ---- Choose from the family tree: the Wheel's people by side of the family and by generation, one tap each.
+  // (The same rings the Wheel draws; the Family tree's own list view groups them the same way.)
+  var GEN = ['', 'Home generation', 'Parents', 'Grandparents', 'Great-grandparents'];
+  function genLabel(g) { return GEN[g] || (g - 3) + '× great-grandparents'; }
+  function sideOf(p) { return BRANCH[p[3]] ? p[3] : 'other'; }   // people outside the named branches share one 'Others' button
+  var tp = $('tree-pick'), tpOpen = $('tree-open'), tpSide = '';
+  function drawTreeBranches() {
+    var box = $('tp-branches'); box.textContent = '';
+    var sides = [];
+    PEOPLE.forEach(function (p) { if (sides.indexOf(sideOf(p)) < 0) sides.push(sideOf(p)); });
+    var ORDER = Object.keys(BRANCH);   // the site's own branch order; anything else last
+    sides.sort(function (a, b) { var x = ORDER.indexOf(a), y = ORDER.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    if (!tpSide) tpSide = sides[0];
+    sides.forEach(function (sd) {
+      var b = el('button', 'tp-side'); b.type = 'button'; b.setAttribute('aria-pressed', String(sd === tpSide));
+      var d = el('i', 'dot'); d.style.setProperty('--c', 'var(--' + (BRANCH[sd] ? sd : 'all') + ')'); b.appendChild(d);
+      b.appendChild(document.createTextNode((BRANCH[sd] || 'Others').replace(/ branch$/, '')));
+      b.addEventListener('click', function () { tpSide = sd; drawTreeBranches(); drawTreeList(); });
+      box.appendChild(b);
+    });
+  }
+  function drawTreeList() {
+    var box = $('tp-list'); box.textContent = '';
+    var gens = {};
+    PEOPLE.forEach(function (p) { if (sideOf(p) === tpSide) (gens[p[5]] = gens[p[5]] || []).push(p); });
+    Object.keys(gens).map(Number).sort(function (a, b) { return a - b; }).forEach(function (g, gi) {
+      var det = el('details', 'tp-gen'); if (gi < 2) det.open = true;
+      var sm = el('summary', null, genLabel(g) + ' (' + gens[g].length + ')'); det.appendChild(sm);
+      var ul = el('ul');
+      gens[g].slice().sort(function (a, b) { return (parseInt(a[2], 10) || 9999) - (parseInt(b[2], 10) || 9999); }).forEach(function (p) {
+        var li = el('li'), b = el('button'); b.type = 'button';
+        var on = picked.some(function (it) { return it.p === p; });
+        b.appendChild(el('span', 'tp-n', p[1])); if (p[2]) b.appendChild(el('small', null, p[2]));
+        if (on) { b.setAttribute('aria-pressed', 'true'); b.appendChild(el('small', 'tp-on', 'Added')); }
+        b.addEventListener('click', function () { add(p); closeTree(); });
+        li.appendChild(b); ul.appendChild(li);
+      });
+      det.appendChild(ul); box.appendChild(det);
+    });
+  }
+  function openTree() {
+    sugg.hidden = true; who.setAttribute('aria-expanded', 'false');
+    drawTreeBranches(); drawTreeList(); tp.hidden = false; tpOpen.setAttribute('aria-expanded', 'true');
+    var first = $('tp-branches').querySelector('[aria-pressed="true"]'); if (first) first.focus();
+  }
+  function closeTree() { tp.hidden = true; tpOpen.setAttribute('aria-expanded', 'false'); tpOpen.focus(); }
+  tpOpen.addEventListener('click', function () { if (tp.hidden) openTree(); else closeTree(); });
+  $('tree-close').addEventListener('click', closeTree);
+  tp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closeTree(); } });
+
+  // Arriving from a person's page: share.html?person=Name (or a wheel id such as P101).
+  // Only people on the public wheel are matched. Anything else gets the same plain note, so the page never
+  // tells a visitor whether a private person exists.
+  var backHref = 'calendar.html', backName = '';
+  (function () {
+    var raw = '';
+    try { raw = new URLSearchParams(location.search).get('person') || ''; } catch (e) {}
+    raw = raw.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 120);
+    if (!raw) return;
+    var n = norm(raw), id = raw.toUpperCase();
+    var hit = PEOPLE.filter(function (p) { return p[0] === id; });
+    if (!hit.length) hit = PEOPLE.filter(function (p) { return norm(p[1]) === n; });
+    if (hit.length === 1) { add(hit[0]); backHref = 'wheel.html?person=' + encodeURIComponent(hit[0][0]); backName = hit[0][1]; }
+    else if (hit.length > 1) {
+      // Two people with the same name (older links send the name, not the id): let the visitor pick.
+      var pn2 = $('pnote');
+      pn2.textContent = hit.length + ' people in this family are called ' + hit[0][1] + '. Pick the right one below.';
+      pn2.hidden = false;
+      who.value = hit[0][1]; setTimeout(suggest, 0);
+    }
+    else {
+      var pn = $('pnote');
+      pn.textContent = 'We couldn’t find that person in this family. You can type a name below, or leave it empty.';
+      pn.hidden = false;
+    }
+  })();
+  // Came from another page of this archive (StoryMap, Mysteries...)? Back goes there instead.
+  (function () {
+    var PAGES = { 'storymap.html': 'the Map of moves', 'mysteries.html': 'Family Mysteries', 'discoveries.html': 'Discoveries', 'index.html': 'Home', 'calendar.html': 'the Calendar', 'across.html': 'Across the ocean', 'moves.html': 'the Map of moves' };
+    try {
+      var r = new URL(document.referrer), here = new URL(location.href);
+      if (r.origin !== here.origin || r.pathname.replace(/[^/]*$/, '') !== here.pathname.replace(/[^/]*$/, '')) return;
+      var page = r.pathname.split('/').pop() || 'index.html';
+      if (page === 'wheel.html' || !PAGES[page]) return;
+      if (page === 'storymap.html' && /view=timeline/.test(r.search)) PAGES[page] = 'the Timeline';
+      backHref = page + r.search + r.hash; backName = PAGES[page];
+    } catch (e) {}
+  })();
+  function syncBack() {
+    var t = backName ? 'Back to ' + backName : 'Back to the Calendar';
+    $('back').href = backHref; $('back-t').textContent = t;
+    $('done-back').href = backHref; $('done-back').textContent = t;
+  }
+  // Keep the original Calendar day separate from any date edited in the form.
+  var qs = new URLSearchParams(location.search);
+  var qm = Number(qs.get('month')), qd = Number(qs.get('day'));
+  var DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var validMonth = Number.isInteger(qm) && qm >= 1 && qm <= 12;
+  var validDay = validMonth && Number.isInteger(qd) && qd >= 1 && qd <= DAYS[qm - 1];
+  if (qs.get('from') === 'calendar-day' && validDay) {
+    var returnUrl = new URL(backHref.startsWith('calendar.html') ? backHref : 'calendar.html', location.href);
+    returnUrl.searchParams.set('d', qm + '-' + qd);
+    returnUrl.searchParams.delete('view');
+    backHref = 'calendar.html' + returnUrl.search + '#calendar-add-date';
+    backName = 'the Calendar';
+    $('cancel').href = backHref;
+    $('cancel').hidden = false;
+  }
+  syncBack();
+  // ---- Places already on the site, under "Where"
+  var PLACES = /*PLACES-START*/[["ASHE_CO","Ashe County, North Carolina"],["BEAR_BRANCH_KY","Bear Branch, Leslie County, Kentucky"],["BIG_CREEK_KY","Big Creek, Clay County, Kentucky"],["BRISTOL_ENG","Bristol"],["BRUTUS_KY","Brutus, Clay County, Kentucky"],["BUTLER_CO_OH","Butler County, Ohio"],["CINCINNATI","Cincinnati, Ohio"],["CLAY_CO_KY","Clay County, Kentucky"],["COLLEGE_HILL_OH","College Hill, Hamilton County, Ohio"],["CUMBERLAND_CO_NJ","Cumberland County, New Jersey"],["DEKALB_CO_IL","DeKalb County, Illinois"],["DUNLAP_KS","Dunlap, Morris County, Kansas"],["ENFIELD_IL","Enfield, Illinois"],["ESTILL_CO","Estill County, Kentucky"],["FAIRFIELD_OH","Fairfield, Butler County, Ohio"],["FAIRFIELD_CT","Fairfield, Connecticut"],["FAIRFIELD_WA","Fairfield, Spokane County, Washington"],["FLOYD_CO_KY","Floyd County, Kentucky"],["GERMANY","Germany"],["GOOSE_ROCK_KY","Goose Rock, Clay County, Kentucky"],["HAMILTON_CO_OH","Hamilton County, Ohio"],["HAMILTON_OH","Hamilton, Butler County, Ohio"],["HAWKINS_CO_TN","Hawkins County, Tennessee"],["HOPEWELL_CUMB","Hopewell, Cumberland County, New Jersey"],["HOPEWELL_MERCER","Hopewell, Mercer County, New Jersey"],["HYDEN_KY","Hyden, Leslie County, Kentucky"],["ILLINOIS","Illinois"],["INDEPENDENCE_KY","Independence, Kenton County, Kentucky"],["IRVINE_KY","Irvine, Estill County, Kentucky"],["JACKSON_CO_KY","Jackson County, Kentucky"],["KAVANAUGH_KY","Kavanaugh, Jackson County, Kentucky"],["KENTUCKY","Kentucky"],["LEE_CO_KY","Lee County, Kentucky"],["LESLIE_CO","Leslie County, Kentucky"],["LEWISTOWN_IL","Lewistown, Illinois"],["MADISON_CO_KY","Madison County, Kentucky"],["MANCHESTER_KY","Manchester, Clay County, Kentucky"],["MCKEE_KY","McKee, Jackson County, Kentucky"],["MILAN_DEKALB_IL","Milan Township, DeKalb County, Illinois"],["MILL_CREEK_TWP","Mill Creek Township, Hamilton County, Ohio"],["MOORE_CO_NC","Moore County, North Carolina"],["MORGAN_TWP_OH","Morgan Township, Butler County, Ohio"],["NEW_JERSEY","New Jersey"],["NEW_YORK","New York"],["NIAGARA_FALLS_NY","Niagara Falls, New York"],["NORTH_CAROLINA","North Carolina"],["NORTH_COLLEGE_HILL","North College Hill, Hamilton County, Ohio"],["NOTTINGHAM","Nottingham"],["OHIO","Ohio"],["OWSLEY_CO","Owsley County, Kentucky"],["PEABODY_KY","Peabody, Clay County, Kentucky"],["PENNSYLVANIA","Pennsylvania"],["POND_CREEK_KY","Pond Creek, Jackson County, Kentucky"],["PORTLAND_OR","Portland, Oregon"],["REILY_OH","Reily, Butler County, Ohio"],["ROSALIA_WA","Rosalia, Whitman County, Washington"],["SALEM_CO_NJ","Salem County, New Jersey"],["SAN_BERNARDINO","San Bernardino, California"],["SCOTT_CO_VA","Scott County, Virginia"],["SPOKANE_CO","Spokane County, Washington"],["SPOKANE","Spokane, Washington"],["ST_CLAIR_TWP_OH","St. Clair Township, Butler County, Ohio"],["ST_FRANCOIS_CO","St. Francois County, Missouri"],["STOW_CREEK_NJ","Stow Creek, Cumberland County, New Jersey"],["STURGEON_KY","Sturgeon, Jackson County, Kentucky"],["SYCAMORE_TWP","Sycamore Township, Hamilton County, Ohio"],["TENNESSEE","Tennessee"],["TRIXIE_KY","Trixie, Clay County, Kentucky"],["VERMONT_IL","Vermont, Illinois"],["WANETA_KY","Waneta (Sand Lick), Jackson County, Kentucky"],["WILKES_CO_NC","Wilkes County, North Carolina"],["WINTON_PLACE","Winton Place, Hamilton County, Ohio"]]/*PLACES-END*/;
+  var whereIn = $('where'), psugg = $('psugg'), placePick = null;
+  var PINDEX = PLACES.map(function (p) { return { p: p, n: norm(p[1]).split(' ') }; });
+  whereIn.addEventListener('input', function () {
+    var q = norm(whereIn.value).split(' ').filter(Boolean);
+    psugg.textContent = '';
+    if (placePick && whereIn.value !== placePick[1]) placePick = null;
+    if (norm(whereIn.value).length < 3 || placePick) { psugg.hidden = true; whereIn.setAttribute('aria-expanded', 'false'); return; }
+    var hits = PINDEX.filter(function (x) { return has(x.n, q); }).slice(0, 5);
+    hits.forEach(function (h) {
+      var li = el('li'), b = el('button', null, h.p[1]); b.type = 'button';
+      b.addEventListener('click', function () { placePick = h.p; whereIn.value = h.p[1]; psugg.hidden = true; whereIn.setAttribute('aria-expanded', 'false'); whereIn.focus(); });
+      li.appendChild(b); psugg.appendChild(li);
+    });
+    psugg.hidden = !hits.length; whereIn.setAttribute('aria-expanded', String(!!hits.length));
+    $('where-live').textContent = hits.length ? hits.length + (hits.length === 1 ? ' place matches' : ' places match') + '. Press the down arrow to choose.' : '';
+  });
+  whereIn.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' && !psugg.hidden) { e.preventDefault(); psugg.querySelector('button').focus(); }
+    else if (e.key === 'Escape') { psugg.hidden = true; whereIn.setAttribute('aria-expanded', 'false'); }
+  });
+  listKeys(psugg, whereIn);
+
+  // ---- 2. What happened
+  function eventVal() { var r = document.querySelector('input[name=event]:checked'); return r ? r.value : ''; }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=event]'), function (r) {
+    r.addEventListener('change', function () { $('otherwrap').hidden = eventVal() !== 'Something else'; hideErr('event'); });
+  });
+  // ---- 4. A record: ask which
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=how]'), function (r) {
+    r.addEventListener('change', function () { $('recwrap').hidden = document.querySelector('input[name=how]:checked').value !== 'A record shows it'; });
+  });
+  // ---- 5. Living people's dates stay private
+  function syncPrivacy() { $('liv-note2').hidden = !$('living').checked || !$('living-note').hidden; }
+  $('living').addEventListener('change', syncPrivacy);
+
+  // Arriving from a Calendar day: add-date.html?month=5&day=3 fills them in.
+  if (validMonth) $('month').value = String(qm);
+  if (validDay) $('day').value = String(qd);
+
+  // ---- Checking and the practice "add"
+  var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var ERR_Q = { who: 'q-who', event: 'q-event', when: 'q-when', name: 'q-me' };
+  var FOCUS = { who: 'who', event: null, when: 'year' };
+  function showErr(k, msg) { var e = $(k + '-err'); e.textContent = msg; e.hidden = false; $(ERR_Q[k]).classList.add('has-err'); }
+  function hideErr(k) { $(k + '-err').hidden = true; $(ERR_Q[k]).classList.remove('has-err'); }
+  function clearErrs() { ['who', 'event', 'when', 'name'].forEach(hideErr); $('sumerr').hidden = true; $('fail').hidden = true; }
+  function txt(id) { return $(id).value.trim(); }
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    clearErrs();
+    // A name typed but not picked still counts, as typed.
+    if (txt('who')) { add(null, txt('who').slice(0, 120)); $('who').value = ''; sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); }
+    var errs = [], e = eventVal();
+    var dayT = txt('day'), yearT = txt('year'), month = Number($('month').value) || 0;
+    var day = dayT === '' ? 0 : Number(dayT), year = yearT === '' ? 0 : Number(yearT);
+    if (!picked.length) errs.push(['who', 'Add the person whose date it is.', 'who']);
+    if (!e) errs.push(['event', 'Choose what happened.', 'ev0']);
+    else if (e === 'Something else' && !txt('other')) errs.push(['event', 'Say what it was.', 'other']);
+    var w = '', wf = 'year';
+    if (dayT !== '' && !(/^\d{1,2}$/.test(dayT) && day >= 1 && day <= (month ? DAYS[month - 1] : 31))) { w = MN[month - 1] + ' has only ' + DAYS[month - 1] + ' days. Choose another day, or leave it empty.'; wf = 'day'; }
+    else if (yearT !== '' && /^\d{4}$/.test(yearT) && year > new Date().getFullYear()) { w = 'That year hasn\u2019t come yet. Check the year, or leave it empty.'; wf = 'year'; }
+    else if (yearT !== '' && !(/^\d{4}$/.test(yearT) && year >= 1000)) { w = 'Give the year as four numbers, such as 1921, or leave it empty.'; wf = 'year'; }
+    else if (!year && !month) { w = 'Give at least a year or a month.'; wf = 'year'; }
+    else if (day && !month) { w = 'Choose the month that goes with that day.'; wf = 'month'; }
+    else if (day && month === 2 && day === 29 && year && !(year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0))) { w = year + ' had no 29 February. Check the day or the year.'; wf = 'day'; }
+    if (w) errs.push(['when', w, wf]);
+    if (LIVE && !txt('name')) errs.push(['name', 'Add your name.', 'name']);
+    if (errs.length) {
+      var list = $('sumerr-list'); list.textContent = '';
+      errs.forEach(function (x) {
+        showErr(x[0], x[1]);
+        var target = x[2] === 'ev0' ? document.querySelector('input[name=event]') : $(x[2]);
+        var li = el('li'), a = el('a', null, x[1]); a.href = '#' + (target.id || 'q-event');
+        a.addEventListener('click', function (y) { y.preventDefault(); target.focus(); });
+        li.appendChild(a); list.appendChild(li);
+      });
+      $('sumerr').querySelector('h2').textContent = errs.length === 1 ? 'Please check 1 thing' : 'Please check ' + errs.length + ' things';
+      $('sumerr').hidden = false; $('sumerr').focus();
+      return;
+    }
+    if (LIVE) sendDate(e, day, month, year); else showRecap(e, day, month, year);
+  });
+  function showRecap(e, day, month, year) {
+    var rows = [];
+    rows.push(['Who', picked.map(function (it) { return it.name; }).join(', ')]);
+    rows.push(['What', e === 'Something else' ? txt('other') || e : e]);
+    var date = [day || '', month ? MN[month - 1] : '', year || ''].filter(Boolean).join(' ');
+    rows.push(['When', date + ($('guess').checked ? ' (a guess)' : '')]);
+    if (txt('aswritten')) rows.push(['As written', txt('aswritten')]);
+    if (txt('where')) rows.push(['Where', txt('where')]);
+    var how = document.querySelector('input[name=how]:checked').value;
+    rows.push(['How you know', how + (how === 'A record shows it' && txt('record') ? ': ' + txt('record') : '')]);
+    if ($('living').checked) rows.push(['Privacy', 'Someone living: kept private']);
+    rows.push(['Your name', $('credit').checked ? 'Shown with it' : 'Not shown']);
+    var dl = $('recap'); dl.textContent = '';
+    rows.forEach(function (r) { dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1])); });
+    // Where it will show depends on how much of the date is known (and never, for someone living).
+    var page = picked.length === 1 ? picked[0].name + '\u2019s page' : 'each person\u2019s page', guess = $('guess').checked ? ', marked as a guess' : '';
+    var where;
+    if ($('living').checked) where = 'Because someone living is in it, it stays private: it helps the family tree but isn\u2019t shown on the Calendar, the Timeline or anyone\u2019s page.';
+    else if (year && month && day) where = 'Once added, it shows on the Calendar on ' + day + ' ' + MN[month - 1] + ', on the Timeline in ' + year + ' and on ' + page + guess + '.';
+    else if (year) where = 'Once added, it shows on the Timeline in ' + year + ', in the Calendar\u2019s \u201cYear by year\u201d list and on ' + page + guess + '. Without ' + (month ? 'a day' : 'a day and month') + ' it can\u2019t go on a Calendar day.';
+    else if (day) where = 'Once added, it shows on the Calendar on ' + day + ' ' + MN[month - 1] + ' and on ' + page + guess + '. Without a year it can\u2019t go on the Timeline yet.';
+    else where = 'Once added, it shows on ' + page + guess + '. With only a month it can\u2019t go on the Calendar or the Timeline yet.';
+    $('done-where').textContent = where;
+    $('again').textContent = picked.length === 1 ? 'Add another date for ' + picked[0].name : 'Add another date for the same people';
+    if (LIVE) {
+      $('done-t').textContent = 'Date received';
+      $('done-lede').textContent = 'Here is what you sent.';
+      $('done-sh').textContent = 'What happens next';
+      $('done-1').textContent = 'We’ll review the date before adding it to the archive.';
+      $('done-3').textContent = 'If there is a question, the email or phone you gave is the only way you will be contacted.';
+    }
+    $('formwrap').hidden = true; $('done').hidden = false; window.scrollTo(0, 0); $('done').focus({ preventScroll: true });
+  }
+
+  // ---- Sending (only when ENDPOINT is set), in the shape the family's Google script expects (kind: 'date')
+  var WHY = { busy: 'A lot has been sent today. Please try again tomorrow.', sender: 'You have sent a lot today. Please try again tomorrow.',
+    name: 'Please add your name, then choose Send date again.', date: 'Please give the person, what happened, and at least a year or a month.' };
+  // A birth or death year that differs from the one on the Wheel: say so calmly, keep both, let a keeper decide
+  // (a conflict that can't be settled becomes a Family Mystery with both sources; never silently overwritten)
+  function treeDiff(e, year) {
+    if (!year || (e !== 'Born' && e !== 'Died')) return [];
+    return picked.filter(function (it) { return it.p && it.p[2]; }).map(function (it) {
+      // "1880", "b. 1880", "d. 1950", "1880 – 1950", "1880 – ?", "c. 1880 – 1950": years marked c./abt. are guesses and never trigger the note
+      var s = String(it.p[2]), parts = s.split(/[–—-]/), part = parts.length > 1 ? (e === 'Born' ? parts[0] : parts.slice(1).join(' ')) : (/^\s*d\./i.test(s) === (e === 'Died') ? s : '');
+      if (/\b(c|ca|abt)\.|\babout\b|\bcirca\b/i.test(part)) return null;
+      var m = part.match(/\b(\d{4})\b/), t = m && m[1];
+      return t && +t !== +year ? { name: it.p[1], tree: t } : null;
+    }).filter(Boolean);
+  }
+  function refreshDiff() {
+    var e = eventVal(), y = /^\d{4}$/.test(txt('year')) ? +txt('year') : 0, d = treeDiff(e, y), box = $('when-diff');
+    if (!d.length) { box.hidden = true; box.textContent = ''; return; }
+    box.textContent = d.map(function (x) { return 'The family tree says ' + x.name + ' was ' + (e === 'Born' ? 'born' : 'died') + ' in ' + x.tree + '.'; }).join(' ') +
+      ' You can still send ' + y + ': both dates are kept, and a keeper checks which is right. If it can’t be settled, it becomes a Family Mystery with both.';
+    box.hidden = false;
+  }
+  $('f').addEventListener('input', refreshDiff); $('f').addEventListener('change', refreshDiff);
+  new MutationObserver(refreshDiff).observe(chips, { childList: true });
+  function sendDate(e, day, month, year) {
+    var ids = picked.filter(function (it) { return it.p; });
+    var who = picked.map(function (it) { return it.name; }).join(', ') + (ids.length ? '\n[On the Wheel: ' + ids.map(function (it) { return it.p[1] + (it.p[2] ? ' (' + it.p[2] + ')' : '') + ' ' + it.p[0]; }).join('; ') + ']' : '');
+    var how = document.querySelector('input[name=how]:checked').value;
+    var howText = [how + (how === 'A record shows it' && txt('record') ? ': ' + txt('record') : ''), txt('aswritten') ? 'As written: ' + txt('aswritten') : '', $('credit').checked ? '[Credit me by name: yes]' : '',
+      treeDiff(e, year).map(function (x) { return '[Differs from the tree: ' + x.name + ' ' + (e === 'Born' ? 'born' : 'died') + ' ' + x.tree + '; sent ' + year + ']'; }).join('\n')].filter(Boolean).join('\n');
+    var body = { kind: 'date', event: e, eventOther: txt('other'), who: who, day: day || '', month: month || '', year: year || '', guess: $('guess').checked,
+      where: placePick && txt('where') === placePick[1] ? txt('where') + ' [Place: ' + placePick[0] + ']' : txt('where'), how: howText,
+      living: $('living').checked, name: txt('name'), contact: txt('contact'), website: $('website').value };
+    var btn = $('send'); btn.disabled = true; btn.textContent = 'Sending\u2026'; $('wait').textContent = 'Sending. Please keep this page open.'; $('wait').hidden = false;
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (res) { if (!res.ok) throw new Error('http'); return res.json(); })
+      .then(function (out) { if (!out || out.ok !== true) { var x = new Error('refused'); x.why = out && out.error; throw x; } showRecap(e, day, month, year); })
+      .catch(function (err) {
+        $('fail').textContent = (err.why && WHY[err.why]) || 'It didn\u2019t go through. Everything you typed is still here. Check your connection and choose Send date again, or use the email address below.';
+        $('fail').hidden = false; $('fail').setAttribute('tabindex', '-1'); $('fail').focus();
+      })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send date'; $('wait').hidden = true; });
+  }
+  if (LIVE) {
+    Array.prototype.forEach.call(document.querySelectorAll('.practice-only'), function (x) { x.hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('.live-only'), function (x) { x.hidden = false; });
+    $('send').textContent = 'Send date';
+    $('living-note').innerHTML = 'Someone you picked is <b>living</b>. Living people\u2019s dates stay private: they help the family tree, but they aren\u2019t shown on the site.';
+    $('liv-note2').textContent = 'Their date stays private. It helps the family tree but isn\u2019t shown on the site.';
+  }
+  // A new date starts fresh: what happened, when, where and how you know are asked again (so a source isn't carried
+  // to the wrong event). "Choose someone else" clears the people too.
+  function again(keepPeople) {
+    ['other', 'day', 'year', 'aswritten', 'where', 'record'].forEach(function (id) { $(id).value = ''; });
+    $('month').value = ''; $('guess').checked = false; placePick = null;
+    Array.prototype.forEach.call(document.querySelectorAll('input[name=event]'), function (r) { r.checked = false; });
+    document.querySelector('input[name=how][value="Not sure"]').checked = true; $('recwrap').hidden = true;
+    $('otherwrap').hidden = true;
+    if (!keepPeople) { picked = []; drawChips(); }
+    $('done').hidden = true; $('formwrap').hidden = false; window.scrollTo(0, 0);
+    (keepPeople ? document.querySelector('input[name=event]') : $('who')).focus({ preventScroll: true });
+  }
+  $('again').addEventListener('click', function () { again(true); });
+  $('again-new').addEventListener('click', function () { again(false); });
+
+  // Year: type it, or tap one from the list (around the person's lifetime when one person is picked).
+  function fillYears() {
+    var now = new Date().getFullYear(), lo = 1600, hi = now;
+    var one = picked.length === 1 && picked[0].p && picked[0].p[2] && picked[0].p[2].match(/(\d{4})\D+(\d{4})/);
+    if (one) { lo = Math.max(1000, +one[1] - 1); hi = Math.min(now, +one[2] + 5); }
+    var dl = $('years'); dl.textContent = '';
+    for (var y = lo; y <= hi; y++) { var o = document.createElement('option'); o.value = String(y); dl.appendChild(o); }
+  }
+  fillYears();
+  new MutationObserver(fillYears).observe(chips, { childList: true });
+  syncPrivacy();
+})();
+</script>
+</body>
+</html>

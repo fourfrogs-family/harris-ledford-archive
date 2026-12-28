@@ -1,0 +1,67 @@
+{
+ "_about": "Clint's archive: wording for tools/visitor_text.py. 'rules' are [regex, replacement] applied after the shared rules ({SC} = one JSON-string character). The open questions' full wording stays in the Harris Master Sheet and John Carl's fix list; viewers get the short version.",
+ "rules": [
+  [
+   "Open\\ question:\\ Taylor\\ Ledford:\\ two\\ overlapping\\ families\\.\\ Taylor\\ \\(born\\ October\\ 1882\\)\\ married\\ Armilda\\ Robberts\\ \\(born\\ 1876,\\ died\\ 1981\\ at\\ 105\\)\\ in\\ June\\ 1898\\ at\\ 15;\\ a\\ second\\ family\\ of\\ seven\\ children,\\ 1899\\ to\\ 1915,\\ has\\ no\\ wife\\ named\\ and\\ overlaps\\ Thomas\\ \\(born\\ 1900\\)\\.\\ Armilda\\ has\\ tree\\ sources\\ only\\.",
+   "Open question: the family tree gives Taylor Ledford two families at once: one with Armilda Robberts, and seven children born 1899 to 1915 with no mother named."
+  ],
+  [
+   "Open\\ question:\\ Stockmann\\ parents:\\ two\\ couples\\ merged\\.\\ Hermann\\ Stockmann\\ \\\\\"1818\\ to\\ 1929\\\\\"\\ \\(age\\ 111\\)\\ and\\ Louise\\ \\\\\"1840\\ to\\ 1946\\\\\"\\ \\(106\\)\\ married\\ 2\\ June\\ 1881\\ in\\ Cincinnati,\\ yet\\ son\\ Henry\\ was\\ born\\ 1865\\ and\\ they\\ have\\ children\\ to\\ 1898\\.\\ Six\\ older\\ Stockmanns\\ born\\ 1840\\ to\\ 1858\\ sit\\ unattached\\ in\\ the\\ file\\.",
+   "Open question: the family tree's Hermann and Louise Stockmann (ages 111 and 106, married 1881, children from 1865) look like two couples merged into one."
+  ],
+  [
+   "Open\\ question:\\ Rose\\ Stockman\\ born\\ before\\ her\\ parents\\ married\\.\\ Rose\\ born\\ 4\\ May\\ 1884;\\ Henry\\ Stockmann\\ and\\ Elizabeth\\ Freier\\ married\\ 1891;\\ Henry\\ would\\ have\\ been\\ 18\\.\\ Only\\ source\\ on\\ the\\ parents\\ is\\ the\\ 1900\\ census\\ index\\.",
+   "Open question: Rose was born in 1884, seven years before Henry Stockmann and Elizabeth Freier married in 1891."
+  ],
+  [
+   "Open\\ question:\\ Sally\\ West\\ Gibson:\\ children\\ before\\ she\\ could\\ have\\ had\\ them\\.\\ Sally\\ born\\ 7\\ March\\ 1898\\ \\\\\"in\\ New\\ York\\\\\";\\ married\\ David\\ Gibson\\ 1916\\ in\\ Leslie\\ County;\\ children\\ listed\\ from\\ 1904,\\ 1909\\ and\\ 1914\\.\\ The\\ older\\ three\\ are\\ probably\\ from\\ an\\ earlier\\ wife\\.\\ Mildred\\ \\(1936\\)\\ fits\\.",
+   "Open question: the family tree gives Sally West Gibson (born 1898) children from 1904, 1909 and 1914, probably from an earlier wife of David's. Mildred (1936) fits."
+  ],
+  [
+   "Open\\ question:\\ Andrew\\ Harris\\ to\\ Leonard\\ B\\.\\ Harris\\.\\ Andrew\\ \\(born\\ 1765\\)\\ married\\ Ann\\ Jennings\\ \\(born\\ 1797\\)\\ on\\ 20\\ December\\ 1823\\ in\\ Butler\\ County;\\ Leonard\\ B\\.\\ was\\ born\\ December\\ 1823\\ and\\ a\\ sister\\ on\\ 8\\ March\\ 1823\\.\\ Andrew\\ is\\ in\\ the\\ file\\ twice\\.",
+   "Open question: Andrew Harris (born 1765) married Ann Jennings on 20 December 1823, the month Leonard B. was born and nine months after a sister."
+  ],
+  [
+   "Open\\ question:\\ Andrew\\ Harris\\ to\\ Leonard\\ B\\.\\ Harris\\.\\ Andrew\\ \\(born\\ 1765\\)\\ married\\ Ann\\ Jennings\\ \\(born\\ 1797\\)\\ on\\ 20\\ December\\ 1823\\ in\\ Butler\\ County;\\ Leonard\\ B\\.\\ was\\ born\\ December\\ 1823\\ and\\ a\\ sister\\ on\\ 8\\ Mar\\ 1823\\.\\ Andrew\\ is\\ in\\ the\\ file\\ twice\\.",
+   "Open question: Andrew Harris (born 1765) married Ann Jennings on 20 December 1823, the month Leonard B. was born and nine months after a sister."
+  ],
+  [
+   "Open\\ question:\\ Deborah\\ Jennings's\\ mother\\ Sarah\\ Harris\\.\\ Sarah\\ Harris\\ \\(born\\ 1794,\\ Cumberland,\\ New\\ Jersey\\)\\ has\\ no\\ parents\\ in\\ the\\ file,\\ died\\ 1829,\\ and\\ has\\ a\\ child\\ born\\ 1835\\.\\ If\\ she\\ is\\ Andrew\\ Harris's\\ daughter,\\ Leonard\\ B\\.\\ Harris\\ married\\ his\\ niece\\.",
+   "Open question: Deborah Jennings's mother, Sarah Harris (1794 to 1829), has a child listed in 1835. If she was Andrew Harris's daughter, Leonard B. Harris married his niece."
+  ],
+  [
+   "Open\\ question:\\ Thomas\\ Harris\\ of\\ Middletown\\ to\\ Samuel\\ Harris\\ of\\ Cumberland\\ County\\.\\ Thomas\\ died\\ in\\ Middletown,\\ Connecticut\\ in\\ 1700;\\ wife\\ Ruth\\ James\\ is\\ placed\\ on\\ Long\\ Island\\ \\(\\\\\"Livingston\\ County\\\\\"\\ in\\ the\\ file,\\ which\\ is\\ wrong\\);\\ son\\ Samuel\\ is\\ born\\ 1697\\ in\\ \\\\\"Fairfield\\ County,\\ Connecticut\\\\\"\\ and\\ lives\\ in\\ New\\ Jersey\\.\\ Three\\ places\\ for\\ one\\ family\\ and\\ no\\ record\\ joining\\ them\\.",
+   "Open question: no record yet joins Thomas Harris of Middletown, Connecticut, to Samuel Harris of Cumberland County, New Jersey; the family tree puts this family in three places."
+  ],
+  [
+   "Open\\ question:\\ Two\\ different\\ Hopewells\\.\\ Sara\\ Johnson\\ is\\ born\\ and\\ dies\\ at\\ \\\\\"Hopewell,\\ Mercer\\ County,\\ New\\ Jersey\\\\\";\\ her\\ husband\\ and\\ children\\ are\\ at\\ Hopewell,\\ Cumberland\\ County,\\ about\\ 80\\ miles\\ away\\.\\ Her\\ birth\\ \\(10\\ June\\ 1697\\)\\ is\\ two\\ days\\ after\\ his\\ \\(8\\ June\\ 1697\\)\\.",
+   "Open question: the family tree puts Sara Johnson at Hopewell, Mercer County, about 80 miles from her husband's family at Hopewell, Cumberland County."
+  ],
+  [
+   "\\bJohn Harris(['’]s (?:family tree|family notes|notes|tree))",
+   "John Carl Harris\\1"
+  ],
+  [
+   "uploaded to Ancestry by John Harris\\.",
+   "uploaded to Ancestry by John Carl Harris."
+  ],
+  [
+   "Anything that rests on John Harr",
+   "Anything that rests on John Carl Harr"
+  ],
+  [
+   "(These names come from John Carl Harris's family tree on Ancestry), exactly as entered there\\. No record has been checked for any of them yet, so read them as leads for a genealogist, not as findings\\.",
+   "\\1, as entered there."
+  ]
+ ],
+ "banned": [
+  "\\bJohn Harris['’]s (?:family tree|notes|family notes)",
+  "Andrew is in the file twice"
+ ],
+ "skip_files": [
+  "cards-trial.html",
+  "mysteries-trial.html",
+  "wheel-trial-marriages.html",
+  "wheel-trial-mysteries.html"
+ ]
+}

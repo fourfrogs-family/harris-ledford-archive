@@ -1,0 +1,16 @@
+{
+  "_about": "Records this archive does not have that the tree alone cannot find, each with its own office; and records a keeper already has (have) or a question already asks for (asked), as PID:Born|Married|Died:year. Read by tools/mysteries/record_requests.py.",
+  "have": [
+    "P020:Married:1874",
+    "P032:Died:1910"
+  ],
+  "asked": [
+    "P018:Died:1938",
+    "P010:Died:1965",
+    "P017:Died:1941"
+  ],
+  "records": [],
+  "searchAs": {
+    "P045:Married:1842": "Search under her earlier married name too: Ann Harris."
+  }
+}

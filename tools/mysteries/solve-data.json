@@ -1,0 +1,2226 @@
+{
+ "archive": "Harris & Ledford Family Archive",
+ "demo": false,
+ "first": "brewer-tuning-fork",
+ "description": "Family Mysteries: open questions the Harris, Lunsford, Ledford and Gibson families are still working on.",
+ "intro": "Each question keeps what the records say apart from what they only suggest. Nothing here is settled until a record settles it. Know something that could help? <a href=\"share.html?kind=memory\">Share a memory</a> or <a href=\"share.html?kind=fix\">send a correction</a>.",
+ "askIntro": "The offices that hold the records these questions need, with the cost and the words to send. You contact them yourself, and they reply to you.",
+ "foot": "What you send goes to the people who look after this archive. Nothing in the archive changes until one of them has checked it.",
+ "questions": [
+  {
+   "id": "brewer-tuning-fork",
+   "short": "Joseph Brewer's tuning fork",
+   "b": "lunsford",
+   "q": "Does anyone still have Joseph Brewer's tuning fork?",
+   "tree": "Family story",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "A family account, 1999",
+     "t": "Remembers Joseph Brewer teaching singing schools, keeping the pitch with a tuning fork.",
+     "img": [
+      {
+       "f": "./images/img-miu3fjyikd.jpg",
+       "t": "The family life of Joseph and Dolly Brewer",
+       "k": "Family Story",
+       "kd": "Written 1999",
+       "c": "Told by Lucy Ellen (Brewer) Lunsford to Mary Jane Brewer Jones, a granddaughter of Joseph and Dolly, who wrote it down in November 1999.",
+       "sx": "Text shared on Ancestry by member stanlhd, 2014; saved to John Carl Harris's family tree.",
+       "pp": [
+        [
+         "Joseph Brewer",
+         "P022"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "suggests": "The tuning fork may have been kept by one of his children.",
+   "missing": "Whether the tuning fork survives, and who has it.",
+   "where": [
+    "Family members: drawers, music boxes, keepsake tins.",
+    "Old photos of Joseph or his singing classes."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P022",
+     "t": "Joseph on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you have Joseph's tuning fork, or remember seeing it?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory or a photo"
+   }
+  },
+  {
+   "id": "harris-fish-truck",
+   "short": "The fish truck",
+   "b": "harris",
+   "q": "Who owned the fish truck, and where were the fish taken?",
+   "tree": "A photo",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "A family photo, September 1963",
+     "t": "Bud and Margaret Harris and family with a fish truck."
+    }
+   ],
+   "suggests": "It was probably a family outing or someone's work.",
+   "missing": "Whose truck it was, where it was, and where the fish went.",
+   "where": [
+    "Family memory: who drove fish, and where.",
+    "Other photos from the same roll."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P004",
+     "t": "Bud on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P005",
+     "t": "Margaret"
+    }
+   ],
+   "help": {
+    "ask": "Do you remember the fish truck, whose it was, or where it went?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory"
+   }
+  },
+  {
+   "id": "brewer-house-dance",
+   "short": "The dance after the house-raising",
+   "b": "lunsford",
+   "q": "Did Joseph Brewer's helpers ever get their dance?",
+   "tree": "Family story",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "A family account, 1999",
+     "t": "Soon after Lucy was born in 1891, the family moved just across the hill near Sand Lick, Kentucky. Several men helped Joseph build a new home, and he promised them a dance when the house was done. His children later thought that was unusual for such a religious man.",
+     "img": [
+      {
+       "f": "./images/img-miu3fjyikd.jpg",
+       "t": "The family life of Joseph and Dolly Brewer",
+       "k": "Family Story",
+       "kd": "Written 1999",
+       "c": "Told by Lucy Ellen (Brewer) Lunsford to Mary Jane Brewer Jones, a granddaughter of Joseph and Dolly, who wrote it down in November 1999.",
+       "sx": "Text shared on Ancestry by member stanlhd, 2014; saved to John Carl Harris's family tree.",
+       "pp": [
+        [
+         "Joseph Brewer",
+         "P022"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "suggests": "He promised a dance. The account doesn't say whether it happened.",
+   "missing": "Whether the dance happened, and who played.",
+   "where": [
+    "Family memory: stories about the new house.",
+    "Church or neighbourhood stories from Sand Lick."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P022",
+     "t": "Joseph on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P011",
+     "t": "Lucy"
+    }
+   ],
+   "help": {
+    "ask": "Did anyone hear whether the dance really happened?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory"
+   },
+   "clue": {
+    "legend": "What did Joseph promise the men who helped build his house?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "A dance"
+     },
+     {
+      "k": "n",
+      "t": "A dinner"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. A dance, which surprised his children, since he was so religious.",
+     "n": "It was a dance, which surprised his children.",
+     "u": "A dance. His children thought that was unusual for him."
+    }
+   }
+  },
+  {
+   "id": "lucy-hundred",
+   "short": "Lucy turns one hundred",
+   "b": "lunsford",
+   "q": "What do you remember about Lucy's hundredth birthday?",
+   "tree": "Proven by records",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "A thank-you note, 1991",
+     "t": "Written after Lucy's hundredth birthday on Monday, 1 April 1991, thanking the family and friends who came and sent cards. It repeats her own reason for her long life.",
+     "img": [
+      {
+       "f": "./images/img-9cq322qrgv.jpg",
+       "t": "Lucy Lunsford's 100th birthday party",
+       "k": "Family Paper",
+       "kd": "1991",
+       "c": "A notice the family wrote after Lucy Lunsford’s party at Westover Retirement Community, Hamilton, on 30 March 1991. She turned 100 on 1 April.",
+       "sx": "Shared on Ancestry by member billiejhall_1, 2016; saved to John Carl Harris's family tree.",
+       "pp": [
+        [
+         "Lucy Ellen Brewer",
+         "P011"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "A birthday portrait",
+     "t": "Lucy on her hundredth birthday."
+    }
+   ],
+   "suggests": "It was a big family gathering.",
+   "missing": "Who came, what was served, and whether a guest book or photos survive.",
+   "where": [
+    "Family members: photos, cards or a guest book from April 1991."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P011",
+     "t": "Lucy on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Were you there, or do you have photos or cards from Lucy's 100th?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory or a photo"
+   }
+  },
+  {
+   "id": "stockmann-wagon-shop",
+   "short": "Henry's wagon shop",
+   "b": "harris",
+   "q": "What did Henry Stockmann make in his wagon shop?",
+   "tree": "Family story",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "Family research",
+     "t": "Henry Stockmann (1865–1938) worked as a blacksmith and wagon maker."
+    }
+   ],
+   "suggests": "He would have made and mended wagons, wheels and farm tools.",
+   "missing": "What he made, where the shop stood, and whether anything he made survives.",
+   "where": [
+    "Family memory: tools, ironwork or photos of the shop.",
+    "City directories for his shop's address."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P018",
+     "t": "Henry on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you have anything Henry made, or a photo of his shop?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory or a photo"
+   }
+  },
+  {
+   "id": "harris-kansas-washington",
+   "short": "From Kansas to Washington",
+   "b": "harris",
+   "q": "Which towns did Scott and Lizzie Harris call home?",
+   "tree": "Proven by records",
+   "sure": "Several records",
+   "records": [
+    {
+     "b": "Family records",
+     "t": "Scott and Lizzie's son Leonard was born at Dunlap, Kansas, in 1883, near where Lizzie's parents farmed."
+    },
+    {
+     "b": "Washington Territory census, 1887",
+     "t": "The family was in Spokane County."
+    },
+    {
+     "b": "Portland city directory, 1903",
+     "t": "After Scott died in 1898, Lizzie and Leonard were in Portland.",
+     "img": [
+      {
+       "f": "./images/img-nm6kexk5qi.jpg",
+       "t": "Portland city directory, 1903: Lizzie and Leonard Harris",
+       "k": "Homestead/Place",
+       "kd": "1903",
+       "c": "Portland, Oregon. Sarah D. L. Harris, widow of Winfield S., lives at 289 Ivy, and Leonard S. Harris, a farmer, boards at the same address.",
+       "sx": "Portland, Oregon, city directory, 1903, page 405; image from Ancestry.",
+       "pp": [
+        [
+         "Sarah D. Lizzie Stenson",
+         "P017"
+        ],
+        [
+         "Leonard Stenson Harris",
+         "P008"
+        ],
+        [
+         "Winfield Scott Harris",
+         "P016"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "suggests": "They moved west in the 1880s, as many Kansas families did.",
+   "missing": "Where they lived between Kansas and Spokane, and why they went to Portland.",
+   "where": [
+    "Family letters or Bibles.",
+    "Spokane County land and tax records."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P016",
+     "t": "Scott on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P017",
+     "t": "Lizzie"
+    },
+    {
+     "href": "wheel.html?person=P008",
+     "t": "Leonard"
+    }
+   ],
+   "help": {
+    "ask": "Did anyone hear stories about the move west?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A family memory"
+   }
+  },
+  {
+   "id": "lunsford-parents",
+   "short": "John Lunsford's parents",
+   "b": "lunsford",
+   "q": "Who were John W. Lunsford's parents?",
+   "tree": "Probable",
+   "records": [
+    {
+     "b": "A sister's marriage record, 1923",
+     "t": "Names her parents as William Lunsford and Susan Dixon.",
+     "img": [
+      {
+       "f": "./images/img-web8bsv475.jpg",
+       "t": "Marriage record of Bettie Lakes, daughter of William and Susan Lunsford",
+       "k": "Marriage record",
+       "kd": "1923",
+       "c": "Warren County, Ohio. Bettie Lakes names her father as Wm B. Lunsford and her mother as Susan Dixon.",
+       "sx": "Warren County, Ohio, Probate Court marriage records, 1923; image from Ancestry.",
+       "pp": [
+        [
+         "William Buckner Lunsford",
+         "P020"
+        ],
+        [
+         "Susan Dixon",
+         "P021"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Another sister's birth entry",
+     "t": "Names the same parents.",
+     "img": [
+      {
+       "f": "./images/img-nj2ezc32dz.jpg",
+       "t": "Birth register: Sarah Lunsford",
+       "k": "Birth record",
+       "kd": "1876",
+       "c": "Jackson County, Kentucky. Sarah Lunsford, born in December 1876, daughter of William Lunsford and Susan Dixon.",
+       "sx": "Jackson County, Kentucky, register of births. Kentucky Department for Libraries and Archives; image from Ancestry.",
+       "pp": [
+        [
+         "William Buckner Lunsford",
+         "P020"
+        ],
+        [
+         "Susan Dixon",
+         "P021"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Hamilton, Ohio, 1925",
+     "t": "Susan, widow of William, lived on the same street as John.",
+     "img": [
+      {
+       "f": "./images/img-s8sf2izb2q.jpg",
+       "t": "Hamilton city directory, 1925: the Lunsfords on Gordon Avenue",
+       "k": "City directory",
+       "kd": "1925",
+       "c": "Hamilton, Ohio. Susan Lunsford, widow of Wm., lives at 2 Gordon Avenue. John Lunsford, a foreman, lives at 106 Gordon Avenue with his wife Lucy.",
+       "sx": "Hamilton, Ohio, city directory, 1925, page 377; image from Ancestry.",
+       "pp": [
+        [
+         "Susan Dixon",
+         "P021"
+        ],
+        [
+         "William Buckner Lunsford",
+         "P020"
+        ],
+        [
+         "John W. Lunsford",
+         "P010"
+        ],
+        [
+         "Lucy Ellen Brewer",
+         "P011"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "suggests": "William and Susan are probably John's parents too. It fits, but no record of John's own names them.",
+   "missing": "A record of John's own that names his parents.",
+   "where": [
+    "His death certificate, Hamilton, Ohio, 1965. Ohio death certificates of that time ask for both parents.",
+    "His marriage record."
+   ],
+   "clue": {
+    "legend": "Which records name William and Susan?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "John's own records"
+     },
+     {
+      "k": "y",
+      "t": "His sisters' records"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. Two of his sisters' records name them. That's why the tree says Probable: no record of John's own has been seen yet.",
+     "n": "Look again: no record of John's own has been seen. The names come from two of his sisters' records, which is why the tree says Probable.",
+     "u": "The names come from two of his sisters' records. A record of John's own, like his death certificate, would settle it."
+    }
+   },
+   "asks": [
+    "ohc-email"
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P010",
+     "t": "John on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P020",
+     "t": "William Buckner Lunsford"
+    },
+    {
+     "href": "wheel.html?person=P021",
+     "t": "Susan Dixon"
+    }
+   ],
+   "help": {
+    "ask": "Do you know of a record of John's own that names his parents? A family Bible, his death certificate, or something he told the family.",
+    "fields": [],
+    "need": "A record of John's own"
+   }
+  },
+  {
+   "id": "stenson-mother",
+   "short": "Lizzie Stenson's mother",
+   "b": "harris",
+   "q": "Who was Lizzie Stenson's mother?",
+   "tree": "Probable",
+   "records": [
+    {
+     "b": "1870 census",
+     "t": "Lists Lizzie, aged 6, in John Stenson's household.",
+     "img": [
+      {
+       "f": "./images/img-yey7ac7ytm.jpg",
+       "t": "1870 census: John Stenson household",
+       "k": "Census",
+       "kd": "1870",
+       "c": "The name is written Stinson. John Stenson, 42, a farmer born in England, with seven children born in Illinois; Lizzie is 6. No wife is listed.",
+       "sx": "1870 U.S. census, household of John Stinson, dwelling 112, family 114. National Archives; image from Ancestry.",
+       "pp": [
+        [
+         "John William Stenson",
+         "P032"
+        ],
+        [
+         "Sarah D. Lizzie Stenson",
+         "P017"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Her son Leonard's marriage licence, 1905",
+     "t": "Gives her maiden name as Stenson.",
+     "img": [
+      {
+       "f": "./images/img-jicmghcgr6.jpg",
+       "t": "Marriage licence: Leonard S. Harris and Rose Stockman",
+       "k": "Marriage record",
+       "kd": "1905",
+       "c": "Licence No. 103, Hamilton County, Ohio. Leonard S. Harris, 22, of College Hill, born in Kansas, son of W. S. Harris and Lizzie Stenson. Rose Stockman, 20, a stenographer, daughter of Hy Stockman and Lizzie Fryer. They were married on 26 April 1905 by John H. Walker.",
+       "sx": "Hamilton County, Ohio, Probate Court marriage records, licence No. 103, 1905; image from Ancestry.",
+       "pp": [
+        [
+         "Leonard Stenson Harris",
+         "P008"
+        ],
+        [
+         "Rose Elizabeth Stockman",
+         "P009"
+        ],
+        [
+         "Winfield Scott Harris",
+         "P016"
+        ],
+        [
+         "Sarah D. Lizzie Stenson",
+         "P017"
+        ],
+        [
+         "Henry Herman Stockmann",
+         "P018"
+        ],
+        [
+         "Elizabeth Freier",
+         "P019"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Family tree",
+     "t": "Names her mother as Charlotte Flora Pierce."
+    }
+   ],
+   "suggests": "John Stenson is probably her father. Charlotte may be her mother, but no record we've seen says so.",
+   "missing": "A record that names Lizzie's mother.",
+   "where": [
+    "Her death certificate, Colton, San Bernardino County, California, 1941, under her later name, Trumbull. California death certificates of that time ask for both parents.",
+    "Her second marriage, to Albert L. Trumbull, Portland, Oregon, 1903."
+   ],
+   "clue": {
+    "legend": "Does the 1870 census say how the people in a house were related?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "Yes"
+     },
+     {
+      "k": "y",
+      "t": "No"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The 1880 census was the first to say how people were related. In 1870 it only lists who lived in the house, so it can't prove who her mother was.",
+     "n": "Look again: the 1870 census lists who lived in the house, but not how they were related. That started in 1880.",
+     "u": "The 1870 census lists who lived together but not how they were related, so it can't prove who her mother was."
+    }
+   },
+   "asks": [
+    "sbc-post"
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P017",
+     "t": "Lizzie on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P032",
+     "t": "John William Stenson"
+    },
+    {
+     "href": "wheel.html?person=P033",
+     "t": "Charlotte Flora Pierce"
+    }
+   ],
+   "help": {
+    "ask": "Do you know who Lizzie's mother was, or where a record of it might be?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Her mother's name, if you know it"
+     }
+    ],
+    "need": "Her mother's name"
+   }
+  },
+  {
+   "id": "stockmann-parents",
+   "short": "Henry Stockmann's parents",
+   "b": "harris",
+   "q": "Who were Henry Stockmann's parents?",
+   "tree": "Working theory",
+   "records": [
+    {
+     "b": "Family tree",
+     "t": "Names his parents as Hermann and Louise Stockmann, who married in Cincinnati on 2 June 1881, sixteen years after Henry was born."
+    },
+    {
+     "b": "Henry's death certificate, 1938",
+     "t": "Names his father as Herman Stockmann and leaves his mother's name blank."
+    },
+    {
+     "b": "Herman Stockmann's death certificate, 1929",
+     "t": "Gives his birth as 5 April 1851, so he was 14 when Henry was born."
+    },
+    {
+     "b": "The Cincinnati Enquirer, 6 March 1929",
+     "t": "Reports that Herman Stockmann, 77, was killed by a car. It names his widow Louisa and his children Ella, Clara and Fred, but not Henry.",
+     "img": [
+      {
+       "f": "./images/img-2q5faxg7xf.jpg",
+       "t": "Herman Stockmann killed by a car, 1929",
+       "k": "Newspaper",
+       "kd": "1929",
+       "c": "Herman Stockmann, 77, a retired cabinet maker, was hit by a car on Vine Street and died soon after. His widow Louisa and three children, Ella, Clara and Fred, survived him. Henry, who lived until 1938, isn't named.",
+       "sx": "The Cincinnati Enquirer, 6 March 1929, p. 1 (via Newspapers.com).",
+       "pp": [
+        [
+         "Henry Herman Stockmann",
+         "P018"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "suggests": "Henry's father was a Herman Stockmann, but probably not the one who died in 1929. The family tree seems to have joined two Stockmann families into one.",
+   "missing": "His mother's name, and which Herman Stockmann was his father.",
+   "where": [
+    "His marriage to Elizabeth Freier, Cincinnati, 1891. Hamilton County's old marriage records can be searched online and may name his parents.",
+    "The 1870 census of Kenton County, Kentucky, where he was born, for a Stockmann household with a boy Henry about 5."
+   ],
+   "clue": {
+    "legend": "Henry was born in 1865. The Herman Stockmann who died in 1929 was born in 1851. Could he be Henry's father?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "Yes"
+     },
+     {
+      "k": "y",
+      "t": "No, he was only 14"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. He was only 14, and the 1929 newspaper report doesn't list Henry among his children. Henry's father was probably an older Herman Stockmann.",
+     "n": "Probably not: he was only 14 when Henry was born, and Henry isn't among the children named when he died in 1929.",
+     "u": "He was only 14 when Henry was born, and Henry isn't among his children in the 1929 report, so he's probably not the father."
+    }
+   },
+   "asks": [
+    "ohc-form",
+    "hcpc-search"
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P018",
+     "t": "Henry on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P019",
+     "t": "Elizabeth Freier"
+    }
+   ],
+   "help": {
+    "ask": "Do you know who Henry's parents were, or of a record from his own life that names them?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Names you've heard for his parents, if any"
+     }
+    ],
+    "need": "His parents' names"
+   },
+   "sure": "Two records disagree"
+  },
+  {
+   "id": "leonard-mother",
+   "short": "Leonard B. Harris's mother",
+   "b": "harris",
+   "q": "Who was Leonard B. Harris's mother?",
+   "tree": "Working theory",
+   "records": [
+    {
+     "b": "Will of Jones Harris, Franklin County, Indiana, 1845",
+     "t": "Leaves a share to \"Andrew Harris's heirs, Leonard P. Harris, Mary Smith and younger sister\".",
+     "img": [
+      {
+       "f": "./images/img-vhyfwragka.jpg",
+       "t": "Will of Jones Harris, page 1",
+       "k": "Will",
+       "kd": "1845",
+       "c": "Jones Harris writes his will in Franklin County, Indiana, leaving one dollar each to the heirs of his sons William and Silas and to his son Lewis.",
+       "sx": "FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Leonard B. Harris",
+         "P030"
+        ],
+        [
+         "Jones Harris",
+         "P671"
+        ]
+       ]
+      },
+      {
+       "f": "./images/img-6bb3v5wthr.jpg",
+       "t": "Will of Jones Harris, page 2",
+       "k": "Will",
+       "kd": "1845",
+       "c": "The estate of Jones Harris is shared among Joshua Harris, Margaret Meeker and Andrew Harris's heirs, \"Leonard P. Harris, Mary Smith and younger sister name not known\".",
+       "sx": "FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Leonard B. Harris",
+         "P030"
+        ],
+        [
+         "Jones Harris",
+         "P671"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Leonard's death register and burial card, Cincinnati, 1900",
+     "t": "Give his parents as \"Andrew & Susan Harris\".",
+     "img": [
+      {
+       "f": "./images/img-aj9sqh4suz.jpg",
+       "t": "Burial record of Leonard B. Harris, Spring Grove Cemetery",
+       "k": "Burial record",
+       "kd": "1900",
+       "c": "The burial record of Leonard B. Harris gives his parents as Andrew and Susan Harris.",
+       "sx": "",
+       "pp": [
+        [
+         "Leonard B. Harris",
+         "P030"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Marriage, Butler County, Ohio, 20 December 1823",
+     "t": "Andrew Harris married Ann Jennings. Leonard was born about four months earlier.",
+     "img": [
+      {
+       "f": "./images/img-37ds4riq5v.jpg",
+       "t": "Marriage record: Andrew Harris and Ann Jennings",
+       "k": "Marriage record",
+       "kd": "1823",
+       "c": "Butler County, Ohio. Andrew Harris and Ann Jennings were married on 20 December 1823 by Daniel Trembly, justice of the peace.",
+       "sx": "Butler County, Ohio, marriage records, 1823; image from Ancestry.",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Ann Jennings",
+         "P045"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "suggests": "Andrew is his father. His mother was probably Susan, as his death record says, not Ann Jennings, as the family tree has it.",
+   "missing": "A record from Leonard's early life that names his mother.",
+   "where": [
+    "A marriage of Andrew Harris and a Susan, before 1823, probably in or near Butler County, Ohio.",
+    "Leonard's own marriage record, which may name his parents."
+   ],
+   "clue": {
+    "legend": "Which record names Leonard's mother?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "The family tree"
+     },
+     {
+      "k": "y",
+      "t": "His 1900 death record"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. His death record says Andrew and Susan. It was written 77 years after he was born, so it isn't proof, but it's the only record that names her.",
+     "n": "The family tree says Ann, but no record backs that up. His 1900 death record says Susan.",
+     "u": "His 1900 death record names his mother as Susan. The family tree says Ann, but no record backs that up."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P030",
+     "t": "Leonard on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P670",
+     "t": "Andrew Harris"
+    },
+    {
+     "href": "wheel.html?person=P045",
+     "t": "Ann Jennings"
+    }
+   ],
+   "help": {
+    "ask": "Do you know who Leonard's mother was, or of an early record that names her?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "His mother's name, if you know it"
+     }
+    ],
+    "need": "His mother's name"
+   }
+  },
+  {
+   "id": "tg-death-date",
+   "short": "T.G. Ledford's death date",
+   "b": "ledford",
+   "q": "Did T.G. Ledford die on 23 or 24 August 1999?",
+   "tree": "Working theory",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "His obituary, 1999",
+     "t": "The Manchester Enterprise, 2 September 1999, says he died on Tuesday, 24 August 1999. That date was a Tuesday.",
+     "img": [
+      {
+       "f": "./images/img-tr8mf0cxq0.jpg",
+       "t": "From Big Creek to Roadway Express",
+       "k": "Newspaper",
+       "kd": "1999",
+       "c": "Taylor G. Ledford’s obituary traced the retired Roadway Express driver from Clay County to Hamilton, Ohio. It named Thomas and Bertha Ledford of Big Creek as his parents and recalled his ties to Big Creek Holiness Church.",
+       "sx": "Source: The Manchester Enterprise, 1999-09-02, p. 10.",
+       "pp": [
+        [
+         "Taylor G. Ledford",
+         "P363"
+        ],
+        [
+         "Thomas Ledford",
+         "P012"
+        ],
+        [
+         "Bertha Burns Ledford",
+         "P013"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Family tree",
+     "t": "Gives 23 August 1999, from the Social Security death index."
+    }
+   ],
+   "suggests": "We show 24 August, because the obituary's date and weekday agree. An index date can be a day off.",
+   "missing": "His Ohio death certificate, which gives the day he died.",
+   "where": [
+    "The Ohio Department of Health, Office of Vital Statistics, which keeps Ohio death certificates from 1999.",
+    "The health department in Hamilton, Ohio, where he lived."
+   ],
+   "clue": {
+    "legend": "The obituary says he died on a Tuesday. Which date was a Tuesday?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "24 August 1999"
+     },
+     {
+      "k": "n",
+      "t": "23 August 1999"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. 24 August 1999 was a Tuesday, so the obituary agrees with itself. His death certificate would settle it.",
+     "n": "Look again: 23 August 1999 was a Monday. The obituary's Tuesday is the 24th.",
+     "u": "24 August 1999 was a Tuesday, so the obituary agrees with itself. The index says the 23rd."
+    }
+   },
+   "links": [
+    {
+     "href": "family.html",
+     "t": "T.G. in Everyone in the family tree"
+    },
+    {
+     "href": "wheel.html?person=P012",
+     "t": "His father Tommy on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P013",
+     "t": "His mother Bertha on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you have his death certificate, a funeral card or another paper with the date?",
+    "fields": [
+     {
+      "k": "date",
+      "label": "The date on your paper"
+     }
+    ],
+    "need": "A paper from 1999 with the date"
+   }
+  },
+  {
+   "id": "bertha-birthday",
+   "short": "Bertha Ledford's birthday",
+   "b": "ledford",
+   "q": "Was Bertha Ledford born on 3 or 5 July 1903?",
+   "tree": "Probable",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Her gravestone",
+     "t": "Ledford Cemetery, Clay County: JULY 3. 1903.",
+     "img": [
+      {
+       "f": "./images/img-vmui9i4ffy.jpg",
+       "t": "Bertha Ledford's gravestone",
+       "k": "Gravestone",
+       "kd": "",
+       "c": "Ledford Cemetery, Clay County, Kentucky. It reads JULY 3. 1903 and MAR. 29. 1976.",
+       "sx": "Photo saved to John Carl Harris's family tree on Ancestry.",
+       "pp": [
+        [
+         "Bertha Burns",
+         "P013"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Family tree and Find a Grave",
+     "t": "Both give 5 July 1903."
+    }
+   ],
+   "suggests": "The family chose the words on her stone, but neither date comes from a record made when she was born.",
+   "missing": "A record from her own lifetime that gives her birthday.",
+   "where": [
+    "Her Social Security application. The Social Security Administration sends copies for people who have died.",
+    "Her Kentucky death certificate, 1976, from the Kentucky Office of Vital Statistics."
+   ],
+   "clue": {
+    "legend": "What does her gravestone say?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "3 July 1903"
+     },
+     {
+      "k": "n",
+      "t": "5 July 1903"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The stone says 3 July. The family tree says 5 July. A record from her lifetime would settle it.",
+     "n": "Look again: the stone says JULY 3. The 5th comes from the family tree.",
+     "u": "The stone says 3 July and the family tree says 5 July."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P013",
+     "t": "Bertha on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P012",
+     "t": "Her husband Tommy"
+    }
+   ],
+   "help": {
+    "ask": "Do you know Bertha's birthday from the family, a Bible or another paper?",
+    "fields": [
+     {
+      "k": "date",
+      "label": "Her birthday as you know it"
+     }
+    ],
+    "need": "Her birthday from her lifetime"
+   }
+  },
+  {
+   "id": "tommy-junior",
+   "short": "Tommy Ledford, \"Junior\"",
+   "b": "ledford",
+   "q": "Why was Tommy Ledford called \"Thomas Ledford Jr.\"?",
+   "tree": "Probable",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "His children's tribute, 1999",
+     "t": "The Manchester Enterprise, 19 August 1999, a year after he died, calls him Thomas Ledford Jr.",
+     "img": [
+      {
+       "f": "./images/img-ey1x80qfqa.jpg",
+       "t": "A year later, a photograph for Dad",
+       "k": "Newspaper",
+       "kd": "1999",
+       "c": "On the first anniversary of Thomas Ledford’s death, his family placed a portrait and a memorial in the Enterprise. They remembered Thomas and Bertha Burns Ledford as parents of thirteen and named two sons who had died before them, Cecil and Arlie.",
+       "sx": "Source: The Manchester Enterprise, 1999-08-19, p. 13.",
+       "pp": [
+        [
+         "Thomas Ledford",
+         "P012"
+        ],
+        [
+         "Bertha Burns Ledford",
+         "P013"
+        ],
+        [
+         "Cecil Ledford",
+         "P351"
+        ],
+        [
+         "Arlie Ledford",
+         "P368"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Census, 1920",
+     "t": "Lists Tommy as a son in Taylor Ledford's household.",
+     "img": [
+      {
+       "f": "./images/img-igdvq2sijr.jpg",
+       "t": "1920 census: Taylor Ledford household",
+       "k": "Census",
+       "kd": "1920",
+       "c": "Big Creek, Clay County, Kentucky. Taylor Ledford, 39, a farmer, his wife Oda, 29, and eight children; Tommy is 20. Oda is too young to be the mother of the older children.",
+       "sx": "1920 U.S. census, Big Creek, Clay County, Kentucky, sheet 11B (roll T625_566). National Archives; image from the Internet Archive.",
+       "pp": [
+        [
+         "Taylor Ledford",
+         "P024"
+        ],
+        [
+         "Thomas \"Poppy\" Ledford",
+         "P012"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Draft card, 1918",
+     "t": "Names Taylor Ledford as his nearest relative.",
+     "img": [
+      {
+       "f": "./images/img-hvi3qsmwpu.jpg",
+       "t": "World War I draft registration: Thomas Ledford",
+       "k": "Military",
+       "kd": "September 1918",
+       "c": "Thomas Ledford, 18, born 25 August 1900, of Annalee, Clay County, Kentucky, working in Hamilton, Ohio; a Gordon Avenue address in Hamilton is written at the foot. His nearest relative is Taylor Ledford of Clay County.",
+       "sx": "World War I draft registration card, Clay County, Kentucky, September 1918. National Archives; image from Ancestry.",
+       "pp": [
+        [
+         "Thomas \"Poppy\" Ledford",
+         "P012"
+        ],
+        [
+         "Taylor Ledford",
+         "P024"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "suggests": "The records point to Taylor as his father, so \"Jr.\" may be a family name for him, or he was named for an older Thomas in the family.",
+   "missing": "A record that shows why he was called Junior.",
+   "where": [
+    "His Kentucky death certificate, 1998, from the Kentucky Office of Vital Statistics. It names his father.",
+    "His 1922 marriage record. The county isn't known yet: the minister who married them worked in Clay, Leslie and Perry counties.",
+    "His Social Security application, which asks for both parents' names."
+   ],
+   "clue": {
+    "legend": "Who was Tommy's father in the 1920 census?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "Taylor Ledford"
+     },
+     {
+      "k": "n",
+      "t": "Thomas Ledford"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The census and his draft card both point to Taylor. So where did \"Jr.\" come from?",
+     "n": "Look again: the 1920 census lists him in Taylor Ledford's household.",
+     "u": "The 1920 census and his 1918 draft card both point to Taylor Ledford."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P012",
+     "t": "Tommy on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P024",
+     "t": "His father Taylor"
+    }
+   ],
+   "help": {
+    "ask": "Did the family call him Junior, or do you know why?",
+    "fields": [
+     {
+      "k": "why",
+      "label": "What you've heard"
+     }
+    ],
+    "need": "Why he was called Junior"
+   }
+  },
+  {
+   "id": "taylor-outpost-photo",
+   "short": "Which Taylor is at the nursing outpost",
+   "b": "ledford",
+   "q": "Is the Taylor G. Ledford in the nursing outpost photo the grandfather or the grandson?",
+   "tree": "Probable",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "Family photo, 1927 or 1929",
+     "t": "Labelled \"Taylor G. Ledford\", at the Frontier Nursing Service outpost on Red Bird, which the caption says he helped build.",
+     "img": [
+      {
+       "f": "./images/img-43yh9yxwk2.jpg",
+       "t": "Taylor G. Ledford",
+       "k": "Portrait",
+       "kd": "1927/1929",
+       "c": "At the Frontier Nursing Service outpost on Red Bird in Clay County, which he helped build.",
+       "sx": "Shared on Ancestry by member ledforcd, 2011; saved to John Carl Harris's family tree.",
+       "pp": [
+        [
+         "Taylor Ledford",
+         "P024"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Two men with the name",
+     "t": "Taylor G. Ledford lived from 1882 to 1933. His grandson Taylor G. (T.G.) Ledford was born in 1932."
+    }
+   ],
+   "suggests": "If the photo's date is right, it's the grandfather. His grandson wasn't born until 1932.",
+   "missing": "Who dated the photo, and when the outpost was built.",
+   "where": [
+    "The Frontier Nursing Service records at the University of Kentucky Special Collections, which may date the Red Bird outpost and name the men who built it.",
+    "The family member who first shared the photo."
+   ],
+   "clue": {
+    "legend": "The photo is dated 1927 or 1929. Which Taylor could it show?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "The grandfather, born 1882"
+     },
+     {
+      "k": "n",
+      "t": "The grandson, born 1932"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The grandson wasn't born yet, so if the date is right it's the grandfather.",
+     "n": "The grandson was born in 1932, after the photo's date.",
+     "u": "If the date is right, it's the grandfather. The grandson was born in 1932."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you know who is in this photo, or when it was taken?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you know"
+     }
+    ],
+    "need": "Who dated the photo"
+   }
+  },
+  {
+   "id": "daniel-witness",
+   "short": "The Daniel Ledford at Taylor's wedding",
+   "b": "ledford",
+   "q": "Was the Daniel Ledford at Taylor's 1898 wedding his father?",
+   "tree": "Working theory",
+   "sure": "Not found yet",
+   "records": [
+    {
+     "b": "Taylor and Armilda's marriage, 1898",
+     "t": "Taylor was 15. The witnesses were Faris Roberts and a Daniel Ledford. It doesn't say how Daniel was related."
+    },
+    {
+     "b": "Taylor's second marriage, 1912",
+     "t": "Names his father as Daniel Ledford."
+    },
+    {
+     "b": "1920 census",
+     "t": "A Daniel Ledford, 68, lived two doors from Taylor at Big Creek."
+    }
+   ],
+   "suggests": "Taylor's father was a Daniel Ledford. The witness in 1898 and the Daniel next door in 1920 may be the same man, but no record says so yet.",
+   "missing": "A record that ties the Daniel Ledford next door to Taylor, and the name of Taylor's mother.",
+   "where": [
+    "Clay County, Kentucky, marriage bonds and consents for 1898. A 15-year-old usually needed a parent's consent, and it may be on file.",
+    "The 1900 and 1910 censuses of Big Creek, for Daniel B. Ledford's household.",
+    "Taylor's 1933 Kentucky death certificate, which may name his parents."
+   ],
+   "clue": {
+    "legend": "Which record names Taylor's father?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "His 1912 marriage"
+     },
+     {
+      "k": "n",
+      "t": "His 1898 marriage"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The 1912 record names his father as Daniel Ledford. In 1898 a Daniel Ledford was only a witness.",
+     "n": "The 1898 record names Daniel only as a witness. The 1912 record names him as Taylor's father.",
+     "u": "The 1912 record names Taylor's father as Daniel Ledford. The 1898 record has a Daniel Ledford as a witness."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you know who Taylor's parents were?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Names you've heard"
+     }
+    ],
+    "need": "His parents' names"
+   }
+  },
+  {
+   "id": "taylor-divorce",
+   "short": "When Taylor and Armilda divorced",
+   "b": "ledford",
+   "q": "When and where did Taylor and Armilda divorce?",
+   "tree": "Proven by records",
+   "sure": "Not found yet",
+   "records": [
+    {
+     "b": "1910 census, May",
+     "t": "Armilda heads the house at Big Creek with their six children. Taylor isn't there, and she is still listed as married."
+    },
+    {
+     "b": "Taylor's second marriage, January 1912",
+     "t": "He told the clerk it was his second marriage and that he was divorced."
+    }
+   ],
+   "suggests": "They divorced between May 1910 and January 1912, probably in Clay County.",
+   "missing": "The divorce record itself.",
+   "where": [
+    "Clay County Circuit Court, Manchester, Kentucky: civil cases for 1910 to 1911.",
+    "The Kentucky Department for Libraries and Archives, which holds older circuit court records."
+   ],
+   "clue": {
+    "legend": "When did Taylor say he was divorced?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "At his January 1912 wedding"
+     },
+     {
+      "k": "n",
+      "t": "In the 1910 census"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. He told the clerk in January 1912. The divorce came before that.",
+     "n": "In the 1910 census Armilda was still listed as married. He said he was divorced in January 1912.",
+     "u": "He told the clerk at his January 1912 wedding that he was divorced."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Did the family ever talk about Taylor and Armilda's divorce?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you heard"
+     }
+    ],
+    "need": "The court record"
+   }
+  },
+  {
+   "id": "which-andrew",
+   "short": "Which Andrew Harris",
+   "b": "harris",
+   "q": "Was our Andrew Harris the son of Jones Harris, or the Andrew born in 1765?",
+   "tree": "Probable",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Family tree",
+     "t": "Has an Andrew Harris born in 1765 in New Jersey."
+    },
+    {
+     "b": "1820 census, Reily Township, Ohio",
+     "t": "Counts Andrew Harris as a man aged 16 to 26."
+    },
+    {
+     "b": "Jones Harris's will, 1845",
+     "t": "Leaves a share to \"Andrew Harris's heirs, Leonard P. Harris, Mary Smith and younger sister name not known\", alongside his own children.",
+     "img": [
+      {
+       "f": "./images/img-vhyfwragka.jpg",
+       "t": "Will of Jones Harris, page 1",
+       "k": "Vital/Church Record",
+       "kd": "1845",
+       "c": "Jones Harris writes his will in Franklin County, Indiana, leaving one dollar each to the heirs of his sons William and Silas and to his son Lewis.",
+       "sx": "Source: FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Leonard B. Harris",
+         "P030"
+        ],
+        [
+         "Jones Harris",
+         "P671"
+        ]
+       ]
+      },
+      {
+       "f": "./images/img-6bb3v5wthr.jpg",
+       "t": "Will of Jones Harris, page 2",
+       "k": "Vital/Church Record",
+       "kd": "1845",
+       "c": "The estate of Jones Harris is shared among Joshua Harris, Margaret Meeker and Andrew Harris's heirs, \"Leonard P. Harris, Mary Smith and younger sister name not known\".",
+       "sx": "Source: FamilySearch, Indiana, Franklin County, Probate Records, estate case file of Jones Harris (Box 05).",
+       "pp": [
+        [
+         "Andrew Harris",
+         "P670"
+        ],
+        [
+         "Leonard B. Harris",
+         "P030"
+        ],
+        [
+         "Jones Harris",
+         "P671"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "suggests": "Our Andrew was probably Jones Harris's son, born about 1794 to 1804. The will doesn't say \"my son\", but his children share alongside Jones's own. The Andrew born in 1765 was probably another man.",
+   "missing": "A record that calls Andrew Jones's son, and the name of Andrew's younger daughter.",
+   "where": [
+    "Franklin County, Indiana, probate records for Jones Harris's estate, which may name the heirs in full.",
+    "Butler County, Ohio, deed books, for land Andrew's children sold after his death."
+   ],
+   "clue": {
+    "legend": "In 1820 Andrew was aged 16 to 26. Could he be the Andrew born in 1765?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "No, that Andrew would have been 55"
+     },
+     {
+      "k": "n",
+      "t": "Yes"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The Andrew born in 1765 would have been 55 in 1820, so he isn't our Andrew.",
+     "n": "The Andrew born in 1765 would have been 55 in 1820, much older than 16 to 26.",
+     "u": "The 1820 census makes our Andrew 16 to 26. The Andrew born in 1765 would have been 55."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P670",
+     "t": "Andrew on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P030",
+     "t": "His son Leonard B."
+    }
+   ],
+   "help": {
+    "ask": "Do you know the name of Andrew Harris's younger daughter?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Her name"
+     }
+    ],
+    "need": "The estate papers"
+   }
+  },
+  {
+   "id": "trumbull-marriage",
+   "short": "When Lizzie married Albert Trumbull",
+   "b": "harris",
+   "q": "When and where did Lizzie marry Albert Trumbull?",
+   "tree": "Proven by records",
+   "sure": "Not found yet",
+   "records": [
+    {
+     "b": "1900 census, Washington",
+     "t": "Lizzie, a widow since 1898, is farming with her teenage son and a boarder, Albert Trumbull."
+    },
+    {
+     "b": "Portland city directory, 1903",
+     "t": "Still lists her as Sarah D. L. Harris, widow of Winfield S.",
+     "img": [
+      {
+       "f": "./images/img-nm6kexk5qi.jpg",
+       "t": "Portland city directory, 1903: Lizzie and Leonard Harris",
+       "k": "Homestead/Place",
+       "kd": "1903",
+       "c": "Portland, Oregon. Sarah D. L. Harris, widow of Winfield S., lives at 289 Ivy, and Leonard S. Harris, a farmer, boards at the same address.",
+       "sx": "Portland, Oregon, city directory, 1903, page 405; image from Ancestry.",
+       "pp": [
+        [
+         "Sarah D. Lizzie Stenson",
+         "P017"
+        ],
+        [
+         "Leonard Stenson Harris",
+         "P008"
+        ],
+        [
+         "Winfield Scott Harris",
+         "P016"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Morning Oregonian, 22 July 1903",
+     "t": "The marriage licence list pairs A. L. Trumbull, 49, with Sarah D. L. Harris, 39.",
+     "img": [
+      {
+       "f": "./images/gazette-trumbull-harris-license-1903.jpg",
+       "t": "Sarah’s three initials in the Portland paper",
+       "k": "Newspaper",
+       "kd": "1903",
+       "c": "In the marriage license list just above the building permits, the Morning Oregonian paired A. L. Trumbull with Sarah D. L. Harris. Those three initials match the names Sarah D. Lizzie in the family tree. The column records a license and leaves the wedding date open.",
+       "sx": "Source: Morning Oregonian, 1903-07-22, p. 12.",
+       "pp": [
+        [
+         "Sarah D. L. Harris",
+         "P017"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "1920 census, Cincinnati",
+     "t": "Lists her as Sarah Trumber, 55, widowed, living with her son Leonard's family. The family called her Grandma Trumbull."
+    }
+   ],
+   "suggests": "She married Albert Trumbull between 1903 and 1920. By 1920 she was listed as widowed.",
+   "missing": "Their marriage record.",
+   "where": [
+    "Oregon and Washington marriage records after 1903. The Washington State Digital Archives are free to search.",
+    "Ohio marriage records, since she was in Cincinnati by 1920."
+   ],
+   "clue": {
+    "legend": "In 1903 Portland's directory still calls her Sarah Harris. When did she marry Albert?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "Between 1903 and 1920"
+     },
+     {
+      "k": "n",
+      "t": "Before 1900"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. She was still Mrs. Harris in 1903 and a widowed Mrs. Trumber by 1920.",
+     "n": "In 1900 he was only a boarder, and in 1903 she was still Mrs. Harris.",
+     "u": "She was still Mrs. Harris in 1903, and by 1920 she was a widowed Mrs. Trumber, so they married in between."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P017",
+     "t": "Lizzie on the Family Wheel"
+    }
+   ],
+   "help": {
+    "ask": "Do you know when Lizzie married Albert Trumbull?",
+    "fields": [
+     {
+      "k": "date",
+      "label": "Year or place"
+     }
+    ],
+    "need": "Their marriage record"
+   }
+  },
+  {
+   "id": "harris-knight",
+   "short": "A knight in the Harris family?",
+   "b": "harris",
+   "q": "Was there a knight in the Harris family?",
+   "tree": "Working theory",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Family tree",
+     "t": "Names two knights far back on the Harris line: Sir John Harris of Hatherop, Gloucestershire, born in 1513, and Sir William Harris of Prittlewell, Essex, who died in 1480."
+    },
+    {
+     "b": "A study of the Hatherop Harrises, 1934",
+     "t": "Calls John Harris of Hatherop, born by 1513, a yeoman: a farmer who held his own land, not a knight. It gives his will in 1553."
+    },
+    {
+     "b": "The Essex Harrises",
+     "t": "Were a different family. Their knight, Sir William Harris of Creeksea, was knighted in 1603. Nothing ties him to Hatherop."
+    }
+   ],
+   "suggests": "Probably not. The Hatherop Harrises were farmers, and the step from the New Jersey Harrises back to Connecticut isn't proven yet.",
+   "missing": "A record linking Samuel Harris of New Jersey to the Connecticut Harrises.",
+   "where": [
+    "Cumberland County, New Jersey, records for Samuel Harris (Cohansey church, Fairfield Township).",
+    "The 1934 study, The Ancestry of Bethia Harris, by Walter Goodwin Davis, free on the Internet Archive."
+   ],
+   "clue": {
+    "legend": "What does the 1934 study call John Harris of Hatherop?",
+    "opts": [
+     {
+      "k": "y",
+      "t": "A yeoman, a farmer"
+     },
+     {
+      "k": "n",
+      "t": "A knight"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. The study calls him a yeoman. No record gives him a knighthood.",
+     "n": "The study calls him a yeoman, a farmer who held his own land.",
+     "u": "The study calls him a yeoman. No record found gives him a knighthood."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P123",
+     "t": "John Harris of Hatherop on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P670",
+     "t": "Andrew Harris"
+    }
+   ],
+   "help": {
+    "ask": "Has the family heard a story about a knight on the Harris side? Where did it come from?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you heard"
+     }
+    ],
+    "need": "Where the story came from"
+   }
+  },
+  {
+   "id": "lillian-hadger-hedges",
+   "short": "Lillian's maiden name",
+   "b": "harris",
+   "q": "Was Lillian Harris's maiden name Hadger or Hedges?",
+   "tree": "Working theory",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Her husband's death notice, 1923",
+     "t": "The Cincinnati Post notice for Clinton B. Harris calls her Lillian Harris (nee Hadger). The print is small, so Hedger is possible too.",
+     "img": [
+      {
+       "f": "./images/img-eg1o75m57p.png",
+       "t": "Death notice for Clinton B. Harris, 1923",
+       "k": "Newspaper",
+       "kd": "1923",
+       "c": "Clinton B. Harris died at Christ Hospital in Cincinnati on 9 April 1923. The notice names his wife, Lillian Harris (née Hadger).",
+       "sx": "Source: The Cincinnati Post, 9 April 1923, p. 13 (via Newspapers.com).",
+       "pp": [
+        [
+         "Clinton B. Harris",
+         "P264"
+        ],
+        [
+         "Lillian Harris",
+         "P456"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "b": "Family tree",
+     "t": "Gives Hedges. The name comes from an online family tree, not from a record."
+    }
+   ],
+   "suggests": "We show Hadger, the name the paper printed. Hedges may be a misreading in the tree.",
+   "missing": "A record from Lillian's own life that gives her maiden name, such as her marriage record or her death record.",
+   "where": [
+    "Hamilton County, Ohio, Probate Court, which keeps marriage records for Cincinnati.",
+    "New Hampshire death records for 1947, if she died in Hillsborough County as the tree says."
+   ],
+   "links": [
+    {
+     "href": "discoveries.html?view=papers&branch=harris&paper=0",
+     "t": "The 1923 notice"
+    }
+   ],
+   "help": {
+    "ask": "Did the family know Lillian's maiden name, or where she came from?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you know"
+     }
+    ],
+    "need": "A record of her maiden name"
+   }
+  },
+  {
+   "id": "photo-3xni7thehr",
+   "auto": "photo",
+   "short": "Who is in this photo: Rose (Stockman) Harris and Bud Harris",
+   "b": "harris",
+   "q": "Who else is in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-3xni7thehr.jpg",
+    "alt": "Rose (Stockman) Harris and Bud Harris"
+   },
+   "records": [
+    {
+     "b": "Rose (Stockman) Harris and Bud Harris",
+     "t": "Rose Harris and Bud Harris are in this picture. The others are not named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Leonard Burt \"Bud\" Harris (1913–1998), Rose Elizabeth Stockman (1884–1954)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Leonard and Rose. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P004",
+     "t": "Leonard Burt \"Bud\" Harris on the Family Wheel"
+    },
+    {
+     "href": "wheel.html?person=P009",
+     "t": "Rose Elizabeth Stockman on the Family Wheel"
+    },
+    {
+     "href": "share.html?kind=memory&person=P004",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "photo-4i5zbr8jt9",
+   "short": "Who is in this photo: Group portrait filed under Hermann Stockmann",
+   "b": "harris",
+   "q": "Who else is in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-4i5zbr8jt9.jpg",
+    "alt": "Group portrait filed under Hermann Stockmann"
+   },
+   "records": [
+    {
+     "b": "Group portrait filed under Hermann Stockmann",
+     "t": "The men are not named."
+    }
+   ],
+   "suggests": "It was filed under a Hermann Stockmann in John Carl Harris's family tree on Ancestry, so the men are probably Stockmann relatives or friends.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "share.html?kind=memory",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "photo-q47nqmf4yz",
+   "auto": "photo",
+   "short": "Who is in this photo: Leonard Stenson Harris with an unnamed companion",
+   "b": "harris",
+   "q": "Who else is in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-q47nqmf4yz.jpg",
+    "alt": "Leonard Stenson Harris with an unnamed companion"
+   },
+   "records": [
+    {
+     "b": "Leonard Stenson Harris with an unnamed companion",
+     "t": "The people in it are not all named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Leonard Stenson Harris (1883–1965)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Leonard. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P008",
+     "t": "Leonard Stenson Harris on the Family Wheel"
+    },
+    {
+     "href": "share.html?kind=memory&person=P008",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "photo-xqvgtjt3g5",
+   "auto": "photo",
+   "short": "Who is in this photo: Leonard Stenson Harris with a large group",
+   "b": "harris",
+   "q": "Who else is in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-xqvgtjt3g5.jpg",
+    "alt": "Leonard Stenson Harris with a large group"
+   },
+   "records": [
+    {
+     "b": "Leonard Stenson Harris with a large group",
+     "t": "Leonard Stenson Harris is at the far left. The others are not named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Leonard Stenson Harris (1883–1965)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Leonard. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P008",
+     "t": "Leonard Stenson Harris on the Family Wheel"
+    },
+    {
+     "href": "share.html?kind=memory&person=P008",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "photo-2ww9wgy2d4",
+   "auto": "photo",
+   "short": "Who is in this photo: Ledford family group",
+   "b": "ledford",
+   "q": "Who are the people in this photo?",
+   "tree": "A photo",
+   "status": "Open question",
+   "photo": {
+    "src": "./images/img-2ww9wgy2d4.jpg",
+    "alt": "Ledford family group"
+   },
+   "records": [
+    {
+     "b": "Ledford family group",
+     "t": "Filed under Taylor Ledford in John Carl Harris's family tree on Ancestry. The people are not named."
+    },
+    {
+     "b": "Filed with",
+     "t": "Taylor Ledford (1882–1933)."
+    }
+   ],
+   "suggests": "The people in it are probably family or close friends of Taylor. That is only a guess until someone knows a face.",
+   "missing": "Names for the people who are not named.",
+   "where": [
+    "Relatives who have a copy of this photo, or who remember it.",
+    "The back of the original print, if anyone has it. Names and dates were often written there."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor Ledford on the Family Wheel"
+    },
+    {
+     "href": "share.html?kind=memory&person=P024",
+     "t": "Know who is in it? Share a memory"
+    }
+   ]
+  },
+  {
+   "id": "alfred-stenson-company",
+   "short": "Company K or H",
+   "b": "harris",
+   "q": "Did Alfred Stenson serve in Company K or Company H of the 17th Illinois Infantry?",
+   "tree": "Proven by records",
+   "sure": "Two records disagree",
+   "records": [
+    {
+     "b": "Headstone card, Greenwood Cemetery, Canton",
+     "t": "Puts him in Company K of the 17th Illinois Infantry."
+    },
+    {
+     "b": "Two military indexes",
+     "t": "Put him in Company H of the same regiment."
+    }
+   ],
+   "suggests": "He served in the 17th Illinois Infantry. Which company is not settled.",
+   "where": [
+    "His muster roll or service record for the 17th Illinois.",
+    "His pension file, application 125358."
+   ],
+   "links": [
+    {
+     "href": "discoveries.html?view=stories&book=57",
+     "t": "Read the story"
+    }
+   ],
+   "help": {
+    "ask": "Does anyone have Alfred Stenson's discharge papers or pension letters?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you know"
+     }
+    ],
+    "need": "His muster roll"
+   }
+  },
+  {
+   "id": "sallie-sally-gibson",
+   "short": "Sallie of Hyden, Sally of Big Creek",
+   "b": "gibson",
+   "q": "Are Sallie Gibson of Hyden and Sally Gibson of Big Creek the same woman?",
+   "tree": "Working theory",
+   "sure": "Two records",
+   "records": [
+    {
+     "b": "Arch Davidson's funeral notice, Manchester Enterprise, 1963",
+     "t": "Names Sallie Gibson of Hyden as a daughter."
+    },
+    {
+     "b": "Martha Wombles's obituary, Manchester Enterprise, 1969",
+     "t": "Lists Sally Gibson of Big Creek among her siblings. The same daughter and son appear in both notices."
+    }
+   ],
+   "suggests": "The shared siblings, a daughter and a son, suggest one family, but the papers don't say she is one woman.",
+   "where": [
+    "Sallie Gibson's own death record or obituary."
+   ],
+   "links": [
+    {
+     "href": "discoveries.html?view=papers&branch=gibson",
+     "t": "The notices in the Gazette"
+    }
+   ],
+   "help": {
+    "ask": "Did the family know a Sallie or Sally Gibson who lived at Hyden and at Big Creek?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you remember"
+     }
+    ],
+    "need": "A record that names her both ways"
+   }
+  },
+  {
+   "id": "taylor-ledford-death-notice",
+   "short": "Taylor in a list of deaths",
+   "b": "ledford",
+   "q": "Which Taylor Ledford is on the 1933 list of deaths?",
+   "tree": "Proven by records",
+   "sure": "One record",
+   "records": [
+    {
+     "b": "The Sentinel-Echo, 8 April 1948, page 4",
+     "t": "Looking back fifteen years, it reprints the 30 March 1933 issue, where Taylor Ledford appears on a short list of deaths."
+    }
+   ],
+   "suggests": "The list could mean our Taylor Ledford (1882–1933) or another Taylor of the same name.",
+   "where": [
+    "The Sentinel-Echo of 30 March 1933.",
+    "Kentucky death certificates for 1933."
+   ],
+   "links": [
+    {
+     "href": "wheel.html?person=P024",
+     "t": "Taylor on the Family Wheel"
+    },
+    {
+     "href": "discoveries.html?view=papers&branch=ledford&paper=102",
+     "t": "The 1948 page"
+    }
+   ],
+   "help": {
+    "ask": "Does the family know when and where Taylor Ledford died in 1933?",
+    "fields": [
+     {
+      "k": "note",
+      "label": "What you know"
+     }
+    ],
+    "need": "The 1933 notice"
+   }
+  }
+ ],
+ "asks": [
+  {
+   "id": "ohc-email",
+   "short": "Ohio History Connection",
+   "who": "Ohio History Connection, Archives & Library",
+   "kind": "email",
+   "costShort": "Cost not listed",
+   "cost": "Not listed. Ask them when you write.",
+   "holds": "Ohio death certificates from 1908 to 1970. Those from 1954 to 1970, like John's from 1965, can be seen only on the computers in their Reading Room in Columbus. They can't be ordered online.",
+   "why": "Ohio death certificates of that time ask for the person's father and mother.",
+   "email": {
+    "to": "reference@ohiohistory.org",
+    "subject": "Looking up a 1965 Ohio death certificate: John W. Lunsford",
+    "body": "Hello,\n\nI am researching my family history. I understand 1965 Ohio death certificates can be seen in your Reading Room. I can't visit. Is there a way to get a copy of this one, or someone who could look it up for me? What would it cost?\n\nName: John W. Lunsford\nDied: 5 May 1965\nPlace: Hamilton, Butler County, Ohio\nBorn: 26 October 1884, Jackson County, Kentucky\n\nThank you,\n[Your name]\n[Your email]"
+   },
+   "next": "They write back to say how you can get it and what it costs.",
+   "sources": [
+    {
+     "t": "Ohio History Connection's death records guide",
+     "url": "https://ohiohistory.libguides.com/vital/death"
+    }
+   ],
+   "checked": "13 December 2026"
+  },
+  {
+   "id": "ohc-form",
+   "short": "Ohio History Connection",
+   "who": "Ohio History Connection, death certificate order form",
+   "kind": "form",
+   "costShort": "Price at checkout",
+   "cost": "Shown in their online store when you check out.",
+   "holds": "Ohio death certificates from 20 December 1908 to 1953, including Cincinnati in 1938.",
+   "why": "Ohio death certificates of that time ask for the person's father and mother.",
+   "free": {
+    "t": "Ohio death certificates from 1908 to 1953 can be seen free on FamilySearch, with a free account. Search for Henry Stockmann, died 1938. If you find it there, you don't need to order a copy.",
+    "url": "https://www.familysearch.org/search/collection/1307272",
+    "label": "Search Ohio deaths on FamilySearch"
+   },
+   "form": {
+    "url": "https://resources.ohiohistory.org/death/request.php",
+    "label": "Open their order form",
+    "fields": [
+     {
+      "label": "First Name",
+      "value": "Henry"
+     },
+     {
+      "label": "Last Name",
+      "value": "Stockmann"
+     },
+     {
+      "label": "Year",
+      "value": "1938"
+     },
+     {
+      "label": "Month/Day",
+      "value": "12/14"
+     },
+     {
+      "label": "County",
+      "value": "Hamilton"
+     }
+    ]
+   },
+   "pay": "Press \"Request Certificate\", then \"Store\" to pay in the Ohio History Store. You can also print the form and mail it.",
+   "next": "They post the copy to you.",
+   "sources": [
+    {
+     "t": "the order form",
+     "url": "https://resources.ohiohistory.org/death/request.php"
+    }
+   ],
+   "checked": "13 December 2026"
+  },
+  {
+   "id": "hcpc-search",
+   "short": "Hamilton County marriage records",
+   "who": "Hamilton County Probate Court, Cincinnati",
+   "kind": "search",
+   "costShort": "Cost not listed",
+   "cost": "Search the court's online archive. Their page doesn't give a cost.",
+   "holds": "Hamilton County marriage licences from 1808 to 1973, with older wills, estates, births and deaths.",
+   "why": "Henry married Elizabeth Freier in Cincinnati in 1891. A marriage record can give the couple's parents' names.",
+   "search": {
+    "url": "https://www.probatect.org/court-records",
+    "label": "Open the court's records search",
+    "open": "On their page, choose the Marriage License Archive Search, for 1808 to 1973.",
+    "fields": [
+     {
+      "label": "Last name",
+      "value": "Stockmann"
+     },
+     {
+      "label": "First name",
+      "value": "Henry"
+     }
+    ],
+    "look": "A marriage in 1891 to Elizabeth Freier. Try Stockman with one n too: names were often spelled more than one way."
+   },
+   "next": "If you find it, use \"Share a memory\" at the top of this page to send us what it says.",
+   "sources": [
+    {
+     "t": "Hamilton County Probate Court's records page",
+     "url": "https://www.probatect.org/court-records"
+    }
+   ],
+   "checked": "13 December 2026"
+  },
+  {
+   "id": "sbc-post",
+   "short": "San Bernardino County",
+   "who": "San Bernardino County Assessor-Recorder-County Clerk",
+   "kind": "post",
+   "costShort": "$29.50",
+   "cost": "$26 a copy, plus a $3.50 fee for mail orders.",
+   "time": "Ordering online takes 2 to 3 weeks; they don't give a time for post.",
+   "holds": "Death certificates for deaths in San Bernardino County, which includes Colton. Their page doesn't say which years they keep, so if they write back that they don't have 1941, the California Department of Public Health is the next place to ask.",
+   "why": "California death certificates of that time ask for the person's father and mother.",
+   "post": {
+    "formUrl": "https://arc.sbcounty.gov/wp-content/uploads/sites/70/arcforms/Application-for-Certifed-Copy-English-Mail-Only-07-01-2026.pdf",
+    "formLabel": "Open the form to print",
+    "formNote": "Print the county's mail application (on their page it's called \"Vital Records Application for Services by Mail\"). Tick Option 1, Informational Copy: that kind doesn't need a notary.",
+    "fields": [
+     {
+      "label": "First Name - Name on Certificate",
+      "value": "Sarah"
+     },
+     {
+      "label": "Middle Name",
+      "value": "D."
+     },
+     {
+      "label": "Last Name on Certificate",
+      "value": "Trumbull"
+     },
+     {
+      "label": "City or Town of Event",
+      "value": "Colton"
+     },
+     {
+      "label": "Mother/Parent Maiden Name",
+      "skip": "Leave blank: this is what we want to find."
+     },
+     {
+      "label": "Father/Parent Name",
+      "value": "John Stenson"
+     },
+     {
+      "label": "Date of Event",
+      "value": "14 October 1941"
+     },
+     {
+      "label": "Number of Copies Requested",
+      "value": "1"
+     }
+    ],
+    "payee": "San Bernardino County",
+    "amount": "$29.50",
+    "address": "San Bernardino County\n222 W. Hospitality Lane, 1st Floor\nSan Bernardino, CA 92415-0022"
+   },
+   "next": "They post the copy to you. An informational copy is stamped as not valid for identity, which is fine for family history.",
+   "sources": [
+    {
+     "t": "the county's vital records page",
+     "url": "https://arc.sbcounty.gov/vital-records/"
+    },
+    {
+     "t": "its mail form",
+     "url": "https://arc.sbcounty.gov/wp-content/uploads/sites/70/arcforms/Application-for-Certifed-Copy-English-Mail-Only-07-01-2026.pdf"
+    }
+   ],
+   "checked": "13 December 2026"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+  "family": "The Harris, Lunsford, Ledford & Gibson family",
+  "kicker": "The living family album",
+  "keep_intro": false,
+  "cover": true,
+  "review_line": "A keeper looks at everything before it goes on the site.",
+  "_clearing": "A picture shows only once it has a cleared {by, date}. FQC-012 (15 Dec 2026): the Red Bird photo of Taylor G. Ledford is the first picture; it was already public on the Family Wheel and in Photographs. Every other spread is a typed record.",
+  "spreads": [
+    {
+      "id": "elizabeth-bentley",
+      "theme": "A journey",
+      "year": "1848",
+      "b": "harris",
+      "icon": "ship",
+      "title": "Forty days on the Elizabeth Bentley",
+      "text": "In March 1848 John William Stenson, 19 and alone, sailed from Liverpool on a ship making her first voyage. Late in March a storm raged for fourteen hours. A few days later he wrote a poem about it.",
+      "record": {
+        "title": "The crossing",
+        "fields": [
+          [
+            "Ship",
+            "Elizabeth Bentley, on her first voyage"
+          ],
+          [
+            "From",
+            "Liverpool"
+          ],
+          [
+            "Sailed",
+            "March 1848"
+          ],
+          [
+            "Passenger",
+            "John William Stenson, 19, alone"
+          ],
+          [
+            "Aboard",
+            "About four hundred people"
+          ],
+          [
+            "At sea",
+            "About forty days"
+          ]
+        ]
+      },
+      "map": {
+        "href": "storymap.html?branch=harris&line=Stenson&stop=12",
+        "label": "Follow his journey"
+      },
+      "wheel": [
+        "John William",
+        "P032"
+      ],
+      "story": "Forty days on the Elizabeth Bentley"
+    },
+    {
+      "id": "grandma-trumbull",
+      "theme": "A family question",
+      "year": "1903",
+      "b": "harris",
+      "icon": "person",
+      "title": "Grandma Trumbull's drugstore",
+      "text": "After Winfield died in 1898, Lizzie Stenson Harris moved to Portland, married Albert Trumbull, called Bert, and ran a drugstore with him. The family called her Grandma Trumbull.",
+      "record": {
+        "title": "Married in Portland",
+        "fields": [
+          [
+            "Bride",
+            "Lizzie Stenson Harris"
+          ],
+          [
+            "Groom",
+            "Albert “Bert” Trumbull"
+          ],
+          [
+            "Date",
+            "21 July 1903"
+          ],
+          [
+            "Place",
+            "Portland, Oregon"
+          ]
+        ]
+      },
+      "wheel": [
+        "Lizzie",
+        "P017"
+      ],
+      "story": "Grandma Trumbull's drugstore"
+    },
+    {
+      "id": "jailer-of-mckee",
+      "theme": "The Lunsford side",
+      "year": "1901",
+      "b": "lunsford",
+      "title": "The jailer of McKee",
+      "text": "Lucy Brewer Lunsford's story says her father-in-law was the jailer at McKee, in Jackson County, Kentucky. He was re-elected on a Saturday and died the following Tuesday, of a ruptured appendix. He was 49.",
+      "record": {
+        "title": "From Lucy's story",
+        "fields": [
+          [
+            "Who",
+            "William Buckner Lunsford"
+          ],
+          [
+            "Office",
+            "Jailer, Jackson County"
+          ],
+          [
+            "Where",
+            "McKee, Kentucky"
+          ],
+          [
+            "Re-elected",
+            "On a Saturday"
+          ],
+          [
+            "Died",
+            "The next Tuesday, at 49"
+          ]
+        ]
+      },
+      "wheel": [
+        "William",
+        "P020"
+      ],
+      "story": "The jailer of McKee",
+      "map": {
+        "href": "storymap.html?branch=lunsford&line=Lunsford&stop=20",
+        "label": "Jackson County on the map"
+      }
+    },
+    {
+      "id": "nursing-outpost",
+      "theme": "The Ledford side",
+      "year": "1929",
+      "b": "ledford",
+      "icon": "person",
+      "title": "Building the nursing outpost",
+      "text": "A family photo shows Taylor G. Ledford at the Frontier Nursing Service outpost on Red Bird, and its caption says he helped build it. The nurses rode on horseback to families all over these mountains.",
+      "record": {
+        "title": "From the photo's caption",
+        "fields": [
+          [
+            "Who",
+            "Taylor G. Ledford"
+          ],
+          [
+            "What",
+            "Helped build the nursing outpost"
+          ],
+          [
+            "Where",
+            "Red Bird, Clay County, Kentucky"
+          ]
+        ]
+      },
+      "wheel": [
+        "Taylor",
+        "P024"
+      ],
+      "story": "Building the nursing outpost",
+      "map": {
+        "href": "storymap.html?branch=ledford&line=Ledford&stop=29",
+        "label": "Clay County on the map"
+      },
+      "look": "discoveries.html?photo=img-43yh9yxwk2.jpg",
+      "pics": [
+        {
+          "img": "images/img-43yh9yxwk2.jpg",
+          "size": "big",
+          "hand": "Red Bird, Clay County",
+          "alt": "Taylor G. Ledford in a hat, jacket and tall laced boots, standing beside a log building.",
+          "cleared": {
+            "by": "Claude (album thread), within delegation; named on Halley's merge card",
+            "date": "2026-12-15",
+            "basis": "Already public on the Family Wheel and in Photographs. One person, long deceased; no one living is in it."
+          }
+        }
+      ],
+      "text_nopic": "The family's records say Taylor G. Ledford helped build the Frontier Nursing Service outpost on Red Bird. The nurses rode on horseback to families all over these mountains.",
+      "record_nopic": {
+        "title": "From the family's records",
+        "fields": [
+          [
+            "Who",
+            "Taylor G. Ledford"
+          ],
+          [
+            "What",
+            "Helped build the nursing outpost"
+          ],
+          [
+            "Where",
+            "Red Bird, Clay County, Kentucky"
+          ]
+        ]
+      }
+    }
+  ],
+  "recent": [
+    {
+      "date": "2 Dec 2026",
+      "title": "The whole family from John Carl Harris's tree",
+      "sub": "Back to 1425, on the Family Wheel",
+      "href": "wheel.html",
+      "icon": "person"
+    },
+    {
+      "date": "2 Dec 2026",
+      "title": "Census pages, draft cards and city directories",
+      "sub": "In Records",
+      "href": "discoveries.html?view=records",
+      "icon": "doc"
+    }
+  ],
+  "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it."
+}

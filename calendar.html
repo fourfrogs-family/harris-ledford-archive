@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="/assets/feedback/ff-feedback.js?v=e5cb07f7" defer></script>
+<title>Harris &amp; Ledford Family Archive: Family Calendar</title>
+<meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Harris &amp; Ledford Family Archive" />
+<meta property="og:description" content="A family wheel, migration StoryMap, timeline and calendar for the Harris, Lunsford, Ledford and Gibson families." />
+<meta property="og:url" content="https://fourfrogs.family/harris-ledford-archive/calendar.html" />
+<link rel="stylesheet" href="fonts/fonts.css?v=a0522903" />
+<style>
+  :root { --ink:#2a1a2c; --muted:#4a4250; --hair:#e4dccf; --parch:#f8f5ee; --parch2:#F2EEE6; --harris:#B5532A; --lunsford:#2A7F86; --ledford:#6B4E9B; --gibson:#C29A2B; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parch); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
+  a { color:inherit; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:10px 24px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  .home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border:1px solid var(--hair); border-radius:8px; background:#fff; font:600 15px Inter,sans-serif; text-decoration:none; }
+  .badge { font:600 15px/1 Inter,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fff; background:var(--ink); padding:5px 8px; border-radius:4px; }
+  nav.site-nav { display:inline-flex; align-items:center; gap:4px; padding:4px; height:38px; border:1px solid var(--hair); border-radius:999px; background:var(--parch2); }
+  nav.site-nav .site-tab { width:86px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; font:500 15px Inter,sans-serif; color:var(--muted); text-decoration:none; }
+  nav.site-nav .site-tab:hover { color:var(--ink); }
+  nav.site-nav .site-tab.is-current { color:#fff; background:var(--ink); }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 24px 12px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  .lab { font:600 15px/1 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6a5f6d; margin-right:2px; }
+  /* Same start as every other page: Home, the branch pills, the section switch in the top right corner. */
+  header.top { padding-top:9px; padding-bottom:9px; }
+  header.top .lead { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; min-width:0; }
+  #pills { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid var(--hair); background:#fff; font:600 15px/16px Inter,sans-serif; color:var(--ink); cursor:pointer; }
+  .pill .dot { width:8px; height:8px; border-radius:999px; background:var(--c); }
+  .pill.on { background:color-mix(in srgb, var(--c) 12%, white); border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c); }
+  .pill.all.on { background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:none; }
+  main { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr); gap:24px; padding:22px 24px 40px; max-width:1320px; margin:0 auto; }
+  @media (max-width:900px){ main { grid-template-columns:1fr; padding:16px 16px 40px; } }
+  @media (max-width:640px){ .pl-long { display:none; } .pill { padding:5px 8px; font-size:15px; gap:4px; flex:1 0 auto; justify-content:center; white-space:nowrap; } .bar { gap:8px; } #pills { display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; scrollbar-width:none; max-width:100%; margin-left:0 !important; } #pills::-webkit-scrollbar { display:none; } nav.site-nav { max-width:100%; } nav.site-nav a { padding-left:12px !important; padding-right:12px !important; width:auto !important; flex:1; } }
+  .monthhead { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+  .monthhead h1 { margin:0; font:700 30px 'Playfair Display',Georgia,serif; }
+  @media (max-width:640px){ header.top, .bar { padding-left:16px; padding-right:16px; } .monthhead { flex-wrap:wrap; } .monthhead h1 { flex:0 0 100%; } .monthhead > div { flex:0 0 100%; justify-content:space-between; } .monthhead .navbtn { min-width:64px; } }
+  .navbtn { min-width:44px; height:44px; padding:0 14px; border:1px solid var(--hair); border-radius:10px; background:#fff; font:600 15px Inter,sans-serif; color:var(--ink); cursor:pointer; }
+  .navbtn:hover { border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+  .dow { font:600 15px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6a5f6d; text-align:center; padding:4px 0; }
+  .day { min-height:78px; padding:8px; border:1px solid var(--hair); border-radius:12px; background:#fff; text-align:left; cursor:pointer; font:inherit; color:inherit; display:flex; flex-direction:column; justify-content:space-between; }
+  .day:hover { border-color:var(--ink); }
+  .day .n { font:700 17px 'Playfair Display',Georgia,serif; }
+  .day.empty { background:transparent; border-color:transparent; cursor:default; }
+  .day.none .n { color:#6a5f6d; font-weight:600; }  /* a11y A7.6: 4.9:1, was 2.6:1 */
+  .day.today { border-color:var(--ink); }
+  .day.today .n::after { content:' today'; font:600 15px Inter,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .day.sel { border:2px solid var(--ink); box-shadow:0 0 0 5px #E9E5DC; padding:7px; }
+  .dots { display:flex; flex-wrap:wrap; align-items:center; gap:3px; }
+  .dots i { width:9px; height:9px; border-radius:999px; background:var(--c); display:inline-block; }
+  .dots b { font:600 15px Inter,sans-serif; color:var(--muted); margin-left:2px; }
+  aside h2 { margin:0 0 14px; font:700 26px 'Playfair Display',Georgia,serif; }
+  @media (max-width:640px){ .day { min-height:46px; padding:4px 5px; border-radius:9px; } .day.sel { padding:3px 4px; box-shadow:0 0 0 3px #E9E5DC; } .day .n { font-size:15px; } .day.today .n::after { content:''; } .dots { gap:2px; } .dots i { width:6px; height:6px; } .dots b { font-size:15px; } .grid { gap:4px; } aside h2 { font:600 15px/1 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6a5f6d; margin:6px 0 10px; } }
+  aside .sub { font:400 15px Inter,sans-serif; color:var(--muted); margin-bottom:14px; }
+  .ev { border:1px solid var(--hair); border-left:6px solid var(--c); border-radius:14px; background:#fff; padding:14px 16px; margin-bottom:12px; }
+  .ev .k { font:600 15px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--c); }
+  .ev .who { margin:6px 0 0; font:700 19px/1.25 'Playfair Display',Georgia,serif; }
+  .ev .who a { text-decoration:underline; text-decoration-color:#C9C1B2; text-underline-offset: .3em; }
+  .ev .who a:hover { text-decoration-color:var(--ink); }
+  .ev .where { display:flex; align-items:center; gap:6px; margin-top:8px; font:500 15px/1.3 Inter,sans-serif; color:#4a4250; }
+  .ev .where svg { flex:none; color:var(--muted); }
+  .ev p { margin:10px 0 0; font:400 15px/1.55 Inter,sans-serif; }
+  .ev .bap { margin-top:8px; font:600 15px Inter,sans-serif; color:var(--muted); }
+  .ev .bap + .bap { margin-top:3px; }
+  .ev .k { display:flex; align-items:center; gap:7px; }
+  .ev .k svg { flex:none; }
+  .seg { display:inline-flex; padding:3px; border:1px solid var(--hair); border-radius:999px; background:var(--parch2); }
+  .segb { border:0; background:none; padding:7px 14px; border-radius:999px; font:600 15px Inter,sans-serif; color:var(--muted); cursor:pointer; }
+  .segb.on { background:var(--ink); color:#fff; }
+  #years { max-width:860px; margin:0 auto; padding:22px 24px 60px; }
+  #years h1 { margin:0 0 4px; font:700 30px 'Playfair Display',Georgia,serif; }
+  #years .sub { font:400 15px Inter,sans-serif; color:var(--muted); margin-bottom:12px; }
+  /* Year by year: decade bars on top (they stay in view), a compact ledger underneath */
+  .ystrip { position:sticky; top:0; z-index:6; display:flex; align-items:flex-end; gap:2px; height:92px; margin:0 -8px 6px; padding:10px 8px 20px; background:var(--parch); border-bottom:1px solid var(--hair); }
+  .ystrip .yb { position:relative; flex:1 1 0; min-width:0; height:100%; padding:0; border:0; background:transparent; cursor:pointer; display:flex; align-items:flex-end; }
+  .ystrip .yb[disabled] { cursor:default; }
+  .ystrip .yb .col { display:flex; flex-direction:column-reverse; width:100%; border-radius:3px 3px 0 0; overflow:hidden; opacity:.8; }
+  .ystrip .yb:hover .col, .ystrip .yb.now .col { opacity:1; }
+  .ystrip .yb.now::after { content:''; position:absolute; left:0; right:0; bottom:-5px; height:3px; border-radius:2px; background:var(--ink); }
+  .ystrip .yb em { position:absolute; left:0; bottom:-18px; font:600 15px/1 Inter,sans-serif; font-style:normal; color:var(--muted); }
+  #yrs-list h2.decade { scroll-margin-top:104px; display:flex; align-items:baseline; gap:10px; }
+  #yrs-list h2.decade span { font:500 15px Inter,sans-serif; color:var(--muted); letter-spacing:0; }
+  .ledger { border:1px solid var(--hair); border-radius:12px; background:#fff; overflow:hidden; }
+  .yr + .yr { border-top:1px solid #F0ECE3; }
+  .yr > summary { list-style:none; display:grid; grid-template-columns:50px 104px minmax(0,1fr); align-items:baseline; gap:0 10px; padding:4px 14px 4px 10px; border-left:5px solid var(--c); cursor:pointer; }
+  .yr > summary::-webkit-details-marker { display:none; }
+  .yr > summary:hover, .yr[open] > summary { background:#f8f5ee; }
+  .yr .y { font:700 15px/1.3 'Playfair Display',Georgia,serif; font-variant-numeric:tabular-nums; }
+  .yr .t { display:inline-flex; align-items:center; gap:6px; font:600 15px/1.3 Inter,sans-serif; letter-spacing:.07em; text-transform:uppercase; color:var(--c); }
+  .yr .t svg { flex:none; width:14px; height:14px; }
+  .yr .w b { font:600 15px/1.3 Inter,sans-serif; }
+  .yr .w b a { text-decoration:none; }
+  .yr .w b a:hover { text-decoration:underline; text-underline-offset: .3em; }
+  .yr .w i { font:400 15px/1.4 Inter,sans-serif; font-style:normal; color:var(--muted); margin-left:8px; }
+  .yr > .ev { margin:0 12px 12px 15px; }
+  .ystrip .yb.merged { flex:4 1 0; }
+  .ystrip .yb em { white-space:nowrap; }
+  .ylay { display:none; margin-left:14px; vertical-align:middle; }
+  @media (min-width:1000px){ .ylay { display:inline-flex; } }
+  /* Side by side: one column for each branch */
+  #years.lanes-on { max-width:1320px; }
+  .lanehead, .lanes { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+  .lanehead { position:sticky; top:92px; z-index:5; padding:10px 0 8px; background:var(--parch); }
+  .lanehead button, .ystarts button { display:flex; align-items:center; gap:7px; padding:0; border:0; background:transparent; font:600 15px Inter,sans-serif; color:var(--ink); cursor:pointer; text-align:left; }
+  /* each column heading is one large button: the branch and the year its events begin */
+  .lanehead button, .ystarts button { display:inline-flex; align-items:center; gap:9px; justify-self:start; padding:9px 18px; border:2px solid var(--c); border-radius:999px; background:#fff; font:700 16px Inter,sans-serif; color:var(--ink); }
+  .lanehead small { font:600 15px Inter,sans-serif; color:var(--ink); }
+  .lanehead button:hover, .ystarts button:hover { background:color-mix(in srgb, var(--c) 10%, white); text-decoration:none; }
+  .lanehead + h2.decade { margin-top:8px; padding-top:0; border-top:0; }
+  .lanehead button:hover small, .ystarts button:hover { text-decoration:underline; text-underline-offset: .3em; }
+  .ystarts { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; padding:10px 2px 0; font:500 15px Inter,sans-serif; color:var(--muted); }
+  .ystarts > span { font:600 15px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+  .ystarts i { width:9px; height:9px; border-radius:999px; background:var(--c); }
+  .lanehead i { width:9px; height:9px; border-radius:999px; background:var(--c); }
+  #years.lanes-on #yrs-list h2.decade { scroll-margin-top:160px; }
+  .lanes { align-items:start; }
+  .lanes .ledger.none { border-style:dashed; background:transparent; min-height:38px; }
+  .lanes .yr > summary { grid-template-columns:40px minmax(0,1fr); padding:4px 10px 4px 8px; grid-template-columns:40px auto minmax(0,1fr); gap:0 8px; }
+  .lanes .yr .t span { display:none; }
+  .lanes .yr .w i { display:inline; margin-left:6px; font-size:15px; }
+  .lanes .yr > .ev { margin:0 8px 8px 10px; padding:10px 12px; }
+  .lanes .yr > .ev .who { font-size:16px; }
+  @media (max-width:640px){
+    .ystrip .yb.am em { display:none; }
+    .yr > summary { grid-template-columns:44px minmax(0,1fr); padding:8px 10px 8px 8px; }
+    .yr .t { grid-column:2; }
+    .yr .w { grid-column:2; }
+    .yr .w i { display:block; margin-left:0; }
+    .ystrip { height:78px; gap:1px; }
+  }
+  .yjump { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  .yjump button { border:1px solid var(--hair); background:#fff; border-radius:999px; padding:6px 12px; font:600 15px Inter,sans-serif; color:var(--ink); cursor:pointer; }
+  .yjump button:hover { border-color:var(--ink); }
+  .decade { margin:26px 0 10px; padding-top:14px; border-top:1px solid var(--hair); font:700 22px 'Playfair Display',Georgia,serif; scroll-margin-top:12px; }
+/* CAL-MENTIONS-CSS */
+  .ment { margin:12px 0 0; }
+  .ment h3 { margin:0 0 4px; font:600 16px/1.4 Inter,sans-serif; color:var(--ink); }
+  .ment ul { list-style:none; margin:0; padding:0; }
+  .ment li { padding:8px 0; border-top:1px solid #E4DDCF; }
+  .ment a { display:block; padding:6px 0; font:600 16px/1.4 Inter,sans-serif; color:var(--ink); text-underline-offset:.2em; }
+  .ment span { font:400 15px/1.4 Inter,sans-serif; color:var(--muted); }
+/* CAL-MENTIONS-CSS-END */
+  .none-msg { border:1px dashed #C9C1B2; border-radius:14px; padding:16px; font:400 15px/1.5 Inter,sans-serif; color:var(--muted); }
+  .adddate { max-width:1320px; margin:0 auto; padding:0 24px 44px; font:400 15px/1.5 Inter,sans-serif; color:var(--muted); text-align:center; }
+  .adddate a { color:var(--ink); font-weight:600; text-underline-offset: .3em; }
+  .day-add { margin:10px 0 0; font:600 15px/1.4 Inter,sans-serif; }
+  .day-add a { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); text-underline-offset:.3em; }
+  .linkbtn { border:0; background:none; padding:0; font:600 15px Inter,sans-serif; color:var(--ink); text-decoration:underline; cursor:pointer; }
+.ev .where a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }   /* CAL-LINKS-25DEC */
+</style>
+<style id="site-home-css">
+/* One round button at the far right of every header: Home on every page, Discoveries on the home page.
+   Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
+   On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #e4dccf; background:#fff; color:#2a1a2c; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#2a1a2c; outline:none; }
+.site-home svg { width:18px; height:18px; display:block; }
+@media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 auto; width:auto !important; min-width:0; padding:0 !important; font-size:15px; } nav.site-nav { gap:2px; } }
+header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
+@media (max-width: 899px) { header.top { padding-left:16px !important; padding-right:16px !important; } header.top nav.site-nav { order:-2; margin-left:0; } header.top .site-home { order:-1; } header.top > div:first-child { flex:0 0 100%; } header.top .lead > #pills { flex:1 1 auto; } }
+</style>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 15px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#2a1a2c; border-color:#2a1a2c; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:15px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
+/* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
+/* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
+   the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+/* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+</style>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
+<script id="branch-share-sides">
+/* A couple's two sides shared together (Halley, 19 Dec 2026: "when i'm in the hiam-berg view only, wunder and hiam
+   would appear under different lines instead of grouped under hiam"): on this page each side splits into its two
+   grandparent lines, so the children's four grandparents are four families of their own (Hiam, Wunder, Berg, Zbytovsky).
+   Runs before explore.js reads the families. Nothing runs without such a share link. Same people and ids. */
+(function () {
+  // runs the moment explore-people-data.js sets FF_PEOPLE (this script sits before the EXPLORE-NAV blocks, which
+  // explore_nav_14dec.py owns and rewrites), so the split is done before explore.js reads the families
+  // (on pages without the Family lines comment it sits before branch-share.js, so the share is read only then)
+  if (!window.FF_PEOPLE) { let v; Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, get: () => v,
+    set: (x) => { Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, writable: true, value: x }); try { split(); } catch (e) {} } }); return; }
+  split();
+  function split() {
+  if (!window.FFShare || !FFShare.on || FFShare.keys.length !== 2) return;
+  if (!window.FF_LINES_DATA || !Array.isArray(FF_LINES_DATA.branches)) return;
+  const COLOURS = {"harris": "#B5532A", "lunsford": "#2A7F86", "ledford": "#6B4E9B", "gibson": "#C29A2B"};   // the archive's branch colours, in its order
+  const P = window.FF_PEOPLE || [], A = {}; P.forEach((p) => { if (p && p.id && p.a) A[p.id] = +p.a; });
+  const B = FF_LINES_DATA.branches, root = {};
+  B.forEach((b) => P.forEach((p) => { if (p.b === b.key && p.a && (!root[b.key] || p.a < root[b.key])) root[b.key] = +p.a; }));
+  const r = FFShare.keys.map((k) => root[k]).sort((x, y) => x - y);
+  if (r.length !== 2 || !r[0] || r[1] !== r[0] + 1 || r[0] % 2) return;
+  const home = r[0] / 2, top = (a) => { while (a > 4 * home + 3) a = Math.floor(a / 2); return a; };
+  const spare = Object.keys(COLOURS).filter((k) => FFShare.keys.indexOf(k) < 0).map((k) => COLOURS[k]);
+  const lines = {}, out = [], moved = {}, sub = {};
+  P.forEach((p) => { if (p.a && +p.a >= 4 * home) { const g = top(+p.a); if (g <= 4 * home + 3) (sub[g] = sub[g] || []).push(p); } });
+  const last = (n) => String(n || '').replace(/\s*\(.*?\)|,.*$/g, '').trim().split(/\s+/).filter((w) => !/^(jr|sr|ii|iii|iv)\.?$/i.test(w)).pop() || '';
+  [2 * home, 2 * home + 1].forEach((sideA, j) => {
+    const b = B.find((x) => root[x.key] === sideA); if (!b) return;
+    const by = {};   // grandparent slot -> its lines, each cut to that grandparent's people
+    (b.lines || []).forEach((l) => {
+      const as = (l.pids || []).map((i) => A[i]).filter((a) => a && a >= 4 * home); if (!as.length) return;
+      const g = top(Math.min.apply(null, as));
+      const pids = (l.pids || []).filter((i) => !A[i] || A[i] < 4 * home || top(A[i]) === g);
+      (by[g] = by[g] || []).push(Object.assign({}, l, { pids: pids }));
+    });
+    [2 * sideA, 2 * sideA + 1].forEach((g, i) => {
+      const who = (sub[g] || []).find((p) => +p.a === g);
+      let ls = by[g] || [];
+      const name = i === 0 ? b.name : (ls[0] ? (ls[0].label || ls[0].key) : last(who && who.n));
+      if (!name) return;
+      const key = i === 0 ? b.key : name.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+      const color = i === 0 ? b.color : (spare[j] || b.color);
+      if (!ls.length) ls = [{ key: name.replace(/[^A-Za-z]/g, '') || 'Line', label: name, color: color, text: '#FFFFFF', pids: (sub[g] || []).map((p) => p.id) }];
+      lines[g] = { key: key, name: name, color: color, surnames: ls.map((l) => l.label).join(' • ') };
+      out.push({ key: key, name: name, color: color, lines: ls });
+      if (i) (sub[g] || []).forEach((p) => { moved[p.id] = key; });
+    });
+  });
+  if (out.length !== 4) return;
+  B.length = 0; out.forEach((x) => B.push(x));
+  P.forEach((p) => { if (moved[p.id]) p.b = moved[p.id]; });
+  const extra = out.map((x) => x.key), has = FFShare.has;
+  FFShare.has = (b) => (typeof b === 'string' && extra.indexOf(b.toLowerCase()) >= 0) || has(b);
+  const known = []; FFShare.known.forEach((k) => { known.push(k); const x = out.find((o, n) => n % 2 && out[n - 1].key === k); if (x) known.push(x.key); });
+  FFShare.known = known;   // the Branch key lists each side's two lines together, in the archive's order
+  // explore v1.1.12 drives a page's own tabs with this: each family is its side's tab plus (for a page with a Family lines
+  // row, the StoryMap) that family's lines, by the side's line keys
+  const native = {}; out.forEach((o, n) => { const side = out[n - (n % 2)].key; native[o.key] = { tab: side, lines: o.lines.map((l) => side + '|' + l.key) }; });
+  window.FF_SIDE = { home: home, lines: lines, native: native };
+  // Every page (Halley, 19 Dec 2026: "make sure it is carried onto the other pages, too"): a page's records still carry the
+  // side's key (a Wunder birth says hiam), so the keep() that pages ask goes by the people in the record: a record counts for
+  // each of the four families its people belong to.
+  const fam = {}, inLines = {};   // a relative off the Wheel (a sibling, a child) goes by the one family whose lines name them
+  out.forEach((o) => o.lines.forEach((l) => (l.pids || []).forEach((id) => { (inLines[id] = inLines[id] || {})[o.key] = 1; })));
+  Object.keys(inLines).forEach((id) => { const k = Object.keys(inLines[id]); if (k.length === 1) fam[id] = k[0]; });
+  P.forEach((p) => { if (p && p.id && p.b && (moved[p.id] || !fam[p.id])) fam[p.id] = p.b; });
+  const sides = FFShare.keys.slice();
+  const fkeys = out.map((o) => o.key);
+  const fams = (list, b) => { const f = []; (list || []).forEach((id) => { const k = fam[id]; if (k && fkeys.indexOf(k) >= 0 && f.indexOf(k) < 0) f.push(k); }); return f.length ? f : [b]; };
+  const wrap = (keep) => function (list, b) {
+    if (!b || sides.indexOf(b) < 0) return keep.apply(this, arguments);
+    const f = fams(list, b); return f.some((k) => keep.call(this, list, k));
+  };
+  // A page that asks keep() only while lines are picked (the journey maps) is told the picked families' lines, so
+  // picking Hiam, Wunder, Berg or Zbytovsky narrows it to that family's people too.
+  const famLines = () => {
+    const st = window.FFExplore && FFExplore.state ? FFExplore.state() : null; if (!st || st.p || st.l) return [];
+    const ks = st.cmp ? st.cmp : (st.b ? [st.b] : []);
+    if (!ks.length || !ks.every((k) => fkeys.indexOf(k) >= 0)) return [];
+    const r = []; ks.forEach((k) => (out.find((o) => o.key === k).lines || []).forEach((l) => r.push(k + '|' + l.key))); return r;
+  };
+  ['FFLines', 'FFExplore'].forEach((name) => {
+    let v = window[name];
+    const fix = (x) => {
+      if (x && typeof x.keep === 'function' && !x.keep.ffSides) { x.keep = wrap(x.keep); x.keep.ffSides = 1; }
+      if (x && name === 'FFLines' && typeof x.active === 'function' && !x.active.ffSides) { const a = x.active; x.active = function () { const r = a.apply(this, arguments); return r && r.length ? r : famLines(); }; x.active.ffSides = 1; }
+      return x;
+    };
+    if (v) { fix(v); return; }
+    Object.defineProperty(window, name, { configurable: true, enumerable: true, get: () => v, set: (x) => { v = fix(x); } });
+  });
+  window.FF_SIDE.fams = fams;
+  // The journey maps (Map of moves layers: JM_DATA) colour and filter by family: each journey takes the family of its
+  // people, or, with no people listed, the one family its surnames belong to; the map key gets all four families.
+  const sur = {}, note = (w, k) => { w = String(w || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); if (w.length > 2) (sur[w] = sur[w] || {})[k] = 1; };
+  P.forEach((p) => { if (p && p.n && fkeys.indexOf(fam[p.id]) >= 0) note(last(p.n), fam[p.id]); });
+  out.forEach((o) => o.lines.forEach((l) => String(l.label || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => note(w, o.key))));
+  const byName = (t) => { const f = []; String(t || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => { const m = sur[w.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')]; const k = m && Object.keys(m); if (k && k.length === 1 && f.indexOf(k[0]) < 0) f.push(k[0]); }); return f; };
+  const maps = (d) => {
+    if (!d || !Array.isArray(d.journeys) || !d.groups || Array.isArray(d.groups) || d.ffSides) return d;
+    const set = (j, k) => { if (k === j.group) return; const o = j.group; j.group = k; if (typeof j.groups === 'string') j.groups = k; else if (Array.isArray(j.groups)) j.groups = j.groups.map((x) => (x === o ? k : x)); };
+    const open = [], tally = {};
+    d.journeys.forEach((j) => {
+      if (!j || sides.indexOf(j.group) < 0) return;
+      let f = (j.pids || []).length ? fams(j.pids, j.group).filter((k) => fkeys.indexOf(k) >= 0) : [];
+      if (!(j.pids || []).length) f = byName(j.title + ' ' + (Array.isArray(j.people) ? j.people.map((x) => (x && (x.n || x.name)) || x).join(' ') : (j.people || '')));
+      if (f.length === 1) { (tally[j.group] = tally[j.group] || {})[f[0]] = (tally[j.group][f[0]] || 0) + 1; set(j, f[0]); }
+      else if (!f.length && !(j.pids || []).length) open.push([j, j.group]);
+    });
+    // a journey that names nobody in the tree (early settlers on a Volga map) goes with the family that most of this map's
+    // journeys from the same side went to
+    open.forEach(([j, g]) => { const t = tally[g] || {}, k = Object.keys(t).sort((a, b) => t[b] - t[a])[0]; if (k) set(j, k); });
+    const g = {}; out.forEach((o) => { if (d.groups[o.key] || d.journeys.some((j) => j && j.group === o.key)) g[o.key] = [o.name, o.color]; });
+    Object.keys(d.groups).forEach((k) => { if (!g[k] && fkeys.indexOf(k) < 0) g[k] = d.groups[k]; });
+    d.groups = g; d.ffSides = 1; return d;
+  };
+  // run fn on window[name] once its data file sets it (after branch-share.js has cut it)
+  const after = (name, fn) => {
+    const dsc = Object.getOwnPropertyDescriptor(window, name);
+    if (dsc && 'value' in dsc) { fn(dsc.value); return; }
+    if (dsc && !dsc.configurable) return;
+    let v;
+    Object.defineProperty(window, name, { configurable: true, enumerable: true,
+      get: () => (dsc && dsc.get ? dsc.get() : v),
+      set: (x) => { if (dsc && dsc.set) { dsc.set(x); fn(dsc.get()); } else { v = x; fn(v); } } });
+    if (dsc && dsc.get && dsc.get()) fn(dsc.get());
+  };
+  after('JM_DATA', maps);
+  // Discoveries (Halley 19 Dec: "carried onto the other pages"): its records name a side; each takes the family of its
+  // people (or, with none, of its surnames), and the page's own family list gains the two new families.
+  const one = (f, b) => (f.length && fkeys.indexOf(f[0]) >= 0 ? f[0] : b);
+  const reKey = (x, b, ids, text) => { if (sides.indexOf(b) < 0) return b; const f = ids && ids.length ? fams(ids, b).filter((k) => fkeys.indexOf(k) >= 0) : []; return one(f.length ? f : byName(text), b); };
+  after('DISCOVERY_PEOPLE', (d) => (d || []).forEach((p) => { if (p && p.br) p.br = reKey(p, p.br, [p.id], p.n); }));
+  // (DISCOVERY_CROSSINGS stay keyed by side: Across the ocean builds its map from them and the map step above re-keys it)
+  after('DISCOVERY_STORIES', (d) => (d || []).forEach((x) => { if (x && x.b) { const n = reKey(x, x.b, x.who, x.t + ' ' + x.d); if (Array.isArray(x.branches)) x.branches = x.branches.map((k) => (k === x.b ? n : k)); x.b = n; } }));
+  after('DISCOVERY_MOVES', (d) => (d || []).forEach((m) => { if (Array.isArray(m) && sides.indexOf(m[0]) >= 0) m[0] = reKey(m, m[0], null, m[5]); }));
+  after('FAMILY_FUN_FACTS', (d) => (d || []).forEach((x) => { if (x && x.b) x.b = reKey(x, x.b, null, x.t + ' ' + (x.pre || '')); }));
+  const only = FFShare.only;   // a page's own family table ([key, name] pairs, as Discoveries has) gains Wunder after Hiam etc.
+  FFShare.only = function (list, key) {
+    const r = only.apply(this, arguments);
+    if (Array.isArray(list) && list.length && Array.isArray(list[0]) && typeof list[0][0] === 'string' && typeof list[0][1] === 'string' && !list.ffSides) {
+      const o = list.slice(); list.length = 0;
+      o.forEach((x) => { list.push(x); const n = out.findIndex((y) => y.key === x[0]); if (n >= 0 && n % 2 === 0 && out[n + 1]) list.push([out[n + 1].key, out[n + 1].name].concat(x.slice(2))); });
+      list.ffSides = 1;
+    }
+    return r;
+  };
+  try {   // their colours, for pages that colour by var(--family)
+    const st = document.createElement('style'); st.id = 'branch-share-sides-colours';
+    st.textContent = ':root{' + out.map((o) => '--' + o.key + ':' + o.color).join(';') + '}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  // Halley, 19 Dec 2026 (postcard scan showed only Hiam and Berg coloured): a side view opens on all four families. A family
+  // choice saved on the full archive (localStorage) must not narrow it, so this tab gets its own starting choice, Everyone,
+  // unless the visitor already picked something in this side view. A choice of exactly the two sides also means Everyone here.
+  try {
+    const base = location.pathname.replace(/[^/]*$/, ''), vk = 'ff-visit:ff-explore:' + base;
+    let v = null; try { v = JSON.parse(sessionStorage.getItem(vk) || 'null'); } catch (e) { v = null; }
+    const both = v && Array.isArray(v.cmp) && v.cmp.length === 2 && FFShare.keys.every((k) => v.cmp.indexOf(k) >= 0);
+    if (!v || both) {
+      sessionStorage.setItem(vk, '{}');
+      sessionStorage.setItem('ff-visit:ff-family-lines:' + base, JSON.stringify({ branches: known.slice(), lines: [] }));
+    }
+  } catch (e) { /* storage off: nothing saved to narrow it either */ }
+  }
+})();
+</script>
+<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="harris:Harris,lunsford:Lunsford,ledford:Ledford,gibson:Gibson"></script>
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<link rel="stylesheet" href="brand.css?v=1a8e4f57" />
+<script src="brand.js?v=d071dc49" defer></script>
+<script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
+<style>button:has(> .pl-long){gap:0!important}html{overflow-x:clip}#dossier-content{overflow-x:hidden}@media (max-width:400px){div:has(> nav.site-nav){max-width:100%;min-width:0}nav.site-nav{max-width:100%!important;min-width:0!important;flex:1 1 0!important;box-sizing:border-box}nav.site-nav .site-tab{flex:1 1 auto!important;min-width:0!important;padding-left:3px!important;padding-right:3px!important;font-size:15px!important;text-align:center;justify-content:center}#branch-pills button,#branch-pills a,.branch-tab,#all-branches-tab,.fam a,#pills .pill,.pill{flex:1 1 0!important;min-width:0!important;padding-left:4px!important;padding-right:4px!important;font-size:15px!important;gap:3px!important;justify-content:center}}</style><style id="hdr-one-row">
+  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
+</style>
+<style id="views-repass-8dec">
+/* Calendar re-pass (8 Dec 2026), measured against the Design Bible: ch 02 allowed pairs (branch colours mark, never
+   carry text), ch 03 (15 px floor, body 17 px, card heading 24 px), ch 04 §1 (no self-naming headings, no
+   instructions), §2 (44 px control row), §8.11 (jumps arrive at once). Visual and wording only: no new behaviour. */
+html body:not(#ff-r4):not(.ff-r4) .segb { font: 600 15px Inter, system-ui, sans-serif !important; padding: 0 16px !important; }
+html body:not(#ff-r4):not(.ff-r4) .bar { padding: 8px 24px !important; }
+@media (max-width: 640px) { html body:not(#ff-r4):not(.ff-r4) .bar { padding: 8px 16px !important; } }
+html body:not(#ff-r4):not(.ff-r4) main { padding-top: 16px !important; }
+html body:not(#ff-r4):not(.ff-r4) .monthhead { margin-bottom: 8px !important; }
+html body:not(#ff-r4):not(.ff-r4) .navbtn { font: 600 15px Inter, system-ui, sans-serif !important; white-space: nowrap; }
+html body:not(#ff-r4):not(.ff-r4) .dow { font: 600 15px Inter, system-ui, sans-serif !important; letter-spacing: .04em !important; color: var(--muted) !important; padding: 2px 0 !important; }
+html body:not(#ff-r4):not(.ff-r4) .day { min-height: 72px !important; }
+html body:not(#ff-r4):not(.ff-r4) .day .n { font-size: 17px !important; }
+html body:not(#ff-r4):not(.ff-r4) .day.today .n::after { content: ' Today' !important; font: 600 15px Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; }
+html body:not(#ff-r4):not(.ff-r4) .dots b { font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) .day.none .n { color: #4a4250 !important; font-weight: 400 !important; }   /* ink-muted, 8.8:1 (was 5.3:1 grey) */
+/* the chosen day: a plain date line, the same size as other labels (it is content, not a heading that explains) */
+html body:not(#ff-r4):not(.ff-r4) aside h2#day-title { margin: 6px 0 10px !important; font: 600 17px/1.3 Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; }
+/* the card: the branch colour stays as the left edge and the icon; the words are ink (mustard text was 3.0:1) */
+html body:not(#ff-r4):not(.ff-r4) .ev { padding: 12px 16px !important; border-radius: 14px !important; }
+html body:not(#ff-r4):not(.ff-r4) .ev .k { font: 600 15px Inter, system-ui, sans-serif !important; letter-spacing: .04em !important; color: var(--muted) !important; }
+html body:not(#ff-r4):not(.ff-r4) .ev .k svg { color: var(--c); width: 18px; height: 18px; }
+html body:not(#ff-r4):not(.ff-r4) .ev .who { font-size: 24px !important; margin-top: 4px !important; }
+html body:not(#ff-r4):not(.ff-r4) .ev .where { font: 400 15px/1.4 Inter, system-ui, sans-serif !important; color: var(--muted) !important; margin-top: 6px !important; }
+html body:not(#ff-r4):not(.ff-r4) .ev p { font: 400 17px/1.55 Inter, system-ui, sans-serif !important; max-width: 40em; }
+html body:not(#ff-r4):not(.ff-r4) .ev .bap { font: 600 15px Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .none-msg { font: 400 17px/1.5 Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .linkbtn { font: 600 17px Inter, system-ui, sans-serif !important; min-height: 44px; }
+html body:not(#ff-r4):not(.ff-r4) .adddate { padding-bottom: 24px !important; font-size: 17px !important; }
+html body:not(#ff-r4):not(.ff-r4) .adddate a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 640px) {
+  html body:not(#ff-r4):not(.ff-r4) .day { min-height: 50px !important; padding: 4px 5px !important; }
+  html body:not(#ff-r4):not(.ff-r4) .day .n { font-size: 15px !important; }
+  html body:not(#ff-r4):not(.ff-r4) .day.today .n::after { content: '' !important; }   /* the dark edge marks today; the button's name says it */
+  html body:not(#ff-r4):not(.ff-r4) .dots b { font-size: 15px !important; line-height: 1; }
+  html body:not(#ff-r4):not(.ff-r4) .dots i { width: 7px !important; height: 7px !important; }
+  html body:not(#ff-r4):not(.ff-r4) .monthhead .navbtn { min-width: 0 !important; padding: 0 12px !important; }
+  html body:not(#ff-r4):not(.ff-r4) aside h2#day-title { font: 600 17px/1.3 Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+}
+/* Year by year: the page title and the line under it are content you already chose with the switch: screen readers keep them */
+html body:not(#ff-r4):not(.ff-r4) #years .yhead h1 { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html body:not(#ff-r4):not(.ff-r4) #years { padding-top: 12px !important; }
+html body:not(#ff-r4):not(.ff-r4) #years .sub { font: 400 15px Inter, system-ui, sans-serif !important; margin: 0 0 4px !important; display: inline-block; }
+html body:not(#ff-r4):not(.ff-r4) .ylay { margin-left: 12px !important; }
+html body:not(#ff-r4):not(.ff-r4) .ystrip .yb em { font: 600 15px/1 Inter, system-ui, sans-serif !important; bottom: -20px !important; }
+html body:not(#ff-r4):not(.ff-r4) .ystrip { padding-bottom: 24px !important; height: 96px !important; }
+html body:not(#ff-r4):not(.ff-r4) .ystrip .yb .col { opacity: 1 !important; }
+html body:not(#ff-r4):not(.ff-r4) .ystarts { gap: 6px 8px !important; padding-top: 8px !important; }
+html body:not(#ff-r4):not(.ff-r4) .ystarts > span { font: 600 15px Inter, system-ui, sans-serif !important; letter-spacing: .04em !important; color: var(--muted); margin-right: 4px; }
+html body:not(#ff-r4):not(.ff-r4) .lanehead button, html body:not(#ff-r4):not(.ff-r4) .ystarts button { min-height: 44px; padding: 0 14px !important; border-width: 1.5px !important; font: 600 15px Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .lanehead small { font: 600 15px Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .decade { margin: 18px 0 8px !important; padding-top: 10px !important; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list h2.decade span { font: 400 15px Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .yr > summary { grid-template-columns: 52px 132px minmax(0,1fr) !important; padding: 6px 14px 6px 10px !important; min-height: 44px; align-items: center !important; box-sizing: border-box; }
+html body:not(#ff-r4):not(.ff-r4) .yr .y { font-size: 17px !important; }
+html body:not(#ff-r4):not(.ff-r4) .yr .t { font: 600 15px/1.3 Inter, system-ui, sans-serif !important; letter-spacing: .04em !important; color: var(--muted) !important; }
+html body:not(#ff-r4):not(.ff-r4) .yr .t svg { color: var(--c); width: 16px !important; height: 16px !important; }
+html body:not(#ff-r4):not(.ff-r4) .yr .w b { font: 600 17px/1.35 Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .yr .w i { font: 400 15px/1.4 Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .lanes .yr > summary { grid-template-columns: 46px auto minmax(0,1fr) !important; }
+html body:not(#ff-r4):not(.ff-r4) .lanes .yr .w i { font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) .lanes .yr > .ev .who { font-size: 20px !important; }
+@media (max-width: 640px) {
+  html body:not(#ff-r4):not(.ff-r4) .yr > summary { grid-template-columns: 50px minmax(0,1fr) !important; padding: 8px 10px 8px 8px !important; }
+  html body:not(#ff-r4):not(.ff-r4) .ystarts button { flex: 1 1 calc(50% - 8px); justify-content: center; }
+  html body:not(#ff-r4):not(.ff-r4) .ystarts > span { flex: 0 0 100%; }
+  html body:not(#ff-r4):not(.ff-r4) .ystrip { height: 84px !important; }
+}
+html body:not(#ff-r4):not(.ff-r4) .ydlist { display: none; }
+@media (max-width: 640px) {
+  html body:not(#ff-r4):not(.ff-r4) .ystrip .yb { pointer-events: none; }
+  html body:not(#ff-r4):not(.ff-r4) .ydlist { display: block; margin: 0 0 6px; border: 1px solid var(--hair); border-radius: 12px; background: #fff; }
+  html body:not(#ff-r4):not(.ff-r4) .ydlist > summary { display: flex; align-items: center; min-height: 44px; padding: 0 14px; font: 600 15px Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+  html body:not(#ff-r4):not(.ff-r4) .ydlist[open] > summary { border-bottom: 1px solid var(--hair); }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows button { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-top: 1px solid #F0ECE3; background: #fff; font: 400 15px Inter, system-ui, sans-serif; color: var(--muted); text-align: left; cursor: pointer; align-items: center; }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows button:nth-child(-n+2) { border-top: 0; }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows button:nth-child(odd) { border-right: 1px solid #F0ECE3; }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows button b { font: 600 17px Inter, system-ui, sans-serif; color: var(--ink); }
+}
+/* Year by year: the "Go to the first" branch row follows you down the page, just under the decade bars, as one slim row (Halley, 11 Dec 2026) */
+html body:not(#ff-r4):not(.ff-r4) { --ysh: 96px; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts { position: sticky; top: var(--ysh); z-index: 5; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; gap: 6px !important; margin: 0 -8px; padding: 6px 8px !important; background: var(--parch); border-bottom: 1px solid var(--hair); }
+html.ffsh-on body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts { top: calc(var(--ffh, 0px) + var(--ysh)); }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts::-webkit-scrollbar { display: none; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts > span { flex: none !important; white-space: nowrap; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts button { position: relative; flex: none !important; min-height: 36px; white-space: nowrap; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts button::after { content: ''; position: absolute; inset: -4px 0; }   /* 44 px tap height in a slim row */
+html body:not(#ff-r4):not(.ff-r4) #yrs-list h2.decade { scroll-margin-top: calc(var(--ysh) + 58px); }
+@media (max-width: 640px) {
+  html body:not(#ff-r4):not(.ff-r4) { --ysh: 64px; }
+  html body:not(#ff-r4):not(.ff-r4) .ystrip { height: 64px !important; padding-top: 6px !important; }
+  html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts > span { display: none; }
+  html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts button { padding: 0 10px !important; }
+  html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts { padding-right: 28px !important; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+}
+</style>
+<style id="ystrip-am-css">html body:not(#ff-r4):not(.ff-r4) .ystrip .yb.am em { display: none !important; }</style>
+<style id="monthhead-wrap-css">
+/* 06 L-26a (12 Dec 2026): at 320 px with Bigger text the month header pushed the page 65 px sideways. The one-column
+   grid may shrink below its content, and the month buttons wrap onto a second line instead. */
+@media (max-width: 900px) { html body:not(#ff-r4):not(.ff-r4) main#calmain { grid-template-columns: minmax(0, 1fr) !important; } }
+html body:not(#ff-r4):not(.ff-r4) .monthhead > div { flex-wrap: wrap; row-gap: 6px; }
+/* Bigger text on the narrowest phones: the month buttons keep only their arrows on screen (the month names stay for
+   screen readers) and the weekday heads show one letter, so the week still fits in seven columns. */
+@media (max-width: 400px) {
+  html.ff-big body:not(#ff-r4):not(.ff-r4) .monthhead .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html.ff-big body:not(#ff-r4):not(.ff-r4) .monthhead .navbtn { min-width: 44px !important; justify-content: center; }
+  html.ff-big body:not(#ff-r4):not(.ff-r4) .dow { font-size: 0 !important; letter-spacing: 0 !important; }
+  html.ff-big body:not(#ff-r4):not(.ff-r4) .dow::first-letter { font-size: 15px; }
+}
+</style>
+<script src="family-lines-data.js?v=ff1bc5d4"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=7253725a"></script><script src="ff-linker-data.js?v=a09aa649"></script><script src="ff-linker.js?v=61d418e9"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=18435f80"></script><!-- /SITE-SEARCH-26DEC -->
+<script src="/assets/engine/v1.8.0/place-names.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="lead">
+    <span id="pills" role="group" aria-label="Branches"></span>
+  </div>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="wheel.html" class="site-tab"><span class="ff-lg">Family Wheel</span><span class="ff-sm">Wheel</span></a>
+    <a href="storymap.html" class="site-tab"><span class="ff-lg">Map of moves</span><span class="ff-sm">Map</span></a>
+    <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
+    <span class="site-tab is-current" aria-current="page">Calendar</span>
+    <a href="discoveries.html" class="site-tab"><span class="ff-lg">Discoveries</span><span class="ff-sm">Discover</span></a>
+  </nav>
+  <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+</header>
+<div class="bar"><span class="seg" role="group" aria-label="View"><button class="segb on" id="v-cal">Day by day</button><button class="segb" id="v-yrs">Year by year</button></span></div>
+<section id="years" aria-label="Every dated event, oldest first" hidden>
+  <div class="yhead"><h1>Year by year</h1><div class="sub" id="yrs-sub"></div><div id="yrs-jump" class="yjump"></div></div>
+  <div id="yrs-list"></div>
+</section>
+<main id="calmain">
+  <section aria-label="Month">
+    <div class="monthhead">
+      <h1 id="month-title" aria-live="polite"></h1>
+      <div style="display:flex;gap:8px">
+        <button class="navbtn" id="prev"><span aria-hidden="true">&lsaquo;</span> <span class="nm">Previous</span></button>
+        <button class="navbtn" id="today">Today</button>
+        <button class="navbtn" id="next"><span class="nm">Next</span> <span aria-hidden="true">&rsaquo;</span></button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <aside aria-live="polite">
+    <h2 id="day-title"></h2>
+    <div class="sub" id="day-sub"></div>
+    <div id="day-list"></div>
+  </aside>
+</main>
+<p class="adddate"><a href="add-date.html">Add a missing family date</a></p>
+<script>
+const EVENTS = [{"m":1,"d":7,"y":1852,"e":"Marriage","p":[["Perry Arthur Burns","P042"],["Sarah Davidson","P043"]],"pl":"Manchester, Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":1,"d":13,"y":1799,"e":"Marriage","p":[["John Madison Davidson","P076"],["Elizabeth Smith","P077"]],"pl":"Washington County, Virginia","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":1,"d":15,"y":1876,"e":"Birth","p":[["Armilda Robberts","P025"]],"pl":"Manchester, Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":1,"d":16,"y":1623,"e":"Death","p":[["George HILL(s)","P115"]],"pl":"Blunham, Bedfordshire, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":1,"d":16,"y":1773,"e":"Death","p":[["Samuel Harris Sr.","P078"]],"pl":"Hopewell, Cumberland County, New Jersey","b":"harris","t":""},{"m":2,"d":19,"y":1953,"e":"Death","p":[["Linda (Dolly) Johnson","P023"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":1,"d":21,"y":1869,"e":"Birth","p":[["Linda (Dolly) Johnson","P023"]],"pl":"","b":"lunsford","t":""},{"m":1,"d":23,"y":1893,"e":"Death","p":[["Elijah Johnson","P040"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":1,"d":24,"y":1480,"e":"Death","p":[["Sir William Harris (Knight)","P133"]],"pl":"Prittlewell, Essex, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":1,"d":25,"y":1936,"e":"Birth","p":[["Mildred Gibson","P007"]],"pl":"Bear Branch, Leslie County, Kentucky","b":"gibson","t":""},{"m":1,"d":26,"y":1883,"e":"Birth","p":[["Leonard Stenson Harris","P008"]],"pl":"Dunlap, Morris County, Kansas","b":"harris","t":""},{"m":1,"d":26,"y":2009,"e":"Death","p":[["Mildred Gibson","P007"]],"pl":"Butler County, Ohio","b":"gibson","t":""},{"m":1,"d":28,"y":1923,"e":"Birth","p":[["Margaret Eva Lunsford","P005"]],"pl":"Hamilton, Butler County, Ohio","b":"lunsford","t":""},{"m":2,"d":0,"y":1828,"e":"Birth","p":[["Charlotte Flora Pierce","P033"]],"pl":"Bristol, United Kingdom","b":"harris","t":"","v":["12 February 1828, Bishops Lydeard, Somerset, United Kingdom (a family tree)"],"q":"Day uncertain. The gravestone age and family tree disagree."},{"m":2,"d":6,"y":1585,"e":"Death","p":[["Anne Harris","P124"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":2,"d":6,"y":1674,"e":"Death","p":[["John Coley","P118"]],"pl":"Milford, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":2,"d":8,"y":1617,"e":"Birth","p":[["Ann Prudden","P111"]],"pl":"Kings Walden, Hertfordshire, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":2,"d":9,"y":1981,"e":"Death","p":[["Armilda Robberts","P025"]],"pl":"Manchester, Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":2,"d":11,"y":1876,"e":"Death","p":[["Cornelius Thomas","P053"]],"pl":"Lee County, Kentucky","b":"lunsford","t":""},{"m":2,"d":12,"y":1601,"e":"Marriage","p":[["John Brewer","P121"],["Mary Grove","P122"]],"pl":"London, United Kingdom","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":2,"d":12,"y":1836,"e":"Birth","p":[["Elijah Johnson","P040"]],"pl":"Clay County, Kentucky","b":"lunsford","t":""},{"m":2,"d":14,"y":1640,"e":"Marriage","p":[["Samuel Coley","P110"],["Ann Prudden","P111"]],"pl":"Milford, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":2,"d":14,"y":1875,"e":"Death","p":[["Ann Jennings","P045"]],"pl":"Illinois","b":"harris","t":""},{"m":2,"d":16,"y":1670,"e":"Death","p":[["Elizabeth Hills","P107"]],"pl":"Charlestown, Massachusetts","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":2,"d":16,"y":1829,"e":"Death","p":[["Sarah Harris","P046"]],"pl":"","b":"harris","t":"","q":"From a family tree, no other sources","v":["16 February 1929 (a family tree)"]},{"m":2,"d":25,"y":1739,"e":"Death","p":[["Elizabeth Rice","P103"]],"pl":"Framingham, Massachusetts","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":2,"d":25,"y":1827,"e":"Marriage","p":[["John Stenson","P047"],["Sarah Osborne","P048"]],"pl":"Nottingham, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":2,"d":26,"y":2005,"e":"Death","p":[["Margaret Eva Lunsford","P005"]],"pl":"Hamilton, Butler County, Ohio","b":"lunsford","t":""},{"m":3,"d":7,"y":1874,"e":"Marriage","p":[["William Buckner Lunsford","P020"],["Susan Dixon","P021"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":3,"d":7,"y":1898,"e":"Birth","p":[["Sally Davidson West","P015"]],"pl":"","b":"gibson","t":""},{"m":3,"d":9,"y":1972,"e":"Death","p":[["David Gibson","P014"]],"pl":"Leslie County, Kentucky","b":"gibson","t":""},{"m":3,"d":10,"y":1914,"e":"Death","p":[["Eliza Jane Gibson","P029"]],"pl":"","b":"gibson","t":""},{"m":3,"d":12,"y":1934,"e":"Birth","p":[["Carl Ledford","P006"]],"pl":"Big Creek, Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":3,"d":15,"y":1846,"e":"Death","p":[["Ambrose Bunyon Collins","P071"]],"pl":"Knott County, Kentucky","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":3,"d":15,"y":1870,"e":"Death","p":[["Charlotte Flora Pierce","P033"]],"pl":"DeKalb County, Illinois","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":3,"d":20,"y":1591,"e":"Death","p":[["Joseph Edward Holden Brewer","P135"]],"pl":"Chard, Somerset, United Kingdom","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":3,"d":22,"y":1800,"e":"Birth","p":[["Cornelius Thomas","P053"]],"pl":"Owsley County, Kentucky","b":"lunsford","t":""},{"m":3,"d":23,"y":1807,"e":"Birth","p":[["Margaret Mcguire","P054"]],"pl":"Kentucky","b":"lunsford","t":"","v":["23 March 1806, Kentucky (a family tree)"]},{"m":3,"d":27,"y":1902,"e":"Marriage","p":[["Franklin Burns","P026"],["Malvory Brewer","P027"]],"pl":"Clay County, Kentucky","b":"ledford","t":""},{"m":3,"d":29,"y":1976,"e":"Death","p":[["Bertha Burns","P013"]],"pl":"Big Creek, Clay County, Kentucky","b":"ledford","t":""},{"m":3,"d":31,"y":1690,"e":"Death","p":[["Peter Coley","P100"]],"pl":"Fairfield, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":4,"d":1,"y":1891,"e":"Birth","p":[["Lucy Ellen Brewer","P011"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":4,"d":6,"y":1577,"e":"Birth","p":[["Elizabeth Hills","P107"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":4,"d":6,"y":1913,"e":"Birth","p":[["Leonard Burt \"Bud\" Harris","P004"]],"pl":"North College Hill, Hamilton County, Ohio","b":"harris","t":""},{"m":4,"d":7,"y":1599,"e":"Birth","p":[["Joseph Weld","P108"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":4,"d":8,"y":1597,"e":"Death","p":[["Thomas Weld","P125"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":4,"d":11,"y":1634,"e":"Death","p":[["Thomas Harris","P106"]],"pl":"Chelsea, Massachusetts","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":4,"d":15,"y":1734,"e":"Birth","p":[["Samuel Thomas Collins","P083"]],"pl":"Louisa County, Virginia","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":4,"d":15,"y":1847,"e":"Death","p":[["Mary Oma Richardson","P074"]],"pl":"Tennessee","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":4,"d":19,"y":1922,"e":"Marriage","p":[["Thomas \"Poppy\" Ledford","P012"],["Bertha Burns","P013"]],"pl":"Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":4,"d":23,"y":1677,"e":"Birth","p":[["Mary Coley","P091"]],"pl":"Fairfield, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":4,"d":25,"y":1641,"e":"Birth","p":[["Peter Coley","P100"]],"pl":"Milford, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":4,"d":26,"y":1905,"e":"Marriage","p":[["Leonard Stenson Harris","P008"],["Rose Elizabeth Stockman","P009"]],"pl":"Hamilton, Butler County, Ohio","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":4,"d":27,"y":1827,"e":"Marriage","p":[["James A Davidson","P059"],["Rachel Allen","P060"]],"pl":"Manchester, Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":4,"d":27,"y":1852,"e":"Birth","p":[["William Buckner Lunsford","P020"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":5,"d":2,"y":1475,"e":"Birth","p":[["Johanna Percy","P130"]],"pl":"Belford, Northumberland, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":5,"d":3,"y":1608,"e":"Death","p":[["Edmund Welde","P116"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":5,"d":4,"y":1480,"e":"Death","p":[["Anne (Hartford) Harris","P138"]],"pl":"Rochford, Essex, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":5,"d":4,"y":1884,"e":"Birth","p":[["Rose Elizabeth Stockman","P009"]],"pl":"Hamilton County, Ohio","b":"harris","t":""},{"m":5,"d":4,"y":1912,"e":"Marriage","p":[["John W. Lunsford","P010"],["Lucy Ellen Brewer","P011"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":5,"d":5,"y":1965,"e":"Death","p":[["John W. Lunsford","P010"]],"pl":"Hamilton, Butler County, Ohio","b":"lunsford","t":""},{"m":5,"d":18,"y":1998,"e":"Death","p":[["Leonard Burt \"Bud\" Harris","P004"]],"pl":"Hamilton, Butler County, Ohio","b":"harris","t":""},{"m":5,"d":20,"y":1657,"e":"Birth","p":[["Thomas Harris","P088"]],"pl":"Middletown, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":5,"d":20,"y":1838,"e":"Birth","p":[["Sarah Davidson","P043"]],"pl":"Clay County, Kentucky","b":"ledford","t":""},{"m":5,"d":20,"y":1857,"e":"Marriage","p":[["Elijah Johnson","P040"],["Carlisle Martin","P041"]],"pl":"Madison County, Kentucky","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":5,"d":23,"y":null,"e":"Death","p":[["Sarah Cowlan","P066"]],"pl":"Nottingham, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":5,"d":27,"y":1618,"e":"Death","p":[["Sibil Mitchell","P120"]],"pl":"Kings Walden, Hertfordshire, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":6,"d":4,"y":1554,"e":"Death","p":[["Sir John Percy Harris, Knight of Hatherup","P123"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":6,"d":8,"y":1697,"e":"Birth","p":[["Samuel Harris Sr.","P078"]],"pl":"Fairfield, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":6,"d":10,"y":1697,"e":"Birth","p":[["Sara Johnson","P079"]],"pl":"Hopewell, Mercer County, New Jersey","b":"harris","t":""},{"m":6,"d":11,"y":1898,"e":"Marriage","p":[["Taylor Ledford","P024"],["Armilda Robberts","P025"]],"pl":"Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":6,"d":16,"y":1761,"e":"Death","p":[["Sara Johnson","P079"]],"pl":"Hopewell, Mercer County, New Jersey","b":"harris","t":""},{"m":6,"d":21,"y":1883,"e":"Birth","p":[["Malvory Brewer","P027"]],"pl":"","b":"ledford","t":"","n":["She died on this same date in 1918"]},{"m":6,"d":21,"y":1918,"e":"Death","p":[["Malvory Brewer","P027"]],"pl":"","b":"ledford","t":"","n":["Died on her 35th birthday"]},{"m":6,"d":24,"y":1475,"e":"Birth","p":[["John Arthur Harris","P129"]],"pl":"Prittlewell, Essex, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":6,"d":30,"y":1579,"e":"Marriage","p":[["William Harris","P113"],["Agnes Mason","P114"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":6,"d":30,"y":1828,"e":"Birth","p":[["John William Stenson","P032"]],"pl":"Nottingham, United Kingdom","b":"harris","t":""},{"m":7,"d":2,"y":1744,"e":"Death","p":[["George Brewer","P094"]],"pl":"Brunswick County, Virginia","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":7,"d":5,"y":1903,"e":"Birth","p":[["Bertha Burns","P013"]],"pl":"Brutus, Clay County, Kentucky","b":"ledford","t":"","v":["1904 (a family tree)"]},{"m":7,"d":10,"y":1547,"e":"Death","p":[["Johanna Percy","P130"]],"pl":"Kingston upon Thames, Surrey, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":7,"d":11,"y":1853,"e":"Birth","p":[["Susan Dixon","P021"]],"pl":"Clay County, Kentucky","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":7,"d":13,"y":1593,"e":"Death","p":[["Alice Margaret Deresyle","P126"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":7,"d":15,"y":1808,"e":"Death","p":[["Margaret Jones","P062"]],"pl":"Cumberland County, New Jersey","b":"harris","t":""},{"m":7,"d":15,"y":1894,"e":"Death","p":[["Carlisle Martin","P041"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":7,"d":19,"y":1881,"e":"Birth","p":[["David Gibson","P014"]],"pl":"Kentucky","b":"gibson","t":""},{"m":7,"d":22,"y":1608,"e":"Death","p":[["Amy Anne Brewster","P117"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":7,"d":22,"y":1664,"e":"Marriage","p":[["Peter Coley","P100"],["Sarah Hide","P101"]],"pl":"New Haven, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":7,"d":22,"y":1805,"e":"Birth","p":[["John Stenson","P047"]],"pl":"Nottingham, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":7,"d":31,"y":1915,"e":"Death","p":[["Sarah Davidson","P043"]],"pl":"Clay County, Kentucky","b":"ledford","t":""},{"m":8,"d":2,"y":1852,"e":"Birth","p":[["Winfield Scott Harris","P016"]],"pl":"Hamilton County, Ohio","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":8,"d":3,"y":1933,"e":"Death","p":[["Taylor Ledford","P024"]],"pl":"Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":8,"d":4,"y":1648,"e":"Birth","p":[["Elizabeth Rice","P103"]],"pl":"Sudbury, Massachusetts","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":8,"d":4,"y":1801,"e":"Marriage","p":[["Robert Stenson","P065"],["Sarah Cowlan","P066"]],"pl":"Nottingham, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":8,"d":7,"y":1845,"e":"Death","p":[["Sarah Osborne","P048"]],"pl":"Nottingham, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":8,"d":8,"y":1864,"e":"Birth","p":[["Sarah D. Lizzie Stenson","P017"]],"pl":"Milan Township, DeKalb County, Illinois","b":"harris","t":""},{"m":8,"d":11,"y":1614,"e":"Death","p":[["Deannes Baker","P132"]],"pl":"Chard, Somerset, United Kingdom","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":8,"d":12,"y":1830,"e":"Birth","p":[["Perry Arthur Burns","P042"]],"pl":"Clay County, Kentucky","b":"ledford","t":""},{"m":8,"d":17,"y":1684,"e":"Death","p":[["Samuel Coley","P110"]],"pl":"Milford, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":8,"d":19,"y":1779,"e":"Birth","p":[["Robert Stenson","P065"]],"pl":"England, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":8,"d":19,"y":1998,"e":"Death","p":[["Thomas \"Poppy\" Ledford","P012"]],"pl":"Big Creek, Clay County, Kentucky","b":"ledford","t":"","v":["August 1998, Manchester, Clay County, Kentucky (a family tree)"]},{"m":8,"d":21,"y":1865,"e":"Birth","p":[["Henry Herman Stockmann","P018"]],"pl":"Independence, Kenton County, Kentucky","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":8,"d":22,"y":1700,"e":"Death","p":[["Thomas Harris","P088"]],"pl":"Middletown, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":8,"d":25,"y":1900,"e":"Birth","p":[["Thomas \"Poppy\" Ledford","P012"]],"pl":"Peabody, Clay County, Kentucky","b":"ledford","t":""},{"m":8,"d":26,"y":1900,"e":"Death","p":[["Leonard B. Harris","P030"]],"pl":"Cincinnati, Ohio","b":"harris","t":""},{"m":8,"d":27,"y":1955,"e":"Marriage","p":[["Carl Ledford","P006"],["Mildred Gibson","P007"]],"pl":"Manchester, Clay County, Kentucky","b":"ledford","t":"","q":"Carl Ledford’s obituary gives the date and place.","alsoBranch":"gibson"},{"m":9,"d":1,"y":1732,"e":"Death","p":[["Nicholas Johnson","P090"]],"pl":"Cohansey, New Jersey","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":9,"d":2,"y":1850,"e":"Death","p":[["John Stenson","P047"]],"pl":"Niagara Falls, New York","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":9,"d":5,"y":1711,"e":"Death","p":[["Mary Weld","P099"]],"pl":"Middletown, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":9,"d":13,"y":1971,"e":"Death","p":[["Sally Davidson West","P015"]],"pl":"Leslie County, Kentucky","b":"gibson","t":""},{"m":9,"d":26,"y":1820,"e":"Death","p":[["Silas Harris","P061"]],"pl":"Stow Creek, Cumberland County, New Jersey","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":9,"d":27,"y":1935,"e":"Death","p":[["Ike Gibson","P028"]],"pl":"","b":"gibson","t":""},{"m":10,"d":3,"y":1689,"e":"Death","p":[["Ann Prudden","P111"]],"pl":"Milford, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":10,"d":4,"y":1965,"e":"Death","p":[["Leonard Stenson Harris","P008"]],"pl":"Hamilton, Butler County, Ohio","b":"harris","t":""},{"m":10,"d":7,"y":1646,"e":"Death","p":[["Joseph Weld","P108"]],"pl":"Roxbury, Massachusetts","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":10,"d":11,"y":1620,"e":"Marriage","p":[["Joseph Weld","P108"],["Elizabeth Shatswell","P109"]],"pl":"New England","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":10,"d":14,"y":1898,"e":"Death","p":[["Winfield Scott Harris","P016"]],"pl":"Rosalia, Whitman County, Washington","b":"harris","t":""},{"m":10,"d":16,"y":1638,"e":"Death","p":[["Elizabeth Shatswell","P109"]],"pl":"Roxbury, Massachusetts","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":10,"d":17,"y":1941,"e":"Death","p":[["Sarah D. Lizzie Stenson","P017"]],"pl":"San Bernardino, California","b":"harris","t":""},{"m":10,"d":20,"y":1949,"e":"Death","p":[["Elizabeth Freier","P019"]],"pl":"Cincinnati, Ohio","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":10,"d":22,"y":1885,"e":"Death","p":[["Margaret Mcguire","P054"]],"pl":"Kentucky","b":"lunsford","t":"","v":["10 October 1885, Rockcastle County, Kentucky (a family tree)"]},{"m":10,"d":23,"y":1882,"e":"Birth","p":[["Taylor Ledford","P024"]],"pl":"Clay County, Kentucky","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":10,"d":24,"y":1959,"e":"Marriage","p":[["Leonard Burt \"Bud\" Harris","P004"],["Margaret Eva Lunsford","P005"]],"pl":"Hamilton, Butler County, Ohio","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":10,"d":26,"y":1648,"e":"Marriage","p":[["Daniel Harris","P098"],["Mary Weld","P099"]],"pl":"Roxbury, Massachusetts","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":10,"d":26,"y":1884,"e":"Birth","p":[["John W. Lunsford","P010"]],"pl":"Waneta, Jackson County, Kentucky","b":"lunsford","t":""},{"m":10,"d":30,"y":1849,"e":"Marriage","p":[["Leonard B. Harris","P030"],["Deborah Jennings","P031"]],"pl":"Hamilton County, Ohio","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":11,"d":2,"y":2011,"e":"Death","p":[["Carl Ledford","P006"]],"pl":"Hamilton, Butler County, Ohio","b":"ledford","t":""},{"m":11,"d":5,"y":1852,"e":"Death","p":[["Robert Stenson","P065"]],"pl":"Kingston, Ontario, Canada","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":11,"d":8,"y":1599,"e":"Death","p":[["William Harris","P113"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":11,"d":9,"y":1812,"e":"Death","p":[["Mary McConnell","P105"]],"pl":"Iredell County, North Carolina","b":"ledford","t":"","q":"From a family tree, no other sources"},{"m":11,"d":11,"y":1627,"e":"Birth","p":[["Mary Weld","P099"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":11,"d":11,"y":1863,"e":"Birth","p":[["Joseph Brewer","P022"]],"pl":"Owsley County, Kentucky","b":"lunsford","t":""},{"m":11,"d":11,"y":1926,"e":"Death","p":[["Susan Dixon","P021"]],"pl":"Hamilton, Butler County, Ohio","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":11,"d":17,"y":1892,"e":"Death","p":[["Perry Arthur Burns","P042"]],"pl":"Clay County, Kentucky","b":"ledford","t":""},{"m":11,"d":18,"y":1837,"e":"Birth","p":[["Carlisle Martin","P041"]],"pl":"Kentucky","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":11,"d":18,"y":1954,"e":"Death","p":[["Rose Elizabeth Stockman","P009"]],"pl":"Hamilton, Butler County, Ohio","b":"harris","t":""},{"m":11,"d":19,"y":1537,"e":"Death","p":[["John Arthur Harris","P129"]],"pl":"Woodham Mortimer, Essex, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":11,"d":21,"y":1776,"e":"Birth","p":[["Sarah Cowlan","P066"]],"pl":"England, United Kingdom","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":11,"d":22,"y":1803,"e":"Birth","p":[["Sarah Osborne","P048"]],"pl":"","b":"harris","t":"","q":"From a family tree, no other sources","v":["February 1802 (a family tree)"]},{"m":11,"d":24,"y":1820,"e":"Marriage","p":[["Herod Johnson","P055"],["Elizabeth Isaacs","P056"]],"pl":"Floyd County, Kentucky","b":"lunsford","t":"","q":"From a family tree, no other sources"},{"m":11,"d":25,"y":1850,"e":"Marriage","p":[["John William Stenson","P032"],["Charlotte Flora Pierce","P033"]],"pl":"Lewistown, Illinois","b":"harris","t":""},{"m":11,"d":30,"y":1701,"e":"Death","p":[["Daniel Harris","P098"]],"pl":"Middletown, Connecticut","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":11,"d":30,"y":1822,"e":"Birth","p":[["Deborah Jennings","P031"]],"pl":"Reily, Butler County, Ohio","b":"harris","t":""},{"m":8,"d":0,"y":1823,"e":"Birth","p":[["Leonard B. Harris","P030"]],"pl":"Reily, Butler County, Ohio","b":"harris","t":"","q":"","v":["December 1823, Reily, Butler County, Ohio (a family tree)","1824, Ohio (a family tree)"]},{"m":12,"d":0,"y":1859,"e":"Death","p":[["Deborah Jennings","P031"]],"pl":"Mill Creek Township, Hamilton County, Ohio","b":"harris","t":"","q":"Only the month is known (1860 death record)","v":["24 December 1859, Cincinnati, Ohio (family trees and a Find a Grave index)","21 December 1859 (a family tree)"]},{"m":12,"d":4,"y":1943,"e":"Death","p":[["Joseph Brewer","P022"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":12,"d":11,"y":1823,"e":"Marriage","p":[["Cornelius Thomas","P053"],["Margaret Mcguire","P054"]],"pl":"Estill County, Kentucky","b":"lunsford","t":""},{"m":12,"d":14,"y":1861,"e":"Birth","p":[["Elizabeth Freier","P019"]],"pl":"Cincinnati, Ohio","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":12,"d":14,"y":1938,"e":"Death","p":[["Henry Herman Stockmann","P018"]],"pl":"Cincinnati, Ohio","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":12,"d":16,"y":1766,"e":"Death","p":[["Mary Coley","P091"]],"pl":"Salem County, New Jersey","b":"harris","t":"","q":"From a family tree, no other sources"},{"m":12,"d":20,"y":1823,"e":"Marriage","p":[["Andrew Harris","P670"],["Ann Jennings","P045"]],"pl":"Butler County, Ohio","b":"harris","t":""},{"m":12,"d":22,"y":1878,"e":"Death","p":[["Ephraim Sihon Lunsford","P049"]],"pl":"Irvine, Estill County, Kentucky","b":"lunsford","t":""},{"m":12,"d":24,"y":1910,"e":"Death","p":[["John William Stenson","P032"]],"pl":"Fairfield, Spokane County, Washington","b":"harris","t":""},{"m":12,"d":27,"y":1901,"e":"Death","p":[["William Buckner Lunsford","P020"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":12,"d":29,"y":1992,"e":"Death","p":[["Lucy Ellen Brewer","P011"]],"pl":"Hamilton, Butler County, Ohio","b":"lunsford","t":""},{"m":12,"d":30,"y":1801,"e":"Death","p":[["John McConnell Sr","P104"]],"pl":"Iredell County, North Carolina","b":"ledford","t":"","q":"From a family tree, no other sources"}];
+const UNDATED = [{"m":0,"d":0,"y":1425,"e":"Birth","p":[["John Harris","P137"]],"pl":"Prittlewell, Essex, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1425,"e":"Birth","p":[["Anne (Hartford) Harris","P138"]],"pl":"Hertfordshire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1444,"e":"Marriage","p":[["John Harris","P137"],["Anne (Hartford) Harris","P138"]],"pl":"Prittlewell, Essex, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1445,"e":"Birth","p":[["Sir William Harris (Knight)","P133"]],"pl":"Prittlewell, Essex, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1445,"e":"Birth","p":[["Lady Anne Jernigan","P134"]],"pl":"Somerleyton, Suffolk, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1467,"e":"Marriage","p":[["Sir William Harris (Knight)","P133"],["Lady Anne Jernigan","P134"]],"pl":"Hertfordshire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1480,"e":"Death","p":[["John Harris","P137"]],"pl":"Prittlewell, Essex, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1500,"e":"Birth","p":[["Joseph Edward Holden Brewer","P135"]],"pl":"Chard, Somerset, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1502,"e":"Birth","p":[["Margaret Hamlin (Brewer)","P136"]],"pl":"Chard, Somerset, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1512,"e":"Birth","p":[["Anne Harris","P124"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1513,"e":"Birth","p":[["Sir John Percy Harris, Knight of Hatherup","P123"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1519,"e":"Marriage","p":[["John Arthur Harris","P129"],["Johanna Percy","P130"]],"pl":"England, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1520,"e":"Birth","p":[["William Brewer","P131"]],"pl":"Somerset, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1520,"e":"Birth","p":[["Deannes Baker","P132"]],"pl":"Crewkerne, Somerset, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1532,"e":"Birth","p":[["Thomas Weld","P125"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1533,"e":"Marriage","p":[["Sir John Percy Harris, Knight of Hatherup","P123"],["Anne Harris","P124"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1536,"e":"Birth","p":[["William Harris","P113"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1537,"e":"Birth","p":[["Alice Margaret Deresyle","P126"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1540,"e":"Birth","p":[["Thomas Brewer","P127"]],"pl":"London, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1543,"e":"Birth","p":[["Anne Drake","P128"]],"pl":"London, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1552,"e":"Birth","p":[["George HILL(s)","P115"]],"pl":"Blunham, Bedfordshire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1559,"e":"Birth","p":[["Agnes Mason","P114"]],"pl":"Cheltenham, Gloucestershire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1559,"e":"Birth","p":[["Edmund Welde","P116"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1565,"e":"Birth","p":[["John Brewer","P121"]],"pl":"London, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1565,"e":"Birth","p":[["Mary Grove","P122"]],"pl":"London, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1565,"e":"Marriage","p":[["Thomas Brewer","P127"],["Anne Drake","P128"]],"pl":"London, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1571,"e":"Birth","p":[["Amy Anne Brewster","P117"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1584,"e":"Marriage","p":[["Edmund Welde","P116"],["Amy Anne Brewster","P117"]],"pl":"","b":"harris","t":""},{"m":0,"d":0,"y":1586,"e":"Death","p":[["Agnes Mason","P114"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1586,"e":"Birth","p":[["John Coley","P118"]],"pl":"Great Munden, Hertfordshire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1590,"e":"Birth","p":[["Thomas Harris","P106"]],"pl":"Hatherop, Gloucestershire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1591,"e":"Birth","p":[["James Prudden","P119"]],"pl":"Kings Walden, Hertfordshire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1593,"e":"Birth","p":[["Sibil Mitchell","P120"]],"pl":"Kings Walden, Hertfordshire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1600,"e":"Birth","p":[["Elizabeth Shatswell","P109"]],"pl":"Sudbury, Suffolk, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1600,"e":"Birth","p":[["John Brewer","P112"]],"pl":"London, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1610,"e":"Death","p":[["Thomas Brewer","P127"]],"pl":"Warwick, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1615,"e":"Birth","p":[["Samuel Coley","P110"]],"pl":"Tring, Hertfordshire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1618,"e":"Death","p":[["William Brewer","P131"]],"pl":"Chard, Somerset, United Kingdom","b":"lunsford","t":""},{"m":0,"d":0,"y":1626,"e":"Birth","p":[["Daniel Harris","P098"]],"pl":"Gloucestershire, United Kingdom","b":"harris","t":""},{"m":0,"d":0,"y":1634,"e":"Death","p":[["Mary Grove","P122"]],"pl":"","b":"lunsford","t":""},{"m":0,"d":0,"y":1634,"e":"Death","p":[["Anne Drake","P128"]],"pl":"Warwick, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1635,"e":"Birth","p":[["John Brewer",""]],"pl":"Isle of Wight County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1635,"e":"Death","p":[["John Brewer",""]],"pl":"Isle of Wight County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1645,"e":"Birth","p":[["Sarah Hide","P101"]],"pl":"Windsor, Connecticut","b":"harris","t":""},{"m":8,"d":0,"y":1648,"e":"Death","p":[["James Prudden","P119"]],"pl":"Milford, Connecticut","b":"harris","t":""},{"m":0,"d":0,"y":1664,"e":"Birth","p":[["Ruth James","P089"]],"pl":"Southampton, Long Island, New York","b":"harris","t":""},{"m":0,"d":0,"y":1667,"e":"Birth","p":[["Nicholas Johnson","P090"]],"pl":"Cohansey, New Jersey","b":"harris","t":""},{"m":0,"d":0,"y":1669,"e":"Death","p":[["John Brewer","P112"]],"pl":"Isle of Wight County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1670,"e":"Birth","p":[["George Brewer","P094"]],"pl":"Isle of Wight County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1680,"e":"Marriage","p":[["Thomas Harris","P088"],["Ruth James","P089"]],"pl":"Southampton, Long Island, New York","b":"harris","t":""},{"m":0,"d":0,"y":1686,"e":"Birth","p":[["Sarah Lanier","P095"]],"pl":"Charles City County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1695,"e":"Death","p":[["Sarah Hide","P101"]],"pl":"Fairfield, Connecticut","b":"harris","t":""},{"m":0,"d":0,"y":1697,"e":"Marriage","p":[["Nicholas Johnson","P090"],["Mary Coley","P091"]],"pl":"","b":"harris","t":""},{"m":0,"d":0,"y":1705,"e":"Marriage","p":[["George Brewer","P094"],["Sarah Lanier","P095"]],"pl":"Surry County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1705,"e":"Death","p":[["John Brewer","P102"]],"pl":"Isle of Wight County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1715,"e":"Birth","p":[["Andrew Jones","P080"]],"pl":"Hopewell, Cumberland County, New Jersey","b":"harris","t":""},{"m":0,"d":0,"y":1716,"e":"Birth","p":[["Lanier Brewer","P085"]],"pl":"Surry County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1716,"e":"Birth","p":[["Joanna Edmonds","P086"]],"pl":"Brunswick County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1720,"e":"Marriage","p":[["Samuel Harris Sr.","P078"],["Sara Johnson","P079"]],"pl":"Cumberland County, New Jersey","b":"harris","t":""},{"m":0,"d":0,"y":1721,"e":"Birth","p":[["John McConnell Sr","P104"]],"pl":"Northern Ireland, United Kingdom","b":"ledford","t":""},{"m":0,"d":0,"y":1723,"e":"Death","p":[["Ruth James","P089"]],"pl":"East Hampton, Long Island, New York","b":"harris","t":""},{"m":0,"d":0,"y":1724,"e":"Death","p":[["Sarah Lanier","P095"]],"pl":"Brunswick County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1724,"e":"Birth","p":[["Mary McConnell","P105"]],"pl":"Iredell County, North Carolina","b":"ledford","t":""},{"m":0,"d":0,"y":1725,"e":"Birth","p":[["James Moses Davidson","P096"]],"pl":"Augusta County, Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1733,"e":"Birth","p":[["Silas Harris","P061"]],"pl":"Cumberland County, New Jersey","b":"harris","t":""},{"m":0,"d":0,"y":1741,"e":"Birth","p":[["Margaret Jones","P062"]],"pl":"Hopewell, Cumberland County, New Jersey","b":"harris","t":""},{"m":0,"d":0,"y":1741,"e":"Birth","p":[["Mary Catherine McConnell","P097"]],"pl":"Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1752,"e":"Birth","p":[["Susannah Drew","P084"]],"pl":"Wilkes County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1753,"e":"Birth","p":[["Ambrose Brewer","P073"]],"pl":"Brunswick County, Virginia","b":"lunsford","t":""},{"m":0,"d":0,"y":1753,"e":"Birth","p":[["Daniel Davidson","P087"]],"pl":"Washington County, Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1755,"e":"Birth","p":[["Mary Oma Richardson","P074"]],"pl":"Moore County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1762,"e":"Marriage","p":[["Silas Harris","P061"],["Margaret Jones","P062"]],"pl":"Hopewell, Cumberland County, New Jersey","b":"harris","t":"","q":"From a family tree, no other sources","v":["1757, Cumberland County, New Jersey (a family tree)"]},{"m":0,"d":0,"y":1764,"e":"Birth","p":[["Jones Harris","P671"]],"pl":"Hopewell, Cumberland County, New Jersey","b":"harris","t":""},{"m":0,"d":0,"y":1766,"e":"Birth","p":[["Isaac Jennings","P063"]],"pl":"Cecil County, Maryland","b":"harris","t":""},{"m":0,"d":0,"y":1766,"e":"Birth","p":[["Elizabeth Campbell","P064"]],"pl":"Cecil County, Maryland","b":"harris","t":""},{"m":0,"d":0,"y":1769,"e":"Birth","p":[["Ambrose Bunyon Collins","P071"]],"pl":"Wilkes County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1773,"e":"Birth","p":[["Teletha Tillith Reed (Reid)","P072"]],"pl":"Wilkes County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1775,"e":"Birth","p":[["Martha Hollingsworth","P070"]],"pl":"Ashe County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1777,"e":"Birth","p":[["William Johnson","P075"]],"pl":"Wilkes County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1777,"e":"Birth","p":[["John Madison Davidson","P076"]],"pl":"Washington County, Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1781,"e":"Birth","p":[["Elizabeth Smith","P077"]],"pl":"Wise County, Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1787,"e":"Birth","p":[["Prettyman Brewer","P051"]],"pl":"Moore County, North Carolina","b":"lunsford","t":"","v":["1790 (a family tree)"]},{"m":0,"d":0,"y":1788,"e":"Marriage","p":[["Isaac Jennings","P063"],["Elizabeth Campbell","P064"]],"pl":"Cecil County, Maryland","b":"harris","t":""},{"m":0,"d":0,"y":1790,"e":"Death","p":[["Samuel Thomas Collins","P083"]],"pl":"North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1793,"e":"Birth","p":[["Ephraim Sihon Lunsford","P049"]],"pl":"Wilkes County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1794,"e":"Birth","p":[["Sarah Harris","P046"]],"pl":"Cumberland County, New Jersey","b":"harris","t":""},{"m":0,"d":0,"y":1794,"e":"Death","p":[["James Moses Davidson","P096"]],"pl":"Albemarle County, Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1795,"e":"Birth","p":[["William Burns","P057"]],"pl":"North Carolina","b":"ledford","t":""},{"m":0,"d":0,"y":1795,"e":"Death","p":[["Lanier Brewer","P085"]],"pl":"Moore County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1797,"e":"Birth","p":[["Ann Jennings","P045"]],"pl":"Pennsylvania","b":"harris","t":""},{"m":0,"d":0,"y":1799,"e":"Birth","p":[["Herod Johnson","P055"]],"pl":"Wilkes County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1800,"e":"Death","p":[["Susannah Drew","P084"]],"pl":"Wilkes County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1801,"e":"Birth","p":[["James A Davidson","P059"]],"pl":"Scott County, Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1801,"e":"Birth","p":[["Rachel Allen","P060"]],"pl":"Scott County, Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1801,"e":"Death","p":[["Mary Catherine McConnell","P097"]],"pl":"Washington County, Virginia","b":"ledford","t":""},{"m":0,"d":0,"y":1802,"e":"Birth","p":[["Sarah Collins Lunsford","P050"]],"pl":"Ashe County, North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1803,"e":"Birth","p":[["Elizabeth Isaacs","P056"]],"pl":"Floyd County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1804,"e":"Birth","p":[["Sarah Wilder","P052"]],"pl":"North Carolina","b":"lunsford","t":""},{"m":0,"d":0,"y":1808,"e":"Birth","p":[["Rachel Asher","P058"]],"pl":"Trixie, Clay County, Kentucky","b":"ledford","t":""},{"m":0,"d":0,"y":1821,"e":"Birth","p":[["Mary Ann (Polly) Thomas","P039"]],"pl":"Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1822,"e":"Birth","p":[["Howell J. Brewer","P038"]],"pl":"Tennessee","b":"lunsford","t":""},{"m":0,"d":0,"y":1825,"e":"Death","p":[["Teletha Tillith Reed (Reid)","P072"]],"pl":"Clay County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1826,"e":"Death","p":[["Elizabeth Smith","P077"]],"pl":"Clay County, Kentucky","b":"ledford","t":""},{"m":0,"d":0,"y":1828,"e":"Death","p":[["Isaac Jennings","P063"]],"pl":"Cincinnati, Ohio","b":"harris","t":""},{"m":0,"d":0,"y":1829,"e":"Birth","p":[["John Lunsford","P036"]],"pl":"Clay County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1829,"e":"Death","p":[["Elizabeth Campbell","P064"]],"pl":"Hamilton, Butler County, Ohio","b":"harris","t":""},{"m":1,"d":0,"y":1830,"e":"Death","p":[["William Johnson","P075"]],"pl":"Floyd County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1830,"e":"Death","p":[["Prettyman Brewer","P051"]],"pl":"Hawkins County, Tennessee","b":"lunsford","t":""},{"m":0,"d":0,"y":1832,"e":"Birth","p":[["Easter Henson","P037"]],"pl":"Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1832,"e":"Death","p":[["Daniel Davidson","P087"]],"pl":"Perry County, Kentucky","b":"ledford","t":""},{"m":0,"d":0,"y":1848,"e":"Birth","p":[["Eliza Jane Gibson","P029"]],"pl":"","b":"gibson","t":""},{"m":0,"d":0,"y":1849,"e":"Birth","p":[["Ike Gibson","P028"]],"pl":"","b":"gibson","t":""},{"m":0,"d":0,"y":1850,"e":"Death","p":[["Sarah Wilder","P052"]],"pl":"Owsley County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1850,"e":"Death","p":[["Martha Hollingsworth","P070"]],"pl":"Clay County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1850,"e":"Death","p":[["John Madison Davidson","P076"]],"pl":"Clay County, Kentucky","b":"ledford","t":""},{"m":0,"d":0,"y":1852,"e":"Death","p":[["James A Davidson","P059"]],"pl":"Manchester, Clay County, Kentucky","b":"ledford","t":""},{"m":0,"d":0,"y":1854,"e":"Death","p":[["Ambrose Brewer","P073"]],"pl":"Hancock County, Tennessee","b":"lunsford","t":""},{"m":6,"d":0,"y":1859,"e":"Death","p":[["Easter Henson","P037"]],"pl":"","b":"lunsford","t":""},{"m":0,"d":0,"y":1860,"e":"Death","p":[["William Burns","P057"]],"pl":"Trixie, Clay County, Kentucky","b":"ledford","t":""},{"m":0,"d":0,"y":1878,"e":"Death","p":[["Rachel Asher","P058"]],"pl":"Trixie, Clay County, Kentucky","b":"ledford","t":""},{"m":0,"d":0,"y":1879,"e":"Birth","p":[["Franklin Burns","P026"]],"pl":"","b":"ledford","t":""},{"m":0,"d":0,"y":1882,"e":"Marriage","p":[["Winfield Scott Harris","P016"],["Sarah D. Lizzie Stenson","P017"]],"pl":"","b":"harris","t":""},{"m":0,"d":0,"y":1889,"e":"Marriage","p":[["Joseph Brewer","P022"],["Linda (Dolly) Johnson","P023"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1889,"e":"Death","p":[["Howell J. Brewer","P038"]],"pl":"Owsley County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1891,"e":"Marriage","p":[["Henry Herman Stockmann","P018"],["Elizabeth Freier","P019"]],"pl":"","b":"harris","t":""},{"m":0,"d":0,"y":1896,"e":"Death","p":[["Sarah Collins Lunsford","P050"]],"pl":"Estill County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1899,"e":"Death","p":[["John Lunsford","P036"]],"pl":"Jackson County, Kentucky","b":"lunsford","t":""},{"m":0,"d":0,"y":1916,"e":"Marriage","p":[["David Gibson","P014"],["Sally Davidson West","P015"]],"pl":"Leslie County, Kentucky","b":"gibson","t":""},{"m":0,"d":0,"y":1925,"e":"Death","p":[["Franklin Burns","P026"]],"pl":"","b":"ledford","t":""},{"m":0,"d":0,"y":1591,"e":"Death","p":[["Margaret Hamlin (Brewer)","P136"]],"pl":"London, United Kingdom","b":"lunsford","t":"","q":"The parish indexes disagree on the sequence of death and burial."}];
+const BR = { harris:['Harris','#B5532A'], lunsford:['Lunsford','#2A7F86'], ledford:['Ledford','#6B4E9B'], gibson:['Gibson','#C29A2B'] };
+if (window.FFShare && FFShare.on) { EVENTS.forEach(e => { if (e.alsoBranch && FFShare.keys && !FFShare.keys.includes(e.b) && FFShare.keys.includes(e.alsoBranch)) e.b=e.alsoBranch; }); FFShare.only(EVENTS); FFShare.only(UNDATED); FFShare.drop(BR); }   // branch-share.js
+const IC = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  Birth: IC('<path d="M8 20h8M12 20v-7M12 13c0-3.5 2.5-6 6.5-6 0 3.8-2.6 6-6.5 6zM12 15c-.5-2.5-2.3-4-5-4 0 2.6 1.9 4 5 4z"/>'),   // Tree of life: a sprout
+  Baptism: IC('<path d="M12 3c3 4.500 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 3-6.500 6-11z"/>'),
+  Engagement: IC('<circle cx="12" cy="14" r="6"/><path d="M9.500 4h5l1.500 2.500-4 3-4-3z"/>'),
+  Marriage: IC('<path d="M12 21v-6M12 15L7 9M12 15l5-6M7 9c-3 0-4-2-4-5 3 0 4.5 2 4 5zM17 9c3 0 4-2 4-5-3 0-4.5 2-4 5z"/>'),   // two branches joined
+  Death: IC('<path d="M6 18c0-7 4-12 12-12 0 8-5 12-12 12zM6 18l6-6M4 21l2-3"/>'),   // a falling leaf
+  Burial: IC('<path d="M7 21V9a5 5 0 0 1 10 0v12M4 21h16"/>'),
+  Military: IC('<path d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.300 6L12 16.300 6.600 19.400l1.300-6L3.400 9.300l6-.700z"/>'),
+  Voyage: IC('<path d="M3 17l2 3h14l2-3zM12 4v10M12 5l6 7H12M12 7l-4 5h4"/>'),
+  Paper: IC('<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>'),
+  Land: IC('<path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/>'),
+  Star: IC('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>')
+};
+const ICON_FOR = { Cremation: 'Burial', Emigration: 'Voyage', Immigration: 'Voyage', Naturalization: 'Paper', 'Declaration of intention': 'Paper', Census: 'Paper', Milestone: 'Star', 'Birth and death': 'Birth', Birthday: 'Birth' };
+const iconFor = (t) => ICON[t] || ICON[ICON_FOR[t]] || '';
+const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now = new Date();
+const state = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate(), sel: new Set() };
+if (window.FFLines) { const sb = FFLines.branches().filter((k) => BR[k]); if (sb.length) state.sel = new Set(sb); }   // the branches last picked on any page
+{ const q = /[?&]d=(\d{1,2})-(\d{1,2})(?:&|$)/.exec(location.search); if (q && +q[1] >= 1 && +q[1] <= 12 && +q[2] >= 1 && +q[2] <= new Date(2024, +q[1], 0).getDate()) { state.m = +q[1]; state.d = +q[2]; } }
+// Keep the day in this browser history entry, including across a reload.
+const savedDay = history.state?.calendarDay;
+if (savedDay && Number.isInteger(savedDay.y) && Number.isInteger(savedDay.m) &&
+    savedDay.m >= 1 && savedDay.m <= 12 && Number.isInteger(savedDay.d) &&
+    savedDay.d >= 1 && savedDay.d <= new Date(2024, savedDay.m, 0).getDate()) {
+  ({ y: state.y, m: state.m, d: state.d } = savedDay);
+}
+function rememberDay(profileHref = '') {
+  const { y, m, d } = state;
+  history.replaceState({ ...history.state, calendarDay: { y, m, d, profileHref } }, '');
+}
+const esc = (t) => String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const calendarBranch = e => e.alsoBranch && BR[e.alsoBranch] && state.sel.has(e.alsoBranch) && !state.sel.has(e.b) ? e.alsoBranch : e.b;
+const shown = e => [e.b,e.alsoBranch].some(b => b && BR[b] && (!state.sel.size || state.sel.has(b)) && (!window.FFLines || FFLines.keep((e.p || []).map(x => x[1]), b))) || !e.b;   // Family lines row (12 Dec 2026)
+const onDay = (m, d) => EVENTS.filter((e) => e.m === m && e.d === d && shown(e));
+function renderPills() {
+  const all = !state.sel.size;
+  let h = `<button class="pill all ${all ? 'on' : ''}" aria-pressed="${all}" data-b=""><span>All<span class="pl-long">&nbsp;branches</span></span></button> `;
+  Object.keys(BR).forEach((k) => { const on = state.sel.has(k); h += `<button class="pill ${on ? 'on' : ''}" aria-pressed="${on}" style="--c:${BR[k][1]}" data-b="${k}"><span class="dot"></span>${BR[k][0]}</button> `; });
+  const box = document.getElementById('pills'); box.innerHTML = h;
+  box.querySelectorAll('.pill').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.b;
+    if (!k) state.sel = new Set();
+    else if (!state.sel.size) state.sel = new Set([k]);          // from All: that branch alone
+    else { if (state.sel.has(k)) state.sel.delete(k); else state.sel.add(k); if (state.sel.size === Object.keys(BR).length) state.sel = new Set(); }
+    render();
+  }));
+}
+function renderGrid() {
+  document.getElementById('month-title').textContent = MN[state.m - 1];
+  document.querySelector('#prev .nm').textContent = MN[(state.m + 10) % 12];   // named for where it goes (re-pass 8 Dec)
+  document.querySelector('#next .nm').textContent = MN[state.m % 12];
+  const first = new Date(state.y, state.m - 1, 1).getDay();
+  const days = new Date(2024, state.m, 0).getDate();   // a leap year, so 29 February has a square
+  let h = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d) => `<div class="dow">${d}</div>`).join('');
+  for (let i = 0; i < first; i++) h += '<div class="day empty" aria-hidden="true"></div>';
+  for (let d = 1; d <= days; d++) {
+    const ev = onDay(state.m, d);
+    const isToday = state.m === now.getMonth() + 1 && d === now.getDate();
+    const dots = ev.slice(0, 5).map((e) => `<i style="--c:${(BR[calendarBranch(e)] || ['', '#4a4250'])[1]}"></i>`).join('') + (ev.length > 5 ? `<b>+${ev.length - 5}</b>` : '');
+    h += `<button class="day ${ev.length ? '' : 'none'} ${isToday ? 'today' : ''} ${d === state.d ? 'sel' : ''}" data-d="${d}" aria-pressed="${d === state.d}" aria-label="${d} ${MN[state.m - 1]}, ${ev.length} ${ev.length === 1 ? 'event' : 'events'}"><span class="n">${d}</span><span class="dots">${dots}</span></button>`;
+  }
+  const g = document.getElementById('grid'); g.innerHTML = h;
+  g.querySelectorAll('.day[data-d]').forEach((b) => b.addEventListener('click', () => { state.d = +b.dataset.d; rememberDay(); render(); document.querySelector('#grid .day.sel').focus({ preventScroll: true }); if (window.matchMedia('(max-width:900px)').matches) document.getElementById('day-title').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }));
+}
+function relDay(m, d) { var t = new Date(); t.setHours(0, 0, 0, 0); var x = new Date(t.getFullYear(), m - 1, d); if (x < t) x.setFullYear(x.getFullYear() + 1); var n = Math.round((x - t) / 864e5); return n === 1 ? 'tomorrow, ' : (n > 1 && n < 7 ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][x.getDay()] + ', ' : ''); }
+function nearest(m, d) {
+  const key = (e) => ((e.m - m + 12) % 12) * 40 + (e.d - d) + (e.m === m && e.d < d ? 480 : 0);
+  return EVENTS.filter((e) => e.d && shown(e)).sort((a, b) => key(a) - key(b))[0];   /* FQC-017: month-only rows are not days */
+}
+/* CAL-MENTIONS-25DEC */
+const MENTIONS = [{"m":1,"d":4,"y":1773,"t":"Will of Samuel Harris of Hopewell, weaver","k":"Record","h":"discoveries.html?view=records&photo=images/img-7p2xw6rpd7.jpg","b":["harris"]},{"m":1,"d":16,"y":1773,"t":"Cumberland County Genealogical Data: Harris entries","k":"Record","h":"discoveries.html?view=records&photo=images/img-r992g95x5b.jpg","b":["harris"]},{"m":1,"d":17,"y":2008,"t":"Jim Gibson kept things running at Pillsbury","k":"Newspaper","h":"discoveries.html?view=papers&paper=50","b":["gibson"]},{"m":1,"d":26,"y":1883,"t":"World War I draft registration: Leonard Stenson Harris","k":"Record","h":"discoveries.html?view=records&photo=images/img-7a594tme3d.jpg","b":["harris"]},{"m":1,"d":26,"y":2009,"t":"Mildred Gibson Ledford remembered in a 2009 obituary","k":"Newspaper","h":"discoveries.html?view=papers&paper=12","b":["gibson","ledford"]},{"m":2,"d":16,"y":1942,"t":"World War II draft registration: Thomas Ledford","k":"Record","h":"discoveries.html?view=records&photo=images/img-68qqt7nfdh.jpg","b":["ledford"]},{"m":2,"d":26,"y":2005,"t":"Margaret Lunsford Harris remembered in a 2005 obituary","k":"Newspaper","h":"discoveries.html?view=papers&paper=11","b":["harris","lunsford"]},{"m":3,"d":2,"y":1874,"t":"Marriage bond: William Lunsford and Susan Dickson","k":"Record","h":"discoveries.html?view=records&photo=images/img-d654c7n9dq.jpg","b":["lunsford"]},{"m":3,"d":4,"y":1889,"t":"A farm on Hangman Creek","k":"Story","h":"discoveries.html?view=stories&book=15","b":["harris"]},{"m":3,"d":7,"y":1878,"t":"A homestead on the Neosho","k":"Story","h":"discoveries.html?view=stories&book=12","b":["harris"]},{"m":3,"d":27,"y":1902,"t":"Marriage register: Frank Burns and Malvery Brewer","k":"Record","h":"discoveries.html?view=records&photo=images/img-rcjaxgevu7.jpg","b":["ledford"]},{"m":3,"d":30,"y":1933,"t":"A death notice tucked inside yesterday’s news","k":"Newspaper","h":"discoveries.html?view=papers&paper=102","b":["ledford"]},{"m":3,"d":30,"y":1991,"t":"Lucy Lunsford's 100th birthday party","k":"Record","h":"discoveries.html?view=records&photo=images/img-9cq322qrgv.jpg","b":["lunsford"]},{"m":4,"d":1,"y":1891,"t":"A cabin and a promised dance","k":"Story","h":"discoveries.html?view=stories&book=14","b":["lunsford"]},{"m":4,"d":1,"y":1991,"t":"Lucy at one hundred","k":"Story","h":"discoveries.html?view=stories&book=42","b":["lunsford"]},{"m":4,"d":2,"y":1970,"t":"Two Thursdays of prayers for Cecil","k":"Newspaper","h":"discoveries.html?view=papers&paper=38","b":["ledford"]},{"m":4,"d":6,"y":1913,"t":"World War II draft registration: Bud Harris","k":"Record","h":"discoveries.html?view=records&photo=images/img-kudm9mq7hz.jpg","b":["harris"]},{"m":4,"d":9,"y":1923,"t":"Death notice for Clinton B. Harris, 1923","k":"Newspaper","h":"discoveries.html?view=papers&paper=0","b":["harris"]},{"m":4,"d":14,"y":1930,"t":"1930 census: Leonard S. Harris household","k":"Record","h":"discoveries.html?view=records&photo=images/img-cubrzv6ixb.jpg","b":["harris"]},{"m":4,"d":19,"y":1922,"t":"A preacher’s list brings back an April wedding","k":"Newspaper","h":"discoveries.html?view=papers&paper=15","b":["ledford"]},{"m":4,"d":19,"y":1922,"t":"A wedding date tucked into a poem","k":"Newspaper","h":"discoveries.html?view=papers&paper=18","b":["ledford"]},{"m":4,"d":23,"y":1910,"t":"1910 census: Leonard S. and Rose Harris","k":"Record","h":"discoveries.html?view=records&photo=images/img-vs2sqtjckx.jpg","b":["harris"]},{"m":4,"d":26,"y":1905,"t":"Marriage licence: Leonard S. Harris and Rose Stockman","k":"Record","h":"discoveries.html?view=records&photo=images/img-jicmghcgr6.jpg","b":["harris"]},{"m":5,"d":4,"y":1912,"t":"Lucy E. Lunsford: Her Story (typed page 2)","k":"Record","h":"discoveries.html?view=records&photo=images/img-hnuphqspp9.jpg","b":["lunsford"]},{"m":5,"d":4,"y":1918,"t":"Sarah’s name in a court report","k":"Newspaper","h":"discoveries.html?view=papers&paper=47","b":["harris"]},{"m":5,"d":18,"y":1998,"t":"Leonard Harris remembered in a 1998 obituary","k":"Newspaper","h":"discoveries.html?view=papers&paper=10","b":["harris"]},{"m":5,"d":28,"y":1904,"t":"He came for the sale and stayed","k":"Story","h":"discoveries.html?view=stories&book=24","b":["harris"]},{"m":6,"d":1,"y":1860,"t":"1860 mortality schedule: Deborah Harris","k":"Record","h":"discoveries.html?view=records&photo=images/img-kw6i78fsv6.jpg","b":["harris"]},{"m":6,"d":11,"y":1887,"t":"1887 Washington territorial census: the Harris family in Spokane County","k":"Record","h":"discoveries.html?view=records&photo=images/img-i3w5x3dw7z.jpg","b":["harris"]},{"m":6,"d":15,"y":1853,"t":"Deborah buys the home place","k":"Story","h":"discoveries.html?view=stories&book=7","b":["harris"]},{"m":6,"d":15,"y":1880,"t":"1880 census: Perry Burns household","k":"Record","h":"discoveries.html?view=records&photo=images/img-d3zyjdfv3q.jpg","b":["ledford"]},{"m":6,"d":16,"y":1761,"t":"Cumberland County Genealogical Data: Harris entries","k":"Record","h":"discoveries.html?view=records&photo=images/img-r992g95x5b.jpg","b":["harris"]},{"m":7,"d":3,"y":1900,"t":"1900 census: Lizzie Harris and her son Leonard","k":"Record","h":"discoveries.html?view=records&photo=images/img-mserii2697.jpg","b":["harris"]},{"m":7,"d":6,"y":1818,"t":"Will of Silas Harris Sr.","k":"Record","h":"discoveries.html?view=records&photo=images/img-3pcqv7vxxb.jpg","b":["harris"]},{"m":7,"d":14,"y":1870,"t":"1870 census: Leonard B. Harris household","k":"Record","h":"discoveries.html?view=records&photo=images/img-3w822hd7gs.jpg","b":["harris"]},{"m":7,"d":16,"y":1850,"t":"1850 farm schedule: Leonard B. Harris","k":"Record","h":"discoveries.html?view=records&photo=images/img-h9f2g4yzhf.jpg","b":["harris"]},{"m":7,"d":19,"y":1860,"t":"1860 census: Leonard B. Harris household","k":"Record","h":"discoveries.html?view=records&photo=images/img-637nw7q3w9.jpg","b":["harris"]},{"m":7,"d":21,"y":1903,"t":"Grandma Trumbull's drugstore","k":"Story","h":"discoveries.html?view=stories&book=22","b":["harris"]},{"m":8,"d":25,"y":1761,"t":"Cumberland County Genealogical Data: Harris entries","k":"Record","h":"discoveries.html?view=records&photo=images/img-r992g95x5b.jpg","b":["harris"]},{"m":8,"d":25,"y":1761,"t":"Marriage licence: Samuel Harris and Rachel Hood","k":"Record","h":"discoveries.html?view=records&photo=images/img-h4n2at9dzr.jpg","b":["harris"]},{"m":8,"d":25,"y":1900,"t":"World War I draft registration: Thomas Ledford","k":"Record","h":"discoveries.html?view=records&photo=images/img-hvi3qsmwpu.jpg","b":["ledford"]},{"m":8,"d":25,"y":1962,"t":"The Ball Park Cafe in a surveyor’s description","k":"Newspaper","h":"discoveries.html?view=papers&paper=86","b":["ledford"]},{"m":8,"d":26,"y":1900,"t":"Burial record of Leonard B. Harris, Spring Grove Cemetery","k":"Record","h":"discoveries.html?view=records&photo=images/img-aj9sqh4suz.jpg","b":["harris"]},{"m":8,"d":27,"y":1955,"t":"Carl Ledford’s time off the road","k":"Newspaper","h":"discoveries.html?view=papers&paper=32","b":["ledford","gibson"]},{"m":8,"d":27,"y":1955,"t":"Over the road, and coon hunting","k":"Story","h":"discoveries.html?view=stories&book=40","b":["ledford"]},{"m":8,"d":27,"y":1955,"t":"Two census pages and a wedding","k":"Story","h":"discoveries.html?view=stories&book=43","b":["gibson"]},{"m":9,"d":12,"y":1918,"t":"World War I draft registration: John Lunsford","k":"Record","h":"discoveries.html?view=records&photo=images/img-k8s2z36b3e.jpg","b":["lunsford"]},{"m":9,"d":12,"y":1918,"t":"World War I draft registration: Leonard Stenson Harris","k":"Record","h":"discoveries.html?view=records&photo=images/img-7a594tme3d.jpg","b":["harris"]},{"m":10,"d":4,"y":1965,"t":"Obituary of Leonard Stenson Harris","k":"Newspaper","h":"discoveries.html?view=papers&paper=3","b":["harris"]},{"m":10,"d":7,"y":1820,"t":"Will of Silas Harris Sr.","k":"Record","h":"discoveries.html?view=records&photo=images/img-3pcqv7vxxb.jpg","b":["harris"]},{"m":10,"d":14,"y":1898,"t":"Death register: Winfield Scott Harris","k":"Record","h":"discoveries.html?view=records&photo=images/img-6k3t48ykv9.jpg","b":["harris"]},{"m":10,"d":14,"y":1898,"t":"The stagecoach in the rain","k":"Story","h":"discoveries.html?view=stories&book=18","b":["harris"]},{"m":10,"d":16,"y":1940,"t":"Bud at Ivorydale","k":"Story","h":"discoveries.html?view=stories&book=37","b":["harris"]},{"m":10,"d":16,"y":1940,"t":"World War II draft registration: Bud Harris","k":"Record","h":"discoveries.html?view=records&photo=images/img-kudm9mq7hz.jpg","b":["harris"]},{"m":10,"d":23,"y":1978,"t":"A seven o’clock meeting at Horse Creek","k":"Newspaper","h":"discoveries.html?view=papers&paper=77","b":["ledford"]},{"m":10,"d":24,"y":1959,"t":"Margaret Lunsford Harris remembered in a 2005 obituary","k":"Newspaper","h":"discoveries.html?view=papers&paper=11","b":["harris","lunsford"]},{"m":10,"d":26,"y":1884,"t":"World War I draft registration: John Lunsford","k":"Record","h":"discoveries.html?view=records&photo=images/img-k8s2z36b3e.jpg","b":["lunsford"]},{"m":11,"d":1,"y":1848,"t":"Every kind of boat to Canton","k":"Story","h":"discoveries.html?view=stories&book=2","b":["harris"]},{"m":11,"d":10,"y":1991,"t":"An open house for the Gibsons’ golden anniversary","k":"Newspaper","h":"discoveries.html?view=papers&paper=6","b":["gibson"]},{"m":11,"d":11,"y":1863,"t":"Death certificate: Joseph Brewer","k":"Record","h":"discoveries.html?view=records&photo=images/img-byejfpade4.jpg","b":["lunsford"]},{"m":11,"d":22,"y":1941,"t":"A soldier in the marriage license column","k":"Newspaper","h":"discoveries.html?view=papers&paper=21","b":["gibson"]},{"m":11,"d":23,"y":1941,"t":"An open house for the Gibsons’ golden anniversary","k":"Newspaper","h":"discoveries.html?view=papers&paper=6","b":["gibson"]},{"m":11,"d":23,"y":1961,"t":"A promise to the voters of Clay County","k":"Newspaper","h":"discoveries.html?view=papers&paper=24","b":["ledford"]},{"m":11,"d":26,"y":1895,"t":"The woman behind Mrs. W. S. Moberly","k":"Newspaper","h":"discoveries.html?view=papers&paper=90","b":["ledford"]},{"m":12,"d":9,"y":1943,"t":"Death certificate: Joseph Brewer","k":"Record","h":"discoveries.html?view=records&photo=images/img-byejfpade4.jpg","b":["lunsford"]},{"m":12,"d":11,"y":1823,"t":"Marriage record: Cornelius Thomas and Margaret McGuire","k":"Record","h":"discoveries.html?view=records&photo=images/img-j6xkff4kjk.jpg","b":["lunsford"]},{"m":12,"d":20,"y":1823,"t":"Marriage record: Andrew Harris and Ann Jennings","k":"Record","h":"discoveries.html?view=records&photo=images/img-37ds4riq5v.jpg","b":["harris"]},{"m":12,"d":22,"y":1878,"t":"Death register: Ephraim Lunsford","k":"Record","h":"discoveries.html?view=records&photo=images/img-t4s538pzy5.jpg","b":["lunsford"]},{"m":12,"d":25,"y":1845,"t":"Will of Jones Harris, page 1","k":"Record","h":"discoveries.html?view=records&photo=images/img-vhyfwragka.jpg","b":["harris"]},{"m":12,"d":30,"y":1801,"t":"One date on two memorials","k":"Story","h":"discoveries.html?view=stories&book=56","b":["ledford"]}];
+function mentions(m, d) {
+  let fam = []; try { fam = (window.FFExplore && FFExplore.branches && FFExplore.branches()) || []; } catch (e) {}
+  const S = window.FFShare;
+  return MENTIONS.filter((x) => x.m === m && x.d === d && (!fam.length || x.b.some((b) => fam.includes(b))) && !(S && S.on && !x.b.some((b) => S.keys.includes(b))));
+}
+function mentionList(list) {
+  return `<div class="ment"><h3>Named in the collection</h3><ul>${list.map((x) => `<li><a href="${esc(x.h)}">${esc(x.t)}</a> <span>${x.k} \u00b7 ${x.d} ${MN[x.m - 1]} ${x.y}</span></li>`).join('')}</ul></div>`;
+}
+/* CAL-MENTIONS-25DEC-END */
+function renderDay() {
+  const ev = onDay(state.m, state.d), men = mentions(state.m, state.d);   /* CAL-MENTIONS-25DEC */
+  document.getElementById('day-title').textContent = `${state.d} ${MN[state.m - 1]}`;
+  document.getElementById('day-sub').style.display = 'none';
+  const box = document.getElementById('day-list');
+  document.getElementById('day-title').style.display = ev.length || men.length ? '' : 'none';
+  if (!ev.length && men.length) box.innerHTML = mentionList(men);
+  else if (!ev.length) {
+    const n = nearest(state.m, state.d);
+    box.innerHTML = `<div class="none-msg">Nothing is recorded for this day yet.${n ? ` The next date with something on it is ${relDay(n.m, n.d)}<button class="linkbtn" id="jump">${n.d} ${MN[n.m - 1]}</button>.` : ''}</div>`;
+    const j = document.getElementById('jump'); if (j) j.addEventListener('click', () => { state.m = n.m; state.d = n.d; rememberDay(); render(); });
+  } else box.innerHTML = ev.map((e) => card(e, false)).join('') + (men.length ? mentionList(men) : '');
+  // Every day offers to add a date for it (the form fills in the day and month).
+  box.insertAdjacentHTML('beforeend', `<p class="day-add"><a id="calendar-add-date" href="add-date.html?from=calendar-day&amp;month=${state.m}&amp;day=${state.d}">+ Add a date for ${state.d} ${MN[state.m - 1]}</a></p>`);
+}
+const CAL_PLACE_IDS = /*PLACE-IDS*/{"Bear Branch, Leslie County, Kentucky":["BEAR_BRANCH_KY","gibson"],"Belford, Northumberland, United Kingdom":["BELFORD","harris"],"Big Creek, Clay County, Kentucky":["BIG_CREEK_KY","ledford"],"Blunham, Bedfordshire, United Kingdom":["BLUNHAM","harris"],"Bristol, United Kingdom":["BRISTOL_ENG","harris"],"Brunswick County, Virginia":["BRUNSWICK_CO_VA","lunsford"],"Brutus, Clay County, Kentucky":["BRUTUS_KY","ledford"],"Butler County, Ohio":["BUTLER_CO_OH","harris"],"Chard, Somerset, United Kingdom":["CHARD","lunsford"],"Charlestown, Massachusetts":["CHARLESTOWN_MA","harris"],"Chelsea, Massachusetts":["CHELSEA_MA","harris"],"Cincinnati, Ohio":["CINCINNATI","harris"],"Clay County, Kentucky":["CLAY_CO_KY","ledford"],"Cohansey, New Jersey":["COHANSEY_NJ","harris"],"Cumberland County, New Jersey":["CUMBERLAND_CO_NJ","harris"],"DeKalb County, Illinois":["DEKALB_CO_IL","harris"],"Dunlap, Morris County, Kansas":["DUNLAP_KS","harris"],"England, United Kingdom":["ENGLAND","harris"],"Estill County, Kentucky":["ESTILL_CO","lunsford"],"Fairfield, Connecticut":["FAIRFIELD_CT","harris"],"Fairfield, Spokane County, Washington":["FAIRFIELD_WA","harris"],"Floyd County, Kentucky":["FLOYD_CO_KY","lunsford"],"Framingham, Massachusetts":["FRAMINGHAM","lunsford"],"Hamilton County, Ohio":["HAMILTON_CO_OH","harris"],"Hamilton, Butler County, Ohio":["HAMILTON_OH","harris"],"Hatherop, Gloucestershire, United Kingdom":["HATHEROP","harris"],"Hopewell, Cumberland County, New Jersey":["HOPEWELL_CUMB","harris"],"Hopewell, Mercer County, New Jersey":["HOPEWELL_MERCER","harris"],"Illinois":["ILLINOIS","harris"],"Independence, Kenton County, Kentucky":["INDEPENDENCE_KY","harris"],"Iredell County, North Carolina":["IREDELL_CO","ledford"],"Irvine, Estill County, Kentucky":["IRVINE_KY","lunsford"],"Jackson County, Kentucky":["JACKSON_CO_KY","lunsford"],"Kentucky":["KENTUCKY","lunsford"],"Kings Walden, Hertfordshire, United Kingdom":["KINGS_WALDEN","harris"],"Kingston upon Thames, Surrey, United Kingdom":["KINGSTON_THAMES","harris"],"Kingston, Ontario, Canada":["KINGSTON_ONT","harris"],"Knott County, Kentucky":["KNOTT_CO","lunsford"],"Lee County, Kentucky":["LEE_CO_KY","lunsford"],"Leslie County, Kentucky":["LESLIE_CO","gibson"],"Lewistown, Illinois":["LEWISTOWN_IL","harris"],"London, United Kingdom":["LONDON_ENG","lunsford"],"Louisa County, Virginia":["LOUISA_CO","lunsford"],"Madison County, Kentucky":["MADISON_CO_KY","lunsford"],"Manchester, Clay County, Kentucky":["MANCHESTER_KY","ledford"],"Middletown, Connecticut":["MIDDLETOWN_CT","harris"],"Milan Township, DeKalb County, Illinois":["MILAN_DEKALB_IL","harris"],"Milford, Connecticut":["MILFORD_CT","harris"],"New England":["NEW_ENGLAND","harris"],"New Haven, Connecticut":["NEW_HAVEN","harris"],"Niagara Falls, New York":["NIAGARA_FALLS_NY","harris"],"North College Hill, Hamilton County, Ohio":["NORTH_COLLEGE_HILL","harris"],"Nottingham, United Kingdom":["NOTTINGHAM","harris"],"Owsley County, Kentucky":["OWSLEY_CO","lunsford"],"Peabody, Clay County, Kentucky":["PEABODY_KY","ledford"],"Prittlewell, Essex, United Kingdom":["PRITTLEWELL","harris"],"Reily, Butler County, Ohio":["REILY_OH","harris"],"Rochford, Essex, United Kingdom":["ROCHFORD","harris"],"Rosalia, Whitman County, Washington":["ROSALIA_WA","harris"],"Roxbury, Massachusetts":["ROXBURY_MA","harris"],"Salem County, New Jersey":["SALEM_CO_NJ","harris"],"San Bernardino, California":["SAN_BERNARDINO","harris"],"Stow Creek, Cumberland County, New Jersey":["STOW_CREEK_NJ","harris"],"Sudbury, Massachusetts":["SUDBURY_MA","lunsford"],"Sudbury, Suffolk, United Kingdom":["SUDBURY_SUFFOLK","harris"],"Tennessee":["TENNESSEE","lunsford"],"Washington County, Virginia":["WASHINGTON_CO_VA","ledford"],"Woodham Mortimer, Essex, United Kingdom":["WOODHAM_MORTIMER","harris"]}/*PLACE-IDS-END*/;   // CAL-LINKS-25DEC: StoryMap place for each Calendar place (exact full name)
+function calPlace(pl) { const pp = CAL_PLACE_IDS[pl]; return pp ? `<a class="ff-ln" data-ln="place" href="storymap.html?place=${encodeURIComponent(pp[0])}&amp;branch=${encodeURIComponent(pp[1])}" title="Show on the family map">${esc(pl)}</a>` : window.FFLink ? FFLink.html(pl, []) : esc(pl); }   // LINKER-25DEC: else the place phrase links to its state on the map
+function calText(s, e) { return window.FFLink ? FFLink.html(s, e.p.map((p) => p[1]).filter(Boolean)) : esc(s); }   // LINKER-25DEC
+function card(e, full) {
+    const c = (BR[calendarBranch(e)] || ['', '#4a4250'])[1];
+    const ago = e.y && !full ? now.getFullYear() - e.y : null;
+    const when = full ? [e.d ? e.d : '', e.m ? MN[e.m - 1] : '', e.y].filter(Boolean).join(' ') : e.y;
+    const who = e.p.map((p) => p[1] ? `<a class="ff-ln" data-ln="person" href="wheel.html?person=${esc(p[1])}" title="Open on the Wheel">${esc(p[0])}</a>` : esc(p[0])).join(' &amp; ');
+    return `<article class="ev" style="--c:${c}"${BR[calendarBranch(e)] ? ` aria-label="${BR[calendarBranch(e)][0]} branch"` : ''}><div class="k">${iconFor(e.e)}<span>${esc(e.e)}${when ? ' &middot; ' + when : ''}${ago !== null ? ' &middot; ' + ago + ' years ago' : ''}${e.q ? ' &middot; ' + esc(e.q) : ''}</span></div><div class="who">${who}</div>${e.pl ? `<div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.500 6-10a6 6 0 0 0-12 0c0 4.500 6 10 6 10z"/><circle cx="12" cy="11" r="2"/></svg>${calPlace(e.pl)}</div>` : ''}${e.t ? `<p>${calText(e.t, e)}</p>` : ''}${(e.n || []).map((x) => `<div class="bap">${calText(x, e)}</div>`).join('')}</article>`;
+}
+// Year by year. A century with fewer than this many events is not split into decades: it is shown as one group,
+// and small centuries next to each other are joined ("Before 1700"). Set per family.
+const SMALL_CENTURY = 20;
+function yearGroups(all) {
+  const perC = new Map(); all.forEach((e) => { const c = Math.floor(e.y / 100) * 100; perC.set(c, (perC.get(c) || 0) + 1); });
+  const cs = [...perC.keys()].sort((a, b) => a - b), first = cs[0], last = cs[cs.length - 1], groups = [];
+  let run = null;
+  const close = () => { if (!run) return; const lo = run[0], hi = run[run.length - 1];
+    groups.push({ id: 'g' + lo, merged: true, from: lo, to: hi + 100, label: lo === first ? 'Before ' + (hi + 100) : hi === last ? lo + ' and after' : lo === hi ? lo + 's' : lo + ' to ' + (hi + 99), short: lo === first ? 'Before ' + (hi + 100) : String(lo) }); run = null; };
+  cs.forEach((c) => {
+    if (perC.get(c) < SMALL_CENTURY) { if (run && run[run.length - 1] !== c - 100) close(); (run = run || []).push(c); return; }
+    close();
+    for (let d = c; d < c + 100; d += 10) groups.push({ id: 'd' + d, from: d, to: d + 10, label: d + 's', short: d % 100 === 0 ? String(d) : '' });
+  });
+  close();
+  groups.forEach((g) => { g.list = all.filter((e) => e.y >= g.from && e.y < g.to); });
+  // empty decades at the two ends are dropped; empty ones in the middle stay so the strip keeps its time scale
+  while (groups.length && !groups[0].list.length) groups.shift();
+  while (groups.length && !groups[groups.length - 1].list.length) groups.pop();
+  return groups;
+}
+function yearRow(e, prev) {
+  const c = (BR[calendarBranch(e)] || ['', '#4a4250'])[1];
+  const who = e.p.map((p) => p[1] ? `<a class="ff-ln" data-ln="person" href="wheel.html?person=${esc(p[1])}" title="Open on the Wheel">${esc(p[0])}</a>` : esc(p[0])).join(' &amp; ');
+  return `<details class="yr" style="--c:${c}"><summary><span class="y">${e.y !== prev ? e.y : ''}</span><span class="t">${iconFor(e.e)}<span>${esc(e.e)}</span></span><span class="w"><b>${who}</b>${e.pl ? `<i>${esc(e.pl)}</i>` : ''}</span></summary>${card(e, true)}</details>`;
+}
+function renderYears() {
+  const all = EVENTS.concat(UNDATED).filter((e) => e.y && shown(e)).sort((a, b) => a.y - b.y || a.m - b.m || a.d - b.d);
+  const wide = window.matchMedia('(min-width:1000px)').matches, lanes = wide && state.lanes;
+  const sub = document.getElementById('yrs-sub');
+  sub.innerHTML = (all.length ? `${all.length} dated events, from ${all[0].y} to ${all[all.length - 1].y}, oldest first. Tap a line for the details.` : 'Nothing to show for this choice of branches')
+    + `<span class="seg ylay" role="group" aria-label="Layout"><button class="segb ${lanes ? '' : 'on'}" data-lay="list">One list</button><button class="segb ${lanes ? 'on' : ''}" data-lay="lanes">Side by side</button></span>`;
+  sub.querySelectorAll('[data-lay]').forEach((b) => b.addEventListener('click', () => { state.lanes = b.dataset.lay === 'lanes'; renderYears(); }));
+  document.getElementById('years').classList.toggle('lanes-on', lanes);
+  const groups = yearGroups(all), allKeys = Object.keys(BR), keys = allKeys.filter((k) => !state.sel.size || state.sel.has(k));
+  // where each branch's own events begin, so a late-starting branch is one tap away and not a long scroll
+  const starts = keys.map((k) => { const e = all.find((x) => x.b === k); const g = e && groups.find((gr) => e.y >= gr.from && e.y < gr.to); return e ? [k, e.y, g.id] : null; }).filter(Boolean);
+  let h = lanes ? `<div class="lanehead" style="grid-template-columns:repeat(${keys.length}, minmax(0,1fr))">${keys.map((k) => { const st = starts.find((x) => x[0] === k); return `<button type="button" style="--c:${BR[k][1]}" ${st ? `data-go="${st[2]}"` : 'disabled'} title="Go to where the ${BR[k][0]} events begin"><i></i>${BR[k][0]}${st ? `<small>from ${st[1]} &darr;</small>` : ''}</button>`; }).join('')}</div>`
+    : (starts.length > 1 ? `<div class="ystarts"><span>Go to the first</span>${starts.map((st) => `<button type="button" style="--c:${BR[st[0]][1]}" data-go="${st[2]}"><i></i>${BR[st[0]][0]} ${st[1]}</button>`).join('')}</div>` : '');
+  groups.forEach((g) => {
+    if (!g.list.length) return;
+    h += `<h2 class="decade" id="${g.id}">${g.label}<span>${g.list.length} ${g.list.length === 1 ? 'event' : 'events'}</span></h2>`;
+    if (lanes) {
+      // one column for each branch, so the same years can be read across the family
+      h += `<div class="lanes" style="grid-template-columns:repeat(${keys.length}, minmax(0,1fr))">` + keys.map((k) => { let prev = null; const mine = g.list.filter((e) => calendarBranch(e) === k);
+        return `<div class="ledger${mine.length ? '' : ' none'}">${mine.map((e) => { const r = yearRow(e, prev); prev = e.y; return r; }).join('')}</div>`; }).join('') + '</div>';
+      const rest = g.list.filter((e) => !BR[e.b]);
+      if (rest.length) { let prev = null; h += '<div class="ledger" style="margin-top:8px">' + rest.map((e) => { const r = yearRow(e, prev); prev = e.y; return r; }).join('') + '</div>'; }
+    } else {
+      let prev = null;
+      h += '<div class="ledger">' + g.list.map((e) => { const r = yearRow(e, prev); prev = e.y; return r; }).join('') + '</div>';
+    }
+  });
+  document.getElementById('yrs-list').innerHTML = h;
+  document.querySelectorAll('#yrs-list [data-go]').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' })));
+  // the strip: one bar per decade (or per joined group), coloured by branch; tap a bar to go there
+  const j = document.getElementById('yrs-jump');
+  j.className = 'ystrip';
+  if (j.parentElement.id !== 'years') document.getElementById('years').insertBefore(j, document.getElementById('yrs-list'));
+  if (!all.length) { j.innerHTML = ''; return; }
+  let max = 1; groups.forEach((g) => { if (!g.merged && g.list.length > max) max = g.list.length; });
+  j.innerHTML = groups.map((g, n) => {
+    const list = g.list;
+    const segs = allKeys.map((k) => { const c = list.filter((e) => calendarBranch(e) === k).length; return c ? `<span style="flex:${c};background:${BR[k][1]}"></span>` : ''; }).join('')
+      + (list.some((e) => !BR[e.b]) ? `<span style="flex:${list.filter((e) => !BR[e.b]).length};background:#8A918C"></span>` : '');
+    const lastOne = n === groups.length - 1;
+    return `<button type="button" class="yb${g.merged ? ' merged' : ''}${n && groups[n - 1].merged ? ' am' : ''}" data-g="${g.id}" ${list.length ? '' : 'disabled'} title="${g.label}: ${list.length} ${list.length === 1 ? 'event' : 'events'}" aria-label="${g.label}, ${list.length} events"><span class="col" style="height:${list.length ? Math.max(6, Math.min(100, Math.round(list.length / max * 100))) : 0}%">${segs}</span>${g.short ? `<em${lastOne && g.merged ? ' style="left:auto;right:0"' : ''}>${g.short}</em>` : ''}</button>`;
+  }).join('');
+  j.querySelectorAll('.yb:not([disabled])').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.g).scrollIntoView({ block: 'start' })));
+  // Phones (Design, 8 Dec 2026): the bars are too narrow to tap, so they stay as a picture and a decade list does the
+  // jumping: one 44 px row per decade, folded under "Jump to a decade" so the events still start near the top.
+  let dl = document.getElementById('yrs-dlist');
+  if (!dl) { dl = document.createElement('details'); dl.id = 'yrs-dlist'; dl.className = 'ydlist'; }
+  if (dl.previousElementSibling !== j) j.insertAdjacentElement('afterend', dl);
+  const openNow = dl.open;
+  dl.innerHTML = `<summary>Jump to a decade</summary><div class="ydrows">${groups.filter((g) => g.list.length).map((g) => `<button type="button" data-g="${g.id}"><b>${g.label}</b><span>${g.list.length} ${g.list.length === 1 ? 'event' : 'events'}</span></button>`).join('')}</div>`;
+  dl.open = openNow;
+  dl.querySelectorAll('button[data-g]').forEach((b) => b.addEventListener('click', () => { const h = document.getElementById(b.dataset.g); dl.open = false; h.scrollIntoView({ block: 'start' }); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }));   // focus follows the jump (06, WCAG 2.4.3)
+  const phoneStrip = () => { const ph = window.matchMedia('(max-width:640px)').matches; j.setAttribute('aria-hidden', ph ? 'true' : 'false'); j.querySelectorAll('.yb').forEach((x) => { if (ph) x.setAttribute('tabindex', '-1'); else x.removeAttribute('tabindex'); }); };
+  phoneStrip(); if (!window.__yrsPh) { window.__yrsPh = true; window.matchMedia('(max-width:640px)').addEventListener('change', () => window.__yrsPhFn && window.__yrsPhFn()); } window.__yrsPhFn = phoneStrip;
+  // the bar for the group being read is marked as the page scrolls
+  const heads = [...document.querySelectorAll('#yrs-list h2.decade')];
+  const spy = () => {
+    if (document.getElementById('years').hidden) return;
+    const line = j.getBoundingClientRect().bottom + 60; let cur = heads[0];
+    heads.forEach((hd) => { if (hd.getBoundingClientRect().top <= line) cur = hd; });
+    j.querySelectorAll('.yb').forEach((b) => b.classList.toggle('now', !!cur && b.dataset.g === cur.id));
+  };
+  if (!window.__yrsSpy) { window.__yrsSpy = true; window.addEventListener('scroll', () => window.__yrsSpyFn && window.__yrsSpyFn(), { passive: true }); window.addEventListener('resize', () => { if (!document.getElementById('years').hidden) renderYears(); }); }
+  window.__yrsSpyFn = spy; spy();
+}
+state.view = /[?&]view=years/.test(location.search) ? 'years' : 'cal';
+function render() {
+  renderPills();
+  const yrs = state.view === 'years';
+  document.getElementById('years').hidden = !yrs; document.getElementById('calmain').style.display = yrs ? 'none' : '';
+  document.getElementById('v-cal').classList.toggle('on', !yrs); document.getElementById('v-yrs').classList.toggle('on', yrs);
+  document.getElementById('v-cal').setAttribute('aria-pressed', String(!yrs));
+  document.getElementById('v-yrs').setAttribute('aria-pressed', String(yrs));
+  if (yrs) renderYears(); else { renderGrid(); renderDay(); }
+}
+document.getElementById('v-cal').addEventListener('click', () => { state.view = 'cal'; render(); });
+document.getElementById('v-yrs').addEventListener('click', () => { state.view = 'years'; render(); });
+document.getElementById('prev').addEventListener('click', () => { if (state.m === 1) { state.m = 12; state.y--; } else state.m--; state.d = 1; rememberDay(); render(); });
+document.getElementById('next').addEventListener('click', () => { if (state.m === 12) { state.m = 1; state.y++; } else state.m++; state.d = 1; rememberDay(); render(); });
+document.getElementById('today').addEventListener('click', () => { state.y = now.getFullYear(); state.m = now.getMonth() + 1; state.d = now.getDate(); rememberDay(); render(); });
+document.getElementById('day-list').addEventListener('click', (event) => {
+  const link = event.target.closest('a[href]:not([target])');
+  if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    rememberDay(link.getAttribute('href'));
+  }
+});
+// F-057-a: the family-lines row can rebuild the day list after we focus it (no back/forward cache).
+// For a short while after a return, put focus back on the same link whenever the list is rebuilt.
+function holdReturnFocus(find) {
+  const apply = () => { const t = find(); if (t?.getClientRects().length && document.activeElement !== t) t.focus({ preventScroll: true }); return t; };
+  requestAnimationFrame(apply);
+  const list = document.getElementById('day-list');
+  if (!list || !window.MutationObserver) return;
+  const lost = () => { const a = document.activeElement; return !a || a === document.body || !a.isConnected; };
+  const mo = new MutationObserver(() => { if (lost()) apply(); });
+  mo.observe(list, { childList: true, subtree: true });
+  const stop = () => { mo.disconnect(); ['keydown', 'pointerdown'].forEach((t) => removeEventListener(t, stop, true)); };
+  ['keydown', 'pointerdown'].forEach((t) => addEventListener(t, stop, true));
+  setTimeout(stop, 3000);
+}
+window.addEventListener('pageshow', (event) => {
+  if (location.hash === '#calendar-add-date') {
+    holdReturnFocus(() => document.getElementById('calendar-add-date'));
+    return;
+  }
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const profileHref = history.state?.calendarDay?.profileHref;
+  if (!profileHref || (!event.persisted && navigation?.type !== 'back_forward')) return;
+  holdReturnFocus(() => {
+    const links = document.querySelectorAll('#day-list a[href]');
+    return Array.from(links).find((item) => item.getAttribute('href') === profileHref) || document.querySelector('#grid .day.sel');
+  });
+  rememberDay();
+});
+render();
+</script>
+<script id="fl-calendar">
+// Family lines (12 Dec 2026): the same row as the StoryMap, after Day by day / Year by year
+if (window.FFLines) {
+  const _render = render;
+  render = function () { _render(); FFLines.sync(state.sel.size ? [...state.sel] : []); };
+  FFLines.mount({ after: document.querySelector('.bar > .seg'), branches: () => (state.sel.size ? [...state.sel] : Object.keys(BR)), onChange: () => _render() });
+  _render();
+}
+</script>
+</body>
+</html>
