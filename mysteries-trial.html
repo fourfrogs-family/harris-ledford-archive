@@ -1371,7 +1371,7 @@ const SOLVED = [
     $('plist').innerHTML = ppl.map(function (p) {
       var l = open(p.pid), n = l.length, c = BR[p.b] ? BR[p.b][1] : '#9AA19C';
       var right = n ? '<a class="chip" href="' + card(p.pid) + '&amp;m=' + encodeURIComponent(l[0].id) + '"><span class="q" aria-hidden="true">?</span>' + n + (n === 1 ? ' mystery' : ' mysteries') + '</a>'
-        : '<span class="none">No open mysteries. Know something? <a href="share.html?person=' + encodeURIComponent(p.name) + '">Share a photo</a> or <a href="add-date.html?person=' + encodeURIComponent(p.name) + '">add a date</a></span>';
+        : '<span class="none">No open mysteries. Know something? <a href="share.html?person=' + encodeURIComponent(p.name) + '">Share a photo</a> or <a href="add-date.html?person=' + encodeURIComponent(p.name) + '">add an event</a></span>';
       return '<li class="prow" style="--c:' + c + '"><div class="nm"><a href="' + card(p.pid) + '">' + esc(p.name) + '</a><small>' + esc(p.yrs) + (p.born ? ' &middot; born in ' + esc(p.born) : '') + '</small></div>' + right + '</li>';
     }).join('');
   }
