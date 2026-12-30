@@ -2734,7 +2734,7 @@ html body:not(#ff-x):not(#ff-y):not(#ff-z) #wh-bar span.lens-pick > .whb-box > #
       // Vital facts grid
       const facts = [];
       if (p.birthDate || p.birthPlace) {
-        facts.push({ label: 'Born', value: [p.birthDate, window.FFPlace ? FFPlace.full(p.birthPlace) : p.birthPlace].filter(Boolean).join(' • ') });
+        facts.push({ label: window.FFFacts ? FFFacts.bornWord(p) : 'Born', value: [p.birthDate, window.FFPlace ? FFPlace.full(p.birthPlace) : p.birthPlace].filter(Boolean).join(' • ') });
       }
       if (p.deathDate || p.deathPlace) {
         const ageStr = window.FFFacts ? (FFFacts.age(p) ? ` (${FFFacts.age(p)})` : '') : (p.ageAtDeath ? ` (age ~${p.ageAtDeath})` : '');   // FACTS-30DEC
@@ -4316,8 +4316,8 @@ function ffRecentBand(p) { const n = ffRecentAge(p); return n === null || n > 30
 })();
 </script>
 <script id="card-facts-30dec" src="card-facts-data.js?v=70d5c4c6"></script>
-<script id="wheel-facts-30dec" src="wheel-facts.js?v=ec58002c"></script>
-<script id="wheel-card-14dec" src="wheel-card.js?v=a1132779"></script>
+<script id="wheel-facts-30dec" src="wheel-facts.js?v=0ec6d65b"></script>
+<script id="wheel-card-14dec" src="wheel-card.js?v=7cbc17e9"></script>
 <script id="wheel-edit-15dec" src="/ff-wheel-edit.js?v=eeb4dd0656"></script>
 <script src="ff-highlight-boxes.js?v=6711eba5"></script>
 <script src="ff-highlight.js?v=65d46dff"></script>
