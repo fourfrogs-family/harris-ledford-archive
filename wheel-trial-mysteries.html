@@ -1555,7 +1555,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 
           // N20: an ancestor who fills two wedges (cousins married) gets a matching mark on both
           const ffTw = ffTwinsOf(d.ahn);
-          if (ffTw.length > 1 && !p.private) {
+          if (false /* Halley 31 Dec: no distant-cousin marks on the Wheel */ && ffTw.length > 1 && !p.private) {
             const tr = d.innerR + 7, tx = tr * Math.sin(d.midAngle), ty = -tr * Math.cos(d.midAngle);
             const ffSay = `${p.name} is on the wheel twice. ${ffCousinLine(d.ahn)} Tap to light up both.`;
             const tg = labelG.append('g').attr('class', 'wedge-label ff-twin-mark').attr('data-ahn', d.ahn)
@@ -2209,7 +2209,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
             </button>` : ''}
           <div class="min-w-0 flex-1">
             <h2 class="font-serif text-2xl font-semibold text-ink leading-snug">${escapeHtml(p.name)}</h2>
-            ${ffCousinLine(ahn) ? `<p class="ff-cousin-line mt-1 text-[14px] text-ink"><span aria-hidden="true" style="color:#351f38">&#9670;</span> ${escapeHtml(ffCousinLine(ahn))}</p>` : ''}
+            ${ffCousinLine(ahn) ? `<p class="ff-cousin-line mt-1 text-[14px] text-ink">${escapeHtml(ffCousinLine(ahn))}</p>` : ''}
             ${p.otherNames ? `<div class="text-xs text-muted italic mt-0.5">Also recorded as: ${escapeHtml(p.otherNames)}</div>` : ''}
             ${p.lifespan ? `<div class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-parchment border border-hairline text-xs font-medium text-ink tracking-wide">${escapeHtml(p.lifespan)}</div>` : ''}
             ${p.pid ? `<div class="mt-2"><button type="button" onclick="copyPersonLink('${p.pid}', this)" title="Copy a link that opens the wheel on this person" class="text-[11px] text-muted underline hover:text-ink">Copy link to ${escapeHtml((p.given || p.name).split(' ')[0])}</button></div>` : ''}
