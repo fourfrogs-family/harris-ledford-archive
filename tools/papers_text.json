@@ -1471,13 +1471,7 @@
   }
  },
  "_about_context": "\"Back then\" notes (Halley 15 Dec 2026): Research Desk verdicts in project file papers-daily-15dec/back-then-desk-verdicts.md; ship only Desk wording (desk:true). Key = image file, \"head:<headline>\", or \"rec:<kind>:<year>:<US|country>\".",
- "heads": {
-  "img-eg1o75m57p.png": "Clinton B. Harris dies at Christ Hospital",
-  "img-fk84icbzmc.jpg": "Sarah H. Trumbull, 78, of Colton for 20 years",
-  "img-4dk2ew30dh.jpg": "A pioneer comes home to Rosalia",
-  "head:Obituary of Leonard Stenson Harris": "Leonard Stenson Harris, dairyman of College Hill",
-  "head:Story of a Songbird: newspaper feature on Lucy Lunsford": "Story of a Songbird"
- },
+ "heads": {"img-eg1o75m57p.png": "Clinton B. Harris dies at Christ Hospital", "img-fk84icbzmc.jpg": "Sarah H. Trumbull, 78, of Colton for 20 years", "img-4dk2ew30dh.jpg": "A pioneer comes home to Rosalia", "head:Obituary of Leonard Stenson Harris": "Leonard Stenson Harris, dairyman of College Hill", "head:Story of a Songbird: newspaper feature on Lucy Lunsford": "Story of a Songbird", "head:Leonard Harris remembered in a 1998 obituary": "Leonard Harris and a church building fund", "head:Margaret Lunsford Harris remembered in a 2005 obituary": "Margaret Harris ran the office", "head:Mildred Gibson Ledford remembered in a 2009 obituary": "Mildred Ledford of Leslie County", "head:A Cincinnati filing, several days later": "Henry Stockmann in the city filings", "head:Three names in a few lines": "Edith Hodge of London, Kentucky"},
  "_about_heads": "Display headlines (Halley 15 Dec 2026 11:56 am PT: no \"Newspaper item\"/\"Obituary of\", no repeated years, gripping like \"Ella's quiet wedding\"). Key = image file or \"head:<original headline>\". Facts come only from the item's own caption; quotes are the clipping's own words.",
  "_about_secs": "Keeper-chosen section for a story (Halley 19 Dec: Cooking and Travel sections). Key = file name or \"head:<original headline>\"; value = news, wed, obit, cook or travel. Wins over the headline rule and any section in papers-data.js.",
  "secs": {
