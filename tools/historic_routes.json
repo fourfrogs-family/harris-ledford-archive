@@ -177,31 +177,11 @@
   {
    "slug": "wagon-road",
    "title": "Down the Great Wagon Road",
-   "sub": "Ulster, Virginia and North Carolina to Tennessee and Kentucky, 1741 to 1850",
+   "sub": "Virginia and North Carolina to Tennessee and Kentucky, 1787 to 1850",
    "kicker": "Virginia and the Carolinas to Kentucky",
-   "blurb": "McConnells, Brewers, Lunsfords, Davidsons and Burnses, moving south and west through the back country into the Kentucky mountains.",
+   "blurb": "Brewers, Lunsfords, Davidsons and Burnses, moving south and west through the back country into the Kentucky mountains.",
    "history": "In the 1700s, settlers moved south from Pennsylvania and Virginia along the Great Wagon Road into the back country of Virginia and the Carolinas. Later generations crossed the mountains into Tennessee and Kentucky, many by the Wilderness Road through the Cumberland Gap.",
    "moves": [
-    {
-     "id": "M29",
-     "group": "ledford",
-     "who": "John & Mary McConnell",
-     "pids": [
-      "P104",
-      "P105",
-      "P097"
-     ],
-     "from": "Ulster, Ireland",
-     "flat": 54.6,
-     "flon": -6.7,
-     "to": "Scott County, Virginia",
-     "tlat": 36.72,
-     "tlon": -82.6,
-     "y0": 1741,
-     "y1": 1741,
-     "dashed": true,
-     "line": "John and Mary McConnell came from Ulster (their home town isn't known, so the pin marks the region) to the Virginia back country. Their daughter Mary Catherine was born in Virginia in 1741."
-    },
     {
      "id": "M23",
      "group": "lunsford",

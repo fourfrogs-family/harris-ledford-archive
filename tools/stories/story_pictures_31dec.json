@@ -1,9 +1,6 @@
 {
  "_about": "Which source image is each story’s picture. Rule: Halley, 31 Dec 2026, \"shouldn't the image for this be the source?\" Applied by story_pictures_31dec.py. Clippings kept in the private store are cut to the part that tells the story: survivor lists, home addresses and people who may be living are left out.",
  "pictures": {
-  "A small farm in Cincinnati’s 11th Ward": [
-   "img-h9f2g4yzhf.jpg"
-  ],
   "Eleven days": [
    "img-kw6i78fsv6.jpg"
   ],
@@ -71,9 +68,6 @@
    "img-y56q6ihcud.jpg",
    "img-ix2bxhval5.jpg"
   ],
-  "Bud at Ivorydale": [
-   "img-kudm9mq7hz.jpg"
-  ],
   "Over the road, and coon hunting": [
    "img-ix2bxhval5.jpg"
   ],
@@ -86,15 +80,8 @@
   "A mare for Rachel": [
    "img-7p2xw6rpd7.jpg"
   ],
-  "Two counties on one death record": [
-   "img-6k3t48ykv9.jpg"
-  ],
   "Al brought his father home": [
    "img-3bpgbes8w0.jpg"
-  ],
-  "Two notices and a familiar set of names": [
-   "img-w176k6p713.jpg",
-   "img-rslb7gf18s.jpg"
   ]
  }
 }
