@@ -38,6 +38,26 @@ window.FF_CHILDREN_TOTALS = {
   "unit": "born",
   "living": 2
  },
+ "P020": {
+  "n": 10,
+  "source": "1910 US census: 10 born, 9 living",
+  "unit": "born",
+  "living": 9
+ },
+ "P021": {
+  "n": 10,
+  "source": "1910 US census: 10 born, 9 living",
+  "unit": "born",
+  "living": 9
+ },
+ "P022": {
+  "n": 9,
+  "source": "1910 US census, and a daughter born in 1911"
+ },
+ "P023": {
+  "n": 9,
+  "source": "1910 US census, and a daughter born in 1911"
+ },
  "P025": {
   "n": 6,
   "source": "1910 US census: 6 born, 6 living",
