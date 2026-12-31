@@ -2,6 +2,14 @@
    as marked complete by the Research frog (30 Dec) or counted from the whole family found (31 Dec).
    Everyone else shows no number. wheel-patterns.js reads this; tools/wheel_patterns_19dec.py loads it. */
 window.FF_CHILDREN_TOTALS = {
+ "P006": {
+  "n": 7,
+  "source": "2011 obituary"
+ },
+ "P007": {
+  "n": 7,
+  "source": "2011 obituary"
+ },
  "P008": {
   "n": 5,
   "source": "censuses of 1910, 1920 and 1930"
