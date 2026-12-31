@@ -81,3 +81,139 @@ window.FF_CHILDREN_TOTALS = {
   "source": "the family headstone and the 1910 US census"
  }
 };
+
+// "At least" numbers: children found so far, where no record gives the total. Shown striped, never as a total.
+window.FF_CHILDREN_ATLEAST = {
+ "P010": {
+  "n": 7,
+  "source": "1930 US census"
+ },
+ "P011": {
+  "n": 7,
+  "source": "1930 US census"
+ },
+ "P014": {
+  "n": 13,
+  "source": "1910 US census and family tree"
+ },
+ "P024": {
+  "n": 11,
+  "source": "1910 US census and a 1981 obituary"
+ },
+ "P026": {
+  "n": 5,
+  "source": "1910 US census and Clay County birth index"
+ },
+ "P027": {
+  "n": 5,
+  "source": "1910 US census and Clay County birth index"
+ },
+ "P030": {
+  "n": 14,
+  "source": "family tree"
+ },
+ "P031": {
+  "n": 3,
+  "source": "1860 US census"
+ },
+ "P032": {
+  "n": 12,
+  "source": "family tree"
+ },
+ "P033": {
+  "n": 9,
+  "source": "family tree"
+ },
+ "P038": {
+  "n": 3,
+  "source": "1880 US census"
+ },
+ "P039": {
+  "n": 3,
+  "source": "1880 US census"
+ },
+ "P040": {
+  "n": 5,
+  "source": "family tree"
+ },
+ "P041": {
+  "n": 5,
+  "source": "family tree"
+ },
+ "P045": {
+  "n": 3,
+  "source": "family tree"
+ },
+ "P046": {
+  "n": 5,
+  "source": "family tree"
+ },
+ "P047": {
+  "n": 8,
+  "source": "family tree"
+ },
+ "P048": {
+  "n": 8,
+  "source": "family tree"
+ },
+ "P053": {
+  "n": 2,
+  "source": "family tree"
+ },
+ "P054": {
+  "n": 2,
+  "source": "family tree"
+ },
+ "P059": {
+  "n": 11,
+  "source": "family tree"
+ },
+ "P060": {
+  "n": 9,
+  "source": "family tree"
+ },
+ "P061": {
+  "n": 7,
+  "source": "1818 will and a family note"
+ },
+ "P062": {
+  "n": 5,
+  "source": "a family note"
+ },
+ "P063": {
+  "n": 8,
+  "source": "family tree"
+ },
+ "P064": {
+  "n": 6,
+  "source": "family tree"
+ },
+ "P073": {
+  "n": 8,
+  "source": "family tree"
+ },
+ "P074": {
+  "n": 7,
+  "source": "family tree"
+ },
+ "P078": {
+  "n": 8,
+  "source": "1773 will and family tree"
+ },
+ "P079": {
+  "n": 8,
+  "source": "family tree"
+ },
+ "P094": {
+  "n": 10,
+  "source": "1741 will"
+ },
+ "P670": {
+  "n": 3,
+  "source": "1845 will"
+ },
+ "P671": {
+  "n": 6,
+  "source": "1845 will"
+ }
+};
