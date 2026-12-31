@@ -1159,7 +1159,7 @@ window.DISCOVERY_PAPERS = [
       "harris"
     ],
     "img":"gazette-392603952.jpg",
-    "head":"From Danville to Dayton and back",
+    "aside":1,"head":"From Danville to Dayton and back",
     "cap":"The Dayton Herald listed Isaac H. Walkendorf among the men received at the Soldiers’ Home from Danville. In August 1907, the Cincinnati Enquirer printed his name in a list going the other way. Both papers identify the same unit, Company B of the 29th Illinois Infantry.",
     "date":"1905-10-26",
     "cite":"Source: The Dayton Herald, 1905-10-26, p. 4. Return transfer reported in The Cincinnati Enquirer, August 11, 1907, p. 26.",
@@ -1347,7 +1347,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-pelz68iiz8.jpg",
-    "head":"Twelve children in a front-page notice",
+    "why":"John was the father of Oda Ledford, Tommy Ledford’s stepmother.","head":"Twelve children in a front-page notice",
     "cap":"John A. Davidson’s funeral took place in his home at Big Creek. His family buried him in the Marcum Cemetery there. On the front page, the Enterprise listed twelve surviving children, including Oda Ledford of Peabody. Her brother Bige was listed in Peabody too.",
     "date":"1949-04-07",
     "cite":"Source: The Manchester Enterprise, 1949-04-07, p. 1.",
@@ -1368,7 +1368,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-7mtrgjpj61.jpg",
-    "head":"Two sisters in Peabody",
+    "why":"Angeline was a sister of Oda Ledford, Tommy Ledford’s stepmother.","head":"Two sisters in Peabody",
     "cap":"Angeline Holland belonged to Big Creek Holiness Church, where her funeral took place on a Wednesday morning. Her notice placed two of her sisters, Oda Ledford and Martha Rice, together in Peabody. Their brother Irvin lived in Cincinnati.",
     "date":"1974-01-10",
     "cite":"Source: The Manchester Enterprise, 1974-01-10, p. 4.",
@@ -1389,7 +1389,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-a1dobin4ec.jpg",
-    "head":"An Elk Creek farmer and his Big Creek church",
+    "why":"Theo was a brother of Oda Ledford, Tommy Ledford’s stepmother, and he married Chloe, the widow of Loyd Ledford.","head":"An Elk Creek farmer and his Big Creek church",
     "cap":"Theo Davidson farmed at Elk Creek and belonged to Big Creek Holiness Church. His obituary names Chloe as his wife and lists two stepchildren. Among his sisters were Oda Ledford and Martha Rice, both of Peabody. Theo was buried in the Ledford Cemetery on Red Bird.",
     "date":"1975-10-16",
     "cite":"Source: The Manchester Enterprise, 1975-10-16, p. 12.",
@@ -1410,7 +1410,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-d62jna6bk2.jpg",
-    "head":"From Big Creek to Peabody for Bige’s burial",
+    "why":"Bige was a brother of Oda Ledford, Tommy Ledford’s stepmother.","head":"From Big Creek to Peabody for Bige’s burial",
     "cap":"Bige Davidson’s family gathered at the Britton Funeral Home on Sunday. The paper gave Big Creek as his home and the Ledford Cemetery in Peabody as his burial place. It names Oda Ledford, Martha Rice and Theo Davidson among his siblings.",
     "date":"1974-09-12",
     "cite":"Source: The Manchester Enterprise, 1974-09-12, p. 5.",
@@ -1430,7 +1430,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-qpf7tgz15b.jpg",
-    "head":"Martha Rice and the Island Creek congregation",
+    "why":"Martha was a sister of Oda Ledford, Tommy Ledford’s stepmother.","head":"Martha Rice and the Island Creek congregation",
     "cap":"Martha Rice lived in Big Creek and belonged to Island Creek Baptist Church. Her obituary locates her sister Oda Ledford in Manchester and another sister, Mallie Sizemore, across the state line in Connersville, Indiana.",
     "date":"1978-04-27",
     "cite":"Source: The Manchester Enterprise, 1978-04-27, p. 12.",
@@ -1451,7 +1451,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-wvjirnh3j0.jpg",
-    "head":"Two April notices remember Rachel",
+    "why":"Rachel was a sister of Oda Ledford, Tommy Ledford’s stepmother.","head":"Two April notices remember Rachel",
     "cap":"The first report of Rachel’s funeral called her Mrs. Napier in the headline and Mrs. Bowling in the text. Three weeks later, a remembrance explained both names. Rachel had married George Napier and later Lige Bowling. The writer remembered hearing her pray at home. Both accounts name Oda Ledford among her sisters.",
     "date":"1969-04-24",
     "cite":"Source: The Manchester Enterprise, 1969-04-24, p. 6. Also The Manchester Enterprise, 1969-04-03, p. 1.",
@@ -1472,7 +1472,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-4g75n4o6uj.jpg",
-    "head":"One notice, two spellings for Mrs. Langdon",
+    "why":"Mrs. Langdon was a sister of Oda Ledford, Tommy Ledford’s stepmother.","head":"One notice, two spellings for Mrs. Langdon",
     "cap":"The headline says Pearlina. The first line says Perlina. Both belong to the same account of Mrs. Langdon, born in Clay County in 1902. Her notice names Oda Ledford and Martha Rice among her sisters and places her burial in the Lickliter Cemetery.",
     "date":"1974-08-15",
     "cite":"Source: The Sentinel-Echo, 1974-08-15, p. 12.",
@@ -1493,7 +1493,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-vt305zes1s.jpg",
-    "head":"Ella’s workdays in Connersville",
+    "why":"Ella’s sister Mallie Sizemore was also a sister of Oda Ledford, Tommy Ledford’s stepmother.","head":"Ella’s workdays in Connersville",
     "cap":"Ella Pennington worked at Gretchen’s Laundromat and Gulde’s Second Hand Store. She also cooked at the Mary Harvey Nursing Home. Her obituary takes her story back to Clay County, Kentucky, and names Mallie Sizemore as her sister in Connersville.",
     "date":"1995-10-07",
     "cite":"Source: Palladium-Item (Richmond), 1995-10-07, p. 4.",
@@ -1514,7 +1514,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-77wisjpmc5.jpg",
-    "head":"An October wedding remembered seventy years later",
+    "why":"Mallie was a sister of Oda Ledford, Tommy Ledford’s stepmother.","head":"An October wedding remembered seventy years later",
     "cap":"When Mallie Sizemore died in 1998, her obituary reached back to October 1927, the month she married Robert Sizemore. Born in Clay County, Kentucky, Mallie later belonged to the Pentecostal Tabernacle Church in Connersville, Indiana.",
     "date":"1998-05-09",
     "cite":"Source: Palladium-Item (Richmond), 1998-05-09, p. 5.",
@@ -1535,7 +1535,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-8lbbagz4v0.jpg",
-    "head":"Twenty-seven years at National Metal",
+    "why":"Estill was a son of Mallie Sizemore, a sister of Oda Ledford, Tommy Ledford’s stepmother.","head":"Twenty-seven years at National Metal",
     "cap":"Estill Sizemore worked at National Metal for 27 years. His obituary also records Army service from 1951 to 1953. It names his parents as Robert and Mallie Davidson Sizemore.",
     "date":"1994-06-02",
     "cite":"Source: Palladium-Item (Richmond), 1994-06-02, p. 4.",
@@ -1556,7 +1556,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-xt09gha80u.jpg",
-    "head":"A round trip in two Thursdays",
+    "aside":1,"head":"A round trip in two Thursdays",
     "cap":"On September 27, the Peabody columnist reported that Chloe Ledford had left on Sunday to visit her daughter in Oxford, Ohio. The next Thursday, readers had to follow a sentence across a column break to learn that Chloe was back from Oxford.",
     "date":"1956-09-27",
     "cite":"Source: The Manchester Enterprise, 1956-09-27, p. 5. Also The Manchester Enterprise, 1956-10-04, p. 4.",
@@ -1576,7 +1576,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-advpkhwy0e.jpg",
-    "head":"Two daughters in two towns",
+    "why":"Chloe was the widow of Loyd Ledford.","head":"Two daughters in two towns",
     "cap":"The Sentinel-Echo remembered Chloe Ledford Marcum as a homemaker and member of Lily Holiness Church. It placed her two daughters in London, Kentucky, and Hamilton, Ohio. Three days later the Manchester paper reported her burial at Cumberland Memorial Gardens in Lily.",
     "date":"1995-07-24",
     "cite":"Source: The Sentinel-Echo, 1995-07-24, p. 2. Also The Manchester Enterprise, 1995-07-27, p. 18.",
@@ -1597,7 +1597,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-17d0w1sawi.jpg",
-    "head":"Three names in a few lines",
+    "why":"Edith was a daughter of Chloe, the widow of Loyd Ledford.","head":"Three names in a few lines",
     "cap":"The Lexington paper needed only a few lines to announce services for Edith Gilbert Hodge of London, Kentucky. The full name is a useful clue alongside the shorter Edith Hodge in Chloe’s obituary. Both notices name Lily Holiness Church.",
     "date":"2012-08-05",
     "cite":"Source: Lexington Herald-Leader, 2012-08-05, p. A13. Also The Sentinel-Echo, 1995-07-24, p. 2.",
@@ -1646,7 +1646,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-uprrayc2hv.jpg",
-    "head":"Four preachers and a room full of flowers",
+    "aside":1,"head":"Four preachers and a room full of flowers",
     "cap":"Sallie Marcum’s obituary announced Sunday services at Britton Funeral Home. Four pages later, a local correspondent filled in the scene. Four ministers preached, friends packed the service and the writer remembered the abundance of flowers.",
     "date":"1977-07-07",
     "cite":"Source: The Manchester Enterprise, 1977-07-07, p. 2. Also The Manchester Enterprise, 1977-07-07, p. 6.",
@@ -1667,7 +1667,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-zo54uxmm68.jpg",
-    "head":"Sixty years at Big Creek Holiness Church",
+    "why":"Squire Marcum was the later husband of Chloe, the widow of Loyd Ledford.","head":"Sixty years at Big Creek Holiness Church",
     "cap":"The Enterprise devoted the last two lines of the Rev. Squire Marcum’s obituary to an extraordinary span of service. He spent sixty years as a minister at Big Creek Holiness Church. Both the Manchester and Lexington papers named Chloe Marcum as his wife.",
     "date":"1981-02-12",
     "cite":"Source: The Manchester Enterprise, 1981-02-12, p. 2. Also Lexington Herald-Leader, 1981-02-08, p. 24.",
@@ -1687,7 +1687,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-qtfpjav9so.jpg",
-    "head":"Three names in a court notice",
+    "why":"Squire Marcum was the later husband of Chloe, the widow of Loyd Ledford.","head":"Three names in a court notice",
     "cap":"In February the newspapers called the Rev. Squire Marcum’s widow Chloe Marcum. An April court notice printed her name as Chloe Davidson Marcum and reported her appointment as a co-administrator of his estate on April 6.",
     "date":"1981-04-09",
     "cite":"Source: The Manchester Enterprise, 1981-04-09, p. 5. Also The Manchester Enterprise, 1981-02-12, p. 2.",
@@ -1707,7 +1707,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-c6bpae10qf.jpg",
-    "head":"A one-word correction at Roy Morgan’s store",
+    "why":"Squire Marcum was the later husband of Chloe, the widow of Loyd Ledford.","head":"A one-word correction at Roy Morgan’s store",
     "cap":"The Enterprise called the Rev. Squire Marcum “The Country Preacher.” A week after reporting his death on Highway 421, the paper corrected the direction of the other truck’s turn. At Roy Morgan’s store the driver was turning onto the highway. The original report said no charges were filed.",
     "date":"1981-02-12",
     "cite":"Source: The Manchester Enterprise, 1981-02-12, p. 11. Also The Manchester Enterprise, 1981-02-19, p. 23.",
@@ -1778,7 +1778,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-un000bmm9v.jpg",
-    "head":"A visit to London in a single sentence",
+    "why":"Mrs. Loyd Ledford was Chloe, the wife of Loyd Ledford.","head":"A visit to London in a single sentence",
     "cap":"In August 1949 the Enterprise reported that Mrs. Loyd Ledford of Elk was spending time with relatives in London, Kentucky.",
     "date":"1949-08-25",
     "cite":"Source: The Manchester Enterprise, 1949-08-25, p. 5.",
@@ -1798,7 +1798,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-enk2198hnk.jpg",
-    "head":"Two appearances in Elk Creek News",
+    "why":"Theo was a brother of Oda Ledford, Tommy Ledford’s stepmother. Chloe was the widow of Loyd Ledford.","head":"Two appearances in Elk Creek News",
     "cap":"In one paragraph Theo and Chloe Davidson of Botto had company from the Mitchell family. In the very next paragraph the Davidsons went to London on business. Elsewhere on the page, a church report placed Theo at Happy Hill on Sunday.",
     "date":"1959-03-19",
     "cite":"Source: The Manchester Enterprise, 1959-03-19, p. 7.",
@@ -1819,7 +1819,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-uiq0yy6p3u.jpg",
-    "head":"Two entries for the Marcum name in May",
+    "why":"Squire Marcum was the later husband of Chloe, the widow of Loyd Ledford.","head":"Two entries for the Marcum name in May",
     "cap":"A list of deeds recorded in Clay County places two Marcum transactions side by side. One names Squire and Sallie Marcum among the people transferring property to a Squire Marcum. The next names Squire and Chloe Marcum together. The dates in the column tell us when the deeds were recorded.",
     "date":"1980-06-05",
     "cite":"Source: The Manchester Enterprise, 1980-06-05, p. 10.",
@@ -1839,7 +1839,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-z2zl7r905d.jpg",
-    "head":"A seven o’clock meeting at Horse Creek",
+    "why":"Squire Marcum was the later husband of Chloe, the widow of Loyd Ledford.","head":"A seven o’clock meeting at Horse Creek",
     "cap":"Two ministers signed a short invitation in the Enterprise. The Rev. Squire Marcum and the Rev. Tom J. Henson invited every member of Horse Creek Holiness Church to a business meeting on the evening of October 23, 1978.",
     "date":"1978-10-12",
     "cite":"Source: The Manchester Enterprise, 1978-10-12, p. 9.",
@@ -1859,7 +1859,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-gu2ujdsxms.jpg",
-    "head":"Bige Davidson put roads first",
+    "aside":1,"head":"Bige Davidson put roads first",
     "cap":"A paid campaign notice from Bige Davidson of Peabody put better roads at the top of his list for District 4. He also wanted more tax-free goods for families in need. John Davidson’s obituary places a son named Bige in Peabody too. The name and town suggest a match, though the ad gives no family details.",
     "date":"1957-02-28",
     "cite":"Source: The Manchester Enterprise, 1957-02-28, p. 1. Also The Manchester Enterprise, 1957-02-21, p. 10. Also The Manchester Enterprise, 1949-04-07, p. 1.",
@@ -1879,7 +1879,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-m596j9o5fq.jpg",
-    "head":"Six names in May, then four in District 4",
+    "aside":1,"head":"Six names in May, then four in District 4",
     "cap":"The May 9 ballot excerpt for District 4 listed six candidates, including Bige Davidson. Two weeks later the paper printed four names, with Bige still among them. The June report gave Alfred Hoskins the nomination by 34 votes over Woodson Smith, without giving Bige’s total.",
     "date":"1957-05-09",
     "cite":"Source: The Manchester Enterprise, 1957-05-09, p. 7. Also The Manchester Enterprise, 1957-05-23, p. 6. Also The Manchester Enterprise, 1957-06-06, p. 1.",
@@ -1898,7 +1898,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/gazette-taylor-ledford-iowa-1922.jpg",
-    "head":"A Taylor Ledford heads for Iowa",
+    "aside":1,"head":"A Taylor Ledford heads for Iowa",
     "cap":"On one page of the Laurel County Sun, a family had already sold its farm at Liberty and moved to Iowa. The next column said the Ledfords would leave on Tuesday. In July the paper reported a return from Iowa and then a move to Corbin. The columns name Taylor Ledford, but they never establish that he was the Taylor in the Big Creek family.",
     "date":"1922-02-14",
     "cite":"Source: Laurel County Sun, 1922-02-14, p. 5. Also Laurel County Sun, 1922-07-18, p. 5. Also Laurel County Sun, 1922-07-25, p. 1.",
@@ -1923,7 +1923,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-tx2deyunby.jpg",
-    "head":"The mechanic from Bales Creek",
+    "aside":1,"head":"The mechanic from Bales Creek",
     "cap":"Alex Marcum was a Clay County mechanic who lived at Bales Creek. His obituary names a brother in Manchester, Squire Marcum. Three years later, the Rev. Squire Marcum’s obituary helps check the match. Both family lists include Bertha Davidson of Hazard and brothers Green and Hiram. The papers differ on another brother’s name, Carlo in one and Carl in the other.",
     "date":"1978-02-02",
     "cite":"Source: The Manchester Enterprise, 1978-02-02, p. 3. Also The Manchester Enterprise, 1981-02-12, p. 2.",
@@ -1944,7 +1944,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-y7b9xa21ob.jpg",
-    "head":"Where to look for Lot 36",
+    "aside":1,"head":"Where to look for Lot 36",
     "cap":"A Manchester property notice gives a precise address for a map. Part of Lot 36 in the Squire Marcum subdivision appears in the notice, which directs readers to Deed Book 105, page 599, in Clay County. By 1994 the name had turned up in the classifieds too, where a house on Squire Marcum Hill was advertised for $60,000.",
     "date":"1981-03-19",
     "cite":"Source: The Manchester Enterprise, 1981-03-19, p. 7. Also The Manchester Enterprise, 1994-02-10, p. 12.",
@@ -1964,7 +1964,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-2d82y108u0.jpg",
-    "head":"The Ball Park Cafe in a surveyor’s description",
+    "aside":1,"head":"The Ball Park Cafe in a surveyor’s description",
     "cap":"After a series of compass bearings and distances, a 1983 property notice names a landmark: the Ball Park Cafe. The restaurant building stood on the tract described in the Squire Marcum subdivision along Richmond Road. A second notice in 1984 points to the same survey by Ace Hensley, dated August 25, 1962, in Deed Book 120, page 271.",
     "date":"1983-06-16",
     "cite":"Source: The Manchester Enterprise, 1983-06-16, p. 22. Also The Manchester Enterprise, 1984-08-09, p. 18.",
@@ -1984,7 +1984,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-a7ijvpqdrr.jpg",
-    "head":"Taylor was a brother. Sylvania was a Taylor.",
+    "aside":1,"head":"Taylor was a brother. Sylvania was a Taylor.",
     "cap":"Two Lexington papers listed the siblings of Daniel J. Ledford in February 1932. Read the Sunday list closely and Taylor appears twice, first as the given name of a brother in London, then as the surname of a sister, Sylvania Ledford Taylor. The list gives us a way to distinguish households the next time a Taylor Ledford appears in print.",
     "date":"1932-02-21",
     "cite":"Source: The Lexington Herald, 1932-02-21, p. 18. Also Lexington Herald-Leader, 1932-02-20, p. 11.",
@@ -2005,7 +2005,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/gazette-versailles-visit-1919.jpg",
-    "head":"A Sunday visit and a return trip",
+    "aside":1,"head":"A Sunday visit and a return trip",
     "cap":"In September 1919 the Versailles column reported that Mr. and Mrs. Taylor Ledford of Lexington spent Sunday with the Bullocks. Three weeks later the column reported a visit in the other direction. Mrs. Bullock and three children had visited the Ledfords near Lexington. In 1931 Pine Top welcomed a Taylor Ledford family back from near Lexington.",
     "date":"1919-09-18",
     "cite":"Source: The Sentinel-Echo, 1919-09-18, p. 3. Also The Sentinel-Echo, 1919-10-09, p. 3. Also The Sentinel-Echo, 1931-01-08, p. 7.",
@@ -2026,7 +2026,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/gazette-pittsburg-carrs-1920.jpg",
-    "head":"A Sunday with the Carrs",
+    "aside":1,"head":"A Sunday with the Carrs",
     "cap":"A Sunday visit made the paper in 1920. Two couples, the Boyd Taylors and the Taylor Ledfords, had visited Mr. and Mrs. John Carr. The columnist called the hosts “their parents” without saying which visitors were their children. A Laurel County fair board list puts Taylor Ledford alongside two Carrs in 1913. It leaves the same puzzle open.",
     "date":"1920-09-16",
     "cite":"Source: The Sentinel-Echo, 1920-09-16, p. 3. Also The Sentinel-Echo, 1913-01-02, p. 1.",
@@ -2047,7 +2047,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-px5veknyot.jpg",
-    "head":"The woman behind Mrs. W. S. Moberly",
+    "aside":1,"head":"The woman behind Mrs. W. S. Moberly",
     "cap":"Twice the Sentinel-Echo reported that Martha Ledford had visited her daughter, Mrs. W. S. Moberly. To find her first name, follow the family of the Taylor Ledford listed in Daniel’s obituary. His sister Alice Moberly’s notice names Martha Marcum Ledford as her mother. Steve’s calls his bride Allie. Both give the same wedding date, November 26, 1895. Their son’s notice puts William Steve and Alice Ledford Moberly together.",
     "date":"1956-11-08",
     "cite":"Source: The Sentinel-Echo, 1956-11-08, p. 2. Also The Sentinel-Echo, 1920-07-15, p. 2. Also The Sentinel-Echo, 1922-04-27, p. 2. Also The Lexington Herald, 1932-02-21, p. 18. Also The Sentinel-Echo, 1950-11-30, p. 7. Also The Sentinel-Echo, 1966-02-17, p. 16.",
@@ -2073,7 +2073,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-is8snlcw9d.jpg",
-    "head":"Together again after 29 years",
+    "aside":1,"head":"Together again after 29 years",
     "cap":"One sister and three brothers made their way to Levi Jackson State Park from North Corbin, California, Ohio and Florida. The Sentinel-Echo said it was the first time in 29 years that all four Moberly siblings had been together. The old Twin Branch columns put several of them on the road in 1931, but neither Cincinnati trip accounts for all four.",
     "date":"1960-08-18",
     "cite":"Source: The Sentinel-Echo, 1960-08-18, p. 3. Also The Sentinel-Echo, 1931-04-02, p. 2. Also The Sentinel-Echo, 1931-05-07, p. 2. Also The Sentinel-Echo, 1956-11-08, p. 2.",
@@ -2093,7 +2093,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-f0wi8f02nx.jpg",
-    "head":"A Kentucky teacher on an Ohio baseball field",
+    "aside":1,"head":"A Kentucky teacher on an Ohio baseball field",
     "cap":"James Mitchell Moberly, son of William Steve and Alice Ledford Moberly, taught school in Kentucky. In Hamilton, Ohio, he coached Little League and directed sports at the Sharon Park Community Club. His obituary brings the family back to Twin Branch, where he belonged to the Methodist church.",
     "date":"1966-02-17",
     "cite":"Source: The Sentinel-Echo, 1966-02-17, p. 16. Also The Sentinel-Echo, 1956-11-08, p. 2.",
@@ -2115,7 +2115,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-05gza63lyg.jpg",
-    "head":"From Phoenix back to London",
+    "aside":1,"head":"From Phoenix back to London",
     "cap":"Henry B. Ledford died in Phoenix, Arizona. He was brought back to London, Kentucky, for services and burial in Hibbitts Cemetery. His notice names William and Martha Marcum Ledford as his parents. Those names also appear in the obituary of Alice Moberly, which places her brother Henry on Route 2 in London.",
     "date":"1964-01-02",
     "cite":"Source: The Sentinel-Echo, 1964-01-02, p. 5. Also The Sentinel-Echo, 1956-11-08, p. 2.",
@@ -2136,7 +2136,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-otnon6jywd.jpg",
-    "head":"A weekend guest at Everett’s house",
+    "aside":1,"head":"A weekend guest at Everett’s house",
     "cap":"In May 1931 the Twin Branch column reported that Jim Ledford of Piney Woods spent the weekend with Everett Moberly. Everett’s mother was Alice Ledford. Her brother Daniel’s obituary lists a James Ledford in Akron the following year. The column doesn't say whether the visitor was Everett’s uncle or another Jim.",
     "date":"1931-05-28",
     "cite":"Source: The Sentinel-Echo, 1931-05-28, p. 3. Also The Lexington Herald, 1932-02-21, p. 18. Also The Sentinel-Echo, 1956-11-08, p. 2.",
@@ -2156,7 +2156,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/gazette-asher-memoriam-1925.jpg",
-    "head":"Seven children, then six: a week changed the count",
+    "aside":1,"head":"Seven children, then six: a week changed the count",
     "cap":"The Laurel County Sun reported that Mrs. W. L. Asher left seven children and had lost three in infancy. A memorial a week later named her parents, Wm. T. and Martha Ledford, and counted ten births and four earlier deaths. That leaves six surviving children. Both accounts are worth keeping until another record explains the difference.",
     "date":"1925-09-30",
     "cite":"Source: Laurel County Sun, 1925-09-30, p. 2. Also Laurel County Sun, 1925-09-23, p. 1.",
@@ -2176,7 +2176,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"gazette-1090511737.jpg",
-    "head":"A single line brings Mrs. Ledford home",
+    "aside":1,"head":"A single line brings Mrs. Ledford home",
     "cap":"Between a visit with a sister and a drugstore advertisement, the Sentinel-Echo slipped in a homecoming. Mrs. Taylor Ledford had returned to Congo. The column supplies a place to look for the household in 1915, but leaves out the one detail that would help most with the Taylor Ledford puzzle, her first name.",
     "date":"1915-05-13",
     "cite":"Source: The Sentinel-Echo, 1915-05-13, p. 8.",
@@ -2196,7 +2196,7 @@ window.DISCOVERY_PAPERS = [
       "ledford"
     ],
     "img":"./images/img-4b4pe9z8ur.jpg",
-    "head":"A death notice tucked inside yesterday’s news",
+    "aside":1,"head":"A death notice tucked inside yesterday’s news",
     "cap":"In April 1948 the Sentinel-Echo looked back fifteen years. Under the heading for its March 30, 1933 issue, Taylor Ledford appears on a short list of deaths. March 30 dates the newspaper. The original notice could tell us when Taylor died and which Taylor the paper meant.",
     "date":"1948-04-08",
     "cite":"Source: The Sentinel-Echo, 1948-04-08, p. 4.",
@@ -2240,7 +2240,7 @@ window.DISCOVERY_PAPERS = [
       "gibson"
     ],
     "img":"./images/img-rslb7gf18s.jpg",
-    "head":"A Big Creek clue in Martha’s obituary",
+    "aside":1,"head":"A Big Creek clue in Martha’s obituary",
     "cap":"Martha Davidson Wombles’s obituary names Arch and Sadie Bowling Davidson as her parents. Farther down the list, a place helps distinguish one of Martha’s siblings. The paper calls her Sally Gibson of Big Creek. It does not say who Sally’s mother was.",
     "date":"1969-08-14",
     "cite":"Source: The Manchester Enterprise, 1969-08-14, p. 4.",
@@ -2259,7 +2259,7 @@ window.DISCOVERY_PAPERS = [
       "gibson"
     ],
     "img":"./images/img-w176k6p713.jpg",
-    "head":"Four names in Arch Davidson’s funeral notice",
+    "aside":1,"head":"Four names in Arch Davidson’s funeral notice",
     "cap":"The Enterprise reported a January 1 service at Muddy Gap Baptist Church for Arch Davidson of Marcum. He was 92. The notice names three daughters, Martha Wombles, Sallie Gibson of Hyden and a third daughter, and a son.",
     "date":"1963-01-10",
     "cite":"Source: The Manchester Enterprise, 1963-01-10, p. 7.",
@@ -2281,7 +2281,7 @@ window.DISCOVERY_PAPERS = [
       "harris"
     ],
     "img":"gazette-392741947.jpg",
-    "head":"Thirty days away from the Soldiers’ Home",
+    "aside":1,"head":"Thirty days away from the Soldiers’ Home",
     "cap":"Isaac H. Walkendorf left for Lakeland, Ohio, on a 30-day leave. The Herald printed Company F of the 29th Illinois Infantry. Its October 1905 transfer list gave Company B. The two entries agree on the regiment and differ by a single letter.",
     "date":"1906-04-09",
     "cite":"Source: The Dayton Herald, 1906-04-09.",
