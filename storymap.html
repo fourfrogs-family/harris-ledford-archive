@@ -1542,7 +1542,7 @@ if (/[?&]stop=\d+(?:&|$)/.test(location.search) && !/[?&]view=timeline/.test(loc
 
     const ALL_MIGRATIONS = [
       {"id": "M01", "branch": "harris", "who": "Harris family", "lines": "Harris", "from": "Prittlewell, Essex, England", "fLat": 51.551, "fLng": 0.707, "to": "Hatherop, Gloucestershire, England", "tLat": 51.742, "tLng": -1.775, "yL": 1513, "yA": 1513, "st": "dashed", "statusLabel": "Unproven (tree only)", "storyNote": "John Percy Harris was born at Hatherop in 1513."},
-      {"id": "M02", "branch": "harris", "who": "Harris family", "lines": "Harris", "from": "Hatherop, Gloucestershire, England", "fLat": 51.742, "fLng": -1.775, "to": "Chelsea & Charlestown, Massachusetts", "tLat": 42.392, "tLng": -71.033, "yL": 1634, "yA": 1634, "st": "dashed", "statusLabel": "Unproven (tree only)", "tl": "Thomas Harris was the first of the family in America.", "storyNote": "Thomas Harris died at Chelsea, Massachusetts, in 1634, the first of the family in America."},
+      {"id": "M02", "branch": "harris", "who": "Harris family", "lines": "Harris", "from": "Hatherop, Gloucestershire, England", "fLat": 51.742, "fLng": -1.775, "to": "Chelsea & Charlestown, Massachusetts", "tLat": 42.392, "tLng": -71.033, "yL": 1634, "yA": 1634, "st": "dashed", "statusLabel": "Unproven (tree only)", "tl": "Thomas Harris died at Chelsea, Massachusetts, in 1634.", "storyNote": "Thomas Harris died at Chelsea, Massachusetts, in 1634."},
       {"id": "M03", "branch": "harris", "who": "Harris family", "lines": "Harris", "from": "Chelsea & Charlestown, Massachusetts", "fLat": 42.392, "fLng": -71.033, "to": "Middletown, Connecticut", "tLat": 41.562, "tLng": -72.651, "yL": 1657, "yA": 1657, "st": "dashed", "statusLabel": "Unproven (tree only)", "tl": "The family was here by 1657.", "storyNote": "Thomas Harris, son of Daniel, was born at Middletown in 1657."},
       {"id": "M04", "branch": "harris", "who": "Harris family", "lines": "Harris", "from": "Middletown, Connecticut", "fLat": 41.562, "fLng": -72.651, "to": "Stow Creek & Hopewell, Cumberland County, New Jersey", "tLat": 39.456, "tLng": -75.355, "yL": 1733, "yA": 1733, "st": "dashed", "statusLabel": "Unproven (tree only)", "tl": "The family was here by 1733.", "storyNote": "John Carl Harris's family tree says Samuel Harris was born at Fairfield, Connecticut, in 1697. He was in Cumberland County by the time his son Silas was born in 1733."},
       {"id": "M05", "branch": "harris", "who": "Harris family", "lines": "Harris", "from": "Stow Creek & Hopewell, Cumberland County, New Jersey", "fLat": 39.456, "fLng": -75.355, "to": "Reily, Butler County, Ohio", "tLat": 39.438, "tLng": -84.754, "yL": 1823, "yA": 1823, "st": "dashed", "statusLabel": "Unproven (tree only)", "tl": "Andrew Harris was in Butler County by December 1823, when he married there.", "storyNote": "Andrew Harris married in Butler County in December 1823, four months after his son Leonard was born at Reily."},
@@ -5338,12 +5338,12 @@ if (/[?&]stop=\d+(?:&|$)/.test(location.search) && !/[?&]view=timeline/.test(loc
 
     // ---- Written for this family. Another family's site gets its own summary and its own waves. ----
     // The years, places and reasons come from the branch stories on this page and from the Crossings page.
-    const OV_SUMMARY = "Between 1634 and 1850, in four crossings, the family left England and the north of Ireland for North America. Three are early colonial crossings that come from John Carl Harris's family tree on Ancestry: the Harrises to Massachusetts by 1634, the Brewers to Virginia by 1635 and the McConnells from Ulster before 1741. One is more recent: the Stensons left Nottingham and were at Niagara Falls by 1850. Henry Stockmann's parents came from Germany too, but when they crossed is not known yet. From the coast the families moved inland by different roads, through New Jersey, the Carolinas, Tennessee and the Kentucky mountains, and all four branches ended up in and around Hamilton, Ohio.";
-    const OV_LINE = "Four crossings, 1634 to 1850; all four branches ended up around Hamilton, Ohio.";  // W5: the one line the panel shows; OV_SUMMARY sits behind the (i)
+    const OV_SUMMARY = "The family left England and the north of Ireland for North America. The earliest families come from John Carl Harris's family tree on Ancestry: the Harrises were in Massachusetts by 1634, the Brewers in Virginia by 1635 and the McConnells in Virginia by 1741. John William Stenson sailed from Liverpool in March 1848, and his father John followed. Henry Stockmann's parents came from Germany too, but when they crossed is not known yet. From the coast the families moved inland by different roads, through New Jersey, the Carolinas, Tennessee and the Kentucky mountains, and all four branches ended up in and around Hamilton, Ohio.";
+    const OV_LINE = "From England and Ireland to America; all four branches ended up around Hamilton, Ohio.";  // W5: the one line the panel shows; OV_SUMMARY sits behind the (i)
     const OV_WAVES = [
-      { y0: 1626, y1: 1634, b: 'harris', who: 'Harris', from: 'Gloucestershire, England', to: 'Massachusetts', a: [51.742, -1.775], z: [42.392, -71.033] },
-      { y0: 1600, y1: 1635, b: 'lunsford', who: 'Brewer', from: 'London', to: 'Virginia', a: [51.507, -0.128], z: [36.91, -76.71] },
-      { y0: 1721, y1: 1741, b: 'ledford', who: 'McConnell', from: 'Ulster', to: 'Virginia', a: [54.6, -6.7], z: [36.72, -82.6] },
+      { y0: 1634, y1: 1634, by: 1, b: 'harris', who: 'Harris', from: 'Gloucestershire, England', to: 'Massachusetts', a: [51.742, -1.775], z: [42.392, -71.033] },
+      { y0: 1635, y1: 1635, by: 1, b: 'lunsford', who: 'Brewer', from: 'London', to: 'Virginia', a: [51.507, -0.128], z: [36.91, -76.71] },
+      { y0: 1741, y1: 1741, by: 1, b: 'ledford', who: 'McConnell', from: 'Ulster', to: 'Virginia', a: [54.6, -6.7], z: [36.72, -82.6] },
       { y0: 1848, y1: 1850, b: 'harris', who: 'Stenson', from: 'Nottingham, England', to: 'Niagara Falls, New York', a: [52.967, -1.15], z: [43.1, -79.017] },
       { y0: 1850, y1: 1865, b: 'harris', who: 'Stockmann', from: 'Germany', to: 'Kentucky', a: [51.0, 10.0], z: [38.951, -84.55] },
     ];
@@ -5386,7 +5386,7 @@ if (/[?&]stop=\d+(?:&|$)/.test(location.search) && !/[?&]view=timeline/.test(loc
         : 'Each coloured path follows the family the branch is named for. Short moves between neighbouring places are shown as one stop; each branch\'s own map shows every move. Tap a path to open that branch.';
       const waves = ovWaves();
       const rows = waves.map(({ w, n }) => `<button type="button" data-ov-wave="${n}" aria-pressed="false" style="display:block;width:100%;text-align:left;padding:9px 12px;border:1px solid #e4dccf;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;cursor:pointer">
-            <span style="display:block;font:600 15px/1.35 Inter,system-ui,sans-serif;color:#2a1a2c"><span style="display:inline-block;min-width:98px;margin-right:10px;font-variant-numeric:tabular-nums">${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span>${escAttr(w.from)} &rarr; ${escAttr(w.to)}</span>
+            <span style="display:block;font:600 15px/1.35 Inter,system-ui,sans-serif;color:#2a1a2c"><span style="display:inline-block;min-width:98px;margin-right:10px;font-variant-numeric:tabular-nums">${w.by ? 'By ' + w.y1 : w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span>${escAttr(w.from)} &rarr; ${escAttr(w.to)}</span>
             <span style="display:block;margin-top:2px;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a4250">${escAttr(w.who)}</span>
           </button>`).join('');
       return `<div role="group" aria-label="What the map shows" style="display:flex;gap:4px;padding:4px;border:1px solid #e4dccf;border-radius:999px;background:#F3EFE6">${seg('journeys', 'Journeys')}${seg('everyone', 'Everyone')}</div>
@@ -6282,7 +6282,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)s
 document.addEventListener('click',function(e){if(!p.hidden&&!document.getElementById('tl-key-w').contains(e.target)&&!p.contains(e.target))set(false)});})();
 </script>
 <!-- BIG-JOURNEYS-13DEC -->
-<script src="map-layers-data.js?v=28fce1d6"></script>
+<script src="map-layers-data.js?v=ec85503a"></script>
 <script src="map-explore-data.js?v=a7f435ea"></script>
 <script src="/assets/engine/map-layers-1.8.3.js"></script>
 <script>if (window.FFMapLayers) window.ffMapLayers = FFMapLayers.attach({ map: map, sets: [basemaps, americasBasemaps, europeBasemaps] }); if (document.getElementById('ffx-bar') && typeof applyLore === 'function') applyLore();</script>

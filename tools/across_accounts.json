@@ -1,0 +1,240 @@
+{
+ "_note": "Across the ocean accounts. Edit here, then run node tools/across_accounts.js. A year (y) needs a source for the passage itself; a birth, wedding, land or death year never becomes one. route = the places joined by an approximate path.",
+ "teaser": {
+  "text": "John William Stenson was 19 and alone when he sailed from Liverpool in 1848. He was at sea for about forty days.",
+  "go": "See his journey"
+ },
+ "accounts": [
+  {
+   "id": "M11-SON",
+   "b": "harris",
+   "who": "John William Stenson",
+   "y": 1848,
+   "line": "Sailed from Liverpool, England, for New York",
+   "when": "March 1848",
+   "note": "John William was 19 and alone. He wrote that he sailed on the *Elizabeth Bentley*, on her first voyage, with about four hundred passengers. In the fifth week he lived on flour and water baked over the fire.",
+   "more": "After about forty days at sea, a doctor sent him to the hospital on Staten Island, where he spent three days “eating to my heart’s content”.",
+   "src": "His own memoir, written 1903 to 1910",
+   "ppl": [
+    "P032"
+   ],
+   "with": [
+    [
+     "P047",
+     "his father"
+    ]
+   ],
+   "from": "Nottingham, England",
+   "to": "New York City",
+   "places": [
+    {
+     "n": "Nottingham, England",
+     "at": [
+      52.95,
+      -1.15
+     ],
+     "t": "Born here in 1828"
+    },
+    {
+     "n": "Liverpool, England",
+     "at": [
+      53.41,
+      -2.99
+     ],
+     "t": "Sailed March 1848 on the Elizabeth Bentley"
+    },
+    {
+     "n": "Staten Island, New York",
+     "at": [
+      40.64,
+      -74.08
+     ],
+     "t": "Three days in the hospital"
+    }
+   ],
+   "route": [
+    1,
+    2
+   ],
+   "links": [
+    [
+     "Read “Forty days on the Elizabeth Bentley”",
+     "discoveries.html?view=stories&book=3"
+    ]
+   ]
+  },
+  {
+   "id": "M11",
+   "b": "harris",
+   "tree": 1,
+   "who": "John Stenson",
+   "note": "John William Stenson wrote that he and his brother and sister saved their wages to bring the rest of the family over from England. Then letters brought word that their father, John, had sailed.",
+   "more": "John died at Niagara Falls, New York, in September 1850.",
+   "src": "His son’s memoir, written 1903 to 1910",
+   "ppl": [
+    "P047"
+   ],
+   "with": [
+    [
+     "P032",
+     "his son"
+    ]
+   ],
+   "from": "England",
+   "to": "Niagara Falls, New York",
+   "places": [
+    {
+     "n": "Niagara Falls, New York",
+     "at": [
+      43.09,
+      -79.05
+     ],
+     "t": "Died here in September 1850"
+    }
+   ],
+   "links": [
+    [
+     "Read “The father who never arrived”",
+     "discoveries.html?view=stories&book=6"
+    ]
+   ]
+  },
+  {
+   "id": "M02",
+   "b": "harris",
+   "tree": 1,
+   "who": "Thomas and Elizabeth Harris",
+   "note": "Thomas Harris was born at Hatherop, in Gloucestershire. He died at Chelsea, Massachusetts, on 11 April 1634.",
+   "more": "His wife, Elizabeth Hills, died at Charlestown, Massachusetts, in 1670.",
+   "src": "Family tree",
+   "ppl": [
+    "P106",
+    "P107"
+   ],
+   "names": {
+    "P106": "Thomas Harris",
+    "P107": "Elizabeth Hills",
+    "P098": "Daniel Harris"
+   },
+   "with": [
+    [
+     "P098",
+     "their son"
+    ]
+   ],
+   "from": "Hatherop, Gloucestershire, England",
+   "to": "Chelsea, Massachusetts",
+   "places": [
+    {
+     "n": "Hatherop, Gloucestershire, England",
+     "at": [
+      51.74,
+      -1.78
+     ],
+     "t": "Thomas was born here in 1590"
+    },
+    {
+     "n": "Chelsea, Massachusetts",
+     "at": [
+      42.39,
+      -71.03
+     ],
+     "t": "Thomas died here in 1634"
+    }
+   ]
+  },
+  {
+   "id": "M21",
+   "b": "lunsford",
+   "tree": 1,
+   "who": "The Brewer family",
+   "note": "Three John Brewers follow one another on the family tree. The first was born in London in 1565 and died in Isle of Wight County, Virginia, in 1635. The second was born in London in 1600 and died in Isle of Wight County in 1669.",
+   "more": "The third was born in Isle of Wight County in 1635.",
+   "src": "Family tree",
+   "ppl": [
+    "P121",
+    "P112",
+    "P102"
+   ],
+   "names": {
+    "P121": "John Brewer (1565–1635)",
+    "P112": "John Brewer (1600–1669)",
+    "P102": "John Brewer (1635–1705)"
+   },
+   "from": "London, England",
+   "to": "Isle of Wight County, Virginia",
+   "places": [
+    {
+     "n": "London, England",
+     "at": [
+      51.5,
+      -0.12
+     ],
+     "t": "Two of them were born here"
+    },
+    {
+     "n": "Isle of Wight County, Virginia",
+     "at": [
+      36.9,
+      -76.71
+     ],
+     "t": "All three died here"
+    }
+   ]
+  },
+  {
+   "id": "M29",
+   "b": "ledford",
+   "tree": 1,
+   "who": "John McConnell",
+   "note": "John McConnell was born in northern Ireland in 1721 and died in Iredell County, North Carolina, in 1801.",
+   "more": "His daughter Mary Catherine was born in Virginia in 1741. She married into the Davidson family.",
+   "src": "Family tree",
+   "ppl": [
+    "P104",
+    "P097"
+   ],
+   "names": {
+    "P104": "John McConnell",
+    "P097": "Mary Catherine McConnell"
+   },
+   "from": "Northern Ireland",
+   "to": "Iredell County, North Carolina",
+   "places": [
+    {
+     "n": "Northern Ireland",
+     "at": [
+      54.6,
+      -6.8
+     ],
+     "t": "John was born here in 1721",
+     "k": "area"
+    },
+    {
+     "n": "Virginia",
+     "at": [
+      37.5,
+      -78.6
+     ],
+     "t": "Mary Catherine was born here in 1741",
+     "k": "area"
+    },
+    {
+     "n": "Iredell County, North Carolina",
+     "at": [
+      35.8,
+      -80.87
+     ],
+     "t": "John died here in 1801"
+    }
+   ]
+  }
+ ],
+ "map": {
+  "M02": {
+   "tl": "Thomas Harris died at Chelsea, Massachusetts, in 1634.",
+   "storyNote": "Thomas Harris died at Chelsea, Massachusetts, in 1634."
+  }
+ },
+ "moves": []
+}
