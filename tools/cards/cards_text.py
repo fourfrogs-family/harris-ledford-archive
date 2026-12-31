@@ -46,7 +46,7 @@ CARDS = [
          back='Deacon pitched for the town team in Dunlap, Kansas, with his brother Isaac on the same side. A big-league scout '
               'signed him, but before training began a runaway team of horses broke his ankle. He became a tall, red-headed '
               'square-dance caller, farmed 240 acres in Chase County, and drove one of the first cars around: a 1914 Maxwell. '
-              'He was a son of [[P016|Winfield Scott Harris]].',
+              'He was a son of Oscar Jennings Harris.',
          stats=[('Known as', 'Deacon'), ('Position', 'Pitcher'), ('Ride', '1914 Maxwell'), ('Farm', '240 acres, Chase County')],
          src='From John Carl Harris’s family notes.'),
     dict(id='winfield', role='Homesteader', branch='harris', pid='P016', name='Winfield Scott Harris',
