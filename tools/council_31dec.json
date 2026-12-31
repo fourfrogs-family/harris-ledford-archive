@@ -1,0 +1,41 @@
+{
+ "moments": true,
+ "edits": [
+  [
+   [
+    "cards.html"
+   ],
+   "He was a son of [[P016|Winfield Scott Harris]].",
+   "He was a son of Oscar Jennings Harris."
+  ],
+  [
+   [
+    "tools/cards/cards_text.py"
+   ],
+   "'He was a son of [[P016|Winfield Scott Harris]].'",
+   "'He was a son of Oscar Jennings Harris.'"
+  ],
+  [
+   [
+    "album-records-data.js"
+   ],
+   "[\"Leonard Stenson Harris\", \"P008\", \"harris\"], [\"Winfield Scott Harris\", \"P016\", \"harris\"]], \"kind\": \"other\", \"k\": \"Land record\"}",
+   "[\"Leonard Stenson Harris\", \"P008\", \"harris\"], [\"Winfield Scott Harris\", \"P016\", \"harris\"]], \"kind\": \"other\", \"k\": \"Directory\"}"
+  ],
+  [
+   [
+    "wheel*.html",
+    "storymap*.html"
+   ],
+   "Land record · 1903",
+   "Directory · 1903"
+  ],
+  [
+   [
+    "site-search-data.js"
+   ],
+   "Winfield Scott Harris; Land record; Lizzie Harris and her son Leonard",
+   "Winfield Scott Harris; Directory; Lizzie Harris and her son Leonard"
+  ]
+ ]
+}
