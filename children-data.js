@@ -1,7 +1,15 @@
 /* Number of children on the Wheel (Halley, 30 Dec 2026: exact numbers): only families whose total a record gives,
-   as marked complete by the Research frog (/mnt/project-files/wheel-facts-30dec/trades-and-children-v1.md).
+   as marked complete by the Research frog (30 Dec) or counted from the whole family found (31 Dec).
    Everyone else shows no number. wheel-patterns.js reads this; tools/wheel_patterns_19dec.py loads it. */
 window.FF_CHILDREN_TOTALS = {
+ "P008": {
+  "n": 5,
+  "source": "censuses of 1910, 1920 and 1930"
+ },
+ "P009": {
+  "n": 5,
+  "source": "censuses of 1910, 1920 and 1930"
+ },
  "P012": {
   "n": 13,
   "source": "Family story \"Thirteen children\": eight sons and five daughters",
@@ -11,5 +19,37 @@ window.FF_CHILDREN_TOTALS = {
   "n": 13,
   "source": "Family story \"Thirteen children\": eight sons and five daughters",
   "unit": "named in family account"
+ },
+ "P017": {
+  "n": 1,
+  "source": "1900 US census: 1 born, 1 living",
+  "unit": "born",
+  "living": 1
+ },
+ "P018": {
+  "n": 2,
+  "source": "1900 US census: 2 born, 2 living",
+  "unit": "born",
+  "living": 2
+ },
+ "P019": {
+  "n": 2,
+  "source": "1900 US census: 2 born, 2 living",
+  "unit": "born",
+  "living": 2
+ },
+ "P025": {
+  "n": 6,
+  "source": "1910 US census: 6 born, 6 living",
+  "unit": "born",
+  "living": 6
+ },
+ "P042": {
+  "n": 14,
+  "source": "the family headstone"
+ },
+ "P043": {
+  "n": 14,
+  "source": "the family headstone"
  }
 };
