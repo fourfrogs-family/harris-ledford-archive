@@ -1385,6 +1385,8 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
 .fr-th.paper small { display:block; margin-bottom:6px; padding-bottom:4px; border-bottom:2px solid rgba(42,26,44,.6); font:600 15px/1.2 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
 .fr-tx { display:flex; flex-direction:column; gap:3px; padding:8px 10px 10px; }
 .fr-k { display:flex; flex-wrap:wrap; align-items:center; gap:2px 6px; font:600 15px/1.2 Inter,sans-serif; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+li:not(.fr-feat) > .fr-it > .fr-tx { flex:1 1 auto; } .fr-grid > .fr-feat .fr-tx { padding-bottom:10px; } .fr-tx > .fr-y { margin-top:auto; padding-top:2px; font:500 15px/1.3 Inter,sans-serif; color:var(--muted); }   /* DATE-LINE-31DEC */
+.fr-k { flex-wrap:nowrap !important; } .fr-k > span { min-width:0; } @media (max-width:360px) { .fr-k { letter-spacing:0 !important; text-transform:none !important; } html.ff-big .fr-grid.fr-grid { grid-template-columns:minmax(0,1fr) !important; } html.ff-big .fr-grid > li { grid-column:auto !important; } }
 .fr-k i { width:8px; height:8px; border-radius:50%; background:var(--c, #4a4250); flex:none; }
 .fr-t { font:600 15px/1.3 Inter,sans-serif; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .fr-grid > li.fr-feat { grid-column:span 2; grid-row:span 2; }
@@ -1476,12 +1478,8 @@ html.ff-big .fr-grid { grid-template-columns:repeat(auto-fill, minmax(200px, 1fr
 .pd-h { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.3em; font-weight: 700; font-size: 18px; line-height: 1.15; }
 .pd-pic { position: relative; display: block; height: var(--pic); overflow: hidden; background: #efe8da; flex: none; }
 .pd-pic > img { position: absolute; inset: 0; margin: auto; max-width: calc(100% - 12px); max-height: calc(100% - 12px); object-fit: contain; }
-.pd-mini { position: absolute; inset: 6px; overflow: hidden; padding: 8px 10px; background: #f6f3ec; box-shadow: 0 1px 3px rgba(42,26,44,.28); text-align: center; }
-.pd-mini small { display: block; padding-bottom: 3px; border-bottom: 1px solid #1d1b19; font: 600 15px/1.3 Inter, system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
-.pd-mini b { display: block; margin: 8px 0 6px; font-size: 17px; line-height: 1.1; text-transform: uppercase; }
-.pd-mini i { display: block; font-style: normal; font-size: 15px; line-height: 1.3; }
-.pd-mini .bd { display: block; margin-top: 8px; font-size: 15px; line-height: 1.4; text-align: justify; hyphens: auto; }
-.pd-st:not(.lead) .pd-mini .bd { display: none; }
+/* REAL-CLIPPINGS-31DEC: an article without a scan has no frame; its words use the same room, so slots keep one size */
+.pd-st.words .pd-t { -webkit-line-clamp: 9; height: calc(var(--pic) + 6px + 5.25em); font-size: 16px; }
 .pd-t { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; height: 5.6em; font-size: 15px; line-height: 1.4; text-align: justify; hyphens: auto; }
 .pd-t::first-letter { font-weight: 700; font-size: 1.15em; line-height: 0; }   /* FQC-029 (18 Dec): the bold first letter a little taller, on the same baseline; line spacing unchanged */
 .pd-m { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; height: 1.35em; overflow: hidden; font: 500 15px/1.35 Inter, system-ui, sans-serif; color: #4a4250; white-space: nowrap; }
@@ -1534,6 +1532,10 @@ html.ff-big #viewer.np .zoom-box { zoom: .8; }   /* Bigger text zooms the page; 
 #viewer .v-art p { margin: 0 0 .7em; text-align: justify; hyphens: auto; }
 #viewer .v-art .ct { font: 500 15px/1.45 Inter, system-ui, sans-serif; color: #4a4250; text-align: left; }
 #viewer .v-art .why { font: 600 15px/1.45 Inter, system-ui, sans-serif; color: #7A5A12; text-align: left; }
+/* REAL-CLIPPINGS-31DEC: a summary reads as a note, never as a page of newsprint */
+#viewer.np .v-art.note:not([hidden]) { background: #fff; box-shadow: none; border-radius: 10px; font-family: Inter, system-ui, sans-serif; }
+#viewer .v-art.note h4 { margin: 0 0 8px; font-size: 1.35em; line-height: 1.2; text-align: left; text-transform: none; }
+#viewer .v-art.note p { text-align: left; hyphens: manual; }
 #viewer .v-marks:not([hidden]) { display: block; position: absolute; pointer-events: none; z-index: 2; }
 #viewer .v-marks i { position: absolute; background: rgba(250, 214, 46, .45); mix-blend-mode: multiply; border-radius: 2px; box-shadow: 0 0 0 2px rgba(250, 214, 46, .45); }
 #viewer mark, #viewer .v-art mark { background: #fbe36a; color: inherit; padding: 0 .08em; border-radius: 2px; }
@@ -2006,10 +2008,25 @@ try{await b.finished}catch(e){return};old=next
 }if(r===run)node.innerHTML=face(d)}
 const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.className='d';board.append(e);return e});
 
+ /* FACT-STEADY-31DEC */
+ function steady(){
+   const p=caption, stack=p.parentNode;
+   if(!root.isConnected||!stack.offsetParent||!deck.length)return;
+   stack.style.minHeight='';
+   const ghost=p.cloneNode(false); ghost.removeAttribute('id'); ghost.removeAttribute('role'); ghost.className='reserve'; ghost.setAttribute('aria-hidden','true');
+   stack.append(ghost);
+   let h=parseFloat(getComputedStyle(stack).minHeight)||0;
+   for(const f of deck){ghost.innerHTML=f.html||opts.esc(f.text||f.t);h=Math.max(h,Math.ceil(ghost.offsetHeight)+1)}
+   ghost.remove(); stack.style.minHeight=h+'px';
+ }
+ let wait=0; const later=()=>{clearTimeout(wait);wait=setTimeout(steady,120)};
+ if(window.FFRevealWatch)window.FFRevealWatch.disconnect();
+ window.FFRevealWatch=new ResizeObserver(later); window.FFRevealWatch.observe(root.querySelector('.ff-copy'));
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
  function deal(){
    deck=round(pool,seed);
    deck[deck.length-2].t=opts.one;
-   counter.deal(deck.length, show);
+   counter.deal(deck.length, show); steady();
  }
  function show(i){
    index=i;run++;const f=deck[i],num=number(f);
@@ -2039,7 +2056,6 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 };
 })();
 </script>
-<!-- FAMILY-MOMENT-31DEC --><script src="moments-data.js?v=44de5f27"></script><script src="family-moments.js?v=dad645e5"></script>
 <main id="view-cards">
 <!-- FINDS-ROOM-14DEC: built by tools/finds_room_14dec.py (Council Finds review, 14 Dec 2026). Do not edit by hand. -->
   <h1 class="sronly">Discoveries</h1>
@@ -2408,7 +2424,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   if (/^gazette-[0-9]+[.]jpg$/.test(item.img)) item.img += '?r=878fd14';
 });
 </script>
-<script src="family-media-list.js?v=f9cc419c"></script><script src="ff-family-media.js?v=c1edcabf"></script>
+<script src="family-media-list.js?v=f9cc419c"></script><script src="ff-family-media.js?v=5df5987a"></script>
 <script src="papers-text.js?v=b9eb6435"></script><script src="ff-highlight-boxes.js?v=6711eba5"></script>
 <script src="album-records-data.js?v=b5cc67d1"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
@@ -2699,7 +2715,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   function shelfAsList(box) {
     var L = shelf.list, extra = shelf.extra || [], S = L.concat(extra), n = Math.min(S.length, arx.books), h = '', open = false;
     for (var i = 0; i < n; i++) {
-      var x = S[i], lab = i < L.length ? shelf.label[i] : (i === L.length || S[i - 1].kind !== x.kind ? x.kind : '');
+      var x = S[i], lab = i < L.length ? shelf.label[i] : x.lab || '';
       if (lab) { h += (open ? '</ul>' : '') + '<h2 class="li-h">' + esc(lab) + '</h2><ul class="li-ul">'; open = true; }
       var who = i < L.length ? (x.who || []).map(function (id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }).filter(function (p) { return p && has(p.br); }) : [];
       h += '<li><span class="ar-dot" style="background:' + col(x.b) + '" aria-hidden="true"></span><span class="li-b">' +
@@ -4738,10 +4754,10 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     L.forEach(function (x) { by[ppSec(x)].push(x); });
     var order = by.news.concat(by.wed, by.obit, by.cook, by.travel);
     if (L.length) {   // the front page: the story with the most family in it leads, then the best of each section
-      var score = function (x) { return pdWho(x).length * 10 + (pdScan(x) || !x.img ? 3 : 0) + (x.y ? 1 : 0); };
+      var score = function (x) { return (pdScan(x) ? 1000 : 0) + pdWho(x).length * 10 + (x.y ? 1 : 0); };   // REAL-CLIPPINGS-31DEC: an article with its clipping always comes before one without
       var best = function (a) { return a.slice().sort(function (p, q) { return score(q) - score(p) || (p.y || 9999) - (q.y || 9999); }); };
       var lead = best(order)[0], front = [lead], want = pdFrontN();
-      ['obit', 'wed', 'news', 'cook', 'travel'].forEach(function (s) { var c = best(by[s]).filter(function (x) { return front.indexOf(x) < 0; })[0]; if (c && front.length <= want) front.push(c); });
+      ['obit', 'wed', 'news', 'cook', 'travel'].forEach(function (s) { var c = best(by[s]).filter(function (x) { return front.indexOf(x) < 0 && pdScan(x); })[0]; if (c && front.length <= want) front.push(c); });
       best(order).forEach(function (x) { if (front.length <= want && front.indexOf(x) < 0) front.push(x); });
       pages.push({ sec: 'front', items: front, from: 1 });
     }
@@ -4756,7 +4772,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   }
   function pdPic(x) {
     if (pdScan(x)) { var th = (typeof frThumb === 'function' && frThumb(x.img)) || x.img; return '<img data-ffpic src="' + esc(th) + '" alt="" loading="lazy" decoding="async">'; }
-    return '';
+    return '';   // REAL-CLIPPINGS-31DEC: no scan, no picture; never a drawn clipping
   }
   var PD_PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   function pdSlot(x, lead) {
@@ -4764,8 +4780,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       m = w.filter(function (q) { return !q[1]; }).map(function (q) { return q[0]; }).filter(function (s, k, a) { return a.indexOf(s) === k; }).length, when = x.y ? String(x.y) : 'Undated', paper = pdPaper(x),
       tag = (n ? n + (n === 1 ? ' person' : ' people') + ' linked' : '') + (m ? (n ? ', ' + m + ' more named' : m + (m === 1 ? ' person' : ' people') + ' named') : ''),
       chip = n + m ? (n + m) + (n + m === 1 ? ' person' : ' people') : '';   // PAIR-A-COUNT-22DEC: the card shows everyone the clipping names, as its People list does (short, so the paper's name keeps its room); the label and tooltip say how many are linked
-    return '<button type="button" class="pd-st' + (lead ? ' lead' : '') + '" role="listitem" data-pp="' + ppGlobal(x) + '" aria-label="' + esc(x.head + ', ' + when + (tag ? ', ' + tag : '')) + '">' +
-      '<span class="pd-k">' + esc((pd.curSec === 'front' || pd.curSec === 'all' || !pd.curSec ? PD_KIND[ppSec(x)] + ' · ' : '') + when) + '</span><span class="pd-h">' + esc(x.head) + '</span><span class="pd-pic">' + pdPic(x) + '</span>' +
+    return '<button type="button" class="pd-st' + (lead ? ' lead' : '') + (pdScan(x) ? '' : ' words') + '" role="listitem" data-pp="' + ppGlobal(x) + '" aria-label="' + esc(x.head + ', ' + when + (tag ? ', ' + tag : '')) + '">' +
+      '<span class="pd-k">' + esc((pd.curSec === 'front' || pd.curSec === 'all' || !pd.curSec ? PD_KIND[ppSec(x)] + ' · ' : '') + when) + '</span><span class="pd-h">' + esc(x.head) + '</span>' + (pdScan(x) ? '<span class="pd-pic">' + pdPic(x) + '</span>' : '') +
       '<span class="pd-t">' + esc(pdText(x)) + '</span><span class="pd-m"><span class="pa">' + esc(paper) + '</span>' + (chip ? '<span class="pp" title="' + esc(tag) + '">' + PD_PERSON + esc(chip) + '</span>' : '') + '</span></button>';
   }
   function pdRender() {
@@ -4807,8 +4823,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       bx: pdScan(x) ? (PD_TX.boxes[pdBase(x.img)] || []) : [], names: pdNames(x), art: ''
     };
     if (!pdScan(x)) {
-      d.art = '<p class="ms">' + esc(paper || 'Newspaper') + (x.date ? ' · ' + esc(x.date) : x.y ? ' · ' + x.y : '') + '</p><h4 class="lb">' + esc(x.head) + '</h4>' + (x.deck ? '<p class="dk">' + esc(x.deck) + '</p>' : '') +
-        (held ? '<p>' + spText({ d: x.cap || '', who: pdWho(x).map(function (w) { return w[1]; }).filter(Boolean), yr: x.y }) + '</p><p class="why">'+(x.summaryOnly ? 'This is a summary of the newspaper item.' : 'This clipping is still under copyright, so its story is told in brief here.')+'</p><p class="ct">' + esc(x.cite || '') + '</p>'
+      d.note = !x.body; d.art = (x.body ? '<p class="ms">' + esc(paper || 'Newspaper') + (x.date ? ' · ' + esc(x.date) : x.y ? ' · ' + x.y : '') + '</p>' : '') + '<h4 class="lb">' + esc(x.head) + '</h4>' + (x.deck ? '<p class="dk">' + esc(x.deck) + '</p>' : '') +
+        (held ? '<p>' + spText({ d: x.cap || '', who: pdWho(x).map(function (w) { return w[1]; }).filter(Boolean), yr: x.y }) + '</p><p class="why">We don\u2019t have a copy of this clipping yet.</p><p class="ct">' + esc(x.cite || '') + '</p>'
               : (window.FFLink ? FFLink.paras(x.body || [], pdWho(x).map(function (w) { return w[1]; }).filter(Boolean), '', x.y) : (x.body || []).map(esc)).map(function (t) { return '<p>' + t + '</p>'; }).join('') + (x.note ? '<p class="ct">' + esc(x.note) + '</p>' : '')) +
         (d.sourceUrl ? '<p><a href="' + esc(d.sourceUrl) + '">'+(d.x && d.x.digital ? 'Read the published obituary' : 'View the original newspaper page')+'</a></p>' : '') + (d.x && /^https:\/\/www\.newspapers\.com\/image\/[0-9]+\/$/.test(d.x.sourceUrl2 || '') ? '<p><a href="' + esc(d.x.sourceUrl2) + '">View the earlier notice</a></p>' : '');
     }
@@ -4836,7 +4852,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     VMK.style.left = VIMG.offsetLeft + 'px'; VMK.style.top = VIMG.offsetTop + 'px'; VMK.style.width = VIMG.offsetWidth + 'px'; VMK.style.height = VIMG.offsetHeight + 'px';
     if (VMK.getAttribute('data-for') !== d.f) { VMK.setAttribute('data-for', d.f); VMK.innerHTML = d.bx.map(function (b) { return '<i style="left:' + (b[0] * 100) + '%;top:' + (b[1] * 100) + '%;width:' + (b[2] * 100) + '%;height:' + (b[3] * 100) + '%"></i>'; }).join(''); }
   }
-  function pdArt(d) { VART.innerHTML = d.art; if (pd.hl && !pdHeld(d.x)) pdMark(VART, d.names); }
+  function pdArt(d) { VART.classList.toggle('note', !!d.note); VART.innerHTML = d.art; if (pd.hl && !pdHeld(d.x)) pdMark(VART, d.names); }
   function pdCanMark() {   // names can be marked on a scan on show, in typed text, or in the article's own words; never on a summary or on a scan that needs a sign-in
     var d = viewer.list && viewer.list[viewer.pos]; if (!d || !d.np) return;
     var seen = !d.art && !/^data:/.test(VIMG.src), words = (d.tx && !d.tx.none) || (d.art && !pdHeld(d.x));
@@ -5477,8 +5493,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       : '<span class="fr-th page" style="--c:' + col(o.b) + '" aria-hidden="true"><q>' + esc(frOpening(o)) + '</q></span>';
     var yk = o.y ? String(o.kind === 'photo' || o.kind === 'record' ? (o.x.yl || o.y) : o.y) : '';
     return '<li' + (feat ? ' class="fr-feat"' : '') + '><button type="button" class="fr-it" data-fr="' + esc(o.key) + '">' + th +
-      '<span class="fr-tx"><span class="fr-k"><i style="--c:' + col(o.b) + '" aria-hidden="true"></i><span>' + esc(o.k) + '</span>' + (yk ? '<span>' + esc(yk) + '</span>' : '') + '</span><span class="fr-t">' + (o.x.maybe ? 'Possibly: ' : '') + esc(o.t) + '</span>' +
-      (feat && o.d ? '<span class="fr-d">' + esc(String(o.d).replace(/\s+/g, ' ')) + '</span>' : '') + '</span></button></li>';
+      '<span class="fr-tx"><span class="fr-k"><i style="--c:' + col(o.b) + '" aria-hidden="true"></i><span>' + esc(o.k) + '</span>' + '</span><span class="fr-t">' + (o.x.maybe ? 'Possibly: ' : '') + esc(o.t) + '</span>' +
+      (feat && o.d ? '<span class="fr-d">' + esc(String(o.d).replace(/\s+/g, ' ')) + '</span>' : '') + (yk ? '<span class="fr-y">' + esc(yk) + '</span>' : '') + '</span></button></li>';
   }
   function frScope() {
     var lines = window.FFLines && FFLines.active ? FFLines.active().map(function (k) { return k.split('|')[1]; }) : [];
@@ -5591,8 +5607,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   /* /SURPRISE-OPEN-25DEC */
   /* <!-- /FINDS-ROOM-14DEC --> */
   // Keep this adapter outside the generated room. The original drawer remains a fallback.
-  if (window.FFMoments) { frSurprise = function () { FFMoments.show({ seen: storySeen, has: has, matches: matchesPerson, lines: window.FFLines && FFLines.active ? FFLines.active() : [], people: pick() }); }; }
-  else if (window.FFReveal) {
+  if (window.FFReveal) {
     const card=document.getElementById('fr-sur');
     const legacy=frSurprise;
     const original=card.innerHTML;
@@ -5846,7 +5861,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   /* TAB-BAR-FIXED-15DEC: no scroll on arrival; the Finds tab bar keeps the same place as on its peer pages */
 })();
 </script>
-<script id="picker-arrows-15dec" src="picker-arrows.js?v=a6bc6d31"></script>
+<script id="picker-arrows-15dec" src="picker-arrows.js?v=8d7f80e0"></script>
 <script id="disc-journey-maps-21dec">
 /* Family journey maps on Discoveries (tools/journey_list_21dec.js; Halley 21 Dec 2026: "i didn't see it under discoveries").
    One closer-look map at a time, in the same kind of block as the others; the branches picked on the page are respected. */
