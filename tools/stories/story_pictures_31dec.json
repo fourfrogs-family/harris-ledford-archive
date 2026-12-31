@@ -1,0 +1,100 @@
+{
+ "_about": "Which source image is each story’s picture. Rule: Halley, 31 Dec 2026, \"shouldn't the image for this be the source?\" Applied by story_pictures_31dec.py. Clippings kept in the private store are cut to the part that tells the story: survivor lists, home addresses and people who may be living are left out.",
+ "pictures": {
+  "A small farm in Cincinnati’s 11th Ward": [
+   "img-h9f2g4yzhf.jpg"
+  ],
+  "Eleven days": [
+   "img-kw6i78fsv6.jpg"
+  ],
+  "The stagecoach in the rain": [
+   "img-6k3t48ykv9.jpg"
+  ],
+  "The jailer of McKee": [
+   {
+    "f": "img-hnuphqspp9.jpg",
+    "t": "Lucy E. Lunsford: Her Story, page 2",
+    "k": "Family paper",
+    "c": "Lucy’s story tells about the jailer in the first paragraph under the stars."
+   }
+  ],
+  "Twelve and already working": [
+   {
+    "f": "img-hnuphqspp9.jpg",
+    "t": "Lucy E. Lunsford: Her Story, page 2",
+    "k": "Family paper",
+    "c": "The aunt’s son and his plan to marry are at the top of the page."
+   }
+  ],
+  "“There goes my husband”": [
+   {
+    "f": "img-hnuphqspp9.jpg",
+    "t": "Lucy E. Lunsford: Her Story, page 2",
+    "k": "Family paper",
+    "c": "Lucy and Delia’s walk to the singing school is in the second paragraph under the stars."
+   }
+  ],
+  "Everything came out red": [
+   {
+    "f": "img-hnuphqspp9.jpg",
+    "t": "Lucy E. Lunsford: Her Story, page 2",
+    "k": "Family paper",
+    "c": "The red suit and the wet suitcase are in the middle of the page."
+   }
+  ],
+  "The last man off Summer Street": [
+   {
+    "f": "img-hnuphqspp9.jpg",
+    "t": "Lucy E. Lunsford: Her Story, page 2",
+    "k": "Family paper",
+    "c": "The 1913 flood is in the lower half of the page."
+   }
+  ],
+  "Grandma Trumbull’s drugstore": [
+   "img-mserii2697.jpg"
+  ],
+  "Neighbours on Gordon Avenue": [
+   "img-hvi3qsmwpu.jpg",
+   "img-k8s2z36b3e.jpg"
+  ],
+  "Building the nursing outpost": [
+   {
+    "f": "./images/img-43yh9yxwk2.jpg",
+    "t": "Taylor Ledford at Red Bird",
+    "k": "Photograph",
+    "kd": "1927/1929",
+    "c": "The caption that came with the photo says Taylor helped build this Frontier Nursing Service outpost on Red Bird, in Clay County, Kentucky.",
+    "sx": "Source: Family photo shared on Ancestry by an Ancestry member, 2011"
+   }
+  ],
+  "Thirteen children": [
+   "img-y56q6ihcud.jpg",
+   "img-ix2bxhval5.jpg"
+  ],
+  "Bud at Ivorydale": [
+   "img-kudm9mq7hz.jpg"
+  ],
+  "Over the road, and coon hunting": [
+   "img-ix2bxhval5.jpg"
+  ],
+  "Up the road for work": [
+   "img-y56q6ihcud.jpg"
+  ],
+  "Lucy at one hundred": [
+   "img-9cq322qrgv.jpg"
+  ],
+  "A mare for Rachel": [
+   "img-7p2xw6rpd7.jpg"
+  ],
+  "Two counties on one death record": [
+   "img-6k3t48ykv9.jpg"
+  ],
+  "Al brought his father home": [
+   "img-3bpgbes8w0.jpg"
+  ],
+  "Two notices and a familiar set of names": [
+   "img-w176k6p713.jpg",
+   "img-rslb7gf18s.jpg"
+  ]
+ }
+}
