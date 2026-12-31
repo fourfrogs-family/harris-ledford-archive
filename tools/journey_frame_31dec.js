@@ -9,12 +9,12 @@
 const fs = require('fs'), path = require('path'), root = path.resolve(__dirname, '..'), check = process.argv.includes('--check');
 const GEO = JSON.parse(fs.readFileSync(path.join(__dirname, 'journey_local_31dec.json'), 'utf8'));
 const CFG = {
-  'wagon-road': { frame: [-85.1, -75.7, 34.75, 38.35], box: [-93, -71, 31.5, 42],
+  'wagon-road': { frame: [-85.4, -75.4, 34.95, 38.1], box: [-93, -71, 31.5, 42],
     states_at: [['VIRGINIA', 37.75, -78.3], ['NORTH CAROLINA', 35.72, -78.1], ['TENNESSEE', 35.75, -84.3], ['KENTUCKY', 37.95, -84.1]],
     towns: [['Surry County', 'Surry County, Virginia', 37.12, -76.89, 'l'], ['Moore County', 'Moore County, North Carolina', 35.31, -79.49, 'r'], ['Wilkes County', 'Wilkes County, North Carolina', 36.21, -81.17, 'r'],
       ['Hawkins County', 'Hawkins County, Tennessee', 36.44, -82.95, 'b'], ['Scott County', 'Scott County, Virginia', 36.72, -82.6, 'r'], ['Owsley County', 'Owsley County, Kentucky', 37.41, -83.69, 'r'], ['Clay County', 'Clay County, Kentucky', 37.16, -83.71, 'l']],
     far: { 'mv-m29': { label: 'From Ulster, 1741', say: 'Across the ocean', href: 'across.html?j=M29' } },
-    key: '<li><svg width="26" height="10" aria-hidden="true"><path d="M2 5h22" stroke="#e9e2c8" stroke-width="5" stroke-linecap="round"/><path d="M2 5h22" stroke="#7a5230" stroke-width="1.6" stroke-linecap="round"/></svg>The old wagon roads, roughly</li>' },
+    key: '<li><svg width="26" height="10" aria-hidden="true"><path d="M2 5h22" stroke="#e9e2c8" stroke-width="5" stroke-linecap="round"/><path d="M2 5h22" stroke="#7a5230" stroke-width="1.6" stroke-linecap="round"/></svg>Old roads</li>' },
   'stensons': { frame: [-120.5, -75.5, 38, 50], box: [-135, -62, 30, 60],
     states_at: [['MONTANA', 45.6, -107.6], ['NEBRASKA', 41.2, -99.6], ['CANADA', 50.2, -100]],
     towns: [['Niagara Falls, New York', 'Niagara Falls, New York', 43.1, -79.017, 'b'], ['Milan Township, Illinois', 'Milan Township, Illinois', 41.845, -88.877, 'b'], ['Fairfield, Washington', 'Fairfield, Washington', 47.385, -117.175, 'b']],
