@@ -1,0 +1,313 @@
+{
+ "first": "brewer-tuning-fork",
+ "order": [
+  "brewer-tuning-fork",
+  "harris-fish-truck",
+  "taylor-outpost-photo",
+  "lucy-hundred",
+  "sallie-sally-gibson",
+  "brewer-house-dance",
+  "harris-knight",
+  "photo-q47nqmf4yz"
+ ],
+ "records": [
+  "taylor-ledford-death-notice",
+  "stenson-mother",
+  "stockmann-parents",
+  "leonard-mother",
+  "samuel-harris-stone",
+  "daniel-witness",
+  "which-andrew",
+  "trumbull-marriage"
+ ],
+ "later": [
+  "alfred-stenson-company",
+  "tg-death-date",
+  "ephraim-lunsford-death",
+  "bertha-birthday",
+  "linda-brewer-death",
+  "taylor-divorce"
+ ],
+ "merge": {
+  "leonard-birth-month": "leonard-mother"
+ },
+ "q": {
+  "brewer-tuning-fork": {
+   "q": "Do you remember seeing Joseph Brewer's tuning fork?",
+   "clue": "Joseph taught people to sing in parts and kept the pitch with a tuning fork, a 1999 family account says.",
+   "s3": "Open"
+  },
+  "harris-fish-truck": {
+   "q": "Where was the fish truck headed in this September 1963 photo?",
+   "clue": "Bud Harris hauled live fish for his own lakes and other people's. The photo doesn't say where this load was going.",
+   "s3": "Open",
+   "h": "What seems likely",
+   "inf": "It may be a truck from Bud's fish-hauling business. John Carl Harris's notes say Bud hauled live fish from 1939 to 1976, in partnership with Virgil St. Clair of Oak Harbor, Ohio, to stock his own lakes and other people's.",
+   "alt": [
+    "Still unknown",
+    "Whose truck this was and where it was going."
+   ]
+  },
+  "taylor-outpost-photo": {
+   "q": "Who wrote the date on the Red Bird outpost photo?",
+   "clue": "The caption says 1927 or 1929. Taylor G. Ledford lived from 1882 to 1933, and his grandson of the same name was born in 1932.",
+   "s3": "Open",
+   "h": "What we don't know",
+   "inf": "If the date is right, the photo can't show the grandson, who wasn't born until 1932. The label and the date come from the caption, and we don't know who wrote it.",
+   "alt": null,
+   "s2": "Who dated the photo",
+   "quizfix": [
+    [
+     "Right. The grandson wasn&#x27;t born yet, so if the date is right it&#x27;s the grandfather.",
+     "Right. The grandson wasn&#x27;t born until 1932, so if the date is right it isn&#x27;t him."
+    ]
+   ]
+  },
+  "lucy-hundred": {
+   "q": "What do you remember about Lucy's hundredth birthday?",
+   "clue": "The party was on 30 March 1991 in Hamilton, two days before her birthday. A card you sent counts too.",
+   "s3": "Open"
+  },
+  "sallie-sally-gibson": {
+   "q": "Does a family record connect Sallie of Hyden with Sally of Big Creek?",
+   "clue": "Arch Davidson's 1963 funeral notice names Sallie Gibson of Hyden. A 1969 obituary names Sally Gibson of Big Creek.",
+   "s3": "Records disagree",
+   "h": "What we don't know",
+   "inf": "They may be one woman. The same daughter and son appear in both notices, and Dave and Sally Gibson lived at Big Creek, near Hyden."
+  },
+  "brewer-house-dance": {
+   "q": "Did Joseph Brewer's helpers ever get their dance?",
+   "clue": "He promised the men a dance when his new house was done. His children thought that was unlike him.",
+   "s3": "Open"
+  },
+  "harris-knight": {
+   "q": "Where did the Harris family story about a knight come from?",
+   "clue": "The family tree names a knight, Sir John Harris of Hatherop. A 1934 study calls him a yeoman.",
+   "s3": "Records disagree",
+   "h": "What we don't know",
+   "inf": "The 1934 study calls John Harris of Hatherop a yeoman. The knight was from a different family, in Essex. The step from the New Jersey Harrises back to Connecticut and England isn't proven."
+  },
+  "photo-q47nqmf4yz": {
+   "q": "Who are the two women pictured with Leonard Harris in the 1930s?",
+   "clue": "The caption gives his name and the decade, but not theirs. Naming one is enough.",
+   "s3": "Open"
+  },
+  "alfred-stenson-company": {
+   "q": "Does a service paper name Alfred Stenson's company in the 17th Illinois Infantry?",
+   "clue": "His headstone card says Company K. Two indexes say Company H.",
+   "s3": "Records disagree"
+  },
+  "taylor-ledford-death-notice": {
+   "q": "Does the original March 1933 notice give Taylor Ledford's age or home?",
+   "clue": "A Taylor Ledford is on a list of deaths in the paper of 30 March 1933. Ours died on 3 August that year.",
+   "s3": "Records disagree",
+   "h": "What we don't know",
+   "inf": "Probably not our Taylor (1882–1933). His date of death here is 3 August 1933, four months after the paper came out. If both dates are right, the list means another man.",
+   "alt": [
+    "Still unknown",
+    "Who he was. The 1932 papers name another Taylor Ledford, a brother of Daniel J. Ledford, but nothing ties him to the list."
+   ],
+   "rows": {
+    "The Sentinel-Echo, 8 April 1948": "Looking back fifteen years, it reprints items from the 30 March 1933 issue. Taylor Ledford is on a short list of deaths."
+   },
+   "s2": "The 1933 notice"
+  },
+  "stockmann-wagon-shop": {
+   "q": "Does a tool, a bill or a family story tell you what Henry Stockmann made?",
+   "clue": "Henry was a blacksmith and wagon maker. One object from his shop would help.",
+   "s3": "Open"
+  },
+  "harris-kansas-washington": {
+   "q": "Does a letter place Scott and Lizzie between Dunlap and Spokane County in the 1880s?",
+   "clue": "Their son was born at Dunlap, Kansas, in 1883. By June 1887 they were in Washington Territory.",
+   "s3": "Open"
+  },
+  "lunsford-parents": {
+   "q": "Does a record for John W. Lunsford name his parents?",
+   "clue": "Two of his sisters name William Lunsford and Susan Dixon. No record of John's own does.",
+   "s3": "Open"
+  },
+  "stenson-mother": {
+   "q": "Does a record for Lizzie Stenson name her mother?",
+   "clue": "In 1870 Lizzie, 6, is in John Stenson's house. The name Charlotte comes only from a family tree.",
+   "s3": "Open",
+   "next": [
+    "Her death certificate, Colton, San Bernardino County, California, October 1941, under her later name, Trumbull. California death certificates of that time ask for both parents.",
+    "Her second marriage, to Albert L. Trumbull, July 1903, probably in Portland, Oregon."
+   ],
+   "links": [
+    [
+     "When Lizzie married Albert Trumbull",
+     "mysteries.html?open=trumbull-marriage"
+    ]
+   ]
+  },
+  "stockmann-parents": {
+   "q": "Does a record from Henry Stockmann's early life name either parent?",
+   "clue": "His 1938 death certificate names his father as Herman. One Herman we found was only 14 when Henry was born.",
+   "s3": "Records disagree",
+   "h": "What seems likely",
+   "inf": "His father was a Herman Stockmann, his death certificate says. The Herman who died in 1929 is an unlikely match: he was 14 when Henry was born, and his death report doesn't list Henry.",
+   "alt": [
+    "Still unknown",
+    "Whether the family tree has joined two Stockmann families into one."
+   ]
+  },
+  "leonard-mother": {
+   "q": "Does an early record name Leonard B. Harris's mother, or give his birthday?",
+   "clue": "Two 1900 records name his mother as Susan. The marriage we have is to Ann Jennings, in December 1823.",
+   "s3": "Records disagree",
+   "h": "What we don't know",
+   "inf": "Both 1900 records name Susan, perhaps from the same person, 77 years after he was born. If he was born in August 1823, as the 1900 census says, Andrew married Ann Jennings about four months later. That can't tell us who his mother was.",
+   "alt": [
+    "Still unknown",
+    "Whether the Leonard P. Harris in the will is our Leonard B. Harris, and whether the Andrew who married Ann was his father."
+   ],
+   "addrow": [
+    [
+     "His birthday in the 1900 census",
+     "Born in August 1823, aged 76."
+    ],
+    [
+     "His age on the burial card, 1900",
+     "77 when he died on 26 August 1900, which fits an August birthday."
+    ],
+    [
+     "His birthday in the family tree",
+     "December 1823. One other tree says 1824."
+    ]
+   ],
+   "addnext": [
+    "A family Bible page or a photo of his gravestone, for his birthday."
+   ],
+   "s2": "His mother's name and his birthday",
+   "quiz": false,
+   "sub": [
+    [
+     "Leonard was born about four months earlier.",
+     "That is about four months after August 1823."
+    ]
+   ],
+   "links": [
+    [
+     "The two Andrews",
+     "mysteries.html?open=which-andrew"
+    ]
+   ]
+  },
+  "tg-death-date": {
+   "q": "Does the death record give T.G. Ledford's day of death in August 1999?",
+   "clue": "His obituary says Tuesday, 24 August. The Social Security index says 23 August.",
+   "s3": "Records disagree"
+  },
+  "samuel-harris-stone": {
+   "q": "Does an older copy of Samuel Harris's gravestone show the year clearly?",
+   "clue": "The stone says January 1775, but his will was proved in January 1773.",
+   "s3": "Records disagree"
+  },
+  "ephraim-lunsford-death": {
+   "q": "Is there another record of Ephraim Lunsford's death in December 1878?",
+   "clue": "The death register says 22 December. The family tree says 23 December.",
+   "s3": "Records disagree"
+  },
+  "bertha-birthday": {
+   "q": "Does a birth record give Bertha Ledford's birthday in July 1903?",
+   "clue": "Her gravestone says 3 July. The family tree says 5 July.",
+   "s3": "Records disagree"
+  },
+  "linda-brewer-death": {
+   "q": "Does a 1953 funeral notice give Dolly Brewer's death date?",
+   "clue": "Her headstone and her daughter Lucy say 19 February. The family tree says 19 January.",
+   "s3": "Records disagree"
+  },
+  "tommy-junior": {
+   "q": "Who called Tommy Ledford “Junior” in the family?",
+   "clue": "A 1999 tribute from his children calls him Thomas Ledford Jr. The 1920 census has him in Taylor Ledford's house as a son.",
+   "s3": "Records disagree"
+  },
+  "daniel-witness": {
+   "q": "Does an 1898 signature match another record signed by Taylor's father Daniel?",
+   "clue": "A Daniel Ledford was a witness when Taylor married in 1898. It doesn't say they were related.",
+   "s3": "Open",
+   "h": "What seems likely",
+   "inf": "Taylor's father was named Daniel Ledford: Taylor said so in 1912. The 1898 witness and the 1920 neighbor may be the same man, but the name was common."
+  },
+  "taylor-divorce": {
+   "q": "Does a court record show whether Taylor and Armilda divorced?",
+   "clue": "Armilda was listed as married in May 1910. In January 1912 Taylor told a clerk he was divorced.",
+   "s3": "Open",
+   "h": "What we don't know",
+   "inf": "If they divorced, it was probably between May 1910 and January 1912. No court record has been found.",
+   "alt": null
+  },
+  "which-andrew": {
+   "q": "Which record connects Ann Jennings's husband to the heirs in Jones Harris's will?",
+   "clue": "The 1845 will leaves a share to Andrew Harris's heirs. It doesn't say Andrew was a son.",
+   "s3": "Records disagree",
+   "h": "What we don't know",
+   "inf": "The Andrew in the 1820 census was 16 to 26, so he wasn't the Andrew born in 1765. He may have been Jones Harris's son, because the heirs share alongside Jones's own children. No record says so.",
+   "alt": [
+    "Still unknown",
+    "Which Andrew married Ann Jennings in 1823, and whether Leonard P. Harris in the will is Leonard B. Harris."
+   ],
+   "s2": "A record that joins them",
+   "links": [
+    [
+     "Leonard's mother and birthday",
+     "mysteries.html?open=leonard-mother"
+    ]
+   ],
+   "quizfix": [
+    [
+     "Right. The Andrew born in 1765 would have been 55 in 1820, so he isn&#x27;t our Andrew.",
+     "Right. The Andrew born in 1765 would have been 55 in 1820, so he isn&#x27;t the man in this census."
+    ]
+   ]
+  },
+  "trumbull-marriage": {
+   "q": "Does a marriage return confirm 21 July 1903 for Lizzie and Albert Trumbull?",
+   "clue": "John Carl Harris's notes give that day. The Oregonian of 22 July lists only their licence.",
+   "s3": "Open",
+   "h": "What seems likely",
+   "inf": "21 July 1903, the day in John Carl Harris's family notes, probably in Portland. The Morning Oregonian of 22 July lists their marriage licence, which fits.",
+   "alt": [
+    "Still missing",
+    "The marriage return. A licence isn't proof of a wedding, and the 1912 deed shows only that she used the name Trumbull by then."
+   ],
+   "addrow": [
+    "John Carl Harris's family notes",
+    "Say she moved to Portland and married Albert, called Bert, on 21 July 1903."
+   ],
+   "s2": "Their marriage return",
+   "quiz": false
+  },
+  "lillian-hadger-hedges": {
+   "q": "How did Lillian sign her name before she married Clinton Harris?",
+   "clue": "A 1923 notice says Hadger, or perhaps Hedger. An online tree says Hedges.",
+   "s3": "Records disagree"
+  },
+  "photo-3xni7thehr": {
+   "q": "Who else do you recognize in the picture with Rose and Bud Harris?",
+   "clue": "Only Rose and Bud are named. One more name is enough.",
+   "s3": "Open"
+  },
+  "photo-4i5zbr8jt9": {
+   "q": "Is there a name on the back of this group portrait?",
+   "clue": "It was filed under Hermann Stockmann. We don't know whether he is in it.",
+   "s3": "Open",
+   "h": "What we don't know",
+   "inf": "It was filed under a Hermann Stockmann in John Carl Harris's family tree on Ancestry. That doesn't tell us who the men are, or whether he is one of them.",
+   "alt": null
+  },
+  "photo-xqvgtjt3g5": {
+   "q": "Who is next to Leonard Harris on the left of this group?",
+   "clue": "Leonard is at the far left. You can name or describe anyone else too.",
+   "s3": "Open"
+  },
+  "photo-2ww9wgy2d4": {
+   "q": "Who do you recognize in this Ledford group portrait?",
+   "clue": "It was filed under Taylor Ledford. We don't know whether he is in it.",
+   "s3": "Open"
+  }
+ }
+}
