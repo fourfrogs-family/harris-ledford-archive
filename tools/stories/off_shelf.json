@@ -1,0 +1,117 @@
+{
+ "_about": "What counts as a story: see the rule at the top of off_shelf.py. Edit here, then run it.",
+ "off": {
+  "A small farm in Cincinnati’s 11th Ward": {
+   "why": "repeats one record",
+   "home": "discoveries.html?view=records&photo=images/img-h9f2g4yzhf.jpg"
+  },
+  "Bud at Ivorydale": {
+   "why": "repeats one record",
+   "home": "discoveries.html?view=records&photo=images/img-kudm9mq7hz.jpg"
+  },
+  "Three generations under one roof": {
+   "why": "repeats one record",
+   "home": "wheel.html?person=P014"
+  },
+  "Two census pages and a wedding": {
+   "why": "sets two things side by side",
+   "home": "wheel.html?person=P007"
+  },
+  "The card below Dave’s boots": {
+   "why": "describes a photograph",
+   "home": "discoveries.html?view=album&photo=images/img-bijrixbrzs.jpg"
+  },
+  "Ruth’s name in her father’s will": {
+   "why": "repeats one record",
+   "home": "wheel.html?person=P089"
+  },
+  "George Brewer’s mark": {
+   "why": "repeats one record",
+   "home": "wheel.html?person=P094"
+  },
+  "Two counties on one death record": {
+   "why": "repeats one record",
+   "home": "discoveries.html?view=records&photo=images/img-6k3t48ykv9.jpg"
+  },
+  "Two names on the Milford plaque": {
+   "why": "repeats one record",
+   "home": "wheel.html?person=P111"
+  },
+  "Mary on the second plaque": {
+   "why": "repeats one record",
+   "home": "wheel.html?person=P099"
+  },
+  "Turn the stone around": {
+   "why": "repeats one record",
+   "home": "wheel.html?person=P042"
+  },
+  "One date on two memorials": {
+   "why": "sets two things side by side",
+   "home": "wheel.html?person=P104"
+  },
+  "One regiment, two letters": {
+   "why": "sets two things side by side",
+   "home": "mysteries.html?open=alfred-stenson-company"
+  },
+  "Two notices and a familiar set of names": {
+   "why": "sets two things side by side",
+   "home": "mysteries.html?open=sallie-sally-gibson"
+  }
+ },
+ "notes": {
+  "P014": "The 1950 census found him at 68 with his wife Sally, their daughter Mildred, 14, and Sally’s mother, Hanna Couch, 83. It lists 40 hours of work that week at a lumber mill.",
+  "P042": "The back of his newer stone at Burns-Davidson Cemetery lists his children.",
+  "P089": "Her father, the Rev. Thomas James, left money in his will to his son-in-law Thomas Harris for her (Early Long Island Wills of Suffolk County, 1691–1703, pp. 123 and 125).",
+  "P094": "His will, made in 1741 and proved in 1744, names his wife Alice and his children. He signed it with a mark.",
+  "P099": "Her name is on a plaque that Middletown put up in 2000 to honor the women who helped settle the town.",
+  "P104": "His gravestone gives his age as 80. The Centre Patriots plaque gives 1721 as his birth year and the same date of death.",
+  "P111": "She and Samuel Coley are named together on a 1989 plaque to Milford’s first settlers."
+ },
+ "kept": [
+  "Silas and the militia",
+  "He saw Queen Victoria",
+  "Every kind of boat to Canton",
+  "Forty days on the Elizabeth Bentley",
+  "He kept his word",
+  "The father who never arrived",
+  "Deborah buys the home place",
+  "Eleven days",
+  "The draft club",
+  "The barbed-wire chance",
+  "A grasshopper picnic",
+  "A homestead on the Neosho",
+  "A trade between brothers",
+  "A cabin and a promised dance",
+  "A farm on Hangman Creek",
+  "The college bargain",
+  "Hoe-cakes at seven",
+  "The stagecoach in the rain",
+  "Singing with the sopranos",
+  "The jailer of McKee",
+  "His first ride in an auto",
+  "Grandma Trumbull’s drugstore",
+  "Twelve and already working",
+  "He came for the sale and stayed",
+  "Seven generations",
+  "A licence in Lewistown",
+  "Black Snake John",
+  "The pitcher and the runaway horses",
+  "“There goes my husband”",
+  "Everything came out red",
+  "The last man off Summer Street",
+  "Neighbours on Gordon Avenue",
+  "Washing the banana leaves",
+  "Building the nursing outpost",
+  "Thirteen children",
+  "Hauling fish",
+  "Checkers till milking time",
+  "Over the road, and coon hunting",
+  "Up the road for work",
+  "Lucy at one hundred",
+  "A mare for Rachel",
+  "A debt worth more than the books",
+  "Four sisters come home to a surprise",
+  "Armilda’s farm, ten years apart",
+  "Al brought his father home"
+ ]
+}
