@@ -2,7 +2,7 @@
  "note": "Back then history notes, keyed by Bookshelf story title. Research Desk verified 13 Dec 2026 (project file lore-harvest-13dec/story-back-then-desk-verdicts.md). Applied by tools/stories/story_people.py.",
  "stories": {
   "Silas and the militia": {
-   "ctx": "On 2 July 1776, two days before the Declaration of Independence, New Jersey adopted its first state constitution. It let all inhabitants who met age, property and residency rules vote, and some women and free Black residents did, until a law of 1807 limited voting to \"free, white, male citizens\".",
+   "ctx": "On 2 July 1776, two days before the Declaration of Independence, New Jersey adopted its first state constitution. It let all inhabitants who met age, property and residency rules vote, and some women and free Black residents did, until a law of 1807 limited voting to “free, white, male citizens”.",
    "src": [
     [
      "Library of Congress: New Jersey women gain, then lose, the vote",
@@ -20,7 +20,7 @@
    ]
   },
   "The father who never arrived": {
-   "ctx": "Fevers killed many emigrants on the way over or soon after landing. Typhus spread so easily on crowded ships that people called it \"ship fever\".",
+   "ctx": "Fevers killed many emigrants on the way over or soon after landing. Typhus spread so easily on crowded ships that people called it “ship fever”.",
    "src": [
     [
      "Wikipedia: Epidemic typhus",
@@ -29,7 +29,7 @@
    ]
   },
   "Deborah buys the home place": {
-   "ctx": "Under the old law of coverture, a married woman's property was usually her husband's to control. Ohio gave wives limited rights over their own property and wages only in 1861, eight years after this deed was made out in Deborah's name, and full control in 1887.",
+   "ctx": "Under the old law of coverture, a married woman’s property was usually her husband’s to control. Ohio gave wives limited rights over their own property and wages only in 1861, eight years after this deed was made out in Deborah’s name, and full control in 1887.",
    "src": [
     [
      "Case Western Reserve University: Women's property rights",
@@ -38,7 +38,7 @@
    ]
   },
   "The draft club": {
-   "ctx": "Under the federal draft law of March 1863, a drafted man could hire a substitute or pay $300 to be let off. That led to the bitter saying \"rich man's war, poor man's fight\".",
+   "ctx": "Under the federal draft law of March 1863, a drafted man could hire a substitute or pay $300 to be let off. That led to the bitter saying “rich man’s war, poor man’s fight”.",
    "src": [
     [
      "Wikipedia: Enrollment Act",
@@ -47,7 +47,7 @@
    ]
   },
   "The barbed-wire chance": {
-   "ctx": "Joseph Glidden's patent for barbed wire was granted on 24 November 1874. Within a generation, barbed wire had fenced off much of the open range in the West.",
+   "ctx": "Joseph Glidden’s patent for barbed wire was granted on 24 November 1874. Within a generation, barbed wire had fenced off much of the open range in the West.",
    "src": [
     [
      "Wikipedia: Joseph Glidden",
@@ -119,7 +119,7 @@
    ]
   },
   "Grandma Trumbull’s drugstore": {
-   "ctx": "Two years after Lizzie and Bert married, Portland held the Lewis and Clark Centennial Exposition, a world's fair. About 1.6 million paying visitors (2.5 million in all) came in 1905.",
+   "ctx": "Two years after Lizzie and Bert married, Portland held the Lewis and Clark Centennial Exposition, a world’s fair. About 1.6 million paying visitors (2.5 million in all) came in 1905.",
    "src": [
     [
      "Wikipedia: Lewis and Clark Centennial Exposition",
@@ -128,7 +128,7 @@
    ]
   },
   "Seven generations": {
-   "ctx": "At the start of the 1900s an American baby could expect to live about 47 years. Living long enough to know seven generations of one's own family was rare.",
+   "ctx": "At the start of the 1900s an American baby could expect to live about 47 years. Living long enough to know seven generations of one’s own family was rare.",
    "src": [
     [
      "CDC: Life expectancy in the U.S., 1900 to 2018",
@@ -137,7 +137,7 @@
    ]
   },
   "The pitcher and the runaway horses": {
-   "ctx": "For a time Maxwell was one of America's three biggest carmakers. Walter Chrysler took control in 1921, and in 1925 the company became the Chrysler Corporation.",
+   "ctx": "For a time Maxwell was one of America’s three biggest carmakers. Walter Chrysler took control in 1921, and in 1925 the company became the Chrysler Corporation.",
    "src": [
     [
      "Wikipedia: Maxwell Motor Company",
@@ -146,7 +146,7 @@
    ]
   },
   "“There goes my husband”": {
-   "ctx": "Singing schools taught \"shape-note\" singing. Each note of the scale has its own shape, so a whole room could learn to sing in parts without reading ordinary music.",
+   "ctx": "Singing schools taught “shape-note” singing. Each note of the scale has its own shape, so a whole room could learn to sing in parts without reading ordinary music.",
    "src": [
     [
      "Wikipedia: Shape note",
@@ -155,7 +155,7 @@
    ]
   },
   "Everything came out red": {
-   "ctx": "So many families came north from eastern Kentucky to work in Hamilton's factories and paper mills that the town later got the nickname \"Hamiltucky\".",
+   "ctx": "So many families came north from eastern Kentucky to work in Hamilton’s factories and paper mills that the town later got the nickname “Hamiltucky”.",
    "src": [
     [
      "Journal-News (Hamilton): Appalachian culture in Hamilton",
@@ -222,7 +222,7 @@
    ]
   },
   "He kept his word": {
-   "ctx": "Gold was found at Sutter's Mill in California in January 1848. By the end of the rush about 300,000 people had gone west to look for it; those who went in 1849 were called forty-niners.",
+   "ctx": "Gold was found at Sutter’s Mill in California in January 1848. By the end of the rush about 300,000 people had gone west to look for it; those who went in 1849 were called forty-niners.",
    "src": [
     [
      "Wikipedia: California Gold Rush",
@@ -294,7 +294,7 @@
    ]
   },
   "He came for the sale and stayed": {
-   "ctx": "College Hill was first called Pleasant Hill. It was renamed for two colleges founded there in the 1840s and 1850s, Farmers' College and the Ohio Female College.",
+   "ctx": "College Hill was first called Pleasant Hill. It was renamed for two colleges founded there in the 1840s and 1850s, Farmers’ College and the Ohio Female College.",
    "src": [
     [
      "Wikipedia: College Hill, Cincinnati",
