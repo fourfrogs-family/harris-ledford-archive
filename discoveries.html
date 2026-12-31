@@ -176,7 +176,7 @@
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script src="/assets/feedback/ff-feedback.js?v=241562ab" defer></script>
+<script src="/assets/feedback/ff-feedback.js?v=e5cb07f7" defer></script>
 <title>Discoveries: Harris &amp; Ledford Family Archive</title>
 <meta name="robots" content="noindex" />
 <meta property="og:type" content="website" />
@@ -1182,7 +1182,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   /* Controls that fill a clipped frame: the ring sits just inside the edge. */
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
-<script src="family-lines-data.js?v=ff1bc5d4"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=7253725a"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.2/ff-search.js" data-index="site-search-data.js?v=15329035"></script><!-- /SITE-SEARCH-26DEC -->
+<script src="family-lines-data.js?v=ff1bc5d4"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Harris, Lunsford, Ledford & Gibson family"};</script><script src="explore-people-data.js?v=7253725a"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.2/ff-search.js" data-index="site-search-data.js?v=23f65ae3"></script><!-- /SITE-SEARCH-26DEC -->
 <style id="fl-host-css">#fl-host{display:flex;padding:8px 16px;border-bottom:1px solid var(--hair,#e4dccf)}#fl-host>#ff-lines{flex:1 1 0;min-width:0}</style>
 <style id="numbers-fix-13dec">
 /* 06 Numbers QA, 13 Dec 2026: same in all three archives */
@@ -1579,8 +1579,8 @@ html body #fr-sur .ff-row > .ff-act { min-height: 48px; }
 }
 @media (max-width: 999px) and (min-height: 701px) { #viewer.np #v-caption { height: 9.3em; } }
 </style>
-<link rel="stylesheet" href="bookshelf-spines.css?v=83cb946b">
-<script src="bookshelf-spines.js?v=21b2395e"></script>
+<link rel="stylesheet" href="bookshelf-spines.css?v=71d018ab">
+<script src="bookshelf-spines.js?v=f5595b9e"></script>
 <style id="collection-31dec">/* COLLECTION-31DEC */
 #st-list.as-list{background:none;border:0;box-shadow:none;padding:4px 0 0;min-height:0}
 #st-list.as-list::before,#st-list.as-list::after{display:none}
@@ -1778,7 +1778,7 @@ function round(pool,seed){
  return order(pool,()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296));
 }
 
-function prepare({facts,stories,storySeen,branches,people,spText,esc,lines,places}){
+function prepare({facts,stories,storySeen,storyHref,storyDoor,branches,people,spText,esc,lines,places}){
  const pool=[], ids=new Set(people.map(p=>p.id));
  // Halley 19 Dec 1 pm audit: a find is a settled, specific fact about named people. Open questions live in Family Mysteries,
  // vague counts are left out, and every person named is linked to the Wheel.
@@ -1813,7 +1813,7 @@ function prepare({facts,stories,storySeen,branches,people,spText,esc,lines,place
   if(x && +f.n===2675 && raw.includes('Hangman Creek') && x.who?.includes("P032") && x.b==="harris")raw='bought John William Stenson 160 acres on Hangman Creek near Spokane in 1889.';
   if(x){
    body.innerHTML=spText({d:raw,who:x.who});
-   a.href='discoveries.html?view=stories&book='+k;a.book=k;a.label='Read the story';
+   a.href=storyHref(x,k);if(!x.off)a.book=k;a.label=storyDoor(x);
   }else{
    body.innerHTML=raw;
    const link=body.querySelector('a:not([href^="wheel.html?person="])');
@@ -2312,8 +2312,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   </div>
 </div>
 
-<script src="calendar-data.js?v=597ebc1f"></script>
-<script src="discoveries-data.js?v=2d19fb29"></script><script src="ff-linker-data.js?v=a09aa649"></script><script src="ff-linker.js?v=61d418e9"></script><script src="clint-patterns-1812b.js?v=ec0b6222"></script>
+<script src="calendar-data.js?v=cd6019f9"></script>
+<script src="discoveries-data.js?v=21a70505"></script><script src="ff-linker-data.js?v=a09aa649"></script><script src="ff-linker.js?v=61d418e9"></script><script src="clint-patterns-1812b.js?v=0f546433"></script>
 <script src="papers-data.js?v=c0a8fbeb"></script>
 <script>
 (window.DISCOVERY_PAPERS || []).forEach(function (item, i, all) {
@@ -2395,7 +2395,11 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   function matchesPerson(ids, branch) {
     return !selectedPerson() || FFLines.keep(ids, branch);
   }
-  function storySeen(x) { return has(x.b) && matchesPerson(x.who || [], x.b); }
+  /* OFF-SHELF-31DEC: a story with "off" is no longer a book (tools/stories/off_shelf.py says why). Its fun fact stays, and leads to its home. */
+  function storyOurs(x) { return has(x.b) && matchesPerson(x.who || [], x.b); }
+  function storySeen(x) { return !x.off && storyOurs(x); }
+  function storyHref(x, k) { return x.off || 'discoveries.html?view=stories&book=' + k; }
+  function storyDoor(x) { var h = x.off || ''; return !h ? 'Read the story' : /view=records/.test(h) ? 'See the record' : /view=papers/.test(h) ? 'See the newspaper' : /view=album/.test(h) ? 'See the photograph' : /^mysteries/.test(h) ? 'See the mystery' : 'See on the Wheel'; }
   function eventSeen(e) {
     return hasEvent(e) && matchesPerson((e.p || []).map(function (q) { return q[1]; }), e.b);
   }
@@ -2530,6 +2534,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     shelf.list.sort(function (a, b) { return (a.y || 9999) - (b.y || 9999); });   // oldest first, undated last (Council 30 Dec)
     shelf.open = -1;
     var wantBook = state.book; state.book = null;
+    var offBook = wantBook === null || wantBook === undefined ? null : (window.DISCOVERY_STORIES || [])[wantBook];   // an old link to a story that is no longer a book opens its home
+    if (offBook && offBook.off) { var shr = new URLSearchParams(location.search).get('share'); if (!shr || storyOurs(offBook)) { location.replace(offBook.off + (shr ? '&share=' + encodeURIComponent(shr) : '')); return; } }
     var S = shelf.list.slice().sort(function(a,b){return a.y-b.y;});
     var ys = S.map(function (x) { return x.y; });
     document.getElementById('st-count').textContent = S.length + (S.length === 1 ? ' story' : ' stories');
@@ -2644,7 +2650,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       if (hit) hit.focus({ preventScroll: true });
     }
   }
-  function bookFlowRun(el) {
+  function bookFlowRun(el, snug) {
+    el.classList.toggle('snug', !!snug);
     var page = el.querySelector('.page'), pic = el.querySelector('.pic');
     if (!page || !pic) return;
     if (el.ffPage == null) {   // the year and branch line moves up beside the place, under the title, on every story
@@ -2686,12 +2693,15 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       }
       if (!imgs.length && pic.offsetHeight > avail + 1) pic.classList.add('tight');   // no room for the year and the note: keep only the share button
     }
-    if (imgs.length && pic.offsetHeight > avail + 1) {   // the picture shrinks to fit the page (at the bottom when the story runs on)
+    if (pic.querySelector('.opx')) FF_SPINES.fit(pic, avail);
+    else if (imgs.length && pic.offsetHeight > avail + 1) {   // the picture shrinks to fit the page (at the bottom when the story runs on)
       var ih = 0; Array.prototype.forEach.call(imgs, function (im) { ih += im.offsetHeight; });
       var per = Math.max(120, Math.floor((avail - (pic.offsetHeight - ih)) / imgs.length));
       Array.prototype.forEach.call(imgs, function (im) { im.style.maxHeight = per + 'px'; });
     }
+    if (!snug && pic.offsetHeight > avail) return bookFlowRun(el, true);   // a very long story is set a little closer, so its button keeps its place
     el.classList.remove('measuring');
+    FF_SPINES.keep(pic, avail);
     Array.prototype.forEach.call(imgs, function (im) { if (!im.complete) im.addEventListener('load', function () { bookFlow(el); }, { once: true }); });
   }
   (function () {
@@ -2988,14 +2998,13 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     el.style.setProperty('--c', col(x.b)); el.setAttribute('data-b', x.b);
     var src = function (f) { return encodeURI(f).replace(/#/g, '%23').replace(/\?/g, '%3F'); };
     // A cloth-bound cover: spine on the left, gilt frame, title stamped in gold. Its inside face is a marbled endpaper.
-    el.innerHTML = '<div class="cover" aria-hidden="true"><div class="cv-front"><div class="cv-frame"><i class="cv-orn">&#10086;</i><span class="cv-t">' + esc(x.t) + '</span><i class="cv-rule"></i><small>' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + '</small></div></div><div class="cv-back"></div></div>' +
+    el.innerHTML = '<div class="cover" aria-hidden="true"><div class="cv-front"><div class="cv-frame"><i class="cv-orn">&#10086;</i><span class="cv-t">' + esc(x.t) + '</span><i class="cv-rule"></i><small>' + (x.y ? esc(x.y) + ' &middot; ' : '') + esc(BRNAME[x.b]) + '</small></div></div><div class="cv-back"></div></div>' +
       '<div class="flyleaf" aria-hidden="true"></div>' +
       '<div class="page"><h3 tabindex="-1">' + esc(x.t) + '</h3>' +
-      '<div class="where">' + (x.pl ? PIN + '<span>' + esc(x.pl) + '</span>' : '') + ssHtml(x) + '</div>' + '<p>' + spText(x) + '</p>' + spWho(x) + spBack(x) + '<div class="pfoot k">' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + ' branch</div></div>' +
-      (x.f && x.f.length ? '<div class="pic">' + x.f.map(function (f, n) { return '<button type="button" class="open" data-view-pic="' + n + '" aria-label="' + esc('Enlarge photo: ' + f.t) + '"><img alt="' + esc(f.t) + '" src="' + src(f.f) + '"></button><button type="button" class="ss-enl" data-view-pic="' + n + '" aria-label="' + esc('Enlarge photo: ' + f.t) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Enlarge photo</button>'; }).join('') +
-        '<div class="pfoot">' + x.f.map(function (f) { return esc([f.t, f.k, f.kd].filter(Boolean).join(' \u00B7 ')); }).join('<br>') + '</div></div>'
+      '<div class="where">' + (x.pl ? PIN + '<span>' + esc(x.pl) + '</span>' : '') + ssHtml(x) + '</div>' + '<p>' + spText(x) + '</p>' + spWho(x) + spBack(x) + '<div class="pfoot k">' + (x.y ? esc(x.y) + ' &middot; ' : '') + esc(BRNAME[x.b]) + ' branch</div></div>' +
+      (x.f && x.f.length ? FF_SPINES.pictures(x.f, esc, src)
         // A story with no picture still opens as two pages: the right-hand page shows the year and asks for a picture.
-        : '<div class="pic blank"><div class="by">' + esc(x.y) + '</div><p>No picture goes with this story yet.</p><a class="btn" href="share.html?kind=photo' + ((x.who || []).filter(function (id) { return SP_BY[id]; })[0] ? '&amp;person=' + encodeURIComponent((x.who || []).filter(function (id) { return SP_BY[id]; })[0]) : '') + '">Add a photo</a></div>');
+        : '<div class="pic blank' + (x.y ? '"><div class="by">' + esc(x.y) + '</div>' : ' noyear">') + '<p>No picture goes with this story yet.</p><a class="btn" href="share.html?kind=photo' + ((x.who || []).filter(function (id) { return SP_BY[id]; })[0] ? '&amp;person=' + encodeURIComponent((x.who || []).filter(function (id) { return SP_BY[id]; })[0]) : '') + '">Add a photo</a></div>');
     // The book comes off the shelf: it flies from its place to the middle of the screen, then its cover swings open.
     // Stepping to the next book, a resize, or "reduce motion" skips the flight and just shows the open book.
     var stage = document.getElementById('bookstage');
@@ -3789,8 +3798,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     if (fw) f(fw.y, 'is the earliest wedding we can put a date on: ' + who(fw) + ', ' + fw.d + ' ' + MN[fw.m - 1] + '.', '', true);
     // from the family stories: only what the story says, with a way to the book
     var tales = []; (window.DISCOVERY_STORIES || []).forEach(function (x, k) {
-      if (x.fact && storySeen(x)) tales.push({ n: x.fact.n, pre: x.fact.pre || '', year: !!x.fact.year, t: esc(x.fact.t) + ' <a href="discoveries.html?view=stories&amp;book=' + k + '" data-book="' + k + '">Read the story</a>.' });
-      if (x.fact2 && storySeen(x)) tales.push({ n: x.fact2.n, pre: x.fact2.pre || '', year: false, t: esc(x.fact2.t) + ' <a href="discoveries.html?view=stories&amp;book=' + k + '" data-book="' + k + '">Read the story</a>.' });   /* wider counter only: factFits() drops it when FACT_WIDE is off */
+      if (x.fact && storyOurs(x)) tales.push({ n: x.fact.n, pre: x.fact.pre || '', year: !!x.fact.year, t: esc(x.fact.t) + ' <a href="' + esc(storyHref(x, k)) + '"' + (x.off ? '' : ' data-book="' + k + '"') + '>' + storyDoor(x) + '</a>.' });
+      if (x.fact2 && storyOurs(x)) tales.push({ n: x.fact2.n, pre: x.fact2.pre || '', year: false, t: esc(x.fact2.t) + ' <a href="' + esc(storyHref(x, k)) + '"' + (x.off ? '' : ' data-book="' + k + '"') + '>' + storyDoor(x) + '</a>.' });   /* wider counter only: factFits() drops it when FACT_WIDE is off */
     });
     // in uniform
     var wars = {}, cards = []; P.forEach(function (p) { (p.mil || []).forEach(function (m) { if (m[1]) (wars[m[0]] = wars[m[0]] || []).push(p); else if (cards.indexOf(p) < 0) cards.push(p); }); });
@@ -3995,7 +4004,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     ['people', 'Ancestors on the Wheel', 'max', function (P) { return P.length ? [P.length, String(P.length)] : null; }],
     ['countries', 'Countries', 'max', function (P) { var n = Object.keys(countryCounts(P)).length; return n ? [n, String(n)] : null; }],
     ['crossings', 'Ocean crossings', 'max', function (P, b) { var n = (window.DISCOVERY_CROSSINGS || []).filter(function (c) { return c.b === b && c.yL; }).length; return [n, String(n)]; }],
-    ['stories', 'Family stories', 'max', function (P, b) { var n = (window.DISCOVERY_STORIES || []).filter(function (x) { return x.b === b; }).length; return [n, String(n)]; }],
+    ['stories', 'Family stories', 'max', function (P, b) { var n = (window.DISCOVERY_STORIES || []).filter(function (x) { return x.b === b && !x.off; }).length; return [n, String(n)]; }],
     ['bride', 'Youngest to marry', 'min', function (P) { var w = ageEvents(P).filter(function (e) { return e.k === 'wed' && !e.q; }).sort(function (x, y) { return x.a - y.a; })[0]; return w ? [w.a, String(w.a), w.p] : null; }],
     ['parent', 'Oldest new parent', 'max', function (P) { var k = ageEvents(P).filter(function (e) { return e.k === 'child' && !e.q; }).sort(function (x, y) { return y.a - x.a; })[0]; return k ? [k.a, String(k.a), k.p] : null; }],
     ['name', 'Longest name', 'max', function (P) { var l = P.slice().sort(function (x, y) { return y.n.replace(/[^A-Za-zÀ-ž]/g, '').length - x.n.replace(/[^A-Za-zÀ-ž]/g, '').length; })[0]; return l ? [l.n.replace(/[^A-Za-zÀ-ž]/g, '').length, l.n.replace(/[^A-Za-zÀ-ž]/g, '').length + ' letters', l] : null; }]
@@ -5449,7 +5458,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       const lines=window.FFLines?.active?.()||[];
       const raw=facts(people);
       try{
-        window.FFReveal({people,branches:SEL().filter(has),lines,stories:window.DISCOVERY_STORIES||[],storySeen,personScope:selectedPerson()?FFExplore.state():null,facts:raw,
+        window.FFReveal({people,branches:SEL().filter(has),lines,stories:window.DISCOVERY_STORIES||[],storySeen:storyOurs,storyHref,storyDoor,personScope:selectedPerson()?FFExplore.state():null,facts:raw,
           one:raw[raw.length-1].t,spText,esc,places:[["Clay County","CLAY_CO_KY",["ledford","lunsford"]],["Hamilton","HAMILTON_OH",["harris","lunsford","ledford"]],["Jackson County","JACKSON_CO_KY",["lunsford"]],["Manchester","MANCHESTER_KY",["ledford"]],["Nottingham","NOTTINGHAM",["harris"]],["Hatherop","HATHEROP",["harris"]],["Kentucky","KENTUCKY",["lunsford","gibson"]],["Cincinnati","CINCINNATI",["harris"]],["Hamilton County","HAMILTON_CO_OH",["harris"]],["Milford","MILFORD_CT",["harris"]],["Middletown","MIDDLETOWN_CT",["harris"]],["Roxbury","ROXBURY_MA",["harris"]],["Big Creek","BIG_CREEK_KY",["ledford"]],["Butler County","BUTLER_CO_OH",["harris","gibson"]],["London","LONDON_ENG",["lunsford"]],["Chard","CHARD",["lunsford"]],["England","ENGLAND",["harris"]],["Iredell County","IREDELL_CO",["ledford"]],["Kings Walden","KINGS_WALDEN",["harris"]],["Leslie County","LESLIE_CO",["gibson"]],["Owsley County","OWSLEY_CO",["lunsford"]],["Prittlewell","PRITTLEWELL",["harris"]],["Estill County","ESTILL_CO",["lunsford"]],["Floyd County","FLOYD_CO_KY",["lunsford"]],["Lewistown","LEWISTOWN_IL",["harris"]],["Madison County","MADISON_CO_KY",["lunsford"]],["New England","NEW_ENGLAND",["harris"]],["New Haven","NEW_HAVEN",["harris"]],["Niagara Falls","NIAGARA_FALLS_NY",["harris"]],["Washington County","WASHINGTON_CO_VA",["ledford"]],["Bear Branch","BEAR_BRANCH_KY",["gibson"]],["Belford","BELFORD",["harris"]],["Blunham","BLUNHAM",["harris"]],["Bristol","BRISTOL_ENG",["harris"]],["Brunswick County","BRUNSWICK_CO_VA",["lunsford"]],["Brutus","BRUTUS_KY",["ledford"]],["Charlestown","CHARLESTOWN_MA",["harris"]],["Chelsea","CHELSEA_MA",["harris"]],["Cohansey","COHANSEY_NJ",["harris"]],["Cumberland County","CUMBERLAND_CO_NJ",["harris"]],["DeKalb County","DEKALB_CO_IL",["harris"]],["Dunlap","DUNLAP_KS",["harris"]],["Framingham","FRAMINGHAM",["lunsford"]],["Illinois","ILLINOIS",["harris"]],["Independence","INDEPENDENCE_KY",["harris"]],["Irvine","IRVINE_KY",["lunsford"]],["Kingston upon Thames","KINGSTON_THAMES",["harris"]],["Kingston","KINGSTON_ONT",["harris"]],["Knott County","KNOTT_CO",["lunsford"]],["Lee County","LEE_CO_KY",["lunsford"]],["Louisa County","LOUISA_CO",["lunsford"]],["Milan Township","MILAN_DEKALB_IL",["harris"]],["North College Hill","NORTH_COLLEGE_HILL",["harris"]],["Peabody","PEABODY_KY",["ledford"]],["Reily","REILY_OH",["harris"]],["Rochford","ROCHFORD",["harris"]],["Rosalia","ROSALIA_WA",["harris"]],["Salem County","SALEM_CO_NJ",["harris"]],["San Bernardino","SAN_BERNARDINO",["harris"]],["Stow Creek","STOW_CREEK_NJ",["harris"]],["Tennessee","TENNESSEE",["lunsford"]],["Woodham Mortimer","WOODHAM_MORTIMER",["harris"]]]});
         fr.sur=[true];
       }catch(error){
@@ -5694,7 +5703,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 /* Family journey maps on Discoveries (tools/journey_list_21dec.js; Halley 21 Dec 2026: "i didn't see it under discoveries").
    One closer-look map at a time, in the same kind of block as the others; the branches picked on the page are respected. */
 (function () {
-  var MAPS = [{"t":"Across the ocean","s":"England and Ireland to America","n":"One family at a time","h":"across.html","b":["harris"]},{"t":"Up the road and home again","s":"Kentucky to Ohio","n":"6 trips","h":"highway.html","b":["harris","lunsford","ledford","gibson"]},{"t":"Out to Kansas and Washington, and back","s":"Ohio to Kansas, Washington and back","n":"5 moves","h":"kansas-palouse.html","b":["harris"]},{"t":"The Stensons go west","s":"England to Illinois and Washington","n":"3 moves","h":"stensons.html","b":["harris"]},{"t":"Down the Great Wagon Road","s":"Virginia and the Carolinas to Kentucky","n":"6 moves","h":"wagon-road.html","b":["ledford","lunsford"]},{"t":"Graveyards","s":"Where they rest","n":"12 graveyards","h":"graveyards.html","b":["harris","lunsford","ledford","gibson"]}];
+  var MAPS = [{"t":"Across the ocean","s":"England and Ireland to America","n":"One family at a time","h":"across.html","b":["harris"]},{"t":"Up the road and home again","s":"Kentucky to Ohio","n":"6 trips","h":"highway.html","b":["harris","lunsford","ledford","gibson"]},{"t":"Out to Kansas and Washington, and back","s":"Ohio to Kansas, Washington and back","n":"5 moves","h":"kansas-palouse.html","b":["harris"]},{"t":"The Stensons go west","s":"England to Illinois and Washington","n":"3 moves","h":"stensons.html","b":["harris"]},{"t":"Down the Great Wagon Road","s":"Virginia and the Carolinas to Kentucky","n":"5 moves","h":"wagon-road.html","b":["lunsford","ledford"]},{"t":"Graveyards","s":"Where they rest","n":"12 graveyards","h":"graveyards.html","b":["harris","lunsford","ledford","gibson"]}];
   function go() {
     var dz = document.getElementById('dz'); if (!dz) return;
     if (document.getElementById('dz-maps')) return;
