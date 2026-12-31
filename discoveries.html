@@ -1579,8 +1579,8 @@ html body #fr-sur .ff-row > .ff-act { min-height: 48px; }
 }
 @media (max-width: 999px) and (min-height: 701px) { #viewer.np #v-caption { height: 9.3em; } }
 </style>
-<link rel="stylesheet" href="bookshelf-spines.css?v=d4bdd636">
-<script src="bookshelf-spines.js?v=755f6447"></script>
+<link rel="stylesheet" href="bookshelf-spines.css?v=84f058d7">
+<script src="bookshelf-spines.js?v=b157c2a3"></script>
 <style id="collection-31dec">/* COLLECTION-31DEC */
 #st-list.as-list{background:none;border:0;box-shadow:none;padding:4px 0 0;min-height:0}
 #st-list.as-list::before,#st-list.as-list::after{display:none}
@@ -2686,7 +2686,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       }
       if (!imgs.length && pic.offsetHeight > avail + 1) pic.classList.add('tight');   // no room for the year and the note: keep only the share button
     }
-    if (imgs.length && pic.offsetHeight > avail + 1) {   // the picture shrinks to fit the page (at the bottom when the story runs on)
+    if (pic.querySelector('.opx')) FF_SPINES.fit(pic, avail);
+    else if (imgs.length && pic.offsetHeight > avail + 1) {   // the picture shrinks to fit the page (at the bottom when the story runs on)
       var ih = 0; Array.prototype.forEach.call(imgs, function (im) { ih += im.offsetHeight; });
       var per = Math.max(120, Math.floor((avail - (pic.offsetHeight - ih)) / imgs.length));
       Array.prototype.forEach.call(imgs, function (im) { im.style.maxHeight = per + 'px'; });
@@ -2988,14 +2989,13 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     el.style.setProperty('--c', col(x.b)); el.setAttribute('data-b', x.b);
     var src = function (f) { return encodeURI(f).replace(/#/g, '%23').replace(/\?/g, '%3F'); };
     // A cloth-bound cover: spine on the left, gilt frame, title stamped in gold. Its inside face is a marbled endpaper.
-    el.innerHTML = '<div class="cover" aria-hidden="true"><div class="cv-front"><div class="cv-frame"><i class="cv-orn">&#10086;</i><span class="cv-t">' + esc(x.t) + '</span><i class="cv-rule"></i><small>' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + '</small></div></div><div class="cv-back"></div></div>' +
+    el.innerHTML = '<div class="cover" aria-hidden="true"><div class="cv-front"><div class="cv-frame"><i class="cv-orn">&#10086;</i><span class="cv-t">' + esc(x.t) + '</span><i class="cv-rule"></i><small>' + (x.y ? esc(x.y) + ' &middot; ' : '') + esc(BRNAME[x.b]) + '</small></div></div><div class="cv-back"></div></div>' +
       '<div class="flyleaf" aria-hidden="true"></div>' +
       '<div class="page"><h3 tabindex="-1">' + esc(x.t) + '</h3>' +
-      '<div class="where">' + (x.pl ? PIN + '<span>' + esc(x.pl) + '</span>' : '') + ssHtml(x) + '</div>' + '<p>' + spText(x) + '</p>' + spWho(x) + spBack(x) + '<div class="pfoot k">' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + ' branch</div></div>' +
-      (x.f && x.f.length ? '<div class="pic">' + x.f.map(function (f, n) { return '<button type="button" class="open" data-view-pic="' + n + '" aria-label="' + esc('Enlarge photo: ' + f.t) + '"><img alt="' + esc(f.t) + '" src="' + src(f.f) + '"></button><button type="button" class="ss-enl" data-view-pic="' + n + '" aria-label="' + esc('Enlarge photo: ' + f.t) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Enlarge photo</button>'; }).join('') +
-        '<div class="pfoot">' + x.f.map(function (f) { return esc([f.t, f.k, f.kd].filter(Boolean).join(' \u00B7 ')); }).join('<br>') + '</div></div>'
+      '<div class="where">' + (x.pl ? PIN + '<span>' + esc(x.pl) + '</span>' : '') + ssHtml(x) + '</div>' + '<p>' + spText(x) + '</p>' + spWho(x) + spBack(x) + '<div class="pfoot k">' + (x.y ? esc(x.y) + ' &middot; ' : '') + esc(BRNAME[x.b]) + ' branch</div></div>' +
+      (x.f && x.f.length ? FF_SPINES.pictures(x.f, esc, src)
         // A story with no picture still opens as two pages: the right-hand page shows the year and asks for a picture.
-        : '<div class="pic blank"><div class="by">' + esc(x.y) + '</div><p>No picture goes with this story yet.</p><a class="btn" href="share.html?kind=photo' + ((x.who || []).filter(function (id) { return SP_BY[id]; })[0] ? '&amp;person=' + encodeURIComponent((x.who || []).filter(function (id) { return SP_BY[id]; })[0]) : '') + '">Add a photo</a></div>');
+        : '<div class="pic blank' + (x.y ? '"><div class="by">' + esc(x.y) + '</div>' : ' noyear">') + '<p>No picture goes with this story yet.</p><a class="btn" href="share.html?kind=photo' + ((x.who || []).filter(function (id) { return SP_BY[id]; })[0] ? '&amp;person=' + encodeURIComponent((x.who || []).filter(function (id) { return SP_BY[id]; })[0]) : '') + '">Add a photo</a></div>');
     // The book comes off the shelf: it flies from its place to the middle of the screen, then its cover swings open.
     // Stepping to the next book, a resize, or "reduce motion" skips the flight and just shows the open book.
     var stage = document.getElementById('bookstage');
