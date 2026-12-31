@@ -1476,7 +1476,12 @@
   "img-fk84icbzmc.jpg": "Sarah H. Trumbull, 78, of Colton for 20 years",
   "img-4dk2ew30dh.jpg": "A pioneer comes home to Rosalia",
   "head:Obituary of Leonard Stenson Harris": "Leonard Stenson Harris, dairyman of College Hill",
-  "head:Story of a Songbird: newspaper feature on Lucy Lunsford": "Story of a Songbird"
+  "head:Story of a Songbird: newspaper feature on Lucy Lunsford": "Story of a Songbird",
+  "img-ceka84xhp3.jpg": "Leonard Harris and a church building fund",
+  "img-gz90l5kc71.jpg": "Margaret Harris ran the office",
+  "img-b8n3rgpjcu.jpg": "Mildred Ledford of Leslie County",
+  "img-kpfv21g5yv.jpg": "Henry Stockmann in the city filings",
+  "img-17d0w1sawi.jpg": "Edith Hodge of London, Kentucky"
  },
  "_about_heads": "Display headlines (Halley 15 Dec 2026 11:56 am PT: no \"Newspaper item\"/\"Obituary of\", no repeated years, gripping like \"Ella's quiet wedding\"). Key = image file or \"head:<original headline>\". Facts come only from the item's own caption; quotes are the clipping's own words.",
  "_about_secs": "Keeper-chosen section for a story (Halley 19 Dec: Cooking and Travel sections). Key = file name or \"head:<original headline>\"; value = news, wed, obit, cook or travel. Wins over the headline rule and any section in papers-data.js.",
