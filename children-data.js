@@ -66,10 +66,10 @@ window.FF_CHILDREN_TOTALS = {
  },
  "P042": {
   "n": 14,
-  "source": "the family headstone"
+  "source": "the family headstone and the 1910 US census"
  },
  "P043": {
   "n": 14,
-  "source": "the family headstone"
+  "source": "the family headstone and the 1910 US census"
  }
 };
