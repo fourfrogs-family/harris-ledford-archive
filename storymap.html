@@ -5384,10 +5384,10 @@ if (/[?&]stop=\d+(?:&|$)/.test(location.search) && !/[?&]view=timeline/.test(loc
     const OV_SUMMARY = "The family left England and the north of Ireland for North America. The earliest families come from John Carl Harris's family tree on Ancestry: the Harrises were in Massachusetts by 1634 and the Brewers in Virginia by 1635. John William Stenson sailed from Liverpool in March 1848, and his father John followed. Henry Stockmann's parents came from Germany too, but when they crossed is not known yet. From the coast the families moved inland by different roads, through New Jersey, the Carolinas, Tennessee and the Kentucky mountains, and all four branches ended up in and around Hamilton, Ohio.";
     const OV_LINE = "From England and Ireland to America; all four branches ended up around Hamilton, Ohio.";  // W5: the one line the panel shows; OV_SUMMARY sits behind the (i)
     const OV_WAVES = [
-      { y0: 1634, y1: 1634, by: 1, b: 'harris', who: 'Harris', from: 'Gloucestershire, England', to: 'Massachusetts', a: [51.742, -1.775], z: [42.392, -71.033] },
-      { y0: 1635, y1: 1635, by: 1, b: 'lunsford', who: 'Brewer', from: 'London', to: 'Virginia', a: [51.507, -0.128], z: [36.91, -76.71] },
-      { y0: 1848, y1: 1850, b: 'harris', who: 'Stenson', from: 'Nottingham, England', to: 'Niagara Falls, New York', a: [52.967, -1.15], z: [43.1, -79.017] },
-      { y0: 1850, y1: 1865, b: 'harris', who: 'Stockmann', from: 'Germany', to: 'Kentucky', a: [51.0, 10.0], z: [38.951, -84.55] },
+      { y0: 1634, y1: 1634, by: 1, b: 'harris', who: 'Harris', from: 'Gloucestershire, England', to: 'Massachusetts', j: 'thomas-harris-1630s', a: [51.742, -1.775], z: [42.392, -71.033] },
+      { y0: 1635, y1: 1635, by: 1, b: 'lunsford', who: 'Brewer', from: 'London', to: 'Virginia', j: 'brewer-virginia', a: [51.507, -0.128], z: [36.91, -76.71] },
+      { y0: 1848, y1: 1850, b: 'harris', who: 'Stenson', from: 'Nottingham, England', to: 'Niagara Falls, New York', j: 'john-william-stenson-1848', a: [52.967, -1.15], z: [43.1, -79.017] },
+      { y0: 1850, y1: 1865, b: 'harris', who: 'Stockmann', from: 'Germany', to: 'Kentucky', j: 'stockmann-kentucky', a: [51.0, 10.0], z: [38.951, -84.55] },
     ];
     function ovWaves() { const l = ovList(); return OV_WAVES.map((w, n) => ({ w, n })).filter((x) => l.includes(x.w.b) && ovLineOn(x.w.b, x.w.who)); }
 
@@ -5425,7 +5425,7 @@ if (/[?&]stop=\d+(?:&|$)/.test(location.search) && !/[?&]view=timeline/.test(loc
       document.querySelectorAll('[data-ov-wave]').forEach((b) => {
         const on = Number(b.dataset.ovWave) === OV.wave;
         const edge = on ? '#2a1a2c' : '#e4dccf';
-        b.style.background = on ? '#F3EFE6' : '#fff'; b.style.borderTopColor = edge; b.style.borderRightColor = edge; b.style.borderBottomColor = edge; b.setAttribute('aria-pressed', String(on));   // the left edge keeps its branch colour
+        b.style.background = on ? '#F3EFE6' : '#fff'; b.style.borderTopColor = edge; b.style.borderRightColor = edge; b.style.borderBottomColor = edge; if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(on));   // the left edge keeps its branch colour
       });
     }
     function ovWaveClear() { OV.wave = -1; if (OV.hl) OV.hl.clearLayers(); ovWaveMarks(); }
@@ -5437,10 +5437,10 @@ if (/[?&]stop=\d+(?:&|$)/.test(location.search) && !/[?&]view=timeline/.test(loc
       const note = every ? 'A filled dot is a place the family was living in that year. A ring is a place they had already left. Tap a dot to see who lived there.'
         : 'Each coloured path follows the family the branch is named for. Short moves between neighbouring places are shown as one stop; each branch\'s own map shows every move. Tap a path to open that branch.';
       const waves = ovWaves();
-      const rows = waves.map(({ w, n }) => `<button type="button" data-ov-wave="${n}" aria-pressed="false" style="display:block;width:100%;text-align:left;padding:9px 12px;border:1px solid #e4dccf;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;cursor:pointer">
+      const rows = waves.map(({ w, n }) => `<a href="across.html?j=${w.j}" data-ov-wave="${n}" style="display:block;width:100%;text-align:left;padding:9px 12px;border:1px solid #e4dccf;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;box-sizing:border-box;text-decoration:none">
             <span class="ovw-route" style="display:block;font:600 15px/1.35 Inter,system-ui,sans-serif;color:#2a1a2c">${escAttr(w.from.charAt(0).toUpperCase() + w.from.slice(1))} &rarr;&nbsp;${escAttr(w.to)}</span>
             <span class="ovw-who" style="display:block;margin-top:2px;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a4250"><span style="white-space:nowrap">${w.by ? 'By ' + w.y1 : w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span> &middot; ${escAttr(w.who)}</span>
-          </button>`).join('');
+          </a>`).join('');
       return `<div role="group" aria-label="What the map shows" style="display:flex;gap:4px;padding:4px;border:1px solid #e4dccf;border-radius:999px;background:#F3EFE6">${seg('journeys', 'Journeys')}${seg('everyone', 'Everyone')}</div>
         ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 15px Inter,system-ui,sans-serif;color:#4a4250">Zoom to</span>${chip('midwest', 'Ohio & Kentucky')}${chip('europe', 'Europe')}${chip('all', 'Whole map')}</div>` : ''}
         <div class="bg-parchmentDark/70 border border-hairline rounded-xl p-4">
@@ -5448,7 +5448,7 @@ if (/[?&]stop=\d+(?:&|$)/.test(location.search) && !/[?&]view=timeline/.test(loc
           <p id="ov-info-text" hidden style="margin:8px 0 0;font:400 15px/1.5 Inter,system-ui,sans-serif;color:#4a4250">Crossings are shown oldest first. ${all && !(window.FFShare && FFShare.on) ? `<span style="display:block;margin:0 0 8px;font-size:15px;line-height:1.6;color:#2a1a2c">${OV_SUMMARY}</span>` : ''}${note}</p>
           ${every ? `<div id="ov-count" style="margin-top:10px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c"></div>` : ''}
         </div>
-        ${rows ? `<p id="ov-hint" style="margin:0;padding:4px 2px 0;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a4250">Tap one to see it on the map</p>${rows}` : ''}`;
+        ${rows ? `<p id="ov-hint" style="margin:0;padding:4px 2px 0;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a4250">Tap one to read its story</p>${rows}` : ''}`;
     }
 
     // Several branches picked: Family lines lists every picked branch's lines, each under its branch name (founder, 12 Dec 2026).
@@ -5505,7 +5505,7 @@ if (/[?&]stop=\d+(?:&|$)/.test(location.search) && !/[?&]view=timeline/.test(loc
       // Text that names an action is the action (founder, 13 Dec 2026)
       panel.querySelectorAll('[data-ov-allon]').forEach((b) => b.addEventListener('click', () => { ovShow(Object.keys(BRANCH_META)); const t = document.getElementById('all-branches-tab'); if (t) t.focus(); }));
       panel.querySelectorAll('[data-ov-zoom]').forEach((b) => b.addEventListener('click', () => ovFit(b.dataset.ovZoom)));
-      panel.querySelectorAll('[data-ov-wave]').forEach((b) => b.addEventListener('click', () => ovShowWave(Number(b.dataset.ovWave))));
+      panel.querySelectorAll('button[data-ov-wave]').forEach((b) => b.addEventListener('click', () => ovShowWave(Number(b.dataset.ovWave))));
       ovWaveMarks();
     }
     function ovFit(what) {
@@ -6434,7 +6434,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)s
 document.addEventListener('click',function(e){if(!p.hidden&&!document.getElementById('tl-key-w').contains(e.target)&&!p.contains(e.target))set(false)});})();
 </script>
 <!-- BIG-JOURNEYS-13DEC -->
-<script src="map-layers-data.js?v=45ce1692"></script>
+<script src="map-layers-data.js?v=6a68f57e"></script>
 <script src="map-explore-data.js?v=b32472f9"></script>
 <script src="/assets/engine/map-layers-1.8.4.js"></script>
 <script>if (window.FFMapLayers) window.ffMapLayers = FFMapLayers.attach({ map: map, sets: [basemaps, americasBasemaps, europeBasemaps] }); if (document.getElementById('ffx-bar') && typeof applyLore === 'function') applyLore();</script>
