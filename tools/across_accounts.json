@@ -276,8 +276,7 @@
    "src": "Family tree",
    "ppl": [
     "P121",
-    "P112",
-    "P102"
+    "P112"
    ],
    "names": {
     "P121": "John Brewer (1565–1635)",
@@ -325,6 +324,12 @@
      "Encyclopedia Virginia: Indentured servants",
      "https://encyclopediavirginia.org/entries/indentured-servants-in-colonial-virginia/"
     ]
+   ],
+   "with": [
+    [
+     "P102",
+     "born in Virginia"
+    ]
    ]
   },
   {
@@ -336,8 +341,7 @@
    "more": "His daughter Mary Catherine was born in Virginia in 1741. She married into the Davidson family.",
    "src": "Family tree",
    "ppl": [
-    "P104",
-    "P097"
+    "P104"
    ],
    "names": {
     "P104": "John McConnell",
@@ -389,6 +393,12 @@
     [
      "Encyclopedia.com: Scots and Scots-Irish",
      "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/immigration-and-immigrants-scots-and-scots-irish"
+    ]
+   ],
+   "with": [
+    [
+     "P097",
+     "his daughter, born in Virginia"
     ]
    ]
   }
