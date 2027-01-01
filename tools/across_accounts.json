@@ -1,5 +1,5 @@
 {
- "_note": "Across the ocean accounts. Edit here, then run node tools/across_accounts.js. A year (y) needs a source for the passage itself; a birth, wedding, land or death year never becomes one. route = the places joined by an approximate path.",
+ "_note": "Across the ocean accounts. Edit here, then run node tools/across_accounts.js. A year (y) needs a source for the passage itself; a birth, wedding, land or death year never becomes one. route = the places joined by an approximate path. slug = the journey's own address (never change one that is live; add an alias instead). facts = who, ship, time, why: t is what this family's records or own account say, u is what was usual at the time, always shown under that heading. bg = where the u facts and the ship's history come from. rt = the route shared with other journeys.",
  "teaser": {
   "text": "John William Stenson was 19 and alone when he sailed from Liverpool in 1848. He was at sea for about forty days.",
   "go": "See his journey"
@@ -12,8 +12,8 @@
    "y": 1848,
    "line": "Sailed from Liverpool, England, for New York",
    "when": "March 1848",
-   "note": "John William was 19 and alone. He wrote that he sailed on the *Elizabeth Bentley*, on her first voyage, with about four hundred passengers. In the fifth week he lived on flour and water baked over the fire.",
-   "more": "After about forty days at sea, a doctor sent him to the hospital on Staten Island, where he spent three days “eating to my heart’s content”.",
+   "note": "John William wrote about the crossing in his memoir. A storm lasted fourteen hours. In the fifth week he lived on flour and water baked over the fire.",
+   "more": "When they landed, a doctor sent him to the hospital on Staten Island, where he spent three days “eating to my heart’s content”.",
    "src": "His own memoir, written 1903 to 1910",
    "ppl": [
     "P032"
@@ -61,14 +61,30 @@
      "Read “Forty days on the Elizabeth Bentley”",
      "discoveries.html?view=stories&book=3"
     ]
-   ]
+   ],
+   "slug": "john-william-stenson-1848",
+   "facts": {
+    "who": {
+     "t": "He was 19 and alone."
+    },
+    "ship": {
+     "t": "The *Elizabeth Bentley*, a full-rigged sailing ship on her first voyage, with about four hundred passengers."
+    },
+    "time": {
+     "t": "About forty days."
+    },
+    "why": {
+     "t": "Once in America, he and his brother and sister saved their wages to bring the rest of the family over."
+    }
+   },
+   "rt": "England to America"
   },
   {
    "id": "M11",
    "b": "harris",
    "tree": 1,
    "who": "John Stenson",
-   "note": "John William Stenson wrote that he and his brother and sister saved their wages to bring the rest of the family over from England. Then letters brought word that their father, John, had sailed.",
+   "note": "John William Stenson wrote that letters brought word that their father, John, had sailed. He and his brother and sister were waiting for him.",
    "more": "John died at Niagara Falls, New York, in September 1850.",
    "src": "His son’s memoir, written 1903 to 1910",
    "ppl": [
@@ -96,6 +112,91 @@
     [
      "Read “The father who never arrived”",
      "discoveries.html?view=stories&book=6"
+    ]
+   ],
+   "slug": "john-stenson-1850",
+   "facts": {
+    "ship": {
+     "u": "A sailing ship, often from Liverpool. Passengers slept below deck and cooked their own food."
+    },
+    "time": {
+     "u": "Five or six weeks under sail."
+    },
+    "why": {
+     "t": "His children were already in America, and were saving to bring him over."
+    }
+   },
+   "bg": [
+    [
+     "National Museum of Ireland: The journey",
+     "https://cms.museum.ie/en-IE/Collections-Research/Folklife-Collections/Folklife-Collections-List-(1)/Other/Emigration/Irish-Emigration-to-America-The-Journey"
+    ],
+    [
+     "University of Essex: Time on the crossing",
+     "https://repository.essex.ac.uk/35902/1/Time%20on%20the%20Crossing%20ReRev.pdf"
+    ]
+   ],
+   "rt": "England to America"
+  },
+  {
+   "id": "STOCK",
+   "line": "In Kentucky by 1865",
+   "b": "harris",
+   "who": "Henry Stockmann’s parents",
+   "note": "The 1900 census says Henry Stockmann’s parents were born in Germany. Henry was born at Independence, Kentucky, on 21 August 1865.",
+   "more": "By the 1880s the Stockmanns were living in Cincinnati, Ohio, across the river.",
+   "src": "1900 census",
+   "ppl": [],
+   "with": [
+    [
+     "P018",
+     "their son"
+    ]
+   ],
+   "from": "Germany",
+   "to": "Independence, Kentucky",
+   "places": [
+    {
+     "n": "Germany",
+     "at": [
+      51,
+      10.3
+     ],
+     "t": "Came from here",
+     "k": "area"
+    },
+    {
+     "n": "Independence, Kentucky",
+     "at": [
+      38.95,
+      -84.55
+     ],
+     "t": "Henry was born here in 1865"
+    }
+   ],
+   "slug": "stockmann-kentucky",
+   "facts": {
+    "who": {
+     "t": "Henry’s mother and father."
+    },
+    "ship": {
+     "u": "Emigrants crossed by steamship and under sail. Most travelled in steerage, the cheapest class, and slept in shared bunks."
+    },
+    "time": {
+     "u": "About two weeks by steamship, or six under sail."
+    },
+    "why": {
+     "u": "Low wages and the price of land sent many German farm families abroad."
+    }
+   },
+   "bg": [
+    [
+     "University of Essex: Time on the crossing",
+     "https://repository.essex.ac.uk/35902/1/Time%20on%20the%20Crossing%20ReRev.pdf"
+    ],
+    [
+     "German History in Documents: Causes of emigration",
+     "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/causes-and-effects-of-emigration-from-germany-1870s-1880s"
     ]
    ]
   },
@@ -141,6 +242,28 @@
      ],
      "t": "Thomas died here in 1634"
     }
+   ],
+   "slug": "thomas-harris-1630s",
+   "facts": {
+    "ship": {
+     "u": "A wooden sailing ship, loaded with food, tools and animals as well as people."
+    },
+    "time": {
+     "u": "Two to three months under sail."
+    },
+    "why": {
+     "u": "Most families on these voyages were Puritans, who wanted to worship in their own way."
+    }
+   },
+   "bg": [
+    [
+     "Historic Ipswich: John Winthrop’s voyage in 1630",
+     "https://historicipswich.net/2025/11/28/winthrop-journal-arabella/"
+    ],
+    [
+     "Puritan migration to New England",
+     "https://en.wikipedia.org/wiki/Puritan_migration_to_New_England_(1620%E2%80%931640)"
+    ]
    ]
   },
   {
@@ -180,6 +303,28 @@
      ],
      "t": "All three died here"
     }
+   ],
+   "slug": "brewer-virginia",
+   "facts": {
+    "ship": {
+     "u": "A wooden sailing ship."
+    },
+    "time": {
+     "u": "Two to three months under sail."
+    },
+    "why": {
+     "u": "Tobacco was Virginia’s fortune. Planters were given 50 acres for each person whose passage they paid."
+    }
+   },
+   "bg": [
+    [
+     "Historic Ipswich: John Winthrop’s voyage in 1630",
+     "https://historicipswich.net/2025/11/28/winthrop-journal-arabella/"
+    ],
+    [
+     "Encyclopedia Virginia: Indentured servants",
+     "https://encyclopediavirginia.org/entries/indentured-servants-in-colonial-virginia/"
+    ]
    ]
   },
   {
@@ -227,6 +372,24 @@
      ],
      "t": "John died here in 1801"
     }
+   ],
+   "slug": "john-mcconnell",
+   "facts": {
+    "ship": {
+     "u": "A wooden sailing ship, usually bound for Philadelphia."
+    },
+    "time": {
+     "u": "About two months under sail."
+    },
+    "why": {
+     "u": "Ulster families left when the linen trade was bad. Most were Presbyterians, and the official church shut them out."
+    }
+   },
+   "bg": [
+    [
+     "Encyclopedia.com: Scots and Scots-Irish",
+     "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/immigration-and-immigrants-scots-and-scots-irish"
+    ]
    ]
   }
  ],
@@ -236,5 +399,31 @@
    "storyNote": "An index of early arrivals puts Thomas Harris at Charlestown in 1630. He died at Chelsea in April 1634."
   }
  },
- "moves": []
+ "moves": [],
+ "rows": [
+  [
+   "Harris",
+   "Gloucestershire, England",
+   "Massachusetts",
+   "thomas-harris-1630s"
+  ],
+  [
+   "Brewer",
+   "London",
+   "Virginia",
+   "brewer-virginia"
+  ],
+  [
+   "Stenson",
+   "Nottingham, England",
+   "Niagara Falls, New York",
+   "john-william-stenson-1848"
+  ],
+  [
+   "Stockmann",
+   "Germany",
+   "Kentucky",
+   "stockmann-kentucky"
+  ]
+ ]
 }
