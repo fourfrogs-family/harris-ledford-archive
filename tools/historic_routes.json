@@ -206,7 +206,10 @@
      "y1": 1787,
      "dashed": true,
      "line": "Prettyman Brewer was born in Moore County, North Carolina, in 1787, the family tree says. The tree places the older Brewers, Lanier and Ambrose, in southern Virginia before that.",
-     "w": "By 1787"
+     "w": "By 1787",
+     "born": [
+      "P051"
+     ]
     },
     {
      "id": "M24",
@@ -226,7 +229,10 @@
      "y1": 1822,
      "dashed": true,
      "line": "Prettyman Brewer’s son Howell was born in Hawkins County, Tennessee, in 1822, the family tree says.",
-     "w": "By 1822"
+     "w": "By 1822",
+     "born": [
+      "P038"
+     ]
     },
     {
      "id": "M17",
@@ -247,7 +253,10 @@
      "y1": 1829,
      "dashed": true,
      "line": "Ephraim and Sarah Lunsford’s son John was born in Clay County, Kentucky, in 1829, the family tree says. Before that the tree places them in Wilkes County, North Carolina.",
-     "w": "By 1829"
+     "w": "By 1829",
+     "born": [
+      "P036"
+     ]
     },
     {
      "id": "M30",
@@ -267,7 +276,10 @@
      "y1": 1838,
      "dashed": true,
      "line": "James Davidson’s daughter Sarah was born in Clay County, Kentucky, in 1838. The family tree says he was born in Scott County, Virginia.",
-     "w": "By 1838"
+     "w": "By 1838",
+     "born": [
+      "P043"
+     ]
     },
     {
      "id": "M25",
