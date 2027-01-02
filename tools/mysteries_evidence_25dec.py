@@ -57,6 +57,7 @@ M = {
    add=[('San Bernardino Sun, June 1912', 'A deed names Sarah Harris Trumbull.', paper(45), A), ('San Bernardino Sun, January 1918', 'Sarah Harris Trumbull and Albert Trumbull are on one land petition.', paper(46), A)],
    next=['Multnomah County, Oregon, marriage records from July 1903.', "Albert's death record. He probably died between January 1918 and January 1920."]),
  'harris-knight': dict(h=L),
+ 'thomas-harris-1630': dict(h=L),
  'lillian-hadger-hedges': dict(h=L, t='Hadger or Hedger, the name in the 1923 notice. Hedges comes only from an online tree.'),
  'photo-3xni7thehr': dict(need='Who are the others with Rose and Bud?'),
  'photo-4i5zbr8jt9': dict(h=L, need="Who are these men? We don't have a date or a place for this one."),
