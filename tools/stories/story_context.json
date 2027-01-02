@@ -28,7 +28,7 @@
     ]
    ]
   },
-  "Deborah buys the home place": {
+  "A deed in Deborah’s name": {
    "ctx": "Under the old law of coverture, a married woman’s property was usually her husband’s to control. Ohio gave wives limited rights over their own property and wages only in 1861, eight years after this deed was made out in Deborah’s name, and full control in 1887.",
    "src": [
     [
@@ -384,6 +384,60 @@
    ]
   },
   "Up the road for work": {
+   "ctx": "Between 1940 and 1970 an estimated 3.2 million people left Appalachia, most of them for cities and towns in the Midwest.",
+   "src": [
+    [
+     "Encyclopedia of Chicago: Appalachians",
+     "https://encyclopedia.chicagohistory.org/pages/1178.html"
+    ]
+   ]
+  },
+  "Lucy’s girlhood on Sand Lick": {
+   "ctx": "A hoe-cake is a simple flat cake of cornmeal, water and salt. The name is often said to come from baking it on the blade of a hoe over an open fire.",
+   "src": [
+    [
+     "Wikipedia: Johnnycake",
+     "https://en.wikipedia.org/wiki/Johnnycake"
+    ]
+   ]
+  },
+  "Lucy, Johnny and the red suit": {
+   "ctx": "The Great Flood of 1913 killed about 360 people in the Miami Valley. Afterwards the Miami Conservancy District built five dry dams and miles of levees, finished in 1922, to protect Dayton, Hamilton and the other river towns.",
+   "src": [
+    [
+     "Miami Conservancy District: History",
+     "https://www.mcdwater.org/about-mcd/the-history-of-mcd"
+    ]
+   ]
+  },
+  "The home place on North Bend Road": {
+   "ctx": "Under the old law of coverture, a married woman’s property was usually her husband’s to control. Ohio gave wives limited rights over their own property and wages only in 1861, eight years after this deed was made out in Deborah’s name, and full control in 1887.",
+   "src": [
+    [
+     "Case Western Reserve University: Women's property rights",
+     "https://scalar.case.edu/19th-at-100/womens-property-rights"
+    ]
+   ]
+  },
+  "Winfield, Lizzie and the stagecoach": {
+   "ctx": "There were no antibiotics yet. In 1900 pneumonia was the leading cause of death in the United States, ahead of tuberculosis.",
+   "src": [
+    [
+     "CDC MMWR: Control of infectious diseases, 1900–1999",
+     "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm4829a1.htm"
+    ]
+   ]
+  },
+  "Forty days, then every kind of boat": {
+   "ctx": "Ships that arrived with sickness aboard were unloaded at the Quarantine on Staten Island. Neighbours who feared the fevers it held burned it to the ground in September 1858.",
+   "src": [
+    [
+     "Wikipedia: Staten Island Quarantine War",
+     "https://en.wikipedia.org/wiki/Staten_Island_Quarantine_War"
+    ]
+   ]
+  },
+  "The Ledfords of Elk Creek": {
    "ctx": "Between 1940 and 1970 an estimated 3.2 million people left Appalachia, most of them for cities and towns in the Midwest.",
    "src": [
     [
