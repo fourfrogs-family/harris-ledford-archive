@@ -200,18 +200,19 @@
   ],
   "recent": [
     {
-      "date": "2 Dec 2026",
-      "title": "The whole family from John Carl Harris's tree",
-      "sub": "Back to 1425, on the Family Wheel",
-      "href": "wheel.html",
-      "icon": "person"
+      "date": "1 Jan 2027",
+      "title": "Thomas Harris, baptized in Cheltenham in 1584",
+      "sub": "On the Family Wheel",
+      "href": "wheel.html?person=P106",
+      "icon": "person",
+      "b": "harris"
     },
     {
-      "date": "2 Dec 2026",
-      "title": "Census pages, draft cards and city directories",
-      "sub": "In Records",
-      "href": "discoveries.html?view=records",
-      "icon": "doc"
+      "date": "1 Jan 2027",
+      "title": "Who sailed on each crossing, and why",
+      "sub": "Across the ocean",
+      "href": "across.html",
+      "icon": "ship"
     }
   ],
   "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it."
