@@ -13,7 +13,7 @@
    "line": "Sailed from Liverpool, England, for New York",
    "when": "March 1848",
    "note": "John William wrote about the crossing in his memoir. A storm lasted fourteen hours. In the fifth week he lived on flour and water baked over the fire.",
-   "more": "When they landed, a doctor sent him to the hospital on Staten Island, where he spent three days “eating to my heart’s content”. He and his brother and sister then saved their wages to bring the rest of the family over.",
+   "more": "When they landed, a doctor sent him to the hospital on Staten Island, where he spent three days “eating to my heart’s content”. He and his brother and sister then saved their wages to bring the rest of the family over. Their father sailed, but died at Niagara Falls before they could meet.",
    "src": "His own memoir, written 1903 to 1910",
    "ppl": [
     "P032"
@@ -58,6 +58,10 @@
    ],
    "links": [
     [
+     "His father’s journey",
+     "across.html?j=john-stenson-1850"
+    ],
+    [
      "Read “Forty days on the Elizabeth Bentley”",
      "discoveries.html?view=stories&book=3"
     ]
@@ -74,7 +78,7 @@
      "t": "About forty days."
     },
     "why": {
-     "t": "Not written down."
+     "t": "His memoir, as we have it, gives no reason."
     }
    },
    "rt": "England to America"
@@ -82,10 +86,9 @@
   {
    "id": "M11",
    "b": "harris",
-   "tree": 1,
    "who": "John Stenson",
-   "note": "John William Stenson wrote that letters brought word that their father, John, had sailed. He and his brother and sister were waiting for him.",
-   "more": "John died at Niagara Falls, New York, in September 1850.",
+   "note": "John William Stenson wrote that he and his brother and sister were saving to bring their father over. Letters brought word that he had sailed, and they were waiting for him.",
+   "more": "John died of a fever at Niagara Falls, New York, in September 1850, before they could meet. John William went there and paid for the funeral.",
    "src": "His son’s memoir, written 1903 to 1910",
    "ppl": [
     "P047"
@@ -105,47 +108,36 @@
       43.09,
       -79.05
      ],
-     "t": "Died here in September 1850"
+     "t": "Where John died, September 1850",
+     "k": "told"
     }
    ],
    "links": [
+    [
+     "How his children saved",
+     "across.html?j=john-william-stenson-1848"
+    ],
     [
      "Read “The father who never arrived”",
      "discoveries.html?view=stories&book=6"
     ]
    ],
    "slug": "john-stenson-1850",
-   "facts": {
-    "ship": {
-     "u": "A sailing ship, often from Liverpool. Passengers slept below deck and cooked their own food."
-    },
-    "time": {
-     "u": "Five or six weeks under sail."
-    },
-    "why": {
-     "t": "His children were already in America, and were saving to bring him over."
-    }
-   },
-   "bg": [
-    [
-     "National Museum of Ireland: The journey",
-     "https://cms.museum.ie/en-IE/Collections-Research/Folklife-Collections/Folklife-Collections-List-(1)/Other/Emigration/Irish-Emigration-to-America-The-Journey"
-    ],
-    [
-     "University of Essex: Time on the crossing",
-     "https://repository.essex.ac.uk/35902/1/Time%20on%20the%20Crossing%20ReRev.pdf"
-    ]
-   ],
-   "rt": "England to America"
+   "facts": {},
+   "rt": "England to America",
+   "top": [
+    "His son’s account",
+    "Sailing year unknown"
+   ]
   },
   {
    "id": "STOCK",
    "line": "In Kentucky by 1865",
    "b": "harris",
    "who": "Henry Stockmann’s parents",
-   "note": "The 1900 census says Henry Stockmann’s parents were born in Germany. Henry was born at Independence, Kentucky, on 21 August 1865.",
-   "more": "By the 1880s the Stockmanns were living in Cincinnati, Ohio, across the river.",
-   "src": "1900 census",
+   "note": "The 1900 census says both of Henry Stockmann’s parents were born in Germany. Their names aren’t known.",
+   "more": "The family tree says Henry was born at Independence, Kentucky, on 21 August 1865.",
+   "src": "1900 census; family tree",
    "ppl": [],
    "with": [
     [
@@ -171,50 +163,31 @@
       38.95,
       -84.55
      ],
-     "t": "Henry was born here in 1865"
+     "t": "Henry was born here in 1865",
+     "k": "tree"
     }
    ],
    "slug": "stockmann-kentucky",
-   "facts": {
-    "who": {
-     "t": "Henry’s mother and father."
-    },
-    "ship": {
-     "u": "Emigrants crossed by steamship and under sail. Most travelled in steerage, the cheapest class, and slept in shared bunks."
-    },
-    "time": {
-     "u": "About two weeks by steamship, or six under sail."
-    },
-    "why": {
-     "u": "Low wages and the price of land sent many German farm families abroad."
-    }
-   },
-   "bg": [
-    [
-     "University of Essex: Time on the crossing",
-     "https://repository.essex.ac.uk/35902/1/Time%20on%20the%20Crossing%20ReRev.pdf"
-    ],
-    [
-     "German History in Documents: Causes of emigration",
-     "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/causes-and-effects-of-emigration-from-germany-1870s-1880s"
-    ]
+   "facts": {},
+   "top": [
+    "1900 census",
+    "Both parents born in Germany"
    ]
   },
   {
    "id": "M02",
    "b": "harris",
-   "tree": 1,
    "who": "Thomas and Elizabeth Harris",
-   "note": "Thomas Harris was born at Hatherop, in Gloucestershire. He died at Chelsea, Massachusetts, on 11 April 1634.",
-   "more": "His wife, Elizabeth Hills, died at Charlestown, Massachusetts, in 1670.",
-   "src": "Family tree",
+   "note": "Thomas Harris was in Massachusetts by October 1630. Records there also call him Thomas Williams. He ran a ferry between Winnisimmet, now Chelsea, and Charlestown. His ship and sailing date aren’t known.",
+   "more": "He had died by March 1633, when his widow Elizabeth and her second husband joined the church at Charlestown.",
+   "src": "Massachusetts court and church records, in the New England Historical and Genealogical Register, 2022",
    "ppl": [
     "P106",
     "P107"
    ],
    "names": {
     "P106": "Thomas Harris",
-    "P107": "Elizabeth Hills",
+    "P107": "Elizabeth Harris",
     "P098": "Daniel Harris"
    },
    "with": [
@@ -223,16 +196,16 @@
      "their son"
     ]
    ],
-   "from": "Hatherop, Gloucestershire, England",
+   "from": "Cheltenham, Gloucestershire, England",
    "to": "Chelsea, Massachusetts",
    "places": [
     {
-     "n": "Hatherop, Gloucestershire, England",
+     "n": "Cheltenham, Gloucestershire, England",
      "at": [
-      51.74,
-      -1.78
+      51.9,
+      -2.07
      ],
-     "t": "Thomas was born here in 1590"
+     "t": "Thomas was baptized here in February 1584"
     },
     {
      "n": "Chelsea, Massachusetts",
@@ -240,29 +213,36 @@
       42.39,
       -71.03
      ],
-     "t": "Thomas died here in 1634"
+     "t": "Thomas ran a ferry from here in 1631"
+    },
+    {
+     "n": "Charlestown, Massachusetts",
+     "at": [
+      42.378,
+      -71.06
+     ],
+     "t": "Elizabeth joined the church here in March 1633"
     }
    ],
    "slug": "thomas-harris-1630s",
    "facts": {
-    "ship": {
-     "u": "A wooden sailing ship, loaded with food, tools and animals as well as people."
-    },
-    "time": {
-     "u": "Two to three months under sail."
-    },
-    "why": {
-     "u": "Most families on these voyages were Puritans, who wanted to worship in their own way."
+    "who": {
+     "h": "In these records"
     }
    },
-   "bg": [
+   "top": [
+    "By October 1630",
+    "Thomas in Massachusetts"
+   ],
+   "line": "In Massachusetts by 1630",
+   "links": [
     [
-     "Historic Ipswich: John Winthrop’s voyage in 1630",
-     "https://historicipswich.net/2025/11/28/winthrop-journal-arabella/"
+     "Read the research",
+     "https://www.americanancestors.org/sites/default/files/2023-01/NEHGR-2022-4-FALL.pdf#page=24"
     ],
     [
-     "Puritan migration to New England",
-     "https://en.wikipedia.org/wiki/Puritan_migration_to_New_England_(1620%E2%80%931640)"
+     "See what the records disagree on",
+     "mysteries.html?open=thomas-harris-1630"
     ]
    ]
   },
@@ -270,13 +250,14 @@
    "id": "M21",
    "b": "lunsford",
    "tree": 1,
-   "who": "The Brewer family",
-   "note": "Three John Brewers follow one another on the family tree. The first was born in London in 1565 and died in Isle of Wight County, Virginia, in 1635. The second was born in London in 1600 and died in Isle of Wight County in 1669.",
-   "more": "The third was born in Isle of Wight County in 1635.",
+   "who": "Three John Brewers",
+   "note": "The family tree gives London, England, as the birthplace of the first two John Brewers. The third was born in what is now Isle of Wight County, Virginia, in 1635.",
+   "more": "The tree says the first died in 1635, the second in 1669 and the third in 1705, all in Isle of Wight County.",
    "src": "Family tree",
    "ppl": [
     "P121",
-    "P112"
+    "P112",
+    "P102"
    ],
    "names": {
     "P121": "John Brewer (1565–1635)",
@@ -300,36 +281,18 @@
       36.9,
       -76.71
      ],
-     "t": "All three died here"
+     "t": "The third was born here in 1635"
     }
    ],
    "slug": "brewer-virginia",
    "facts": {
-    "ship": {
-     "u": "A wooden sailing ship."
-    },
-    "time": {
-     "u": "Two to three months under sail."
-    },
-    "why": {
-     "u": "Tobacco was Virginia’s fortune. Planters were given 50 acres for each person whose passage they paid."
+    "who": {
+     "h": "In the family tree"
     }
    },
-   "bg": [
-    [
-     "Historic Ipswich: John Winthrop’s voyage in 1630",
-     "https://historicipswich.net/2025/11/28/winthrop-journal-arabella/"
-    ],
-    [
-     "Encyclopedia Virginia: Indentured servants",
-     "https://encyclopediavirginia.org/entries/indentured-servants-in-colonial-virginia/"
-    ]
-   ],
-   "with": [
-    [
-     "P102",
-     "born in Virginia"
-    ]
+   "top": [
+    "Family tree",
+    "No sailing recorded"
    ]
   },
   {
@@ -337,8 +300,8 @@
    "b": "ledford",
    "tree": 1,
    "who": "John McConnell",
-   "note": "John McConnell was born in northern Ireland in 1721 and died in Iredell County, North Carolina, in 1801.",
-   "more": "His daughter Mary Catherine was born in Virginia in 1741. She married into the Davidson family.",
+   "note": "John McConnell was born in the northern part of Ireland in 1721 and died in Iredell County, North Carolina, in 1801.",
+   "more": "The tree places his daughter Mary Catherine in Virginia at her birth in 1741. She later married into the Davidson family.",
    "src": "Family tree",
    "ppl": [
     "P104"
@@ -360,15 +323,6 @@
      "k": "area"
     },
     {
-     "n": "Virginia",
-     "at": [
-      37.5,
-      -78.6
-     ],
-     "t": "Mary Catherine was born here in 1741",
-     "k": "area"
-    },
-    {
      "n": "Iredell County, North Carolina",
      "at": [
       35.8,
@@ -379,34 +333,26 @@
    ],
    "slug": "john-mcconnell",
    "facts": {
-    "ship": {
-     "u": "A wooden sailing ship, usually bound for Philadelphia."
-    },
-    "time": {
-     "u": "About two months under sail."
-    },
-    "why": {
-     "u": "Ulster families left when the linen trade was bad. Most were Presbyterians, and the official church shut them out."
+    "who": {
+     "h": "In the family tree"
     }
    },
-   "bg": [
-    [
-     "Encyclopedia.com: Scots and Scots-Irish",
-     "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/immigration-and-immigrants-scots-and-scots-irish"
-    ]
-   ],
    "with": [
     [
      "P097",
      "his daughter, born in Virginia"
     ]
+   ],
+   "top": [
+    "Family tree",
+    "No sailing recorded"
    ]
   }
  ],
  "map": {
   "M02": {
-   "tl": "An index of early arrivals puts Thomas Harris at Charlestown in 1630. He died at Chelsea in April 1634.",
-   "storyNote": "An index of early arrivals puts Thomas Harris at Charlestown in 1630. He died at Chelsea in April 1634."
+   "tl": "Thomas Harris asked to become a freeman of Massachusetts in October 1630. He had died by March 1633.",
+   "storyNote": "Thomas Harris was in Massachusetts by October 1630. Records there also call him Thomas Williams. He ran a ferry between Winnisimmet, now Chelsea, and Charlestown. His ship and sailing date aren’t known."
   }
  },
  "moves": [],
