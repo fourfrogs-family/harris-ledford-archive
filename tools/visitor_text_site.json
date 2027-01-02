@@ -52,6 +52,26 @@
   [
    "(These names come from John Carl Harris's family tree on Ancestry), exactly as entered there\\. No record has been checked for any of them yet, so read them as leads for a genealogist, not as findings\\.",
    "\\1, as entered there."
+  ],
+  [
+   "No record naming (his parents|his mother|her mother) has been seen\\.",
+   "The records found so far don't name \\1."
+  ],
+  [
+   " a family account says 1991, so the year needs checking\\.",
+   " a family account says 1991."
+  ],
+  [
+   " It is likely to hold once the records are checked\\.",
+   ""
+  ],
+  [
+   "Open question: the family tree gives",
+   "The family tree gives"
+  ],
+  [
+   "No known record names (his parents|his mother|her mother)\\.",
+   "The records found so far don't name \\1."
   ]
  ],
  "banned": [

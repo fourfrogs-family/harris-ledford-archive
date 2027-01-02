@@ -366,7 +366,7 @@ def load_crossings(path, anc, people_ids):
 STORY_TOPICS = {
     # The site chat's sort of Clint's stories into the model's topics (6 Dec 2026; 13 Dec additions); the owner can move any.
     'War and soldiers': ['Silas and the militia', 'The draft club'],
-    'Home and land': ['Deborah buys the home place', 'A homestead on the Neosho', 'A trade between brothers', 'A cabin and a promised dance', 'The last man off Summer Street', "A small farm in Cincinnati's 11th Ward", 'He came for the sale and stayed', 'A grasshopper picnic', 'Three generations under one roof', 'Thirteen children'],
+    'Home and land': ['A deed in Deborah’s name', 'A homestead on the Neosho', 'A trade between brothers', 'A cabin and a promised dance', 'The last man off Summer Street', "A small farm in Cincinnati's 11th Ward", 'He came for the sale and stayed', 'A grasshopper picnic', 'Three generations under one roof', 'Thirteen children'],
     'Children': ['Hoe-cakes at seven', 'Twelve and already working', 'Washing the banana leaves', 'The college bargain', 'Singing with the sopranos'],
     'On the move': ['The stagecoach in the rain', '"There goes my husband"', 'Hauling fish', 'Forty days on the Elizabeth Bentley', 'Every kind of boat to Canton', 'A farm on Hangman Creek', 'Neighbours on Gordon Avenue', "Grandma Trumbull's drugstore"],
     'Weddings': ['Everything came out red', 'A licence in Lewistown'],
@@ -382,7 +382,7 @@ TOPIC_OF = {t: k for k, v in STORY_TOPICS.items() for t in v}
 # and mostly ones with a picture. Each becomes st: 1 on its story. If a branch has fewer than 3, Surprise me uses all of it.
 STORY_STARS = [   # Surprise me draws from these (15 Dec 2026 shelf: the first 15 plus 15 new picks)
     'Silas and the militia',
-    'Deborah buys the home place',
+    'A deed in Deborah’s name',
     'A homestead on the Neosho',
     'A trade between brothers',
     'A cabin and a promised dance',
