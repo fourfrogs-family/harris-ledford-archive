@@ -102,7 +102,7 @@ CARDS = [
     # ---------------- Lunsford ----------------
     dict(id='prettyman', role='Pioneer', branch='lunsford', pid='P051', name='Prettyman Brewer',
          photo=None, art='pine',
-         fun='With a first name like Prettyman, who needs a nickname?',
+         fun='With a first name like Prettyman, he never needed a nickname.',
          back='Prettyman was born in Moore County, in the sandhills of North Carolina, in 1787. He took his family west into '
               'the hills of east Tennessee, where his son [[P038|Howell]] was born in 1822, and the Brewers kept moving on '
               'toward the Kentucky hills where Lucy would be born.',
