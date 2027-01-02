@@ -176,4 +176,4 @@ CARDS = [
 ]
 
 # The last pocket of a short deck invites a story (Halley, 4 Dec 2026: keep the Gibson deck short and add this).
-ADD_STORY = {'gibson': 'Know a Gibson story? Share it'}
+ADD_STORY = {'gibson': 'Share a Gibson story'}
