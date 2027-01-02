@@ -39,16 +39,16 @@ SHIP = 'Thomas Harris asked to become a freeman of Massachusetts in October 1630
 OLD = 'Thomas Harris died at Chelsea, then called Winnisimmet, on 11 April 1634, and his widow Elizabeth died at Charlestown in 1670. Their son Daniel, born in Gloucestershire in 1626, would have crossed as a small boy in the years of the Puritan Great Migration.'
 HAT = ('William Harris died at Hatherop in 1599; his son Thomas was born there in 1590. Hatherop is', 'William Harris died at Hatherop in 1599, the family tree says. Hatherop is')
 REC = 'Court and church records, New England Historical and Genealogical Register, fall 2022'
-for f in ['wheel.html', 'wheel-78d7424b9169.html']:
+for f in ['wheel.html'] + [x for x in sorted(glob.glob('wheel-*.html')) if 'trial' not in x]:
     t = rd(f)
     def at(pid): return re.search(r'\{"ahn":\d+,"gen":\d+,"pid":"%s"' % pid, t).group(0)
-    person(f, at('P106'), [('"lifespan":"1590 – 1634"', '"lifespan":"1584 – 1633"'), ('"birthDate":"1590"', '"birthDate":"about 1584"'),
-        ('"birthPlace":"Hatherop, Gloucestershire"', '"birthPlace":"Cheltenham, Gloucestershire"'), ('"deathDate":"11 April 1634"', '"deathDate":"before March 1633"'),
+    person(f, at('P106'), [('"lifespan":"1590 – 1634"', '"lifespan":"1584 – 1633"'), ('"birthDate":"1590"', '"birthDate":"2 February 1584"'),
+        ('"otherNames":""', '"otherNames":"Thomas Williams alias Harris"'), ('"uncertainty":"Working Theory"', '"uncertainty":"Probable"'), ('"birthPlace":"Hatherop, Gloucestershire"', '"birthPlace":"Cheltenham, Gloucestershire"'), ('"deathDate":"11 April 1634"', '"deathDate":"by March 1633"'),
         ('"ageAtDeath":44', '"ageAtDeath":null'), ('"source":"U.S., Find', '"source":"%s; U.S., Find' % REC) if REC not in t else (REC, REC),
         ('"notes":"Likely sailed from England to Charlestown, MA with his family in 1630."', '"notes":"Asked to become a freeman of Massachusetts on 19 October 1630, as Thomas Williams, also called Harris. He ran a ferry between Winnisimmet, now Chelsea, and Charlestown. He had died by March 1633, when his widow Elizabeth joined the Charlestown church. The family tree gives his birth as 1590 at Hatherop and his death as 11 April 1634."'),
-        ('["Born","1590","HATHEROP"],["Died","11 April 1634","CHELSEA_MA"]', '["Baptized","2 February 1584","CHELTENHAM"],["Died","before March 1633","CHELSEA_MA"]')])
+        ('["Born","1590","HATHEROP"],["Died","11 April 1634","CHELSEA_MA"]', '["Baptized","2 February 1584","CHELTENHAM"],["Died","by March 1633","CHELSEA_MA"]')])
     person(f, at('P107'), [('"notes":""', '"notes":"No record found so far gives her maiden name. The family tree calls her Elizabeth Hills."')])
-    person(f, at('P098'), [('"lifespan":"1626 – 1701"', '"lifespan":"1621 – 1701"'), ('"birthDate":"1626"', '"birthDate":"about 1621"'), ('"birthPlace":"Gloucestershire"', '"birthPlace":"Newnham, Gloucestershire"'),
+    person(f, at('P098'), [('"lifespan":"1626 – 1701"', '"lifespan":"1621 – 1701"'), ('"birthDate":"1626"', '"birthDate":"20 September 1621"'), ('"birthPlace":"Gloucestershire"', '"birthPlace":"Newnham, Gloucestershire"'),
         ('"ageAtDeath":75', '"ageAtDeath":80'), ('"source":"U.S., Find', '"source":"%s; U.S., Find' % REC) if t.count(REC) < 2 else (REC, REC),
         ('"notes":""', '"notes":"Baptized at Newnham, Gloucestershire, on 20 September 1621. The family tree gives his birth as 1626."'), ('["Born","1626","GLOUCESTERSHIRE"]', '["Baptized","20 September 1621","GLOUCESTERSHIRE"]')])
 for f in ('calendar.html', 'calendar-data.js'):
@@ -66,8 +66,8 @@ for f in ['clint-patterns-1812b.js']:
     person(f, '{"id":"P106"', [('"b":{"y":1590,', '"b":{"y":1584,'), ('"d":{"y":1634,"q":"","m":4,"d":11}', '"d":{"y":1633,"q":"","m":0,"d":0}')])
     person(f, '{"id":"P098"', [('"b":{"y":1626,', '"b":{"y":1621,')])
 rep('clint-birthplaces-1812b.js', ('["P106","Thomas Harris",["harris"],13,["Hatherop, Gloucestershire",51.742,-1.775,"town"]', '["P106","Thomas Harris",["harris"],13,["Cheltenham, Gloucestershire",51.899,-2.078,"town"]'))
-person('whole-family-data.js', '{"id":"hbbe0da4"', [('"b":["1590","Hatherop, Gloucestershire"],"d":["11 April 1634","Chelsea, Massachusetts"]', '"b":["about 1584","Cheltenham, Gloucestershire"],"d":["before March 1633","Chelsea, Massachusetts"]'), ('"y":"1590–1634"', '"y":"1584–1633"')])
-person('whole-family-data.js', '{"id":"hc770852"', [('"b":["1626","Gloucestershire"]', '"b":["about 1621","Newnham, Gloucestershire"]'), ('"y":"1626–1701"', '"y":"1621–1701"')])
+person('whole-family-data.js', '{"id":"hbbe0da4"', [('"b":["1590","Hatherop, Gloucestershire"],"d":["11 April 1634","Chelsea, Massachusetts"]', '"b":["2 February 1584","Cheltenham, Gloucestershire"],"d":["by March 1633","Chelsea, Massachusetts"]'), ('"y":"1590–1634"', '"y":"1584–1633"')])
+person('whole-family-data.js', '{"id":"hc770852"', [('"b":["1626","Gloucestershire"]', '"b":["20 September 1621","Newnham, Gloucestershire"]'), ('"y":"1626–1701"', '"y":"1621–1701"')])
 person('site-search-data.js', '{"n":"Thomas Harris","u":"wheel.html?person=P106"', [('1590–1634', '1584–1633'), ('"x":"Hatherop, Gloucestershire;', '"x":"Cheltenham, Gloucestershire;')])
 person('site-search-data.js', '{"n":"Daniel Harris","u":"wheel.html?person=P098"', [('1626–1701', '1621–1701'), ('"x":"Gloucestershire;', '"x":"Newnham, Gloucestershire;')])
 person('places.html', '{"id":"P106"', [('1590 – 1634', '1584 – 1633'), ('Hatherop, Gloucestershire', 'Cheltenham, Gloucestershire')])
@@ -91,11 +91,11 @@ rep('map-explore-data.js',   # the "Where we came from" and "Where we went" ends
     ('"when":"By 1634","y0":1634,"y1":1634,"pts":[[42.392,-71.033]],"guess":[],"rows":[{"y":1634,"n":"Harris family","t":"from Hatherop, Gloucestershire, England"', '"when":"By 1630","y0":1630,"y1":1630,"pts":[[42.392,-71.033]],"guess":[],"rows":[{"y":1630,"n":"Harris family","t":"from Cheltenham, Gloucestershire, England"'),
     ('"b":"harris","d":"By 1634"', '"b":"harris","d":"By 1630"'), (',{"y":1590,"d":"1590","n":"Thomas Harris","pid":"P106","e":"","b":"harris"}]', ']'), ('"when":"1512 to 1590","y0":1512,"y1":1590', '"when":"1512 to 1577","y0":1512,"y1":1577'),
     ('"when":"1559","y0":1559,"y1":1559,"pts":[[51.899,-2.078]]', '"when":"1559 to 1584","y0":1559,"y1":1584,"pts":[[51.899,-2.078]]'),
-    ('"when":"1626","y0":1626,"y1":1626,"pts":[[51.83,-2.2]],"guess":[],"rows":[{"y":1626,"d":"1626"', '"when":"1621","y0":1621,"y1":1621,"pts":[[51.83,-2.2]],"guess":[],"rows":[{"y":1621,"d":"about 1621"'))
+    ('"when":"1626","y0":1626,"y1":1626,"pts":[[51.83,-2.2]],"guess":[],"rows":[{"y":1626,"d":"1626"', '"when":"1621","y0":1621,"y1":1621,"pts":[[51.83,-2.2]],"guess":[],"rows":[{"y":1621,"d":"20 September 1621"'))
 t = rd('map-explore-data.js')
-if '"y":1584,"d":"about 1584"' not in t:
+if '"y":1584,"d":"2 February 1584"' not in t:
     i = t.index('"id":"x-born:CHELTENHAM"'); j = t.index('}]}', i) + 1
-    buf['map-explore-data.js'][1] = t[:j] + ',{"y":1584,"d":"about 1584","n":"Thomas Harris","pid":"P106","e":"","b":"harris"}' + t[j:]
+    buf['map-explore-data.js'][1] = t[:j] + ',{"y":1584,"d":"2 February 1584","n":"Thomas Harris","pid":"P106","e":"","b":"harris"}' + t[j:]
 # later rebuilds of the whole-family list keep the same facts
 t = rd('tools/whole_family_research.json')
 if 'NEHGR' not in t:

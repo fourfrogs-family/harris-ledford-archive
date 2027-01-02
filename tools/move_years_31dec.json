@@ -1,7 +1,7 @@
 {
   "moves": {
     "M01": {"nc": true, "why": "Births at Hatherop from 1512, family tree only. No record of a move from Prittlewell."},
-    "M02": {"y": 1634, "yt": "By 1634", "t": "An index of early arrivals puts Thomas Harris at Charlestown in 1630. He died at Chelsea in April 1634.", "why": "Events: arrival 1630 Charlestown (passenger index, cited in the tree); death 11 Apr 1634."},
+    "M02": {"y": 1630, "yt": "By 1630", "t": "Thomas Harris asked to become a freeman of Massachusetts in October 1630. He had died by March 1633.", "why": "Court record 19 Oct 1630; church record 22 Mar 1632/33 (NEHGR, fall 2022)."},
     "M03": {"ty": 1698, "yt": "By 1698", "t": "Daniel Harris was living at Middletown by about 1698. The family tree has his son Thomas born there in 1657.", "why": "Events: residence about 1698 (Connecticut wills and probate). The 1657 birth is tree only."},
     "M04": {"ty": 1715, "yt": "By 1715", "t": "A 1715 list for Salem County, New Jersey, names a Samuel Harris. Cumberland County was later cut from it, and records put him there in 1757.", "why": "Events: residence 1715 Salem County, written “Master Roll”, from an index the tree cites, not seen; 1757 Cumberland County. Cumberland was formed from Salem in 1748. Not the 1733 birth of Silas."},
     "M05": {"nc": true, "why": "A wedding (20 Dec 1823) and a birth in Butler County. No record of a home there."},
@@ -33,7 +33,7 @@
   },
   "homes": {
     "harris|1425–1513": {"tk": "Family tree", "tw": "before 1425 to 1480"},
-    "harris|1513–1634": {"tk": "Family tree", "tw": "1512–1599", "ts": 1512},
+    "harris|1513–1599": {"tk": "Family tree", "tw": "1512–1599", "ts": 1512},
     "harris|1657–1700": {"tw": "1657–1701"},
     "harris|1733–1823": {"tw": "1733–1820"},
     "harris|1823–1852": {"tw": "1822–1840s", "ts": 1822},
